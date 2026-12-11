@@ -323,7 +323,7 @@
 		</div>
 	</div>
 	% if (not stash('readonly')) {
-		<div class="row">
+		<div class="row tlx-journey-primary-actions">
 			<div class="col s12 m6 l4 center-align">
 				<a class="btn waves-effect waves-light" href="<%= url_for('journey', id => $journey->{id}, format => 'json' ) %>">
 					<i class="material-icons left" aria-hidden="true">file_download</i>
@@ -362,7 +362,7 @@
 					∗
 				% }
 			</h2>
-			<div class="row">
+			<div class="row tlx-journey-map-actions">
 				<div class="col s12 m6 l6 center-align">
 					<a class="btn waves-effect waves-light" href="<%= url_for('polyline_download', id => $journey->{id}, format => 'json' ) %>">
 						<i class="material-icons left" aria-label="<%= L('journey.map.download') %>">file_download</i>
@@ -385,7 +385,7 @@
 			%= form_for '/polyline/set' => (method => 'post', enctype => 'multipart/form-data') => begin
 			%= csrf_field
 			%= hidden_field id => $journey->{id}
-				<div class="row">
+				<div class="row tlx-journey-file-row">
 					<div class="col s12">
 						<div class="file-field input-field">
 							<div class="btn">
@@ -408,8 +408,8 @@
 			%= end
 		% }
 		<h2><%= L('journey.danger') %></h2>
-		<div class="row">
-			<div class="col s12 m12 l12 center-align" style="margin-top: 1em;">
+		<div class="row tlx-journey-danger-actions">
+			<div class="col s12 m12 l12 center-align">
 				<a class="waves-effect waves-light red btn action-delete"
 						data-id="<%= $journey->{id} %>"
 						data-checkin="<%= $journey->{checkin}->epoch %>"

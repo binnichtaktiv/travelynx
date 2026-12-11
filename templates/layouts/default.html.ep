@@ -46,8 +46,10 @@
 			currentTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 		}
 		addStyleSheet(currentTheme, 'theme');
+		document.documentElement.setAttribute('data-theme', currentTheme);
 	</script>
 	%= stylesheet "/static/${av}/css/material-icons.css"
+	%= stylesheet "/static/${av}/css/travelynx-redesign.css"
 	% if (stash('with_map')) {
 		%= stylesheet "/static/${av}/leaflet/leaflet.css"
 	% }
@@ -71,30 +73,21 @@
 % my $acc = is_user_authenticated() && current_user();
 <body>
 
-<div class="navbar-fixed">
-	<nav class="deep-purple">
+<div class="navbar-fixed tlx-navbar-fixed">
+	<nav class="tlx-nav">
 		<div class="nav-wrapper container">
-			<a href="/" class="brand-logo left"><span class="ca">tr</span><span class="cb">av</span><span class="cc">e</span><span class="cd">ly</span><span class="ce">nx</span></a>
-			<ul id="nav-mobile" class="right">
-				<li class="loading">
-					<div class="preloader-wrapper small" style="margin-top: 0.5em; margin-bottom: -1em;">
-						<div class="spinner-layer spinner-blue-only">
-							<div class="circle-clipper left">
-								<div class="circle"></div>
-							</div><div class="gap-patch">
-								<div class="circle"></div>
-							</div><div class="circle-clipper right">
-								<div class="circle"></div>
-							</div>
-						</div>
-					</div>
-				</li>
+			<a href="/" class="tlx-brand" aria-label="travelynx Startseite">
+				<i class="material-icons" aria-hidden="true">train</i><span>travelynx</span>
+			</a>
+			<ul id="nav-mobile" class="tlx-nav-links right">
 				% if ($acc) {
-					<li class="<%= navbar_class('/history') %>"><a href='/history' title="Vergangene Fahrten"><i class="material-icons" aria-label="Vergangene Fahrten">history</i></a></li>
-					<li class="<%= navbar_class('/account') %>"><a href="/account" title="Account"><i class="material-icons" aria-label="Account"><%= $acc->{notifications} ? 'notifications' : 'account_circle' %></i></a></li>
+					<li class="<%= navbar_class('/') %>"><a href="/" title="Status"><i class="material-icons" aria-hidden="true">directions_transit</i><span>Status</span></a></li>
+					<li class="<%= navbar_class('/journey/add') %>"><a href="/journey/add" title="Fahrt nachtragen"><i class="material-icons" aria-hidden="true">add_circle_outline</i><span class="tlx-nav-label">Fahrt nachtragen</span></a></li>
+					<li class="<%= navbar_class('/history') %>"><a href="/history" title="Vergangene Fahrten"><i class="material-icons" aria-hidden="true">history</i><span class="tlx-nav-label">Fahrten</span></a></li>
+					<li class="<%= navbar_class('/account') %>"><a href="/account" title="Account"><i class="material-icons" aria-label="Account"><%= $acc->{notifications} ? 'notifications' : 'account_circle' %></i><span class="tlx-nav-label">Account</span></a></li>
 				% }
 				% else {
-					<li class="<%= navbar_class('/about') %>"><a href='/about' title="Über Travelynx"><i class="material-icons" aria-label="Über Travelynx">info_outline</i></a></li>
+					<li class="<%= navbar_class('/about') %>"><a href='/about' title="Über Travelynx"><i class="material-icons" aria-label="Über Travelynx">info_outline</i><span>Über</span></a></li>
 				% }
 			</ul>
 		</div>
@@ -122,7 +115,7 @@
 </div>
 % }
 
-<div class="container">
+<main class="container tlx-container">
 	% if ($acc and $acc->{deletion_requested}) {
 		%= include '_deletion_note', timestamp => $acc->{deletion_requested}
 	% }
@@ -148,7 +141,7 @@
 			<a onClick="javascript:setTheme('default')"><%= L('footer.colour-scheme.auto') %></a>
 		</div>
 	</div>
-</div>
+</main>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

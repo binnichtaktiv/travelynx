@@ -16,6 +16,7 @@ function setTheme(theme) {
 		theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 	}
 	addStyleSheet(theme, 'theme');
+	document.documentElement.setAttribute('data-theme', theme);
 }
 
 function upd_journey_data() {
