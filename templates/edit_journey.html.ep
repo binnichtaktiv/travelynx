@@ -97,7 +97,7 @@
 						</td>
 					</tr>
 					<tr>
-						<th scope="row">Route</th>
+						<th scope="row">Fahrweg</th>
 						<td class="input-field">
 							%= text_area 'route', id => 'route', class => 'materialize-textarea'
 						</td>

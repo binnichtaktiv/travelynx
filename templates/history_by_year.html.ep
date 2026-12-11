@@ -1,5 +1,66 @@
 %= include '_history_years', current => $year;
 
+<div class="tlx-history-filters">
+	<form method="GET" action="/history/<%= $year %>">
+		<div class="row">
+			<div class="input-field col s12 m5">
+				<input type="search" id="history_query" name="q" value="<%= stash('query') // q{} %>" placeholder="Bahnhof, Zug oder Betreiber">
+				<label for="history_query" class="active">Suche</label>
+			</div>
+			<div class="input-field col s12 m3">
+				<select name="manual" id="history_manual">
+					% my $manual = stash('manual_filter') // 'all';
+					<option value="all" <%= $manual eq 'all' ? 'selected' : '' %>>Alle Fahrten</option>
+					<option value="manual" <%= $manual eq 'manual' ? 'selected' : '' %>>Manuelle Einträge</option>
+					<option value="tracked" <%= $manual eq 'tracked' ? 'selected' : '' %>>Live erfasste Fahrten</option>
+				</select>
+				<label for="history_manual">Erfassung</label>
+			</div>
+			<div class="input-field col s12 m3">
+				<select name="quality" id="history_quality">
+					% my $quality = stash('quality_filter') // 'all';
+					<option value="all" <%= $quality eq 'all' ? 'selected' : '' %>>Alle Datenqualitäten</option>
+					<option value="actual" <%= $quality eq 'actual' ? 'selected' : '' %>>Tatsächlich bekannt</option>
+					<option value="timetable" <%= $quality eq 'timetable' ? 'selected' : '' %>>Fahrplanzeit</option>
+					<option value="estimated" <%= $quality eq 'estimated' ? 'selected' : '' %>>Geschätzt</option>
+					<option value="unset" <%= $quality eq 'unset' ? 'selected' : '' %>>Noch nicht markiert</option>
+				</select>
+				<label for="history_quality">Datenqualität</label>
+			</div>
+		</div>
+		<div class="row">
+			<div class="input-field col s12 m3">
+				<input type="date" id="history_from_date" name="from_date" value="<%= stash('from_date') // q{} %>">
+				<label for="history_from_date" class="active">Von Datum</label>
+			</div>
+			<div class="input-field col s12 m3">
+				<input type="date" id="history_to_date" name="to_date" value="<%= stash('to_date') // q{} %>">
+				<label for="history_to_date" class="active">Bis Datum</label>
+			</div>
+			<div class="input-field col s12 m2">
+				<input type="text" id="history_train_type" name="train_type" value="<%= stash('train_type_filter') // q{} %>" placeholder="z. B. ICE">
+				<label for="history_train_type" class="active">Zugtyp</label>
+			</div>
+			<div class="input-field col s12 m2">
+				<select name="completeness" id="history_completeness">
+					% my $completeness = stash('completeness') // 'all';
+					<option value="all" <%= $completeness eq 'all' ? 'selected' : '' %>>Alle</option>
+					<option value="complete" <%= $completeness eq 'complete' ? 'selected' : '' %>>Vollständig</option>
+					<option value="incomplete" <%= $completeness eq 'incomplete' ? 'selected' : '' %>>Unvollständig</option>
+				</select>
+				<label for="history_completeness">Datenstand</label>
+			</div>
+			<div class="col s12 m2 tlx-history-filter-submit"><button type="submit" class="btn">Filtern</button></div>
+		</div>
+		% if (stash('query') or (stash('manual_filter') // 'all') ne 'all' or (stash('quality_filter') // 'all') ne 'all' or stash('from_date') or stash('to_date') or stash('train_type_filter') or (stash('completeness') // 'all') ne 'all') {
+			<a class="btn-flat" href="/history/<%= $year %>">Filter zurücksetzen</a>
+		% }
+	</form>
+</div>
+% if (stash('bulk_updated')) {
+	<div class="card info-color"><div class="card-content"><%= stash('bulk_updated') %> manuelle Fahrt(en) aktualisiert.</div></div>
+% }
+
 % if (param('filter') and param('filter') eq 'single') {
 <div class="row">
 	<div class="col s12 m12 l12">
@@ -9,11 +70,12 @@
 % }
 % else {
 
-	% if (stash('statistics')) {
-		%= include '_history_stats', stats => stash('statistics');
-	% }
+	% if (not stash('filter_active')) {
+		% if (stash('statistics')) {
+			%= include '_history_stats', stats => stash('statistics');
+		% }
 
-	<div class="row">
+		<div class="row">
 		% if (stash('have_review')) {
 		<div class="col s12 m12 l5 center-align">
 			<a href="/history/map?filter_from=<%= $year %>-01-01&amp;filter_to=<%= $year %>-12-31" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">map</i> Karte</a>
@@ -30,10 +92,31 @@
 		% }
 	</div>
 
-	%= include '_history_months_for_year';
+		%= include '_history_months_for_year';
+	% }
+	% else {
+		<p class="tlx-history-filter-note">Die Jahresstatistik und Monatsübersicht sind ausgeblendet, solange Filter aktiv sind. Die Liste unten zeigt nur passende Fahrten.</p>
+	% }
 
 % }
 
-% if (stash('journeys')) {
-	%= include '_history_trains', date_format => '%d.%m.', journeys => stash('journeys'), km_by_day => stash('km_by_day'), order => 'asc';
+% if (stash('journeys') and @{ stash('journeys') }) {
+	%= form_for '/journey/bulk-update' => (method => 'POST') => begin
+		%= csrf_field
+		<input type="hidden" name="year" value="<%= $year %>">
+		<div class="tlx-history-bulk">
+			<span>Manuelle Fahrten auswählen und Datenqualität gemeinsam ändern:</span>
+			<select name="time_quality" required>
+				<option value="" disabled selected>Datenqualität wählen</option>
+				<option value="actual">Tatsächliche Zeiten bekannt</option>
+				<option value="timetable">Nur Fahrplanzeiten bekannt</option>
+				<option value="estimated">Zeiten geschätzt</option>
+			</select>
+			<button class="btn" type="submit">Auf Auswahl anwenden</button>
+		</div>
+		%= include '_history_trains', date_format => '%d.%m.', journeys => stash('journeys'), km_by_day => stash('km_by_day'), order => 'asc';
+	%= end
+% }
+% elsif (stash('query') or (stash('manual_filter') // 'all') ne 'all' or (stash('quality_filter') // 'all') ne 'all' or stash('from_date') or stash('to_date') or stash('train_type_filter') or (stash('completeness') // 'all') ne 'all') {
+	<p>Keine Fahrten passen zu diesen Filtern.</p>
 % }

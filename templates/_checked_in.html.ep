@@ -237,7 +237,7 @@
 				<p style="margin-bottom: 2ex;">
 					<ul>
 						% if ($journey->{extra_data}{manual}) {
-							<li><i class="material-icons tiny">gps_off</i> Manueller Checkin ohne Echtzeitdaten
+							<li><i class="material-icons tiny">gps_off</i> Manuelle Erfassung ohne Echtzeitdaten
 						% }
 						% elsif (not $journey->{extra_data}{rt}) {
 							<li><i class="material-icons tiny">gps_off</i> <%= L('status.realtime-unavailable') %>
@@ -258,21 +258,21 @@
 			% if (my @suggestions = @{$journey->{extra_data}{connection_suggestions_dbris} // []}) {
 				<span class="card-title" style="margin-top: 2ex;">Verbindungen</span>
 				% if ($journey->{arrival_countdown} < 0) {
-					<p>Fahrt auswählen zum Einchecken mit Zielwahl.</p>
+					<p>Verbindung auswählen, um mit Zielwahl einzuchecken.</p>
 				% }
 				%= include '_connections_dbris', dbris => $journey->{backend_name}, suggestions => \@suggestions, checkin_from => $journey->{arrival_countdown} < 0 ? $journey->{arr_eva} : undef
 			% }
 			% if (my @suggestions = @{$journey->{extra_data}{connection_suggestions_efa} // []}) {
 				<span class="card-title" style="margin-top: 2ex;">Verbindungen</span>
 				% if ($journey->{arrival_countdown} < 0) {
-					<p>Fahrt auswählen zum Einchecken mit Zielwahl.</p>
+					<p>Verbindung auswählen, um mit Zielwahl einzuchecken.</p>
 				% }
 				%= include '_connections_efa', efa => $journey->{backend_name}, suggestions => \@suggestions, checkin_from => $journey->{arrival_countdown} < 0 ? $journey->{arr_eva} : undef
 			% }
 			% if (my @suggestions = @{$journey->{extra_data}{connection_suggestions_iris} // []}) {
 				<span class="card-title" style="margin-top: 2ex;">Verbindungen</span>
 				% if ($journey->{arrival_countdown} < 0) {
-					<p>Fahrt auswählen zum Einchecken mit Zielwahl.</p>
+					<p>Verbindung auswählen, um mit Zielwahl einzuchecken.</p>
 				% }
 				%= include '_connections_iris', suggestions => \@suggestions, checkin_from => $journey->{arrival_countdown} < 0 ? $journey->{arr_eva} : undef
 			% }
@@ -432,7 +432,7 @@
 			<div class="card" style="margin-top: 3em;">
 				<div class="card-content">
 					<i class="material-icons small right sync-failed-marker grey-text" style="display: none;">cloud_off</i>
-					<span class="card-title">Manueller Checkin</span>
+					<span class="card-title">Manuelle Fahrt</span>
 				</div>
 				<div class="card-action">
 					<a class="action-undo blue-text" data-id="in_transit" data-checkints="<%= $journey->{timestamp}->epoch %>"  style="margin-right: 0;">

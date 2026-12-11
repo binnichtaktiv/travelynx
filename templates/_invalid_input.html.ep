@@ -3,19 +3,19 @@
 		<div class="card caution-color">
 			<div class="card-content white-text">
 				% if ($invalid eq 'credentials') {
-					<span class="card-title">Ungültige Logindaten</span>
-					<p>Falscher Account oder falsches Passwort.</p>
+					<span class="card-title">Ungültige Anmeldedaten</span>
+					<p>Falscher Benutzername oder falsches Passwort.</p>
 				% }
 				% elsif ($invalid eq 'recovery credentials') {
 					<span class="card-title">Ungültige Daten</span>
-					<p>Falscher Account oder falsches Mail-Adresse.</p>
+					<p>Falscher Benutzername oder falsche E-Mail-Adresse.</p>
 				% }
 				% elsif ($invalid eq 'user_empty') {
 					<span class="card-title">Leerer Nutzername</span>
 					<p>Bitte gib einen Nutzernamen an.</p>
 				% }
 				% elsif ($invalid eq 'mail_empty') {
-					<span class="card-title">Leere Mail-Adresse</span>
+					<span class="card-title">Leere E-Mail-Adresse</span>
 					<p>Bitte gib eine E-Mail-Adresse an.</p>
 				% }
 				% elsif ($invalid eq 'user_format') {
@@ -25,26 +25,26 @@
 				% }
 				% elsif ($invalid eq 'user_collision') {
 					<span class="card-title">Name bereits vergeben</span>
-					<p>Es gibt bereits einen Account unter diesem Namen.</p>
+					<p>Unter diesem Namen existiert bereits ein Benutzerkonto.</p>
 				% }
 				% elsif ($invalid eq 'mail_blacklisted') {
-					<span class="card-title">Mailadresse nicht nutzbar</span>
+					<span class="card-title">E-Mail-Adresse nicht nutzbar</span>
 					<p>Mit der angegebenen E-Mail-Adresse können derzeit keine
-						travelynx-Accounts registriert werden.</p>
+						travelynx-Konten registriert werden.</p>
 				% }
 				% elsif ($invalid eq 'sendmail') {
-					<span class="card-title">Mailversand fehlgeschlagen</span>
-					<p>Der Account wurde nicht angelegt, da die Bestätigungsmail
+					<span class="card-title">E-Mail-Versand fehlgeschlagen</span>
+					<p>Das Benutzerkonto wurde nicht angelegt, da die Bestätigungs-E-Mail
 						nicht verschickt werden konnte.
 						Überprüfe bitte, ob die Adresse gültig ist.</p>
 				% }
 				% elsif ($invalid eq 'token') {
-					<span class="card-title">Ungültiger Token</span>
-					<p>Möglicherweise ist die Verifikation deiner Mail-Adresse fehlgeschlagen oder du hast den Token schon einmal verwendet.</p>
+					<span class="card-title">Ungültiger Bestätigungstoken</span>
+					<p>Möglicherweise ist die Verifikation deiner E-Mail-Adresse fehlgeschlagen oder du hast den Bestätigungstoken schon einmal verwendet.</p>
 				% }
 				% elsif ($invalid eq 'confirmation') {
-					<span class="card-title">Account nicht freigeschaltet</span>
-					<p>Bitte besuche zuerst den per Mail verschickten Bestätigungslink.</p>
+					<span class="card-title">Benutzerkonto nicht freigeschaltet</span>
+					<p>Bitte besuche zuerst den per E-Mail verschickten Bestätigungslink.</p>
 				% }
 				% elsif ($invalid eq 'password') {
 					<span class="card-title">Ungültiges Passwort</span>
@@ -59,16 +59,16 @@
 					<p>Das Passwort muss mindestens acht Zeichen lang sein.</p>
 				% }
 				% elsif ($invalid eq 'in progress') {
-					<span class="card-title">Passwort-Reset wird durchgeführt</span>
-					<p>Es wurde bereits ein Reset-Link verschickt.</p>
+					<span class="card-title">Passwort wird zurückgesetzt</span>
+					<p>Es wurde bereits ein Link zum Zurücksetzen des Passworts verschickt.</p>
 				% }
 				% elsif ($invalid eq 'change token') {
-					<span class="card-title">Ungültiger Token</span>
-					<p>Der Token ist ungültig oder abgelaufen. Neuen beantragen?</p>
+					<span class="card-title">Ungültiger Bestätigungstoken</span>
+					<p>Der Bestätigungstoken ist ungültig oder abgelaufen. Einen neuen anfordern?</p>
 				% }
 				% elsif ($invalid eq 'deletion password') {
 					<span class="card-title">Ungültiges Passwort</span>
-					<p>Aus Sicherheitsgründen kann der Account nur nach Passworteingabe
+					<p>Aus Sicherheitsgründen kann das Benutzerkonto nur nach Passworteingabe
 					gelöscht werden.</p>
 				% }
 				% elsif ($invalid eq 'denylist') {

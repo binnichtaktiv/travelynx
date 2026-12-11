@@ -1474,7 +1474,7 @@ Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 && (n<10 || n>=20) ? 1
 
 ### sorted-history.sched-duration
 
-* de-DE: Geplante Dauer
+* de-DE: Geplante Fahrtdauer
 * en-GB: Scheduled Duration
 * fr-FR: Durée prévue
 * hu-HU: Tervezett időtartam
@@ -1482,7 +1482,7 @@ Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 && (n<10 || n>=20) ? 1
 
 ### sorted-history.rt-duration
 
-* de-DE: Tatsächliche Dauer
+* de-DE: Tatsächliche Fahrtdauer
 * en-GB: Actual Duration
 * fr-FR: Durée réelle
 * hu-HU: Tényleges időtartam

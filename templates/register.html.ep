@@ -52,12 +52,12 @@
 			%= L('register.expect-confirmation-link')
 		</p>
 		<p>
-			Die Mail-Adresse wird ausschließlich zur Bestätigung der Anmeldung,
+			Die E-Mail-Adresse wird ausschließlich zur Bestätigung der Anmeldung,
 			für die "Passwort vergessen"-Funktionalität und für wichtige
-			Informationen über den Account verwendet und nicht an Dritte
+			Informationen über das Benutzerkonto verwendet und nicht an Dritte
 			weitergegeben.  Die <a href="/impressum">Datenschutzerklärung</a>
 			beschreibt weitere erhobene Daten sowie deren Zweck und
-			Speicherfristen.  Accounts werden nach einem Jahr ohne Aktivität per
+			Speicherfristen.  Benutzerkonten werden nach einem Jahr ohne Aktivität per
 			E-Mail über die bevorstehende Löschung informiert und nach vier
 			weiteren Wochen ohne Aktivität automatisch gelöscht.
 		</p>

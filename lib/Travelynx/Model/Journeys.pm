@@ -277,6 +277,33 @@ sub add {
 	return ( $journey_id, undef );
 }
 
+sub set_manual_time_quality {
+	my ( $self, %opt ) = @_;
+	my $db      = $opt{db} // $self->{pg}->db;
+	my $uid     = $opt{uid};
+	my $quality = $opt{quality};
+	my @ids     = @{ $opt{ids} // [] };
+
+	return 0 if not @ids;
+	return 0 if $quality !~ m{^(?:actual|timetable|estimated)$};
+
+	my $placeholders = join q{, }, ('?') x @ids;
+	my $sql = qq{
+		update journeys
+		set user_data = coalesce(user_data, '{}'::jsonb)
+			|| ?::jsonb
+		where user_id = ?
+			and train_id = 'manual'
+			and id in (${placeholders})
+	};
+	return $db->query(
+		$sql,
+		JSON->new->encode( { time_quality => $quality } ),
+		$uid,
+		@ids
+	)->rows;
+}
+
 sub update_distances {
 	my ( $self, %opt ) = @_;
 	my $db         = $opt{db};
@@ -731,7 +758,7 @@ sub get {
 
 	my @select
 	  = (
-		qw(journey_id is_dbris is_iris is_hafas is_motis backend_name backend_id train_type train_line train_no checkin_ts sched_dep_ts real_dep_ts delay_dep dep_eva dep_ds100 dep_name dep_platform dep_lat dep_lon checkout_ts sched_arr_ts real_arr_ts delay_arr arr_eva arr_ds100 arr_name arr_platform arr_lat arr_lon rt_duration sched_duration cancelled edited route messages user_data visibility effective_visibility distance_beeline distance_route distance_polyline)
+		qw(journey_id is_dbris is_iris is_hafas is_motis backend_name backend_id train_id train_type train_line train_no checkin_ts sched_dep_ts real_dep_ts delay_dep dep_eva dep_ds100 dep_name dep_platform dep_lat dep_lon checkout_ts sched_arr_ts real_arr_ts delay_arr arr_eva arr_ds100 arr_name arr_platform arr_lat arr_lon rt_duration sched_duration cancelled edited route messages user_data visibility effective_visibility distance_beeline distance_route distance_polyline)
 	  );
 	my %where = (
 		user_id   => $uid,
@@ -804,6 +831,7 @@ sub get {
 			is_motis          => $entry->{is_motis},
 			backend_name      => $entry->{backend_name},
 			backend_id        => $entry->{backend_id},
+			is_manual         => ( $entry->{train_id} // q{} ) eq 'manual' ? 1 : 0,
 			type              => $entry->{train_type} =~ s{ \s+ $ }{}rx,
 			line              => $entry->{train_line},
 			no                => $entry->{train_no},

@@ -3328,6 +3328,7 @@ sub startup {
 	$authed_r->post('/account/export')->to('account#export')->name('account_export');
 	$authed_r->post('/checkin/add')->to('traveling#add_intransit_form');
 	$authed_r->post('/journey/add')->to('traveling#add_journey_form');
+	$authed_r->post('/journey/bulk-update')->to('traveling#bulk_update_journeys');
 	$authed_r->post('/polyline/set')->to('traveling#set_polyline');
 	$authed_r->post('/journey/comment')->to('traveling#comment_form');
 	$authed_r->post('/journey/visibility')->to('traveling#visibility_form');

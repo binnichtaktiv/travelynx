@@ -120,17 +120,17 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Manuelle Checkins. Diese verhalten sich analog zu manuell
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Manuelle Check-ins. Diese verhalten sich analog zu manuell
 			eingetragenen Fahrten, werden jedoch bis zur planmäßigen
-			Ankunftszeit als Checkin behandelt. Manuelle Echtzeitdaten-Updates
-			werden nicht unterstützt. Manuelle Checkins sind nur an Halten
+			Ankunftszeit als Check-in behandelt. Manuelle Echtzeitdaten-Updates
+			werden nicht unterstützt. Manuelle Check-ins sind nur an Halten
 			möglich, die dem ausgewählten Backend bekannt sind. Ggf. wird
-			dieses Feature später um eine Möglichkeit für Echtzeitdaten-Updates
+			diese Funktion später um eine Möglichkeit für Echtzeitdaten-Updates
 			und/oder eine API erweitert.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Erfassung des Betreibers einer Fahrt, sofern verfügbar.
 		</p>
 		<p>
@@ -139,7 +139,7 @@
 			mehr experimentell.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Bugfix">build</i>
+			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
 			Das manuelle Eintragen von Fahrten ist nun wieder möglich. Zudem
 			kann dabei nun ein beliebiges Backend ausgewählt werden; das
 			ausgewählte Backend bestimmt die verfügbaren Halte.
@@ -153,9 +153,9 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Experimentelle Unterstützung für Checkins via EFA-Backends.
-			Teilweise ist ein Checkin nur bei Fahrten mit Echtzeitdaten
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Experimentelle Unterstützung für Check-ins via EFA-Backends.
+			Teilweise ist ein Check-in nur bei Fahrten mit Echtzeitdaten
 			möglich.  Hierbei handelt es sich nach aktuellem Stand um eine
 			Einschränkung der verwendeten Backends.  Unterstützung für
 			ausfallende Fahrten folgt später.
@@ -169,8 +169,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Experimentelle Unterstützung für Checkins via MOTIS-Backends
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Experimentelle Unterstützung für Check-ins via MOTIS-Backends
 			(derzeit transitous und RNV). Vielen Dank an <a href="https://github.com/networkException">networkException</a>
 			für die Implementierung der API und Einbindung in travelynx.
 			Träwelling-Synchronisierung ist noch nicht wiederhergestellt.
@@ -185,8 +185,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Kartografische Visualisierung der Route bei eigenen Checkins und auf
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Kartografische Visualisierung der Route bei eigenen Check-ins und auf
 			der Statusseite sowie Angaben zu Meldungen, Rollmaterial, Route und
 			Auslastung auf der Statusseite. Feinheiten wie die Markierung der
 			geschätzten aktuellen Zugposition oder eine regelmäßige
@@ -197,7 +197,7 @@
 			<i class="material-icons left" aria-label="Ankündigung">announcement</i>
 			Das IRIS-TTS-Backend der Deutschen Bahn wird wegen zunehmend
 			schlechter Datenanreicherunngsmöglichkeiten nicht mehr
-			weiterentwickelt. Bei Checkins per IRIS-TTS stehen regelmäßig keine
+			weiterentwickelt. Bei Check-ins per IRIS-TTS stehen regelmäßig keine
 			Echtzeitdaten und insbesondere bei Nebenbahnen auch keine
 			Kartendaten zur Verfügung. In diesem Fall fehlt auch die
 			ersatzwiese Visualisierung der Luftlinie zwischen den
@@ -220,7 +220,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Neues Backend: bahn.de. Somit steht nach Abschaltung von DB HAFAS
 			und VRN HAFAS wieder ein Backend zur Verfügung, welches für
 			innerdeutschen Nah-, Regional- und Fernverkehr geeignet ist und
@@ -238,11 +238,11 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Neue HAFAS-Backends: PKP, SaarVV.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Bug">warning</i> Das DB
+			<i class="material-icons left" aria-label="Fehler">warning</i> Das DB
 			HAFAS-Backend wurde am 8. Januar 2025 abgeschaltet und wird von
 			travelynx daher seit v2.9.11 nicht mehr angeboten. Als vorläufiger
 			Ersatz bietet sich das VRN HAFAS-Backend an. Eine Wieder-Anbindung
@@ -269,16 +269,16 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Neue HAFAS-Backends: BVG, KVB, mobiliteit, RMV, RSAG, STV, VMT,
 			VOS, VRN, ZVV.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Bugfix">build</i>
+			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
 			HAFAS-Backends: verbesserte Unterstützung für Ringlinien.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Bugfix">build</i>
+			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
 			Verbesserte Unterstützung für uneindeutige Stationsnamen.  Berlin
 			Hbf ist beispielsweise intern in „Berlin Hbf“ (Gleise 1 bis 8),
 			„Berlin Hbf“ (Gleise 11 bis 14) und „Berlin Hbf (S-Bahn)“ (Gleise
@@ -286,14 +286,14 @@
 			Vergangenheit fälschlich davon aus, dass es keine Stationen mit
 			identischen Namen, aber unterschiedlichen internen IDs gebe.
 			Dies hat u.a. bei Fahrten von/nach Berlin Hbf und innerhalb von
-			Karlsruhe zu interessanten Bugs geführt.
+			Karlsruhe zu interessanten Fehlern geführt.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Bug">warning</i>
+			<i class="material-icons left" aria-label="Fehler">warning</i>
 			Reisen, die in travelynx 2.8.0 bis 2.8.30 mittels IRIS-Backend
 			geloggt wurden, können in Einzelfällen fehlerhafte Stationsangaben
-			enthalten. Der Bug betrifft alle Fahrten von/zu Stationen, die in
-			der von travelynx genutzten Stationsdatenbank zum Checkin-Zeitpunkt
+			enthalten. Der Fehler betrifft alle Fahrten von/zu Stationen, die in
+			der von travelynx genutzten Stationsdatenbank zum Check-in-Zeitpunkt
 			nicht bekannt waren. Eine nachträgliche Korrektur dieser Fahrten
 			folgt ggf. in einem späteren Release.
 		</p>
@@ -304,7 +304,7 @@
 			sollten beim Update auf diese Version
 			templates/terms-of-service.html.ep anlegen. Die Nutzungsbedingungen
 			können beispielsweise Richtlinien für die Freitexte in
-			Checkin-Kommentaren und auf der Profilseite vorgeben oder
+			Check-in-Kommentaren und auf der Profilseite vorgeben oder
 			allgemeine Hinweise und Bedingungen zur Verfügbarkeit der
 			jeweiligen Instanz beinhalten.
 		</p>
@@ -317,12 +317,12 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Unterstützung von HAFAS-Backends abseits der Deutschen Bahn. Somit
-			sind zumeist akkurate Echtzeit- und Routendaten für Checkins u.a.
+			sind zumeist akkurate Echtzeit- und Routendaten für Check-ins u.a.
 			in Aachen, Berlin/Brandenburg, Hessen, Sachsen-Anhalt,
 			Schleswig-Holstein, Österreich und der Schweiz verfügbar.
-			Das Backend muss vor dem Checkin explizit ausgewählt werden.
+			Das Backend muss vor dem Check-in explizit ausgewählt werden.
 			Eine Synchronisierung mit Traewelling wird nur für DB (IRIS-TTS) –
 			vormals „Schienenverkehr“ – und DB (HAFAS) – vormals „Nahverkehr“ –
 			durchgeführt. Manuell eingetragene Fahrten sind vorerst ebenfalls
@@ -344,23 +344,23 @@
 	<div class="col s12 m11 l11">
 		<p>
 			<i class="material-icons left" aria-label="Verbesserung">star</i>
-			Checkins via Nahverkehr (HAFAS) speichern nun Polylines (Routen für
+			Check-ins via Nahverkehr (HAFAS) speichern nun Polylines (Routen für
 			die Fahrtenkarte) und Wagenreihungen, sofern verfügbar. Sie sind
-			damit fast identisch zu Checkins via Schienenverkehr (IRIS); es
+			damit fast identisch zu Check-ins via Schienenverkehr (IRIS); es
 			fehlen im Wesentlichen lediglich die mit Zeitstempel versehenen
 			Verspätungs- und Störungsmeldungen.
 		<p/>
 		<p>
-			<i class="material-icons left" aria-label="Bugfix">build</i>
+			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
 			Verbesserte (aber weiterhin nicht perfekte) Unterstützung für
 			Ringlinien.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Bugfix">build</i>
+			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
 			Korrekte Verlinkung von HAFAS-basierten Abfahrtstafeln bei den
-			Unterwegshalten des aktuellen Checkins im Nahverkehrsmodus. Die
+			Unterwegshalten des aktuellen Check-ins im Nahverkehrsmodus. Die
 			Konfigurationsmöglichkeit zur Auswahl zwischen bahn.expert und DBF
-			unter Account → Externe Dienste besteht wegen der Abhängigkeit des
+			unter Konto → Externe Dienste besteht wegen der Abhängigkeit des
 			Diensts vom genutzten Backend und zwecks besserer Wartbarkeit von
 			travelynx nun nicht mehr.
 		</p>
@@ -378,8 +378,8 @@
 			Patch von Cass Dingenskirchen, vielen Dank!
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Nahverkehr (HAFAS-Backend): Checkins in Fahrten, die mehr als 30
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Nahverkehr (HAFAS-Backend): Check-ins in Fahrten, die mehr als 30
 			Minuten vor/nach dem Anfragezeitpunkt liegen.
 		</p>
 	</div>
@@ -408,7 +408,7 @@
 			<i class="material-icons left" aria-label="Verbesserung">star</i>
 			Berücksichtigung verwandter Stationen (d.h. Stationen, die zwar
 			gleich heißen, aber intern unterschiedliche IDs haben) bei
-			Checkin-Vorschlägen für Nahverkehrsfahrten. Vorschläge für
+			Check-in-Vorschlägen für Nahverkehrsfahrten. Vorschläge für
 			Zugverbindungen gibt es aus dem Nahverkehrsmenü in vielen Fällen
 			ebenfalls, andersherum meist noch nicht. Die restlichen Feinheiten
 			dieses Themenkomplexes werden im Laufe der Zeit ausgebügelt.
@@ -422,8 +422,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Checkin-Vorschläge für Nahverkehrsfahrten. Die manuelle Angabe von
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Check-in-Vorschläge für Nahverkehrsfahrten. Die manuelle Angabe von
 			Nahverkehrszielen für Anschlusshinweise entfällt damit.  Bei
 			größeren oder aus anderen Gründen im Backend komplexen Stationen
 			werden derzeit teilweise nicht alle möglichen Verbindungen
@@ -441,12 +441,12 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Hinweis für fehlende Echtzeitdaten (→ nur Fahrplandaten verfügbar)
 			bei der aktuellen Reise.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Bugfix">build</i>
+			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
 			Korrekte Angabe der Unterwegshalte auch bei fehlenden Echtzeitdaten.
 		</p>
 	</div>
@@ -458,18 +458,18 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Vorschlag geeigneter Stationen bei Eingabe eines uneindeutigen
 			Namens auf der Startseite.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Bugfix">build</i>
+			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
 			Fahrten, die vor Mitternacht begannen, zeigen nun auch nach
 			Mitternacht korrekte Echtzeitdaten an und gehen nicht fälschlich
 			von 24 Stunden Verspätung aus.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Bugfix">build</i>
+			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
 			Vergangene Fahrten und letzte Fahrtziele werden nun anhand der
 			Abfahrtszeit und nicht anhand der Nummer des Eintrags ausgewählt.
 			Somit können manuelle Einträge für weit in der Vergangenheit
@@ -484,15 +484,15 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Checkins in Nahverkehrsmittel (Bus und Bahn) und Züge außerhalb
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Check-ins in Nahverkehrsmittel (Bus und Bahn) und Züge außerhalb
 			des DB-Netzes per HAFAS-Backend. Die verfügbaren Backends werden
 			per Icon Identifiziert: <i class="material-icons">train</i> IRIS
 			und <i class="material-icons">directions</i> HAFAS.
 		</p>
 		<p>
 			<i class="material-icons left" aria-label="Ankündigung">announcement</i>
-			Aktuell beschränkt die HAFAS-Anbindung auf Stationssuche, Checkins
+			Aktuell beschränkt die HAFAS-Anbindung auf Stationssuche, Check-ins
 			und Träwelling-Synchronisierung.
 			Eine Einbindung in die Verbindungssuche und das manuelle Nachtragen
 			von HAFAS-Fahrten folgen zu einem späteren Zeitpunkt.
@@ -503,14 +503,14 @@
 			API) müssen nun genau mit der gewünschten Station übereinstimmen.
 			Unbekannte Stationen werden an das HAFAS weitergereicht, welches
 			meist weniger Details bereitstellt als das IRIS.
-			Fuzzy Matching wird nicht mehr in der bisherigen Form unterstützt.
+			Der unscharfe Abgleich wird nicht mehr in der bisherigen Form unterstützt.
 			Sofern eine Station sowohl via IRIS als auch via HAFAS bekannt ist,
 			wird die IRIS-Version bevorzugt.
 		</p>
 		<p>
 			<i class="material-icons left" aria-label="Ankündigung">warning</i>
 			Das ds100-Feld in API und Web Hook ist nun optional und bei
-			HAFAS-Checkins null.
+			HAFAS-Check-ins null.
 		</p>
 	</div>
 </div>
@@ -523,7 +523,7 @@
 		<p>
 			<i class="material-icons left" aria-label="Änderung">build</i>
 			Die Verknüpfung von travelynx zu Träwelling nutzt nun OAuth2
-			anstelle eines passwortbasierten Logins. Einerseits ist OAuth2 eine
+			anstelle eines passwortbasierten Anmeldungen. Einerseits ist OAuth2 eine
 			bedeutend elegantere Lösung; andererseits wird die Träwelling-API
 			für Passwortlogin bald abgeschaltet.  Für bestehende
 			Träwelling-Verknüpfungen ergeben sich keine Veränderungen.
@@ -550,20 +550,20 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Synchronisierung der Checkin-Sichtbarkeit von travelynx zu
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Synchronisierung der Check-in-Sichtbarkeit von travelynx zu
 			Träwelling (Patch von networkException).
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			<a href="/timeline/in-transit">Timeline-Ansicht</a> mit aktuellen
-			Checkins gefolgter Accounts. Die Timeline wird von der Homepage
-			verlinkt, wenn passende Checkins vorliegen.
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			<a href="/timeline/in-transit">Verlaufsansicht</a> mit aktuellen
+			Check-ins von Nutzern, denen du folgst. Die Verlaufsansicht wird von der Startseite
+			verlinkt, wenn passende Check-ins vorliegen.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Angabe von passenden Checkins gefolgter Accounts in der
-			Abfahrtstafel (im Sinne von: „der folgende Account ist mit auch mit
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Angabe von passenden Check-ins von Nutzern, denen du folgst in der
+			Abfahrtstafel (im Sinne von: „der folgende Nutzer ist auch mit
 			diesem Zug unterwegs“).
 		</p>
 	</div>
@@ -575,27 +575,27 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Angabe von Kommentaren und Sichtbarkeit in der JSON-API
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Editierbare Beschreibung und optionale Links auf der Profilseite.
 			Hier können beispielsweise Träwelling oder andere Social
-			Media-Accounts eingetragen werden.
+			Media-Konten eingetragen werden.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Optional: folgen von Accounts. Die Sichtbarkeit von Checkins und vergangenen
-			Fahrten kann somit auf Follower eingeschränkt werden. Eine
-			Übersichtsseite mit aktuellen Checkins gefolgter Accounts (ähnlich
-			zur Timeline im Fediverse) folgt in einem späteren Release.<br/>
-			Für jeden Account kann individuell eingestellt werden, ob Accounts
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Optional: anderen Nutzern folgen. Die Sichtbarkeit von Check-ins und vergangenen
+			Fahrten kann somit auf Personen, die dir folgen eingeschränkt werden. Eine
+			Übersichtsseite mit aktuellen Check-ins von Nutzern, denen du folgst (ähnlich
+			zum Zeitstrahl im Fediverse) folgt in einem späteren Release.<br/>
+			Für jedes Konto kann individuell eingestellt werden, ob Konten
 			ihm folgen können, ob Folge-Anfragen zunächst angenommen werden
-			müssen oder ob Folgen grundszätzlich nicht möglich ist.
-			Standardmäßig ist dieses Feature inaktiv: Folge(anfrage)n müssen
-			zunächst in den Einstellung aktiviert werden.  Falls notwendig,
-			können einzelne Accounts blockiert und dadurch am Folgen
+			müssen oder ob Folgen grundsätzlich nicht möglich ist.
+			Standardmäßig ist diese Funktion inaktiv: Folge(anfrage)n müssen
+			zunächst in den Einstellungen aktiviert werden.  Falls notwendig,
+			können einzelne Nutzer blockiert und dadurch am Folgen
 			und am Stellen von Folge-Anfragen gehindert werden.
 		</p>
 	</div>
@@ -607,7 +607,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Vorhalten der Echtzeitdaten von Unterwegshalten.
 		</p>
 	</div>
@@ -619,7 +619,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Individuelle Sichtbarkeit für jede Fahrt. Optional können Fahrten
 			und Check-Ins nur mit einem explizit geteilten Link für andere
 			Personen sichtbar sein.
@@ -633,7 +633,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Jahresrückblick mit erweiterten Statistiken.
 			Der Rückblick ist jeweils ab dem 31.12. verfügbar.
 		</p>
@@ -646,7 +646,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Bugfix">build</i>
+			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
 			Behandlung von nicht mehr im IRIS eingepflegten Stationen bei vergangenen Reisen.
 			Bislang hatten diese zu unvollständigen Reisestatistiken geführt.
 		</p>
@@ -659,7 +659,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Angabe von „Kein Zustieg“ (Abfahrtstafel) bzw. „Kein Ausstieg“ (Route) durch eingeklammerte Uhrzeiten „(HH:MM)“.
 		</p>
 	</div>
@@ -671,7 +671,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Angabe der erwarteten Zugauslastung bei Unterwegshalten und Anschlussvorschlägen, sofern verfügbar.
 		</p>
 	</div>
@@ -700,29 +700,29 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Angabe der geschätzten Ankunft am Ziel bei Checkinvorschlägen.
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Angabe der geschätzten Ankunft am Ziel bei Check-in-Vorschlägen.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Anzeige von Anschlussmöglichkeiten an den Nahverkehr (Bus und
 			Stadtbahn) unterhalb der Anschlusszüge. Da travelynx derzeit keine
-			Checkins in Nahverkehrsmittel unterstützt, muss die Liste relevanter
-			Ziele händisch unter Account → Verbindungen gepflegt werden. Sofern
-			eine zukünftige travelynx-Version Nahverkehrs-Checkins unterstützt,
+			Check-ins in Nahverkehrsmittel unterstützt, muss die Liste relevanter
+			Ziele händisch unter Konto → Verbindungen gepflegt werden. Sofern
+			eine zukünftige travelynx-Version Nahverkehrs-Check-ins unterstützt,
 			entfällt diese Liste.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Optionale Verlinkung externer Dienste (z.B. DBF oder bahn.expert)
-			in der eigenen Checkin-Ansicht. Somit können von dort aus alle
+			in der eigenen Check-in-Ansicht. Somit können von dort aus alle
 			Abfahrten an einer Ziel- oder Unterwegsstation eingesehen werden.
-			Dieses Feature ist standardmäßig deaktiviert und kann über
-			Account → Externe Dienste konfiguriert werden.
+			Diese Funktion ist standardmäßig deaktiviert und kann über
+			Konto → Externe Dienste konfiguriert werden.
 		</p>
 		<p>
 			<i class="material-icons left" aria-label="Verbesserung">star</i>
-			Checkinvorschläge für Anschlussverbindungen schauen weiter in die
+			Check-in-Vorschläge für Anschlussverbindungen schauen weiter in die
 			Zukunft und enthalten weniger nutzlose Vorschläge (z.B. Rückfahrt zur
 			Ursprungsstation oder Weiterfahrt zu einem späteren Ziel mit dem
 			Folgetakt).
@@ -736,10 +736,10 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Optionale Links zu externen Abfahrtsmonitoren in der Halteliste des
 			aktuell ausgewählten Zugs. Die Abfahrtstafelseite kann bei den
-			Account-Einstellungen konfiguriert werden.
+			Konto-Einstellungen konfiguriert werden.
 		</p>
 	</div>
 </div>
@@ -755,8 +755,8 @@
 			<a href="https://traewelling.de">Träwelling</a>.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Inaktive Accounts erhalten nach einem Jahr eine E-Mail, die auf die
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Inaktive Nutzerkonten erhalten nach einem Jahr eine E-Mail, die auf die
 			in vier Wochen folgende Löschung hinweist. Betreiber:innen einer
 			selbstgehosteten travelynx-Instanz müssen hierzu <i>base_url</i>
 			in travelynx.conf setzen (siehe examples/travelynx.conf).
@@ -770,13 +770,13 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Annotation von Fahrten mit fehlenden Echtzeitdaten in der
 			Abfahrtstafel. Derzeit wird das Vorhandensein von Echtzeitdaten
 			noch nicht im Fahrtenbuch gespeichert.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Unterstützung von Maßnahmen zum Schutz vor E-Mail-Spam über das
 			Registrierungsformular.
 		</p>
@@ -789,8 +789,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Accountnamen können jetzt in den Einstellungen geändert werden.
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Kontonamen können jetzt in den Einstellungen geändert werden.
 		</p>
 	</div>
 </div>
@@ -801,7 +801,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Hinweis bei knapper Umstiegszeit zu Anschlussverbindungen.
 		</p>
 		<p>
@@ -817,11 +817,11 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
-			Autmatische Checkin-Synchronisierung mit
-			<a href="https://traewelling.de">Träwelling</a>. Checkins können
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
+			Automatische Check-in-Synchronisierung mit
+			<a href="https://traewelling.de">Träwelling</a>. Check-ins können
 			entweder von Träwelling zu travelynx oder von travelynx zu Träwelling
-			übernommen werden. Das Feature läuft vorerst als Public Beta.
+			übernommen werden. Die Funktion läuft vorerst als öffentliche Betaversion.
 		</p>
 	</div>
 </div>
@@ -832,7 +832,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Öffentliches Profil. Hier können auf Wunsch der aktuelle Status
 			sowie die letzten zehn Zugfahrten angezeigt werden. Diese sind
 			wahlweise gar nicht, nur mit Anmeldung oder öffentlich sichtbar.
@@ -848,13 +848,13 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			Auswertung von Zugfahrten von/nach bestimmten Stationen
 			aufgeschlüsselt nach Jahr und Monat. Diese Daten können für die
 			Angaben zur Pendlerpauschale bei der Steuererklärung nützlich sein.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i>
+			<i class="material-icons left" aria-label="Neue Funktion">add</i>
 			CSV-Export aller Fahrten.
 		</p>
 	</div>
@@ -866,14 +866,14 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neues Feature">add</i> Die
+			<i class="material-icons left" aria-label="Neue Funktion">add</i> Die
 			über „Teilen“ verfügbare Reisestatus-Seite kann nun auch Details
 			beendeter Zugfahrten anzeigen, wenn die entsprechende Option in den <a
 			href="/account/privacy">Privatsphäre-Einstellungen</a> aktiv ist.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Bugfix">build</i>
-			Behandlung von Haltausfällen während der Reise bzw. nach dem Checkin.
+			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
+			Behandlung von Haltausfällen während der Reise bzw. nach dem Check-in.
 		</p>
 	</div>
 </div>
@@ -902,7 +902,7 @@
 		<p>
 			<i class="material-icons left">add</i> API-Endpunkt zum Einchecken in
 			Züge, aktualisieren der Zielwahl und Zurücknehmen des letzten
-			Checkins.
+			Check-ins.
 		</p>
 	</div>
 </div>
@@ -944,7 +944,7 @@
 	<div class="col s12 m11 l11">
 		<p>
 			<i class="material-icons left">add</i> Kartographische Darstellung
-			vergangener Zugfahrten auf der History-Seite.
+			vergangener Zugfahrten auf der Fahrtenübersichtsseite.
 		</p>
 	</div>
 </div>
@@ -1060,7 +1060,7 @@
 	<div class="col s12 m11 l11">
 		<p>
 			<i class="material-icons left">add</i> <a href="/account/hooks">Web Hooks</a>
-				an eine konfigurierbare URL bei Checkin und Checkout.
+				an eine konfigurierbare URL bei Check-in und Check-out.
 		</p>
 	</div>
 </div>
@@ -1083,8 +1083,8 @@
 	<div class="col s12 m11 l11">
 		<ul>
 			<li>Stationswahl per Geokoordinaten</li>
-			<li>Manueller Checkin und automatischer Checkout</li>
-			<li>History und Statistiken</li>
+			<li>Manueller Check-in und automatischer Check-out</li>
+			<li>Fahrtenübersicht und Statistiken</li>
 			<li>API zur Statusabfrage</li>
 		</ul>
 	</div>

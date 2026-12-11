@@ -131,19 +131,19 @@
 				Alle Abfahrten –
 			% }
 			% if ($user_status->{checked_in} and not $can_check_out) {
-				Diese Station liegt nicht auf der Route deines <a href="/">aktuellen Checkins</a>.
-				Falls du aktuell nicht mit <b><%= $user_status->{train_type} %> <%= $user_status->{train_no} %></b> unterwegs bist, kannst du den Checkin rückgängig machen.
+				Diese Station liegt nicht auf der Route deines <a href="/">aktuellen Check-ins</a>.
+				Falls du aktuell nicht mit <b><%= $user_status->{train_type} %> <%= $user_status->{train_no} %></b> unterwegs bist, kannst du den Check-in rückgängig machen.
 				Falls es sich bei <b><%= $station %></b> um einen nicht in den Echtzeitdaten abgebildeten Zusatzhalt handelt, kannst du hier auchecken.
-				Da travelynx nicht weiß, welcher der beiden Fälle zutrifft, sind bis dahin keine neuen Checkins möglich.
+				Da travelynx nicht weiß, welcher der beiden Fälle zutrifft, sind bis dahin keine neuen Check-ins möglich.
 			% }
 			% elsif ($user_status->{checked_in} and not $user_status->{arr_eva}) {
 				Du bist bereits eingecheckt und hast noch kein Fahrtziel angegeben.
 				Bitte <a href="/">wähle zunächst ein Ziel</a>.
-				Neue Checkins sind erst nach Ankunft der aktuellen Fahrt möglich.
+				Neue Check-ins sind erst nach Ankunft der aktuellen Fahrt möglich.
 			% }
 			% elsif ($user_status->{checked_in} and $user_status->{arrival_countdown} > 0) {
 				Deine aktuelle Fahrt ist <a href="/">noch unterwegs</a>.
-				Ein neuer Checkin ist erst nach Ankunft am ausgewählten Ziel möglich.
+				Ein neuer Check-in ist erst nach Ankunft am ausgewählten Ziel möglich.
 			% }
 			% elsif (@{$results}) {
 				Fahrt auswählen zum Einchecken.
@@ -154,7 +154,7 @@
 					(<%= $datetime->strftime('%d.%m.%Y %H:%M') %> ± 30min).
 				% }
 				% else {
-					Keine Abfahrten gefunden. Ein Checkin ist frühestens 30 Minuten vor
+					Keine Abfahrten gefunden. Ein Check-in ist frühestens 30 Minuten vor
 					und maximal 120 Minuten nach Abfahrt möglich.
 				% }
 			% }

@@ -7,11 +7,11 @@
 		<div class="col s12">
 			<div class="card success-color">
 				<div class="card-content white-text">
-					<span class="card-title">Mail-Änderung wird durchgeführt</span>
+					<span class="card-title">Änderung der E-Mail-Adresse wird durchgeführt</span>
 					<p>
 						Ein für zwei Tage gültiger Bestätigungs-Link wurde an die
-						angegebene Mail-Adresse verschickt. Sobald du ihn aufgerufen
-						hast, wird die neue Adresse in deinem Account eingetragen.
+						angegebene E-Mail-Adresse verschickt. Sobald du ihn aufgerufen
+						hast, wird die neue Adresse in deinem Benutzerkonto eingetragen.
 					</p>
 				</div>
 			</div>
@@ -19,7 +19,7 @@
 	</div>
 % }
 
-<h1>Mail ändern</h1>
+<h1>E-Mail-Adresse ändern</h1>
 %= form_for '/account/mail' => (method => 'POST') => begin
 	%= csrf_field
 	<div class="row">
@@ -31,7 +31,7 @@
 		<div class="input-field col s12">
 			<i class="material-icons prefix">email</i>
 			%= email_field 'email', id => 'email', class => 'validate', required => undef, maxlength => 250
-			<label for="email">Neue Mail-Adresse</label>
+			<label for="email">Neue E-Mail-Adresse</label>
 		</div>
 	</div>
 	<div class="row">

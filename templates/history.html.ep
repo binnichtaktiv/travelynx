@@ -6,11 +6,11 @@ Für Details ein Jahr auswählen.
 
 <div class="tlx-history-page">
 	<section class="tlx-history-group">
-		<h2>Auswertungen</h2>
+		<h2>Fahrtenauswertung</h2>
 		<div class="tlx-history-actions">
-			<a href="/history/map" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">map</i><span>Fahrtenkarte</span></a>
-			<a href="/history/commute" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">search</i><span>nach Station</span></a>
-			<a href="/history/sorted" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">sort</i><span><%= L('history.high-scores') %></span></a>
+			<a href="/history/map" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">map</i><span>Fahrten auf der Karte</span></a>
+			<a href="/history/commute" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">search</i><span>Nach Bahnhof filtern</span></a>
+			<a href="/history/sorted" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">sort</i><span>Nach Verspätung und Fahrtdauer filtern</span></a>
 		</div>
 	</section>
 

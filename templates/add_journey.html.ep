@@ -1,120 +1,203 @@
-<h1>Fahrt eingeben</h1>
+<h1>Fahrt manuell eintragen</h1>
 % if (not journeys->get_oldest_ts(uid => current_user->{id})) {
-	<div class="row">
-		<div class="col s12">
-			<div class="card info-color">
-				<div class="card-content">
-					<span class="card-title">Hinweis</span>
-					<p>travelynx ist darauf ausgelegt, über die Hauptseite in
-						Echtzeit in Verkehrsmittel ein- und auszuchecken. Die manuelle
-						Eingabe von Fahrten ist nur als Notlösung vorgesehen.
-						Hier werden derzeit nur Zugfahrten im DB-Netz
-						(IRIS-Backend) unterstützt.</p>
-				</div>
-			</div>
+	<div class="card info-color tlx-manual-note">
+		<div class="card-content">
+			<strong>Hinweis</strong>
+			<p>Die manuelle Eingabe ist für vergangene Fahrten gedacht. Für neue Fahrten ist die Echtzeit-Erfassung über die Startseite weiterhin der normale Weg.</p>
 		</div>
 	</div>
 % }
 % if ($error) {
-	<div class="row">
-		<div class="col s12">
-			<div class="card caution-color">
-				<div class="card-content white-text">
-					<span class="card-title">Ungültige Eingabe</span>
-					<p><%= $error %></p>
-				</div>
-			</div>
+	<div class="card caution-color">
+		<div class="card-content white-text">
+			<strong>Ungültige Eingabe</strong>
+			<p><%= $error %></p>
 		</div>
 	</div>
 % }
-<div class="row">
-	<div class="col s12">
-		<ul>
-			<li>Eingabe der Fahrt als „Typ Linie Nummer“ oder „Typ Nummer“, z.B.
-				„ICE 100“, „S 1 31133“ oder „ABR RE11 26720“</li>
-			<li>Wenn Nummer nicht bekannt oder vorhanden: einen beliebigen Integer eintragen, z.B. „S 5X 0“ oder „U 11 0“</li>	
-			<li>Zeitangaben im Format YYYY-MM-DDTHH:MM</li>
-			<li>Das ausgewählte Backend bestimmt die verfügbaren Halte für Start, Ziel und Route. Siehe auch <a href="/static/stops.csv">stops.csv</a></li>
-		</ul>
-	</div>
-</div>
-<div class="row">
-	<div class="col s12 center-align">
-		% my $self_link = url_for('add_journey');
-		% if (current_user->{backend_id}) {
-			<a href="/account/select_backend?redirect_to=<%= $self_link %>" class="btn-small btn-flat"><i class="material-icons left" aria-hidden="true">directions</i><%= current_user->{backend_name} %></a>
+% if (stash('template_saved')) {
+	<div class="card info-color"><div class="card-content">Vorlage gespeichert. Das Datum und die Uhrzeiten werden nicht in Vorlagen übernommen.</div></div>
+% }
+% if (stash('connection_from')) {
+	<div class="card info-color"><div class="card-content">Anschlussfahrt: Der Zielbahnhof und das Datum der vorherigen Fahrt wurden übernommen. Zug und Uhrzeiten sind absichtlich leer.</div></div>
+% }
+% if (stash('repeated_from')) {
+	<div class="card info-color"><div class="card-content">Die Angaben der vorherigen Fahrt wurden übernommen. Datum und Uhrzeiten bleiben leer.</div></div>
+% }
+
+<div class="tlx-manual-card">
+	%= form_for '/journey/add' => (method => 'POST') => begin
+		%= csrf_field
+		% if (param('connect_from') or stash('connection_from')) {
+			<input type="hidden" name="connect_from" value="<%= param('connect_from') // stash('connection_from') %>">
 		% }
-		% else {
-			<a href="/account/select_backend?redirect_to=<%= $self_link %>" class="btn-small btn-flat"><i class="material-icons left" aria-hidden="true">train</i>IRIS</a>
+		% if (param('repeat_from')) {
+			<input type="hidden" name="repeat_from" value="<%= param('repeat_from') %>">
 		% }
-	</div>
-</div>
-%= form_for '/journey/add' => (method => 'POST') => begin
-	%= csrf_field
-	<div class="row">
-		<div class="input-field col s12 m6 l6">
-			%= text_field 'train', id => 'train', class => 'validate', required => undef, pattern => '[0-9a-zA-Z]+ +[0-9a-zA-Z]* *[0-9]+'
-			<label for="train">Fahrt (Typ Linie Nummer)</label>
+		<h2>Vorlage</h2>
+		<div class="row">
+			<div class="input-field col s12 m8">
+				<select id="journey_template" name="template_choice">
+					<option value="" selected>Keine Vorlage auswählen</option>
+					% for my $template (@{ stash('journey_templates') // [] }) {
+						<option value="<%= $template->{id} %>"
+							data-train="<%= $template->{train} // q{} %>"
+							data-dep="<%= $template->{dep_station} // q{} %>"
+							data-arr="<%= $template->{arr_station} // q{} %>"
+							data-operator="<%= $template->{operator} // q{} %>"
+							data-quality="<%= $template->{time_quality} // 'timetable' %>"
+							data-route="<%= $template->{route} // q{} %>"
+							data-comment="<%= $template->{comment} // q{} %>"><%= $template->{name} %></option>
+					% }
+				</select>
+				<label for="journey_template">Gespeicherte Strecke laden</label>
+			</div>
+			<div class="col s12 m4 tlx-manual-template-delete">
+				<input type="hidden" id="template_id" name="template_id" value="">
+				<button class="btn-flat" type="submit" name="action" value="delete_template" formnovalidate id="delete_journey_template" disabled>Vorlage löschen</button>
+			</div>
 		</div>
-		<div class="input-field col s12 m6 l6">
-			<label>
-				%= check_box cancelled => 1
-				<span>Fahrt ist ausgefallen</span>
-			</label>
+
+		<h2>Fahrt</h2>
+		<div class="row">
+			<div class="input-field col s12 m6">
+				<input type="text" name="train" id="train" value="<%= param('train') // q{} %>" required autocomplete="off" placeholder="z. B. ICE 612 oder RE 1 3145">
+				<label for="train" class="active">Zug (Typ Linie Nummer)</label>
+			</div>
+			<div class="input-field col s12 m6">
+				<input type="text" name="operator" id="operator" value="<%= param('operator') // q{} %>" autocomplete="off" placeholder="z. B. DB Fernverkehr">
+				<label for="operator" class="active">Betreiber</label>
+			</div>
+			<div class="input-field col s12">
+				<input type="text" name="dep_station" id="dep_station" class="autocomplete validate" autocomplete="off" required value="<%= param('dep_station') // q{} %>">
+				<label for="dep_station" class="active">Startbahnhof</label>
+			</div>
+			<div class="input-field col s12">
+				<input type="text" name="arr_station" id="arr_station" class="autocomplete validate" autocomplete="off" required value="<%= param('arr_station') // q{} %>">
+				<label for="arr_station" class="active">Zielbahnhof</label>
+			</div>
 		</div>
-	</div>
-	<div class="row">
-		<div class="input-field col s12">
-			%= text_field 'dep_station', id => 'dep_station', class => 'autocomplete validate', autocomplete => 'off', required => undef
-			<label for="dep_station">Start (Name oder ID)</label>
+		<div class="row">
+			<div class="input-field col s12 m4">
+				<input type="date" name="journey_date" id="journey_date" value="<%= param('journey_date') // q{} %>">
+				<label for="journey_date" class="active">Datum</label>
+			</div>
+			<div class="input-field col s12 m4">
+				<input type="time" name="departure_time" id="departure_time" value="<%= param('departure_time') // q{} %>">
+				<label for="departure_time" class="active">Abfahrt</label>
+			</div>
+			<div class="input-field col s12 m4">
+				<input type="time" name="arrival_time" id="arrival_time" value="<%= param('arrival_time') // q{} %>">
+				<label for="arrival_time" class="active">Ankunft</label>
+			</div>
 		</div>
-		<div class="input-field col s12">
-			%= datetime_field 'sched_departure', id => 'sched_departure', class => 'validate', required => undef
-			<label for="sched_departure" class="active">Geplante Abfahrt</label>
+		<div class="row">
+			<div class="input-field col s12 m8">
+				<select name="time_quality" id="time_quality">
+					% my $quality = param('time_quality') // 'timetable';
+					<option value="actual" <%= $quality eq 'actual' ? 'selected' : '' %>>Tatsächliche Zeiten bekannt</option>
+					<option value="timetable" <%= $quality eq 'timetable' ? 'selected' : '' %>>Nur Fahrplanzeiten bekannt</option>
+					<option value="estimated" <%= $quality eq 'estimated' ? 'selected' : '' %>>Zeiten geschätzt</option>
+				</select>
+				<label for="time_quality">Datenqualität der Uhrzeiten</label>
+			</div>
+			<div class="col s12 m4 tlx-manual-cancelled">
+				<label><input type="checkbox" name="cancelled" value="1" <%= param('cancelled') ? 'checked' : '' %>><span>Fahrt ausgefallen</span></label>
+			</div>
 		</div>
-		<div class="input-field col s12">
-			%= datetime_field 'rt_departure', id => 'rt_departure', class => 'validate'
-			<label for="rt_departure" class="active">Tatsächliche Abfahrt (wenn leer: pünktlich)</label>
+
+		<details class="tlx-manual-advanced" <%= (param('route') or param('comment') or param('sched_departure') or param('rt_departure') or param('sched_arrival') or param('rt_arrival')) ? 'open' : '' %>>
+			<summary>Erweiterte Angaben</summary>
+			<p class="tlx-manual-help">Hier kannst du Fahrplan- und Ist-Zeiten getrennt eintragen, Unterwegshalte ergänzen oder einen Kommentar speichern. Ausgefüllte Zeitfelder haben Vorrang vor den einfachen Zeitangaben oben.</p>
+			<div class="row">
+				<div class="input-field col s12 m6">
+					%= datetime_field 'sched_departure', id => 'sched_departure'
+					<label for="sched_departure" class="active">Geplante Abfahrt</label>
+				</div>
+				<div class="input-field col s12 m6">
+					%= datetime_field 'rt_departure', id => 'rt_departure'
+					<label for="rt_departure" class="active">Tatsächliche Abfahrt</label>
+				</div>
+				<div class="input-field col s12 m6">
+					%= datetime_field 'sched_arrival', id => 'sched_arrival'
+					<label for="sched_arrival" class="active">Geplante Ankunft</label>
+				</div>
+				<div class="input-field col s12 m6">
+					%= datetime_field 'rt_arrival', id => 'rt_arrival'
+					<label for="rt_arrival" class="active">Tatsächliche Ankunft</label>
+				</div>
+			</div>
+			<div class="row">
+				<div class="input-field col s12">
+					%= text_area 'route', id => 'route', class => 'materialize-textarea'
+					<label for="route">Unterwegshalte (optional)</label>
+					<span class="tlx-manual-help">Eine Station pro Zeile. Optional mit Zeitangabe: Bahnhof @ TT.MM.JJJJ HH:MM</span>
+				</div>
+				<div class="input-field col s12">
+					%= text_area 'comment', id => 'comment', class => 'materialize-textarea'
+					<label for="comment">Kommentar</label>
+				</div>
+			</div>
+		</details>
+
+		<div class="tlx-manual-template-save">
+			<div class="input-field">
+				<input type="text" id="template_name" name="template_name" maxlength="48" placeholder="z. B. Pendelstrecke">
+				<label for="template_name">Vorlagenname</label>
+			</div>
+			<button class="btn-flat" type="submit" name="action" value="save_template" formnovalidate>Aktuelle Angaben als Vorlage speichern</button>
 		</div>
-	</div>
-	<div class="row">
-		<div class="input-field col s12">
-			%= text_field 'arr_station', id => 'arr_station', class => 'autocomplete validate', autocomplete => 'off', required => undef
-			<label for="arr_station">Ziel (Name oder ID)</label>
-		</div>
-		<div class="input-field col s12">
-			%= datetime_field 'sched_arrival', id => 'sched_arrival', class => 'validate', required => undef
-			<label for="sched_arrival" class="active">Geplante Ankunft</label>
-		</div>
-		<div class="input-field col s12">
-			%= datetime_field 'rt_arrival', id => 'rt_arrival', class => 'validate'
-			<label for="rt_arrival" class="active">Tatsächliche Ankunft (wenn leer: pünktlich)</label>
-		</div>
-	</div>
-	<div class="row">
-		<div class="input-field col s12">
-			%= text_area 'route', id => 'route', class => 'materialize-textarea'
-			<label for="route">Halte (optional)</label><br/>
-			Eine Station pro Zeile, wahlweise Unterwegshalte oder komplette Route<br/>
-			Format: <i>Name</i> oder <i>Name</i> @ <i>Zeitpunkt</i> (inkl. Datum, siehe oben)
-		</div>
-	</div>
-	<div class="row">
-		<div class="input-field col s12">
-			%= text_field 'comment'
-			<label for="comment">Kommentar</label>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col s3 m3 l3">
-		</div>
-		<div class="col s6 m6 l6 center-align">
+
+		<div class="tlx-manual-submit">
 			<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-				Hinzufügen
-				<i class="material-icons right">send</i>
+				Fahrt hinzufügen <i class="material-icons right" aria-hidden="true">send</i>
 			</button>
 		</div>
-		<div class="col s3 m3 l3">
-		</div>
-	</div>
-%= end
+	%= end
+</div>
+
+<div class="tlx-manual-backend">
+	Aktives Daten-Backend:
+	% if (current_user->{backend_id}) {
+		<a href="/account/select_backend?redirect_to=<%= url_for('add_journey') %>" class="btn-flat"><%= current_user->{backend_name} %></a>
+	% }
+	% else {
+		<a href="/account/select_backend?redirect_to=<%= url_for('add_journey') %>" class="btn-flat">IRIS</a>
+	% }
+	<span class="grey-text">Das Backend bestimmt, welche Bahnhöfe gefunden werden können.</span>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+	if (window.M && M.FormSelect) M.FormSelect.init(document.querySelectorAll('select'));
+	var select = document.getElementById('journey_template');
+	var deleteButton = document.getElementById('delete_journey_template');
+	var templateId = document.getElementById('template_id');
+	if (!select) return;
+	function setField(id, value) {
+		var field = document.getElementById(id);
+		if (field) field.value = value || '';
+	}
+	select.addEventListener('change', function () {
+		var option = select.options[select.selectedIndex];
+		var selected = select.value !== '';
+		if (deleteButton) deleteButton.disabled = !selected;
+		if (templateId) templateId.value = selected ? select.value : '';
+		if (!selected) return;
+		setField('train', option.dataset.train);
+		setField('dep_station', option.dataset.dep);
+		setField('arr_station', option.dataset.arr);
+		setField('operator', option.dataset.operator);
+		setField('time_quality', option.dataset.quality || 'timetable');
+		setField('route', option.dataset.route);
+		setField('comment', option.dataset.comment);
+		var advanced = document.querySelector('.tlx-manual-advanced');
+		if (advanced && (option.dataset.route || option.dataset.comment)) advanced.open = true;
+		if (window.M && M.FormSelect) {
+			var instance = M.FormSelect.getInstance(document.getElementById('time_quality'));
+			if (instance) instance.destroy();
+			M.FormSelect.init(document.getElementById('time_quality'));
+		}
+	});
+});
+</script>

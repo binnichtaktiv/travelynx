@@ -18,6 +18,9 @@
 				% $olddate = $date
 			% }
 			<li class="collection-item">
+				% if (stash('bulk_select') and $travel->{is_manual}) {
+					<label class="tlx-history-select"><input type="checkbox" name="journey_id" value="<%= $travel->{id} %>"><span></span></label>
+				% }
 				<a href="<%= $detail_link %>">
 					% my $dep_class;
 					% if ($travel->{is_dbris} or $travel->{is_iris}) {

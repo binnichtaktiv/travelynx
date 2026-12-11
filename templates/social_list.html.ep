@@ -68,10 +68,10 @@
 	<div class="row">
 		<div class="col s12">
 			% if ($count == 1) {
-				<h2>Dir folgt ein Account</h2>
+				<h2>Dir folgt ein Nutzer</h2>
 			% }
 			% else {
-				<h2>Dir folgen <%= $count %> Accounts</h2>
+				<h2>Dir folgen <%= $count %> Nutzer</h2>
 			% }
 		</div>
 	</div>
@@ -93,7 +93,7 @@
 			<i class="material-icons">access_time</i><br/> Folgen angefragt
 		</div>
 		<div class="col s4">
-			<i class="material-icons">group</i><br/> Du folgst diesem Account
+			<i class="material-icons">group</i><br/> Du folgst diesem Nutzer
 		</div>
 	</div>
 	<!--
@@ -122,10 +122,10 @@
 	<div class="row">
 		<div class="col s12">
 			% if ($count == 1) {
-				<h2>Du folgst einem Account</h2>
+				<h2>Du folgst einem Nutzer</h2>
 			% }
 			% else {
-				<h2>Du folgst <%= $count %> Accounts</h2>
+				<h2>Du folgst <%= $count %> Nutzern</h2>
 			% }
 		</div>
 	</div>
@@ -150,10 +150,10 @@
 % elsif ($type eq 'blocks') {
 	<div class="row">
 		<div class="col s12">
-			<h2>Blockierte Accounts</h2>
+			<h2>Blockierte Nutzer</h2>
 			<p>
-				Blockierte Accounts können dir nicht folgen und keine Folge-Anfragen stellen.
-				Sie haben weiterhin Zugriff auf deine als öffentlich oder travelynx-intern markierten Checkins.
+				Blockierte Nutzer können dir nicht folgen und keine Folge-Anfragen stellen.
+				Sie haben weiterhin Zugriff auf deine als öffentlich oder travelynx-intern markierten Check-ins.
 			</p>
 		</div>
 	</div>

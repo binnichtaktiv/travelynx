@@ -2,7 +2,7 @@
 	<div class="col s12">
 		<div class="card caution-color">
 			<div class="card-content white-text">
-				<span class="card-title">502 Bad Gateway</span>
+				<span class="card-title">502 – Gateway-Fehler</span>
 				<p>
 					Das von travelynx genutzte Backend hat einen Fehler zurückgegeben.
 					travelynx hat keine Möglichkeiten, diese Situation zu beheben.
@@ -19,7 +19,7 @@
 </div>
 <div class="row">
 	<div class="col s12">
-		<p>Details:</p>
+		<p>Einzelheiten:</p>
 		<p style="font-family: monospace;">
 			%= $message
 		</p>

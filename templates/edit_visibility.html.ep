@@ -40,10 +40,10 @@
 							Die Fahrt ist öffentlich sichtbar.
 						% }
 						% elsif ($user_level eq 'travelynx') {
-							Die Fahrt ist nur für auf dieser Seite angemeldete Accounts oder mit Link sichtbar.
+							Die Fahrt ist nur für auf dieser Seite angemeldete Konten oder mit Link sichtbar.
 						% }
 						% elsif ($user_level eq 'followers') {
-							Die Fahrt ist nur für dir folgende Accounts oder mit Link sichtbar.
+							Die Fahrt ist nur für dir folgende Konten oder mit Link sichtbar.
 						% }
 						% elsif ($user_level eq 'unlisted') {
 							Die Fahrt ist nur mit Link sichtbar.
@@ -81,7 +81,7 @@
 				<div>
 					<label>
 						%= radio_button status_level => 'followers'
-						<span><i class="material-icons left"><%= visibility_icon('followers') %></i>Follower: Personen, die dir folgen oder denen du mithilfe der Teilen-Funktion einen Link schickst.</span>
+						<span><i class="material-icons left"><%= visibility_icon('followers') %></i>Personen, die dir folgen oder denen du mithilfe der Teilen-Funktion einen Link schickst.</span>
 					</label>
 				</div>
 			</div>

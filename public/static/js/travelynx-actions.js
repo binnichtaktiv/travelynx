@@ -242,7 +242,7 @@ function tvly_reg_handlers() {
 		};
 		var do_checkout = true;
 		if (now - checkints > 900) {
-			do_checkout = confirm("Checkin wirklich rückgängig machen? Er kann ggf. nicht wiederholt werden.");
+			do_checkout = confirm("Check-in wirklich rückgängig machen? Er kann ggf. nicht wiederholt werden.");
 		}
 		if (do_checkout) {
 			tvly_run(link, req);

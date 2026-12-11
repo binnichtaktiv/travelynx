@@ -15,13 +15,13 @@
 		<div class="col s12">
 			<p>
 				% if (my $name = stash('username')) {
-					Checkin von <b><a href="/p/<%= $name %>"><%= $name %></a></b>
+					Check-in von <b><a href="/p/<%= $name %>"><%= $name %></a></b>
 				% }
 				% elsif ($journey->{cancelled}) {
 					<b>Ausgefallene Fahrt</b> vom <%= $journey->{checkin}->strftime('%d.%m.%Y um %H:%M Uhr') %>
 				% }
 				% else {
-					Checkin vom <%= $journey->{checkin}->strftime('%d.%m.%Y um %H:%M Uhr') %>
+					Check-in vom <%= $journey->{checkin}->strftime('%d.%m.%Y um %H:%M Uhr') %>
 				% }
 				% if ($journey->{edited} & 0x0020) {
 					∗
@@ -196,6 +196,16 @@
 						</td>
 					</tr>
 				% }
+				% if ($journey->{user_data} and $journey->{user_data}{time_quality}) {
+					<tr>
+						<th scope="row">Datenqualität</th>
+						<td>
+							% if ($journey->{user_data}{time_quality} eq 'actual') { Tatsächliche Zeiten bekannt }
+							% elsif ($journey->{user_data}{time_quality} eq 'timetable') { Nur Fahrplanzeiten bekannt }
+							% elsif ($journey->{user_data}{time_quality} eq 'estimated') { Zeiten geschätzt }
+						</td>
+					</tr>
+				% }
 				% if ($journey->{messages} and @{$journey->{messages}}) {
 					<tr>
 						<th scope="row"><%= L('journey.messages') %></th>
@@ -354,6 +364,20 @@
 						%= L('journey.share')
 					</a>
 				% }
+			</div>
+		</div>
+		<div class="row tlx-journey-connect">
+			<div class="col s12 center-align">
+				<a class="btn-flat" href="/journey/add?connect_from=<%= $journey->{id} %>">
+					<i class="material-icons left" aria-hidden="true">alt_route</i> Anschlussfahrt erfassen
+				</a>
+			</div>
+		</div>
+		<div class="row tlx-journey-connect">
+			<div class="col s12 center-align">
+				<a class="btn-flat" href="/journey/add?repeat_from=<%= $journey->{id} %>">
+					<i class="material-icons left" aria-hidden="true">content_copy</i> Angaben für ähnliche Fahrt übernehmen
+				</a>
 			</div>
 		</div>
 		% if ($journey->{polyline} or $journey->{km_route} > 0.1) {

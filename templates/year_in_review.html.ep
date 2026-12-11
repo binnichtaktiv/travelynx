@@ -165,7 +165,7 @@
 				% }
 			</div>
 			<div class="carousel-item" href="#four">
-				<h2>Oepsie Woepsie</h2>
+				<h2>Hoppla!</h2>
 				% if ($review->{issue1_count}) {
 					<p>
 						%= L('review.annotated-percent.pre')
@@ -184,7 +184,7 @@
 				</p>
 			</div>
 			<div class="carousel-item" href="#five">
-				<h2>De trein is stukkie wukkie</h2>
+				<h2>Verspätungen und Ausfälle</h2>
 				<p>
 					% if ($review->{fgr_percent} >= 0.1) {
 						%= L('review.hour-delay-percent.pre')
@@ -233,7 +233,7 @@
 				% }
 			</div>
 			<div class="carousel-item" href="#six">
-				<h2>Last, but not least</h2>
+				<h2>Zu guter Letzt</h2>
 				% if ($review->{top_trip_count}) {
 					<p>
 						<strong><%= $review->{top_trip_percent_h} %></strong> deiner Check-Ins konzentrierten sich auf diese Strecken:<br/>
@@ -252,7 +252,7 @@
 						% }
 					</p>
 				% }
-				<p><em>Thank you for traveling with travelynx</em></p>
+				<p><em>Danke, dass du travelynx nutzt.</em></p>
 			</div>
 		</div>
 	</div>

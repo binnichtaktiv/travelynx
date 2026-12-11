@@ -160,7 +160,7 @@ msgid "account.export-started"
 msgstr "Account-Daten werden exportiert"
 
 msgid "account.account"
-msgstr "Account"
+msgstr "Konto"
 
 msgid "account.name"
 msgstr "Name"
@@ -408,7 +408,7 @@ msgid "journey.map.info.upload"
 msgstr "GPX-Uploads müssen ein einzelnes track-Element mit einem einzelnen track segment enthalten. Ein BRouter-GPX-Export erfüllt diese Vorgaben. Uploads müssen entweder die komplette Route des Verkehrsmittels oder nur den zu diesem Checkin zugehörigen Abschnitt enthalten. Beim Hochladen bitte die passende Schaltfläche auswählen. IDs von Halten müssen beim Upload nicht angegeben werden. Bitte beachten: Beim Einspielen eigener Kartendaten werden die zuvor gespeicherten unwiderruflich gelöscht."
 
 msgid "journey.danger"
-msgstr "Danger Zone"
+msgstr "Gefahrenbereich"
 
 msgid "journey.delete"
 msgstr "Löschen"
@@ -453,7 +453,7 @@ msgid "landingpage.traewelling.post"
 msgstr " "
 
 msgid "landingpage.features"
-msgstr "Features:"
+msgstr "Funktionen:"
 
 msgid "landingpage.features.log"
 msgstr "Protokoll von Fahrplan- und Echtzeitdaten an Start- und Zielbahnhof"
@@ -563,7 +563,7 @@ msgstr "Bitte beachten: Travelynx ist ein privat betriebenes Projekt ohne Verfü
 # sorted_history.html.ep
 
 msgid "sorted-history.header"
-msgstr "High Scores"
+msgstr "Fahrtenauswertung"
 
 msgid "sorted-history.delay-dep"
 msgstr "Verspätung bei Abfahrt"
@@ -572,10 +572,10 @@ msgid "sorted-history.delay-arr"
 msgstr "Verspätung bei Ankunft"
 
 msgid "sorted-history.sched-duration"
-msgstr "Geplante Dauer"
+msgstr "Geplante Fahrtdauer"
 
 msgid "sorted-history.rt-duration"
-msgstr "Tatsächliche Dauer"
+msgstr "Tatsächliche Fahrtdauer"
 
 msgid "sorted-history.desc"
 msgstr "Absteigend"
