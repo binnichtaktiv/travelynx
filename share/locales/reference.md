@@ -6822,3 +6822,123 @@
 
 * de-DE: Unbekannte Unterwegshalte: %s
 * en-US: Unknown intermediate stops: %s
+
+### ui.select-backend.intro
+
+* de-DE: Das Backend liefert Fahrplan- und Echtzeitdaten für die Fahrtsuche und Check-ins.
+* en-US: The backend provides schedule and real-time data for journey searches and check-ins.
+
+### ui.select-backend.active
+
+* de-DE: Aktives Backend
+* en-US: Active backend
+
+### ui.select-backend.unknown
+
+* de-DE: Unbekanntes Backend
+* en-US: Unknown backend
+
+### ui.select-backend.unavailable
+
+* de-DE: Das gespeicherte Backend ist nicht mehr verfügbar. Wähle eine Alternative aus.
+* en-US: The saved backend is no longer available. Choose an alternative.
+
+### ui.select-backend.alternatives
+
+* de-DE: Verfügbare Alternativen
+* en-US: Available alternatives
+
+### ui.select-backend.switch-instruction
+
+* de-DE: Mit „Auswählen“ wechselst du sofort zum jeweiligen Backend. Gespeicherte Fahrten bleiben unverändert.
+* en-US: Choose a backend to switch to it immediately. Saved journeys remain unchanged.
+
+### ui.select-backend.suggested-short
+
+* de-DE: Passend zum Ziel deiner letzten Fahrt.
+* en-US: Based on the destination of your last journey.
+
+### ui.select-backend.association-short
+
+* de-DE: Regionale und lokale Fahrplandienste.
+* en-US: Regional and local schedule services.
+
+### ui.select-backend.experimental-short
+
+* de-DE: Die Daten können unvollständig sein oder der Dienst kann ausfallen.
+* en-US: Data may be incomplete or the service may be unavailable.
+
+### ui.select-backend.no-alternatives
+
+* de-DE: Keine weiteren Backends verfügbar.
+* en-US: No other backends are available.
+
+### ui.select-backend.other
+
+* de-DE: Weitere Fahrplandienste
+* en-US: Other schedule services
+
+### ui.select-backend.choose
+
+* de-DE: Auswählen
+* en-US: Select
+
+### ui.select-backend.choose-name
+
+* de-DE: %s auswählen
+* en-US: Select %s
+
+### ui.select-backend.back
+
+* de-DE: Zurück
+* en-US: Back
+
+### ui.select-backend.help-title
+
+* de-DE: Details zu den wichtigsten Backends
+* en-US: Details about the main backends
+
+### ui.select-backend.iris-short
+
+* de-DE: Regional- und Fernverkehr in Deutschland. Echtzeit- und Verspätungsdaten.
+* en-US: Regional and long-distance trains in Germany. Real-time and delay data.
+
+### ui.select-backend.dbris-short
+
+* de-DE: Nah-, Regional- und Fernverkehr in Deutschland. Echtzeitdaten können verzögert sein.
+* en-US: Local, regional, and long-distance transportation in Germany. Real-time data may be delayed.
+
+### ui.select-backend.oebb-short
+
+* de-DE: Bahnfahrten in Österreich und im europäischen Ausland.
+* en-US: Rail travel in Austria and across Europe.
+
+### ui.select-backend.transitous-short
+
+* de-DE: Viele Verkehrsunternehmen weltweit. Die Datenqualität variiert.
+* en-US: Many transportation providers worldwide. Data quality varies.
+
+### ui.select-backend.coverage-map
+
+* de-DE: Abdeckung ansehen
+* en-US: View coverage
+
+### ui.select-backend.website
+
+* de-DE: Website
+* en-US: Website
+
+### ui.select-backend.worldwide
+
+* de-DE: Weltweit
+* en-US: Worldwide
+
+### ui.select-backend.account-label
+
+* de-DE: Fahrplandaten (Backend)
+* en-US: Schedule data (backend)
+
+### ui.select-backend.invalid
+
+* de-DE: Ungültiges Backend.
+* en-US: Invalid backend.

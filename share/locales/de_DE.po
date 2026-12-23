@@ -4176,3 +4176,75 @@ msgstr "Die Fahrt hat %s Unterwegshalte.  Stimmt das wirklich?"
 
 msgid "ui.message.unknown-stops"
 msgstr "Unbekannte Unterwegshalte: %s"
+
+msgid "ui.select-backend.intro"
+msgstr "Das Backend liefert Fahrplan- und Echtzeitdaten für die Fahrtsuche und Check-ins."
+
+msgid "ui.select-backend.active"
+msgstr "Aktives Backend"
+
+msgid "ui.select-backend.unknown"
+msgstr "Unbekanntes Backend"
+
+msgid "ui.select-backend.unavailable"
+msgstr "Das gespeicherte Backend ist nicht mehr verfügbar. Wähle eine Alternative aus."
+
+msgid "ui.select-backend.alternatives"
+msgstr "Verfügbare Alternativen"
+
+msgid "ui.select-backend.switch-instruction"
+msgstr "Mit „Auswählen“ wechselst du sofort zum jeweiligen Backend. Gespeicherte Fahrten bleiben unverändert."
+
+msgid "ui.select-backend.suggested-short"
+msgstr "Passend zum Ziel deiner letzten Fahrt."
+
+msgid "ui.select-backend.association-short"
+msgstr "Regionale und lokale Fahrplandienste."
+
+msgid "ui.select-backend.experimental-short"
+msgstr "Die Daten können unvollständig sein oder der Dienst kann ausfallen."
+
+msgid "ui.select-backend.no-alternatives"
+msgstr "Keine weiteren Backends verfügbar."
+
+msgid "ui.select-backend.other"
+msgstr "Weitere Fahrplandienste"
+
+msgid "ui.select-backend.choose"
+msgstr "Auswählen"
+
+msgid "ui.select-backend.choose-name"
+msgstr "%s auswählen"
+
+msgid "ui.select-backend.back"
+msgstr "Zurück"
+
+msgid "ui.select-backend.help-title"
+msgstr "Details zu den wichtigsten Backends"
+
+msgid "ui.select-backend.iris-short"
+msgstr "Regional- und Fernverkehr in Deutschland. Echtzeit- und Verspätungsdaten."
+
+msgid "ui.select-backend.dbris-short"
+msgstr "Nah-, Regional- und Fernverkehr in Deutschland. Echtzeitdaten können verzögert sein."
+
+msgid "ui.select-backend.oebb-short"
+msgstr "Bahnfahrten in Österreich und im europäischen Ausland."
+
+msgid "ui.select-backend.transitous-short"
+msgstr "Viele Verkehrsunternehmen weltweit. Die Datenqualität variiert."
+
+msgid "ui.select-backend.coverage-map"
+msgstr "Abdeckung ansehen"
+
+msgid "ui.select-backend.website"
+msgstr "Website"
+
+msgid "ui.select-backend.worldwide"
+msgstr "Weltweit"
+
+msgid "ui.select-backend.account-label"
+msgstr "Fahrplandaten (Backend)"
+
+msgid "ui.select-backend.invalid"
+msgstr "Ungültiges Backend."

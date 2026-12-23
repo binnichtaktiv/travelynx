@@ -4176,3 +4176,75 @@ msgstr "This journey has %s intermediate stops. Is that correct?"
 
 msgid "ui.message.unknown-stops"
 msgstr "Unknown intermediate stops: %s"
+
+msgid "ui.select-backend.intro"
+msgstr "The backend provides schedule and real-time data for journey searches and check-ins."
+
+msgid "ui.select-backend.active"
+msgstr "Active backend"
+
+msgid "ui.select-backend.unknown"
+msgstr "Unknown backend"
+
+msgid "ui.select-backend.unavailable"
+msgstr "The saved backend is no longer available. Choose an alternative."
+
+msgid "ui.select-backend.alternatives"
+msgstr "Available alternatives"
+
+msgid "ui.select-backend.switch-instruction"
+msgstr "Choose a backend to switch to it immediately. Saved journeys remain unchanged."
+
+msgid "ui.select-backend.suggested-short"
+msgstr "Based on the destination of your last journey."
+
+msgid "ui.select-backend.association-short"
+msgstr "Regional and local schedule services."
+
+msgid "ui.select-backend.experimental-short"
+msgstr "Data may be incomplete or the service may be unavailable."
+
+msgid "ui.select-backend.no-alternatives"
+msgstr "No other backends are available."
+
+msgid "ui.select-backend.other"
+msgstr "Other schedule services"
+
+msgid "ui.select-backend.choose"
+msgstr "Select"
+
+msgid "ui.select-backend.choose-name"
+msgstr "Select %s"
+
+msgid "ui.select-backend.back"
+msgstr "Back"
+
+msgid "ui.select-backend.help-title"
+msgstr "Details about the main backends"
+
+msgid "ui.select-backend.iris-short"
+msgstr "Regional and long-distance trains in Germany. Real-time and delay data."
+
+msgid "ui.select-backend.dbris-short"
+msgstr "Local, regional, and long-distance transportation in Germany. Real-time data may be delayed."
+
+msgid "ui.select-backend.oebb-short"
+msgstr "Rail travel in Austria and across Europe."
+
+msgid "ui.select-backend.transitous-short"
+msgstr "Many transportation providers worldwide. Data quality varies."
+
+msgid "ui.select-backend.coverage-map"
+msgstr "View coverage"
+
+msgid "ui.select-backend.website"
+msgstr "Website"
+
+msgid "ui.select-backend.worldwide"
+msgstr "Worldwide"
+
+msgid "ui.select-backend.account-label"
+msgstr "Schedule data (backend)"
+
+msgid "ui.select-backend.invalid"
+msgstr "Invalid backend."

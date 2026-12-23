@@ -1,94 +1,91 @@
-<div class="row">
-	<div class="col s12">
-		<h2><%= L('ui.select-backend.select-backend') %></h2>
-		<p style="text-align: justify;">
-			<%= L('ui.select-backend.the-selected-backend-determines-the-data-source') %>
-			<a href="#help"><%= L('ui.select-backend.details') %></a>.
-		</p>
-	</div>
-</div>
-%= form_for '/account/select_backend' => (method => 'POST') => begin
-	%= csrf_field
-	% if (stash('redirect_to')) {
-		%= hidden_field 'redirect_to' => stash('redirect_to')
-	% }
-	% if (@{stash('frequent') // []}) {
-		<div class="row">
-			<div class="col s12">
-				<h3><%= L('ui.select-backend.frequently-used') %></h3>
-				<p style="text-align: justify;">
-					<%= L('ui.select-backend.the-following-backends-were-used-for-check') %>
-				</p>
-			</div>
+<div class="tlx-backend-page">
+	<header class="tlx-backend-heading">
+		<div>
+			<h1><%= L('ui.select-backend.select-backend') %></h1>
+			<p><%= L('ui.select-backend.intro') %> <a href="#help"><%= L('ui.select-backend.details') %></a>.</p>
 		</div>
-		% for my $backend (@{ stash('frequent') // [] }) {
-			%= include '_backend_line', user => $user, backend => $backend
+		<a class="btn tlx-secondary" href="<%= $redirect_to %>"><i class="material-icons" aria-hidden="true">arrow_back</i><%= L('ui.select-backend.back') %></a>
+	</header>
+
+	<section class="tlx-backend-active" aria-labelledby="active-backend-label" data-active-backend="<%= $user->{backend_id} %>">
+		<i class="material-icons tlx-backend-active-icon" aria-hidden="true"><%= $active && $active->{type} ? 'check_circle' : 'error_outline' %></i>
+		<div class="tlx-backend-info">
+			<h2 id="active-backend-label"><%= L('ui.select-backend.active') %></h2>
+			% if ($active) {
+				%= include '_backend_info', backend => $active
+			% } else {
+				<strong class="tlx-backend-name"><%= $user->{backend_name} // L('ui.select-backend.unknown') %></strong>
+			% }
+			% unless ($active && $active->{type}) {
+				<p class="tlx-backend-warning"><%= L('ui.select-backend.unavailable') %></p>
+			% }
+		</div>
+	</section>
+
+	<h2 class="tlx-backend-alternatives-heading"><%= L('ui.select-backend.alternatives') %></h2>
+	<p class="tlx-backend-instruction"><%= L('ui.select-backend.switch-instruction') %></p>
+	% my %group_titles = (
+	%   recommended => L('ui.select-backend.recommended'),
+	%   frequent => L('ui.select-backend.frequently-used'),
+	%   suggested => L('ui.select-backend.suggestions'),
+	%   association => L('ui.select-backend.transit-associations'),
+	%   other => L('ui.select-backend.other'),
+	%   experimental => L('ui.select-backend.experimental-problematic-or-deprecated'),
+	% );
+	% my %group_descriptions = (
+	%   suggested => L('ui.select-backend.suggested-short'),
+	%   association => L('ui.select-backend.association-short'),
+	%   experimental => L('ui.select-backend.experimental-short'),
+	% );
+	%= form_for '/account/select_backend' => (method => 'POST', id => 'backend-selection') => begin
+		%= csrf_field
+		%= hidden_field 'redirect_to' => $redirect_to
+		% for my $group (@$groups) {
+			% my $id = $group->{id};
+			% if ($id eq 'recommended' || $id eq 'frequent' || $id eq 'suggested') {
+				<section class="tlx-backend-group" aria-labelledby="backend-group-<%= $id %>">
+					<h3 id="backend-group-<%= $id %>"><%= $group_titles{$id} %></h3>
+					% if ($group_descriptions{$id}) {
+						<p class="tlx-backend-group-description"><%= $group_descriptions{$id} %></p>
+					% }
+					<ul class="tlx-backend-list">
+						% for my $backend (@{ $group->{backends} }) {
+							%= include '_backend_line', backend => $backend
+						% }
+					</ul>
+				</section>
+			% } else {
+				<details class="tlx-backend-group tlx-backend-expandable">
+					<summary>
+						<span><%= $group_titles{$id} %></span>
+						<span class="tlx-backend-count"><%= scalar @{ $group->{backends} } %></span>
+						<i class="material-icons tlx-backend-chevron" aria-hidden="true">expand_more</i>
+					</summary>
+					% if ($group_descriptions{$id}) {
+						<p class="tlx-backend-group-description"><%= $group_descriptions{$id} %></p>
+					% }
+					<ul class="tlx-backend-list">
+						% for my $backend (@{ $group->{backends} }) {
+							%= include '_backend_line', backend => $backend
+						% }
+					</ul>
+				</details>
+			% }
 		% }
-	% }
-	<div class="row">
-		<div class="col s12">
-			<h3><%= L('ui.select-backend.recommended') %></h3>
-				<p style="text-align: justify;">
-					<strong>IRIS</strong> <%= L('ui.select-backend.for-regional-and-long-distance-transportation-in-germany') %>
-					<strong>ÖBB</strong> <%= L('ui.select-backend.for-local-regional-and-long-distance-transportation') %>
-					<strong><%= L('ui.select-backend.transit-associations') %></strong> <%= L('ui.select-backend.where-available-see-below-for-local-transit') %>
-					<strong>bahn.de</strong> <%= L('ui.select-backend.if-none-of-the-above-backends-is-suitable') %>
-				</p>
-		</div>
-	</div>
-	% for my $backend (grep { $_->{recommended} } @{ stash('backends') // [] }) {
-		%= include '_backend_line', user => $user, backend => $backend
-	% }
-	% if (@{stash('suggestions') // []}) {
-		<div class="row">
-			<div class="col s12">
-				<h3><%= L('ui.select-backend.suggestions') %></h3>
-				<p style="text-align: justify;">
-					<%= L('ui.select-backend.based-on-your-last-journey-s-destination') %>
-				</p>
-			</div>
-		</div>
-		% for my $backend (@{ stash('suggestions') // [] }) {
-			%= include '_backend_line', user => $user, backend => $backend
+		% unless (@$groups) {
+			<p class="tlx-backend-instruction"><%= L('ui.select-backend.no-alternatives') %></p>
 		% }
-	% }
-	<div class="row">
-		<div class="col s12">
-			<h3><%= L('ui.select-backend.transit-associations') %></h3>
-				<p style="text-align: justify;">
-					<%= L('ui.select-backend.these-backends-are-usually-the-best-choice') %>
-				</p>
+	%= end
+	<details id="help" class="tlx-backend-group tlx-backend-expandable tlx-backend-help">
+		<summary>
+			<span><%= L('ui.select-backend.help-title') %></span>
+			<i class="material-icons tlx-backend-chevron" aria-hidden="true">expand_more</i>
+		</summary>
+		<div class="tlx-backend-help-content">
+			<p><strong>Deutsche Bahn: IRIS-TTS</strong> <%= L('ui.select-backend.provides-real-time-data-usually-only-at') %></p>
+			<p><strong>Deutsche Bahn: bahn.de</strong> <%= L('ui.select-backend.is-generally-a-good-choice-for-local') %></p>
+			<p><strong>ÖBB</strong> <%= L('ui.select-backend.provide-map-data-and-train-formations-for') %></p>
+			<p><strong>Transitous</strong> <%= L('ui.select-backend.is-an-aggregator-for-many-transportation-companies') %></p>
 		</div>
-	</div>
-	% for my $backend (grep { $_->{association} } @{ stash('backends') // [] }) {
-		%= include '_backend_line', user => $user, backend => $backend
-	% }
-	<div class="row">
-		<div class="col s12">
-			<h3><%= L('ui.select-backend.experimental-problematic-or-deprecated') %></h3>
-				<p style="text-align: justify;">
-					<%= L('ui.select-backend.check-in-at-your-own-risk-bahn') %>
-				</p>
-		</div>
-	</div>
-	% for my $backend (grep { $_->{experimental} or $_->{legacy} } @{ stash('backends') // [] }) {
-		%= include '_backend_line', user => $user, backend => $backend
-	% }
-%= end
-<div class="row">
-	<div class="col s12">
-		<h2 id="help"><%= L('ui.select-backend.details') %></h2>
-		<p>
-			<strong>Deutsche Bahn: bahn.de</strong> <%= L('ui.select-backend.is-generally-a-good-choice-for-local') %>
-		</p>
-		<p>
-			<strong>Deutsche Bahn: IRIS-TTS</strong> <%= L('ui.select-backend.provides-real-time-data-usually-only-at') %>
-		</p>
-		<p>
-			<strong>ÖBB</strong> <%= L('ui.select-backend.provide-map-data-and-train-formations-for') %>
-		</p>
-		<p>
-			<strong>Transitous</strong> <%= L('ui.select-backend.is-an-aggregator-for-many-transportation-companies') %>
-		</p>
-	</div>
+	</details>
 </div>

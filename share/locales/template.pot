@@ -4176,3 +4176,75 @@ msgstr ""
 
 msgid "ui.message.unknown-stops"
 msgstr ""
+
+msgid "ui.select-backend.intro"
+msgstr ""
+
+msgid "ui.select-backend.active"
+msgstr ""
+
+msgid "ui.select-backend.unknown"
+msgstr ""
+
+msgid "ui.select-backend.unavailable"
+msgstr ""
+
+msgid "ui.select-backend.alternatives"
+msgstr ""
+
+msgid "ui.select-backend.switch-instruction"
+msgstr ""
+
+msgid "ui.select-backend.suggested-short"
+msgstr ""
+
+msgid "ui.select-backend.association-short"
+msgstr ""
+
+msgid "ui.select-backend.experimental-short"
+msgstr ""
+
+msgid "ui.select-backend.no-alternatives"
+msgstr ""
+
+msgid "ui.select-backend.other"
+msgstr ""
+
+msgid "ui.select-backend.choose"
+msgstr ""
+
+msgid "ui.select-backend.choose-name"
+msgstr ""
+
+msgid "ui.select-backend.back"
+msgstr ""
+
+msgid "ui.select-backend.help-title"
+msgstr ""
+
+msgid "ui.select-backend.iris-short"
+msgstr ""
+
+msgid "ui.select-backend.dbris-short"
+msgstr ""
+
+msgid "ui.select-backend.oebb-short"
+msgstr ""
+
+msgid "ui.select-backend.transitous-short"
+msgstr ""
+
+msgid "ui.select-backend.coverage-map"
+msgstr ""
+
+msgid "ui.select-backend.website"
+msgstr ""
+
+msgid "ui.select-backend.worldwide"
+msgstr ""
+
+msgid "ui.select-backend.account-label"
+msgstr ""
+
+msgid "ui.select-backend.invalid"
+msgstr ""

@@ -1,25 +1,9 @@
-<div class="row">
-	<div class="col s8 m6 l6 right-align">
-		%= $backend->{longname}
-		% if ($backend->{id} == $user->{backend_id}) {
-			<%= L('ui.backend-line.currently-selected') %>
-		% }
-		% if ($backend->{has_area}) {
-			<br/>
-			<a href="https://dbf.finalrewind.org/coverage/<%= $backend->{type} %>/<%= $backend->{name} %>"><%= join(q{, }, @{$backend->{regions} // []}) || '[Karte]' %></a>
-		% }
-		% elsif ($backend->{regions}) {
-			<br/>
-			%= join(q{, }, @{$backend->{regions} // []})
-		% }
-		% if ($backend->{homepage}) {
-			<br/>
-			<a href="<%= $backend->{homepage} %>"><%= $backend->{homepage} =~ s{ ^ http s? :// (?: www[.] )? (.*?) (?: / )? $ }{$1}xr %></a>
-		% }
+<li class="tlx-backend-option">
+	<div class="tlx-backend-info">
+		%= include '_backend_info', backend => $backend
 	</div>
-	<div class="col s4 m6 l6 left-align">
-		<button class="btn waves-effect waves-light <%= $backend->{id} == $user->{backend_id} ? 'disabled' : q{} %>" style="min-width: 6em;" type="submit" name="backend" value="<%= $backend->{id} %>">
-			<%= $backend->{name} %>
-		</button>
-	</div>
-</div>
+	<button class="btn tlx-secondary tlx-backend-select" type="submit" name="backend" value="<%= $backend->{id} %>" aria-label="<%= sprintf L('ui.select-backend.choose-name'), $backend->{name} %>">
+		<%= L('ui.select-backend.choose') %>
+		<i class="material-icons" aria-hidden="true">arrow_forward</i>
+	</button>
+</li>

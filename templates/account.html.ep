@@ -66,6 +66,10 @@
 				<td><a href="/account/language"><i class="material-icons">edit</i></a><%= $acc->{languages}[0] // q{} %></td>
 			</tr>
 			<tr>
+				<th scope="row"><%= L('ui.select-backend.account-label') %></th>
+				<td><a href="/account/select_backend?redirect_to=/account" aria-label="<%= L('ui.select-backend.select-backend') %>"><i class="material-icons" aria-hidden="true">edit</i></a><%= $acc->{backend_name} || 'IRIS' %></td>
+			</tr>
+			<tr>
 				<th scope="row"><%= L('account.connections') %></th>
 				<td>
 					<a href="/account/insight"><i class="material-icons">edit</i></a>

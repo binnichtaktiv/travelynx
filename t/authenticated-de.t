@@ -127,6 +127,9 @@ $t->get_ok('/account')->status_is(200)
 	->content_unlike(qr{Öffentliches Profil|Datenexport});
 $t->get_ok('/history')->status_is(200)
 	->content_like(qr{Reconstruct journey tracks});
+$t->get_ok('/account/select_backend')->status_is(200)
+	->text_is('#active-backend-label', 'Active backend')
+	->text_like('button[name=backend]' => qr{Select});
 $t->get_ok('/journey/add')->status_is(200)
 	->content_like(qr{Add journey manually});
 $t->get_ok('/account/language')->status_is(200);
@@ -293,11 +296,22 @@ for my $subpage (qw(password mail name)) {
 	$t->text_like( 'button' => qr{Ändern} );
 }
 
-$t->get_ok('/account/select_backend')->status_is(200);
+$t->get_ok('/account')->status_is(200)
+	->element_exists('a[href="/account/select_backend?redirect_to=/account"]');
+$t->get_ok('/account/select_backend?redirect_to=/account')->status_is(200);
 $t->text_like( 'a[href="#help"]' => qr{Details} );
+$t->text_is('#active-backend-label', 'Aktives Backend');
+$t->element_exists('#backend-selection input[name=redirect_to][value="/account"]');
 
 my $backend_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
 my $backend_id = $t->app->pg->db->select('users', ['backend_id'], {id => $uid})->hash->{backend_id};
+$t->element_exists('.tlx-backend-active[data-active-backend="' . $backend_id . '"]')
+	->element_exists_not('button[name=backend][value="' . $backend_id . '"]');
+my @alternative_ids = map { $_->attr('value') }
+	$t->tx->res->dom->find('#backend-selection button[name=backend]')->each;
+my %alternative_ids = map { $_ => 1 } @alternative_ids;
+ok(@alternative_ids, 'alternative backends offered');
+is(scalar @alternative_ids, scalar keys %alternative_ids, 'no duplicate backend buttons');
 for my $path (qw(/account/privacy /account/insight)) {
 	$t->get_ok("$path?action=save")->status_is(405);
 	$t->post_ok($path => form => {action => 'save'})->status_is(400);
@@ -334,6 +348,25 @@ $t->post_ok('/account/select_backend' => form => {
 $t->post_ok('/account/select_backend' => form => {
 	backend => $backend_id, csrf_token => $backend_token, redirect_to => '/account',
 })->status_is(302)->header_is(Location => '/account');
+if (@alternative_ids) {
+	my $alternative_id = $alternative_ids[0];
+	$t->get_ok('/account/select_backend?backend=' . $alternative_id)->status_is(200)
+		->element_exists('.tlx-backend-active[data-active-backend="' . $backend_id . '"]');
+	$backend_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+	$t->post_ok('/account/select_backend' => form => {
+		backend => $alternative_id, csrf_token => $backend_token, redirect_to => '/account',
+	})->status_is(302)->header_is(Location => '/account');
+	$t->get_ok('/account/select_backend')->status_is(200)
+		->element_exists('.tlx-backend-active[data-active-backend="' . $alternative_id . '"]')
+		->element_exists_not('button[name=backend][value="' . $alternative_id . '"]')
+		->element_exists('button[name=backend][value="' . $backend_id . '"]');
+	$backend_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+	$t->post_ok('/account/select_backend' => form => {
+		backend => $backend_id, csrf_token => $backend_token, redirect_to => 'https://example.invalid/',
+	})->status_is(302)->header_is(Location => '/');
+	$t->get_ok('/account/select_backend')->status_is(200)
+		->element_exists('.tlx-backend-active[data-active-backend="' . $backend_id . '"]');
+}
 
 # A disabled integration must not query or synchronize even a stored link.
 {

@@ -10,6 +10,7 @@ use JSON;
 use Mojo::URL;
 use Math::Polygon;
 use Travelynx::Helper::ProfileContent qw(render_profile_content);
+use Travelynx::Helper::BackendSelection qw(backend_selection);
 use Travelynx::Helper::Security qw(secure_token session_stamp token_matches internal_redirect);
 
 my %visibility_itoa = (
@@ -1015,7 +1016,6 @@ sub backend_form {
 	my ($self) = @_;
 	my $user = $self->current_user;
 
-	my %backend_by_id;
 	my @backends = $self->stations->get_backends;
 	my @suggested_backends;
 
@@ -1053,12 +1053,13 @@ sub backend_form {
 	  = $self->journeys->get_latest_checkout_latlon( uid => $user->{id} );
 
 	for my $backend (@backends) {
-		my $type = 'UNKNOWN';
+		my $type;
 		if ( $backend->{iris} ) {
 			$type                = 'IRIS-TTS';
 			$backend->{name}     = 'IRIS';
 			$backend->{longname} = 'Deutsche Bahn: IRIS-TTS';
 			$backend->{homepage} = 'https://www.bahn.de';
+			$backend->{regions} = [ $place_map{DE} ];
 
 			# With the current bahn.de issues, IRIS is kind of the next best
 			# choice... at least in some regards
@@ -1069,6 +1070,7 @@ sub backend_form {
 			$type                   = 'DBRIS';
 			$backend->{longname}    = 'Deutsche Bahn: bahn.de';
 			$backend->{homepage}    = 'https://www.bahn.de';
+			$backend->{regions}     = [ $place_map{DE} ];
 			$backend->{recommended} = 1;
 		}
 		elsif ( $backend->{efa} ) {
@@ -1188,8 +1190,7 @@ sub backend_form {
 				$type = undef;
 			}
 		}
-		elsif ( $backend->{motis} ) {
-			my $s = $self->motis->get_service( $backend->{name} );
+		elsif ( $backend->{motis} && (my $s = $self->motis->get_service( $backend->{name} )) ) {
 
 			$type                = 'MOTIS';
 			$backend->{longname} = $s->{name};
@@ -1200,7 +1201,7 @@ sub backend_form {
 			$backend->{experimental} = 1;
 
 			if ( $backend->{name} eq 'transitous' ) {
-				$backend->{regions} = ['Weltweit'];
+				$backend->{regions} = [ $self->L('ui.select-backend.worldwide') ];
 			}
 			if ( $backend->{name} eq 'RNV' ) {
 				$backend->{homepage} = 'https://rnv-online.de/';
@@ -1237,25 +1238,20 @@ sub backend_form {
 			}
 		}
 		$backend->{type} = $type;
-
-		$backend_by_id{ $backend->{id} } = $backend;
 	}
 
-	my @frequent_backends = grep { $_->{type} }
-	  map { $backend_by_id{$_} }
-	  $self->journeys->get_frequent_backend_ids( uid => $user->{id} );
-
-	@backends = map { $_->[1] }
-	  sort { $a->[0] cmp $b->[0] }
-	  map { [ lc( $_->{name} ), $_ ] } grep { $_->{type} } @backends;
-
+	my $selection = backend_selection(
+		backends => \@backends,
+		active_id => $user->{backend_id},
+		frequent => [ $self->journeys->get_frequent_backend_ids( uid => $user->{id} ) ],
+		suggested => [ map { $_->{id} } @suggested_backends ],
+	);
 	$self->render(
 		'select_backend',
-		suggestions => \@suggested_backends,
-		frequent    => \@frequent_backends,
-		backends    => \@backends,
-		user        => $user,
-		redirect_to => $self->req->param('redirect_to') // '/',
+		active => $selection->{active},
+		groups => $selection->{groups},
+		user => $user,
+		redirect_to => internal_redirect($self->req->param('redirect_to')),
 	);
 }
 
@@ -1264,11 +1260,11 @@ sub change_backend {
 	return unless $self->require_form_write;
 
 	my $backend_id = $self->req->param('backend') // '';
-	my $redir      = $self->req->param('redirect_to') // '/';
+	my $redir      = internal_redirect($self->req->param('redirect_to'));
 
 	if ($backend_id !~ /\A[0-9]{1,5}\z/ or $backend_id > 32767
 		or not $self->stations->get_backend(backend_id => $backend_id)) {
-		return $self->render('bad_request', status => 400, message => 'Invalid backend');
+		return $self->render('bad_request', status => 400, message => $self->L('ui.select-backend.invalid'));
 	}
 
 	$self->users->set_backend(

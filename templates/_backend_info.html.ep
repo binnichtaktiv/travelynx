@@ -1,0 +1,30 @@
+<strong class="tlx-backend-name"><%= $backend->{name} %></strong>
+<div class="tlx-backend-meta">
+	% if ($backend->{longname} && $backend->{longname} ne $backend->{name}) {
+		<span><%= $backend->{longname} %></span>
+	% }
+	% if ($backend->{type}) {
+		<span class="tlx-backend-type"><%= $backend->{type} %></span>
+	% }
+</div>
+% if ($backend->{iris}) {
+	<p class="tlx-backend-description"><%= L('ui.select-backend.iris-short') %></p>
+% } elsif ($backend->{dbris}) {
+	<p class="tlx-backend-description"><%= L('ui.select-backend.dbris-short') %></p>
+% } elsif ($backend->{name} eq 'ÖBB') {
+	<p class="tlx-backend-description"><%= L('ui.select-backend.oebb-short') %></p>
+% } elsif ($backend->{motis} && $backend->{name} eq 'transitous') {
+	<p class="tlx-backend-description"><%= L('ui.select-backend.transitous-short') %></p>
+% }
+% if ($backend->{has_area} || @{$backend->{regions} // []} || $backend->{homepage}) {
+	<div class="tlx-backend-links">
+		% if ($backend->{has_area}) {
+			<a href="https://dbf.finalrewind.org/coverage/<%= $backend->{type} %>/<%= $backend->{name} %>"><i class="material-icons" aria-hidden="true">map</i><%= join(q{, }, @{$backend->{regions} // []}) || L('ui.select-backend.coverage-map') %></a>
+		% } elsif (@{$backend->{regions} // []}) {
+			<span><i class="material-icons" aria-hidden="true">place</i><%= join(q{, }, @{$backend->{regions} // []}) %></span>
+		% }
+		% if ($backend->{homepage}) {
+			<a href="<%= $backend->{homepage} %>"><i class="material-icons" aria-hidden="true">open_in_new</i><%= L('ui.select-backend.website') %></a>
+		% }
+	</div>
+% }
