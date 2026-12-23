@@ -570,6 +570,15 @@ sub startup {
 		}
 	);
 
+	$self->helper(journey_duration => sub {
+		my ($self, $journey) = @_;
+		return Travelynx::Helper::JourneyDetails::journey_duration($journey);
+	});
+	$self->helper(format_duration => sub {
+		my ($self, $seconds) = @_;
+		return Travelynx::Helper::JourneyDetails::format_duration($seconds);
+	});
+
 	$self->helper(
 		'LT' => sub {
 			my ( $self, $minutes ) = @_;

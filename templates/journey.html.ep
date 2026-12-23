@@ -11,309 +11,43 @@
 	</div>
 % }
 % else {
-	<div class="row">
-		<div class="col s12">
-			<p>
-				% if (my $name = stash('username')) {
-					Checkin von <b><a href="/p/<%= $name %>"><%= $name %></a></b>
-				% }
-				% elsif ($journey->{cancelled}) {
-					<b>Ausgefallene Fahrt</b> vom <%= $journey->{checkin}->strftime('%d.%m.%Y um %H:%M Uhr') %>
-				% }
-				% else {
-					Checkin vom <%= $journey->{checkin}->strftime('%d.%m.%Y um %H:%M Uhr') %>
-				% }
-				% if ($journey->{edited} & 0x0020) {
-					∗
-				% }
-				% if (my $v = stash('journey_visibility')) {
-					% if (stash('username')) {
-						<i class="material-icons right"><%= visibility_icon($v) %></i>
-					% }
-					% else {
-						<a class="right" href="/journey/visibility?id=<%= $journey->{id} %>">
-							<i class="material-icons"><%= visibility_icon($v) %></i>
-						</a>
-					% }
-				% }
-			</p>
-			% if ($journey->{edited}) {
-				<p>
-					∗ Daten wurden manuell eingetragen
-				</p>
-			% }
-			% if (not stash('readonly') and ($journey->{cancelled} or ($journey->{rt_arrival} and ($journey->{rt_arrival}->epoch - $journey->{sched_arrival}->epoch) >= 3600))) {
-				<div style="text-align: center; margin-bottom: 1em;">
-					% my $form_target = sprintf('/journey/passenger_rights/FGR %s %s %s.pdf', $journey->{sched_departure}->ymd, $journey->{type}, $journey->{no});
-					%= form_for $form_target => (method => 'POST') => begin
-						%= csrf_field
-						%= hidden_field id => $journey->{id}
-						<button class="btn waves-effect waves-light grey darken-3" type="submit" name="action" value="generate">
-							<i class="material-icons left">file_download</i>
-							Fahrgastrechte
-						</button>
-					%= end
-				</div>
-			% }
-			<table class="striped journey">
-				<tr>
-					<th scope="row"><%= L('journey.trip') %></th>
-					<td>
-						<%= $journey->{type} %> <%= $journey->{no} %>
-						% if ($journey->{line}) {
-							(Linie <%= $journey->{line} %>)
-						% }
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><%= L('journey.from') %></th>
-					<td>
-						%= $journey->{from_name}
-						% if ($journey->{from_platform} and $journey->{to_platform}) {
-							(<%= $journey->{from_platform} %>)
-						% }
-						% if ($journey->{edited} & 0x0004) {
-							∗
-						% }
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><%= L('journey.to') %></th>
-					<td>
-						<%= $journey->{to_name} %>
-						% if ($journey->{from_platform} and $journey->{to_platform}) {
-							(<%= $journey->{to_platform} %>)
-						% }
-						% if ($journey->{edited} & 0x0400) {
-							∗
-						% }
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><%= L('journey.departure') %></th>
-					<td>
-						% if ($journey->{cancelled}) {
-							<i class="material-icons">cancel</i>
-							(Plan: <%= $journey->{sched_departure}->strftime('%d.%m.%Y %H:%M'); %>)
-						% }
-						% elsif ($journey->{delay_dep}) {
-							%= ($journey->{rt_departure}->epoch % 60) ? $journey->{rt_departure}->strftime('%d.%m.%Y %H:%M:%S') : $journey->{rt_departure}->strftime('%d.%m.%Y %H:%M')
-							% if (int(abs($journey->{delay_dep}) / 60)) {
-								(<%= sprintf('%+d', ($journey->{rt_departure}->epoch - $journey->{sched_departure}->epoch) / 60) %>, Plan:
-							% }
-							% else {
-								(Plan:
-							% }
-							%= ($journey->{sched_departure}->epoch % 60) ? $journey->{sched_departure}->strftime('%H:%M:%S)') : $journey->{sched_departure}->strftime('%H:%M)')
-						% }
-						% else {
-							%= ($journey->{sched_departure}->epoch % 60) ? $journey->{sched_departure}->strftime('%d.%m.%Y %H:%M:%S') : $journey->{sched_departure}->strftime('%d.%m.%Y %H:%M');
-						% }
-						% if ($journey->{edited} & 0x0003) {
-							∗
-						% }
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><%= L('journey.arrival') %></th>
-					<td>
-						% if ($journey->{cancelled}) {
-							<i class="material-icons">cancel</i>
-							% if ($journey->{sched_arrival}->epoch != 0) {
-								(Plan: <%= $journey->{sched_arrival}->strftime('%d.%m.%Y %H:%M'); %>)
-							% }
-						% }
-						% elsif ($journey->{rt_arrival}->epoch == 0 and $journey->{sched_arrival}->epoch == 0) {
-							<i class="material-icons">timer_off</i>
-						% }
-						% elsif ($journey->{delay_arr}) {
-							%= ($journey->{rt_arrival}->epoch % 60) ? $journey->{rt_arrival}->strftime('%d.%m.%Y %H:%M:%S') : $journey->{rt_arrival}->strftime('%d.%m.%Y %H:%M')
-							% if (int(abs($journey->{delay_arr}) / 60)) {
-								(<%= sprintf('%+d', ($journey->{rt_arrival}->epoch - $journey->{sched_arrival}->epoch) / 60) %>, Plan:
-							% }
-							% else {
-								(Plan:
-							% }
-							%= ($journey->{sched_arrival}->epoch % 60) ? $journey->{sched_arrival}->strftime('%H:%M:%S)') : $journey->{sched_arrival}->strftime('%H:%M)')
-						% }
-						% else {
-							%= ($journey->{sched_arrival}->epoch % 60) ? $journey->{sched_arrival}->strftime('%d.%m.%Y %H:%M:%S') : $journey->{sched_arrival}->strftime('%d.%m.%Y %H:%M');
-						% }
-						% if ($journey->{edited} & 0x0300) {
-							∗
-						% }
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><%= L('journey.distance') %></th>
-					<td>
-						% if ($journey->{skip_route}) {
-							<i class="material-icons right">location_off</i>
-							<%= numify_skipped_stations($journey->{skip_route}) %><br/>
-						% }
-						% if ($journey->{km_route} > 0.1) {
-							ca. <%= sprintf_km($journey->{km_route}) %>
-							<%= L('journey.beeline.pre') %><%= sprintf_km($journey->{km_beeline}) %><%= L('journey.beeline.post') %>
-						% }
-						% elsif ($journey->{km_beeline} > 0.1) {
-							<%= L('journey.beeline.pre') %><%= sprintf_km($journey->{km_beeline}) %><%= L('journey.beeline.post') %>
-						% }
-						% else {
-							?
-						% }
-						% if ($journey->{edited} & 0x0010) {
-							∗
-						% }
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><%= L('journey.speed') %></th>
-					<td>
-						% if ($journey->{skip_route}) {
-							<i class="material-icons right">location_off</i>
-							<%= numify_skipped_stations($journey->{skip_route}) %><br/>
-						% }
-						% if ($journey->{km_route} > 0.1 and $journey->{kmh_route} > 0.01) {
-							∅ <%= sprintf('%.f', $journey->{kmh_route}) %> km/h
-							(<%= sprintf('%.f', $journey->{kmh_beeline}) %> km/h)
-							% if ($journey->{edited} & 0x0303) {
-								∗
-							% }
-						% }
-						% elsif ($journey->{km_beeline} > 0.1 and $journey->{kmh_beeline} > 0.01) {
-							(<%= sprintf('%.f', $journey->{kmh_beeline}) %> km/h)
-						% }
-						% else {
-							?
-						% }
-					</td>
-				</tr>
-				% if ($journey->{user_data}{operator} or scalar @{ $journey->{user_data}{operators} // [] }) {
-					<tr>
-						<th scope="row"><%= L('journey.operator') %></th>
-						<td>
-							%= $journey->{user_data}{operator} // join(q{, }, @{$journey->{user_data}{operators}})
-						</td>
-					</tr>
-				% }
-				% if ($journey->{messages} and @{$journey->{messages}}) {
-					<tr>
-						<th scope="row"><%= L('journey.messages') %></th>
-						<td>
-							% for my $message (@{$journey->{messages} // []}) {
-								% my ($ts, $msg) = @{$message};
-								<%= $ts->strftime('%d.%m.%Y %H:%M') %> : <%= $msg %><br/>
-							% }
-						</td>
-					</tr>
-				% }
-				% if ($journey->{user_data}{him_msg} and @{$journey->{user_data}{him_msg}}) {
-					<tr>
-						<th scope="row"><%= L('journey.messages') %></th>
-						<td>
-							% for my $message (@{$journey->{user_data}{him_msg} // []}) {
-								<i class="material-icons tiny"><%= ($message->{prio} and $message->{prio} eq 'HOCH') ? 'warning' : 'info' %></i> <%= $message->{header} %> <%= $message->{lead} %><br/>
-							% }
-						</td>
-					</tr>
-				% }
-				% if ($journey->{user_data} and $journey->{user_data}{comment}) {
-					<tr>
-						<th scope="row"><%= L('journey.comment') %></th>
-						<td>
-							<%= $journey->{user_data}{comment} %>
-						</td>
-					</tr>
-				% }
-				% if ($journey->{user_data} and $journey->{user_data}{wagongroups} and not exists $journey->{user_data}{wagons}) {
-				<tr>
-					<th scope="row"><%= L('journey.carriages') %></th>
-					<td class="wagons">
-						%= include '_wagons', wagongroups => $journey->{user_data}{wagongroups};
-					</td>
-				</tr>
-				% }
-				% elsif ($journey->{user_data} and $journey->{user_data}{wagons}) {
-				<tr>
-					<th scope="row"><%= L('journey.carriages') %></th>
-					<td class="wagons">
-						% for my $wagongroup (@{$journey->{user_data}{wagongroups} // []}) {
-							Wagenverbund <%= $wagongroup %><br/>
-						% }
-						% for my $wagon (@{$journey->{user_data}{wagons}}) {
-							<span><%= substr($wagon->{id}, 0, 2) %></span><span><%= substr($wagon->{id}, 2, 2) %></span><span><%= substr($wagon->{id}, 4, 1) %></span><span class="wagonclass"><%= substr($wagon->{id}, 5, 3) %></span><span class="wagonnum"><%= substr($wagon->{id}, 8, 3) %></span><span class="checksum"><%= substr($wagon->{id}, 11) %></span>
-							%= $wagon->{type}
-							% if ($wagon->{number}) {
-								– Wagen <%= $wagon->{number} %>
-							% }
-							<br/>
-						% }
-					</td>
-				</tr>
-				% }
-				<tr>
-					<th scope="row"><%= L('journey.route') %></th>
-					<td class="route">
-						% my $before = 1;
-						% my $within = 0;
-						% my $at_startstop = 0;
-						% my $i = 0;
-						% for my $station (@{$journey->{route}}) {
-							% if (defined $journey->{route_dep_index} and $i == $journey->{route_dep_index}) {
-								% $within = 1; $at_startstop = 1;
-							% }
-							% elsif (defined $journey->{route_arr_index} and $i == $journey->{route_arr_index}) {
-								% $within = 0; $at_startstop = 1;
-							% }
-							% else {
-								% $at_startstop = 0;
-							% }
-							<span style="color: #808080;">
-								% if ($before and $station->[2]{sched_dep}) {
-									%= $station->[2]{sched_dep_dt}->strftime('%H:%M')
-								% }
-								% elsif (not $before and $station->[2]{sched_arr}) {
-									%= $station->[2]{sched_arr_dt}->strftime('%H:%M')
-								% }
-							</span>
-							% if ($at_startstop or $within) {
-								%= $station->[0]
-							% }
-							% else {
-								<span style="color: #808080;"><%= $station->[0] %></span>
-							% }
-							% if ($station->[2]{isAdditional}) {
-								<span style="color: #808080;">⊕</span>
-							% }
-							% elsif ($station->[2]{isCancelled}) {
-								<span style="color: #808080;">∅</span>
-							% }
-							% if ($journey->{edited} & 0x0010) {
-								∗
-							% }
-							% if ($within or $at_startstop) {
-								<span style="color: #808080;">
-									% if ($before and $station->[2]{rt_dep} and $station->[2]{dep_delay}) {
-										%= sprintf('%+d', $station->[2]{dep_delay})
-									% }
-									% elsif (not $before and $station->[2]{rt_arr} and $station->[2]{arr_delay}) {
-										%= sprintf('%+d', $station->[2]{arr_delay})
-									% }
-								</span>
-							% }
-							% if (($station->[1] and $station->[1] == $journey->{from_eva}) or $station->[0] eq $journey->{from_name}) {
-								% $before = 0;
-							% }
-							<br/>
-							% $i += 1;
-						% }
-					</td>
-				</tr>
-			</table>
+	%= include '_journey_overview'
+	% if (not stash('readonly') and ($journey->{cancelled} or ($journey->{rt_arrival} and ($journey->{rt_arrival}->epoch - $journey->{sched_arrival}->epoch) >= 3600))) {
+		<div style="text-align: center; margin-bottom: 1em;">
+			% my $form_target = sprintf('/journey/passenger_rights/FGR %s %s %s.pdf', $journey->{sched_departure}->ymd, $journey->{type}, $journey->{no});
+			%= form_for $form_target => (method => 'POST') => begin
+				%= csrf_field
+				%= hidden_field id => $journey->{id}
+				<button class="btn waves-effect waves-light grey darken-3" type="submit" name="action" value="generate">
+					<i class="material-icons left">file_download</i>
+					Fahrgastrechte
+				</button>
+			%= end
 		</div>
-	</div>
+	% }
+	% if (@{$journey->{route} // []}) {
+		%= include '_journey_stops'
+	% }
+	%= include '_journey_fields'
 	% if (stash('polyline_groups')) {
 		%= include '_map', station_coordinates => stash('station_coordinates'), polyline_groups => stash('polyline_groups')
+	% }
+	% if (not stash('readonly') and (my $message = flash('osm_correction_message'))) {
+		<div class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info</i><span><%= $message %></span></div>
+	% }
+	% if (not stash('readonly') and not $journey->{cancelled}) {
+		% if ((stash('track_status') // '') eq 'missing') {
+			<div class="tlx-osm-notice"><i class="material-icons" aria-hidden="true">info</i><span>Kein Streckenverlauf vorhanden. Ein GPX-Export verbindet nur die Stationen.</span></div>
+		% } elsif ((stash('track_status') // '') eq 'incompatible') {
+			<div class="tlx-osm-notice"><i class="material-icons" aria-hidden="true">info</i><span>Die gespeicherten Streckendaten passen nicht zur Fahrt. Sie bleiben erhalten und können durch eine passende GPX-Datei ersetzt werden.</span></div>
+		% }
+	% }
+	% if (not stash('readonly') and stash('osm_correctable')) {
+		<div class="tlx-history-reconstruct">
+			<a class="btn waves-effect waves-light tlx-secondary" href="<%= url_for('osm_correction', id => $journey->{id}) %>">
+				<i class="material-icons left" aria-hidden="true">edit</i> Route korrigieren
+			</a>
+		</div>
 	% }
 	<div class="row">
 		<div class="col s12 grey-text">
@@ -323,7 +57,8 @@
 		</div>
 	</div>
 	% if (not stash('readonly')) {
-		<div class="row">
+		<h2><%= L('journey.actions') %></h2>
+		<div class="row tlx-journey-primary-actions">
 			<div class="col s12 m6 l4 center-align">
 				<a class="btn waves-effect waves-light" href="<%= url_for('journey', id => $journey->{id}, format => 'json' ) %>">
 					<i class="material-icons left" aria-hidden="true">file_download</i>
@@ -356,36 +91,46 @@
 				% }
 			</div>
 		</div>
+		<h2><%= L('journey.related') %></h2>
+		<div class="row tlx-journey-related-actions">
+			<div class="col s12 m6">
+				<a class="btn waves-effect waves-light tlx-secondary" href="/journey/add?connect_from=<%= $journey->{id} %>">
+					<i class="material-icons" aria-hidden="true">directions_railway</i><span><%= L('journey.connect') %></span>
+				</a>
+			</div>
+			<div class="col s12 m6">
+				<a class="btn waves-effect waves-light tlx-secondary" href="/journey/add?repeat_from=<%= $journey->{id} %>">
+					<i class="material-icons" aria-hidden="true">content_copy</i><span><%= L('journey.repeat') %></span>
+				</a>
+			</div>
+		</div>
 		% if ($journey->{polyline} or $journey->{km_route} > 0.1) {
 			<h2><%= L('journey.map-data') %>
 				% if ($journey->{edited} & 0x0040) {
 					∗
 				% }
 			</h2>
-			<div class="row">
+			<h3 class="tlx-journey-subheading"><%= L('journey.map.download-section') %></h3>
+			<div class="row tlx-journey-map-actions">
 				<div class="col s12 m6 l6 center-align">
-					<a class="btn waves-effect waves-light" href="<%= url_for('polyline_download', id => $journey->{id}, format => 'json' ) %>">
+					<a class="btn waves-effect waves-light tlx-secondary" href="<%= url_for('polyline_download', id => $journey->{id}, format => 'json' ) %>">
 						<i class="material-icons left" aria-label="<%= L('journey.map.download') %>">file_download</i>
 						JSON
 					</a>
 				</div>
 				<div class="col s12 m6 l6 center-align">
-					<a class="btn waves-effect waves-light" href="<%= url_for('polyline_download', id => $journey->{id}, format => 'gpx' ) %>">
+					<a class="btn waves-effect waves-light tlx-secondary" href="<%= url_for('polyline_download', id => $journey->{id}, format => 'gpx' ) %>">
 						<i class="material-icons left" aria-label="<%= L('journey.map.download') %>">file_download</i>
 						GPX
 					</a>
 				</div>
 			</div>
-			<div class="row">
-				<div class="col s12">
-					%= L('journey.map.info.download')
-					%= L('journey.map.info.upload')
-				</div>
-			</div>
+			<h3 class="tlx-journey-subheading"><%= L('journey.map.upload-section') %></h3>
+			<p class="tlx-journey-upload-note"><%= L('journey.map.info.upload-short') %></p>
 			%= form_for '/polyline/set' => (method => 'post', enctype => 'multipart/form-data') => begin
 			%= csrf_field
 			%= hidden_field id => $journey->{id}
-				<div class="row">
+				<div class="row tlx-journey-file-row">
 					<div class="col s12">
 						<div class="file-field input-field">
 							<div class="btn">
@@ -408,8 +153,8 @@
 			%= end
 		% }
 		<h2><%= L('journey.danger') %></h2>
-		<div class="row">
-			<div class="col s12 m12 l12 center-align" style="margin-top: 1em;">
+		<div class="row tlx-journey-danger-actions">
+			<div class="col s12 m12 l12 center-align">
 				<a class="waves-effect waves-light red btn action-delete"
 						data-id="<%= $journey->{id} %>"
 						data-checkin="<%= $journey->{checkin}->epoch %>"

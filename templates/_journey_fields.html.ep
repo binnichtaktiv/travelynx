@@ -1,0 +1,66 @@
+% my $data = $journey->{user_data} // {};
+% if ($data->{operator} || @{$data->{operators} // []} || @{$journey->{messages} // []} || @{$data->{him_msg} // []} || $data->{comment} || $data->{wagongroups} || $data->{wagons}) {
+	<dl class="tlx-journey-fields">
+		% if ($data->{operator} or scalar @{ $data->{operators} // [] }) {
+			<div>
+				<dt><%= L('journey.operator') %></dt>
+				<dd>
+					%= $data->{operator} // join(q{, }, @{$data->{operators}})
+				</dd>
+			</div>
+		% }
+		% if ($journey->{messages} and @{$journey->{messages}}) {
+			<div>
+				<dt><%= L('journey.messages') %></dt>
+				<dd>
+					% for my $message (@{$journey->{messages} // []}) {
+						% my ($ts, $msg) = @{$message};
+						<%= $ts->strftime('%d.%m.%Y %H:%M') %> : <%= $msg %><br/>
+					% }
+				</dd>
+			</div>
+		% }
+		% if ($data->{him_msg} and @{$data->{him_msg}}) {
+			<div>
+				<dt><%= L('journey.messages') %></dt>
+				<dd>
+					% for my $message (@{$data->{him_msg} // []}) {
+						<i class="material-icons tiny"><%= ($message->{prio} and $message->{prio} eq 'HOCH') ? 'warning' : 'info' %></i> <%= $message->{header} %> <%= $message->{lead} %><br/>
+					% }
+				</dd>
+			</div>
+		% }
+		% if ($data->{comment}) {
+			<div>
+				<dt><%= L('journey.comment') %></dt>
+				<dd class="tlx-journey-comment"><%= $data->{comment} %></dd>
+			</div>
+		% }
+		% if ($data->{wagongroups} and not exists $data->{wagons}) {
+			<div>
+				<dt><%= L('journey.carriages') %></dt>
+				<dd class="wagons">
+					%= include '_wagons', wagongroups => $data->{wagongroups};
+				</dd>
+			</div>
+		% }
+		% elsif ($data->{wagons}) {
+			<div>
+				<dt><%= L('journey.carriages') %></dt>
+				<dd class="wagons">
+					% for my $wagongroup (@{$data->{wagongroups} // []}) {
+						Wagenverbund <%= $wagongroup %><br/>
+					% }
+					% for my $wagon (@{$data->{wagons}}) {
+						<span><%= substr($wagon->{id}, 0, 2) %></span><span><%= substr($wagon->{id}, 2, 2) %></span><span><%= substr($wagon->{id}, 4, 1) %></span><span class="wagonclass"><%= substr($wagon->{id}, 5, 3) %></span><span class="wagonnum"><%= substr($wagon->{id}, 8, 3) %></span><span class="checksum"><%= substr($wagon->{id}, 11) %></span>
+						%= $wagon->{type}
+						% if ($wagon->{number}) {
+							– Wagen <%= $wagon->{number} %>
+						% }
+						<br/>
+					% }
+				</dd>
+			</div>
+		% }
+	</dl>
+% }

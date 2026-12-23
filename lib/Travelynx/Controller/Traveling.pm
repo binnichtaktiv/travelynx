@@ -1808,24 +1808,8 @@ sub journey_details {
 			or $visibility eq 'followers'
 			or $visibility eq 'unlisted' )
 		{
-			my $delay = 'pünktlich ';
-			if ( $journey->{rt_arrival} != $journey->{sched_arrival} ) {
-				$delay = sprintf(
-					'mit %+d ',
-					(
-						    $journey->{rt_arrival}->epoch
-						  - $journey->{sched_arrival}->epoch
-					) / 60
-				);
-			}
 			$with_share = 1;
-			$share_text
-			  = $journey->{km_route}
-			  ? sprintf( '%.0f km', $journey->{km_route} )
-			  : 'Fahrt';
-			$share_text .= sprintf( ' mit %s %s – Ankunft %sum %s',
-				$journey->{type}, $journey->{no},
-				$delay,           $journey->{rt_arrival}->strftime('%H:%M') );
+			$share_text = journey_share_text($journey);
 		}
 
 		$self->respond_to(
@@ -1844,6 +1828,9 @@ sub journey_details {
 				journey_visibility => $visibility,
 				with_map           => 1,
 				with_share         => $with_share,
+				track_status       => $track_status,
+				osm_correctable    => ($track_status eq 'usable' and $journey->{is_manual} and
+					$self->osm_jobs->correction_track(undef, $uid, $journey_id)) ? 1 : 0,
 				share_text         => $share_text,
 				%{$map_data},
 			}

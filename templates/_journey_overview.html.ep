@@ -1,0 +1,110 @@
+% my $duration = journey_duration($journey);
+% my $km_route = $journey->{km_route} // 0;
+% my $km_beeline = $journey->{km_beeline} // 0;
+% my $speed_route = !$journey->{cancelled} && $duration->{seconds} ? $km_route * 3600 / $duration->{seconds} : 0;
+% my $speed_beeline = !$journey->{cancelled} && $duration->{seconds} ? $km_beeline * 3600 / $duration->{seconds} : 0;
+<section class="tlx-journey-overview" aria-labelledby="tlx-journey-title">
+	<header class="tlx-journey-header">
+		<div class="tlx-journey-heading">
+			<h1 id="tlx-journey-title"><%= $journey->{type} %> <%= $journey->{no} %>
+				% if ($journey->{line}) {
+					<span>(Linie <%= $journey->{line} %>)</span>
+				% }
+			</h1>
+			<p class="tlx-journey-checkin">
+				% if ($journey->{cancelled}) {
+					<strong class="tlx-journey-cancelled"><%= L('journey.cancelled') %></strong>
+				% }
+				% if (my $name = stash('username')) {
+					Check-in von <b><a href="/p/<%= $name %>"><%= $name %></a></b>
+				% }
+				% else {
+					Check-in vom <%= $journey->{checkin}->strftime('%d.%m.%Y um %H:%M Uhr') %>
+				% }
+				% if ($journey->{edited} & 0x0020) {
+					∗
+				% }
+			</p>
+		</div>
+		% if (my $v = stash('journey_visibility')) {
+			% if (stash('readonly') || stash('username')) {
+				<i class="material-icons tlx-journey-visibility" title="<%= L('status.privacy-level') %>"><%= visibility_icon($v) %></i>
+			% }
+			% else {
+				<a class="tlx-journey-visibility" href="/journey/visibility?id=<%= $journey->{id} %>" aria-label="<%= L('status.privacy-level') %>" title="<%= L('status.privacy-level') %>"><i class="material-icons" aria-hidden="true"><%= visibility_icon($v) %></i></a>
+			% }
+		% }
+	</header>
+	<div class="tlx-journey-endpoints">
+		%= include '_journey_endpoint', departure => 1
+		<i class="material-icons tlx-journey-direction" aria-hidden="true">arrow_forward</i>
+		%= include '_journey_endpoint', departure => 0
+	</div>
+	<dl class="tlx-journey-metrics">
+		<div class="tlx-journey-duration">
+			<dt><%= L('journey.duration') %></dt>
+			<dd class="tlx-journey-value"><%= $duration->{seconds} ? format_duration($duration->{seconds}) : '—' %></dd>
+			<dd class="tlx-journey-metric-note"><%= L('journey.duration.' . $duration->{basis}) %>
+				% if ($duration->{planned}) {
+					<span class="tlx-journey-plan"><%= L('journey.duration.plan') %>: <%= format_duration($duration->{planned}) %></span>
+				% }
+			</dd>
+		</div>
+		<div>
+			<dt><%= L('journey.distance') %></dt>
+			<dd class="tlx-journey-value">
+				% if ($km_route > 0.1) {
+					ca. <%= sprintf_km($km_route) %>
+				% }
+				% elsif ($km_beeline > 0.1) {
+					%= sprintf_km($km_beeline)
+				% }
+				% else {
+					—
+				% }
+				% if ($journey->{edited} & 0x0010) {
+					<span class="tlx-journey-edited">∗</span>
+				% }
+			</dd>
+			% if ($km_route > 0.1 && $km_beeline > 0.1) {
+				<dd class="tlx-journey-metric-note"><%= L('journey.beeline.pre') %><%= sprintf_km($km_beeline) %><%= L('journey.beeline.post') %></dd>
+			% }
+			% elsif ($km_beeline > 0.1) {
+				<dd class="tlx-journey-metric-note"><%= L('journey.beeline') %></dd>
+			% }
+		</div>
+		<div>
+			<dt><%= L('journey.speed') %></dt>
+			<dd class="tlx-journey-value">
+				% if ($km_route > 0.1 && $speed_route > 0.01) {
+					Ø <%= sprintf('%.f', $speed_route) %> km/h
+				% }
+				% elsif ($km_beeline > 0.1 && $speed_beeline > 0.01) {
+					Ø <%= sprintf('%.f', $speed_beeline) %> km/h
+				% }
+				% else {
+					—
+				% }
+				% if ($journey->{edited} & 0x0303) {
+					<span class="tlx-journey-edited">∗</span>
+				% }
+			</dd>
+			% if ($km_route > 0.1 && $speed_route > 0.01 && $km_beeline > 0.1 && $speed_beeline > 0.01) {
+				<dd class="tlx-journey-metric-note"><%= L('journey.beeline.pre') %><%= sprintf('%.f', $speed_beeline) %> km/h<%= L('journey.beeline.post') %></dd>
+			% }
+			% elsif ($speed_beeline > 0.01 && $km_beeline > 0.1) {
+				<dd class="tlx-journey-metric-note"><%= L('journey.beeline') %></dd>
+			% }
+		</div>
+	</dl>
+	% if ($journey->{skip_route} || $journey->{edited}) {
+		<div class="tlx-journey-footnote">
+			% if ($journey->{skip_route}) {
+				<span><i class="material-icons" aria-hidden="true">location_off</i> <%= numify_skipped_stations($journey->{skip_route}) %></span>
+			% }
+			% if ($journey->{edited}) {
+				<span>∗ Daten wurden manuell eingetragen</span>
+			% }
+		</div>
+	% }
+</section>

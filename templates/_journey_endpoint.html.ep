@@ -1,0 +1,46 @@
+% use Travelynx::Helper::JourneyDetails qw(journey_timing);
+% my $station = $departure ? $journey->{from_name} : $journey->{to_name};
+% my $platform = $departure ? $journey->{from_platform} : $journey->{to_platform};
+% my $scheduled = $departure ? $journey->{sched_departure} : $journey->{sched_arrival};
+% my $real = $departure ? $journey->{rt_departure} : $journey->{rt_arrival};
+% my $has_plan = $scheduled && $scheduled->epoch != 0;
+% my $has_real = $real && $real->epoch != 0;
+% my $timetable = (($journey->{user_data} // {})->{time_quality} // '') eq 'timetable';
+% my $plan_only = $journey->{cancelled} || !$has_real;
+% my $timing = journey_timing($journey);
+% my $station_edited = $departure ? 0x0004 : 0x0400;
+% my $time_edited = $departure ? 0x0003 : 0x0300;
+<div class="tlx-journey-endpoint">
+	<div class="tlx-journey-field-label"><%= L($departure ? 'journey.departure' : 'journey.arrival') %></div>
+	<div class="tlx-journey-station">
+		<%= $station %>
+		% if ($platform) {
+			<span class="tlx-journey-platform">(<%= $platform %>)</span>
+		% }
+		% if ($journey->{edited} & $station_edited) {
+			<span class="tlx-journey-edited">∗</span>
+		% }
+	</div>
+	<div class="tlx-journey-time">
+		% if ($plan_only && $has_plan) {
+			% if ($journey->{cancelled} || !$timetable) {
+				<%= L('journey.duration.plan') %>:
+			% }
+			%= $scheduled->strftime($scheduled->epoch % 60 ? '%d.%m.%Y %H:%M:%S' : '%d.%m.%Y %H:%M')
+		% }
+		% elsif (!$plan_only && $has_real) {
+			%= $real->strftime($real->epoch % 60 ? '%d.%m.%Y %H:%M:%S' : '%d.%m.%Y %H:%M')
+			% if ($has_plan && $real->epoch != $scheduled->epoch) {
+				% my $delay = int(($departure ? $timing->{delay_dep} : $timing->{delay_arr}) // 0);
+				% my $plan_format = ($real->ymd ne $scheduled->ymd ? '%d.%m.%Y ' : '') . ($scheduled->epoch % 60 ? '%H:%M:%S' : '%H:%M');
+				(<%= $delay ? sprintf('%+d, ', $delay) : '' %><%= L('journey.duration.plan') %>: <%= $scheduled->strftime($plan_format) %>)
+			% }
+		% }
+		% else {
+			—
+		% }
+		% if ($journey->{edited} & $time_edited) {
+			<span class="tlx-journey-edited">∗</span>
+		% }
+	</div>
+</div>

@@ -267,27 +267,11 @@ sub journey_details {
 		return;
 	}
 
-	my $title = sprintf( 'Fahrt von %s nach %s am %s',
-		$journey->{from_name}, $journey->{to_name},
-		$journey->{rt_arrival}->strftime('%d.%m.%Y') );
-	my $delay = 'pünktlich ';
-	if ( $journey->{rt_arrival} != $journey->{sched_arrival} ) {
-		$delay = sprintf(
-			'mit %+d ',
-			(
-				    $journey->{rt_arrival}->epoch
-				  - $journey->{sched_arrival}->epoch
-			) / 60
-		);
-	}
-	my $description = sprintf( 'Ankunft mit %s %s %s',
-		$journey->{type}, $journey->{no},
-		$journey->{rt_arrival}->strftime('um %H:%M') );
-	if ( $journey->{km_route} > 0.1 ) {
-		$description = sprintf( '%.0f km mit %s %s – Ankunft %sum %s',
-			$journey->{km_route}, $journey->{type}, $journey->{no},
-			$delay, $journey->{rt_arrival}->strftime('%H:%M') );
-	}
+	my $arrival = $journey->{rt_arr_ts} ? $journey->{rt_arrival}
+	  : $journey->{sched_arr_ts} ? $journey->{sched_arrival} : undef;
+	my $title = sprintf('Fahrt von %s nach %s', $journey->{from_name}, $journey->{to_name});
+	$title .= ' am ' . $arrival->strftime('%d.%m.%Y') if $arrival;
+	my $description = journey_share_text($journey);
 	my %tw_data = (
 		card  => 'summary',
 		site  => '@derfnull',

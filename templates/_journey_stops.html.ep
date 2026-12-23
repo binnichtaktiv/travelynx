@@ -1,0 +1,50 @@
+% my $route = $journey->{route};
+% my ($start, $end) = @{$journey}{qw(route_dep_index route_arr_index)};
+% my $valid = defined $start && defined $end && $start >= 0 && $end >= $start && $end < @$route;
+% my $has_times = grep { $_->[2] && ($_->[2]{sched_dep_dt} || $_->[2]{sched_arr_dt}) } @$route;
+<section class="tlx-journey-route" aria-labelledby="tlx-journey-route-title">
+	<h2 id="tlx-journey-route-title"><%= L('journey.route') %></h2>
+	<ol class="tlx-journey-stops<%= $has_times ? ' has-times' : '' %>">
+		% for my $i (0 .. $#$route) {
+			% my $station = $route->[$i];
+			% my $data = $station->[2] // {};
+			% my $outside = $valid && ($i < $start || $i > $end);
+			% my $endpoint = $valid && ($i == $start || $i == $end);
+			% my $before = $valid ? $i <= $start : $i == 0;
+			% my $event = ($before && $data->{sched_dep_dt}) || !$data->{sched_arr_dt} ? 'dep' : 'arr';
+			% my $time = $data->{'sched_' . $event . '_dt'};
+			% my $delay = $data->{$event . '_delay'};
+			% my $real = $data->{'rt_' . $event};
+			% if ($endpoint && $has_times) {
+				% my $which = $i == $start ? 'dep' : 'arr';
+				% $time = $journey->{$which eq 'dep' ? 'sched_departure' : 'sched_arrival'};
+				% $time = undef unless $time && $time->epoch;
+				% $delay = $journey->{"delay_$which"};
+				% $real = $journey->{"rt_${which}_ts"};
+				% if ((($journey->{user_data} // {})->{time_quality} // '') =~ /^(?:timetable|estimated)$/) {
+					% $delay = undef;
+				% }
+			% }
+			<li class="tlx-journey-stop<%= $outside ? ' is-outside' : '' %><%= $endpoint ? ' is-endpoint' : '' %>">
+				% if ($has_times) {
+					<span class="tlx-journey-stop-time"><%= $time ? $time->strftime('%H:%M') : '' %></span>
+				% }
+				<span class="tlx-journey-stop-name">
+					<%= $station->[0] %>
+					% if ($data->{isAdditional}) {
+						<span class="tlx-journey-stop-note">⊕</span>
+					% }
+					% elsif ($data->{isCancelled}) {
+						<span class="tlx-journey-stop-note">∅</span>
+					% }
+					% if ($journey->{edited} & 0x0010) {
+						<span class="tlx-journey-edited">∗</span>
+					% }
+				</span>
+				% if (!$outside && $real && $delay) {
+					<span class="tlx-journey-stop-note"><%= sprintf('%+d', $delay) %></span>
+				% }
+			</li>
+		% }
+	</ol>
+</section>
