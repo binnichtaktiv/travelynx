@@ -33,6 +33,16 @@ Please use a separate development database instead.
 Run the tests by executing `prove`. Use `prove -v` for debug output and
 `DBI_TRACE=SQL prove -v` to monitor SQL queries.
 
+## Frontend assets
+
+Asset URLs are versioned automatically by a content hash. Docker builds prepare
+the versioned asset directory; application startup also prepares it if needed
+when running from a source checkout. No release counter or generated assets
+are checked into Git. Rebuild the Docker image as usual after updating.
+Source JS/Sass compilation (`scripts/asset-rebuild`) is unchanged. For asset
+verification, run `prove -l t/assets.t`, `node t/service-worker-test.cjs` and
+`node t/asset-theme-test.cjs`.
+
 ## Licensing
 
 The copyright of individual files is documented in the file's header or in

@@ -87,6 +87,8 @@ sub startup {
 	push( @{ $self->commands->namespaces }, 'Travelynx::Command' );
 
 	$self->defaults( layout => 'default' );
+	# Built into Docker images; source checkouts prepare themselves at startup.
+	$self->defaults( asset_version => prepare_assets($self->home->child('public')->to_string) );
 
 	$self->types->type( csv  => 'text/csv; charset=utf-8' );
 	$self->types->type( json => 'application/json; charset=utf-8' );
