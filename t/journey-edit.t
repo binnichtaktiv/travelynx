@@ -122,11 +122,35 @@ my ( $success, $error ) = $t->app->journeys->add(
 	train_type => 'RE',
 	train_line => '42',
 	train_no   => '11238',
-	comment    => 'Huhu'
+	comment    => 'Original comment'
 );
 
 ok( $success, "journeys->add" );
 is( $error, undef, "journeys->add" );
+
+# Direct full exports include existing journey data for the signed-in user.
+$t->get_ok('/account/export')->status_is(200)
+  ->json_is('/account/id', $uid)
+  ->json_hasnt('/account/password')
+  ->json_is('/journeys/0/journey_id', 1)
+  ->json_is('/journeys/0/user_id', $uid)
+  ->json_is('/journeys/0/train_no', '11238');
+
+# The day link appears in both ordinary history views, not in public
+# profiles. The existing station-only fallback also supports day exports.
+for my $path ('/history/2018', '/history/2018/10') {
+	$t->get_ok($path)->status_is(200)
+	  ->element_exists('li.history-date-change a[href="/history/day/2018-10-16.gpx"]');
+}
+$t->get_ok('/history/day/2018-10-16.gpx')->status_is(200)
+  ->content_like(qr{der Streckenverlauf})
+  ->element_exists('a[href="/history/day/2018-10-16.gpx?allow_station_only=1"]');
+$t->get_ok('/history/day/2018-10-16.gpx?allow_station_only=1')->status_is(200)
+  ->header_like('Content-Type' => qr{application/gpx\+xml})
+  ->header_like('Content-Disposition' => qr/Fahrten - 16\.10\.2018\.gpx/)
+  ->content_like(qr{2018-10-16T15:36:00Z})
+  ->content_like(qr{2018-10-16T16:34:00Z});
+
 
 $t->get_ok('/journey/1')
   ->status_is(200)
@@ -139,7 +163,7 @@ $t->get_ok('/journey/1')
   ->content_like(qr{ca[.] 62 km})
   ->content_like(qr{Luftlinie: 62 km})
   ->content_like(qr{64 km/h})
-  ->content_like(qr{Huhu})
+  ->content_like(qr{Original comment})
   ->content_like(qr{Daten wurden manuell eingetragen});
 
 $t->post_ok(
@@ -156,9 +180,24 @@ $t->status_is(200)
   ->content_like(qr{Linie 42})
   ->content_like(qr{16.10.2018 ..:36})
   ->content_like(qr{16.10.2018 ..:34})
-  ->content_like(qr{Huhu});
+  ->content_like(qr{Original comment});
 
 $csrf_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+
+$t->post_ok('/journey/edit' => form => {
+	action => 'save', journey_id => 1, comment => 'missing csrf'
+})->status_is(400);
+$t->post_ok('/journey/edit' => form => {
+	action => 'save', journey_id => 1, comment => 'invalid csrf', csrf_token => 'invalid'
+})->status_is(400);
+$t->get_ok('/journey/1')->status_is(200)->content_like(qr{Original comment});
+$t->post_ok('/journey/edit' => form => {
+	action => 'edit', journey_id => '999999999999'
+})->status_is(404);
+$t->get_ok('/polyline/1.gpx')->status_is(200)
+	->header_is('Cache-Control' => 'private, no-store');
+$t->get_ok('/polyline/1.json')->status_is(200)
+	->header_is('Cache-Control' => 'private, no-store');
 
 $t->post_ok(
 	'/journey/edit' => form => {
@@ -187,7 +226,7 @@ $t->get_ok('/journey/1')
   ->content_like(qr{ca[.] 62 km})
   ->content_like(qr{Luftlinie: 62 km})
   ->content_like(qr{64 km/h})
-  ->content_like(qr{Huhu})
+  ->content_like(qr{Original comment})
   ->content_like(qr{Daten wurden manuell eingetragen});
 
 $t->post_ok(
@@ -204,7 +243,7 @@ $t->status_is(200)
   ->content_like(qr{Linie 42})
   ->content_like(qr{16.10.2018 ..:36})
   ->content_like(qr{16.10.2018 ..:34})
-  ->content_like(qr{Huhu});
+  ->content_like(qr{Original comment});
 
 $csrf_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
 
@@ -235,8 +274,83 @@ $t->get_ok('/journey/1')
   ->content_like(qr{ca[.] 62 km})
   ->content_like(qr{Luftlinie: 62 km})
   ->content_like(qr{73 km/h})
-  ->content_like(qr{Huhu})
+  ->content_like(qr{Original comment})
   ->content_like(qr{Daten wurden manuell eingetragen});
+
+# Timestamped endpoint names must not be duplicated at manual creation.
+{
+	my $db = $t->app->pg->db;
+	my $tx = $db->begin;
+	my $dep = DateTime->new(year => 2020, month => 1, day => 1,
+		hour => 12, time_zone => 'Europe/Berlin');
+	my $arr = $dep->clone->add(hours => 1);
+	my ($id, $err) = $t->app->journeys->add(
+		db => $db, uid => $uid, backend_id => 1,
+		dep_station => 'Münster(Westf)Hbf', arr_station => 'Gelsenkirchen Hbf',
+		train_type => 'RE', train_no => '1', sched_departure => $dep, rt_departure => $dep,
+		sched_arrival => $arr, rt_arrival => $arr, user_data => {time_quality => 'timetable'},
+		route => ['Münster(Westf)Hbf @ 01.01.2020 12:00', 'Gelsenkirchen Hbf @ 01.01.2020 13:00'],
+	);
+	is($err, undef, 'timestamped manual endpoints accepted');
+	ok($id, 'journey added');
+	my $j = $t->app->journeys->get_single(db => $db, uid => $uid, journey_id => $id);
+	is(scalar @{$j->{route}}, 2, 'resolved endpoints not duplicated');
+	my @route = @{$j->{route}};
+	my @points = map { [$_->[2]{lon}, $_->[2]{lat}, $_->[1]] } @route;
+	$t->app->journeys->set_polyline(db => $db, uid => $uid, journey_id => $id,
+		edited => $j->{edited}, polyline => \@points, from_eva => $j->{from_eva},
+		to_eva => $j->{to_eva}, source => 'osm');
+	my $track = $db->select('journeys', ['polyline_id','distance_polyline'], {id => $id})->hash;
+	my $new_dep = $dep->clone->add(minutes => 5);
+	is($t->app->journeys->update(db => $db, uid => $uid, id => $id,
+		sched_departure => $new_dep), undef, 'planned time correction succeeds');
+	$j = $t->app->journeys->get_single(db => $db, uid => $uid, journey_id => $id);
+	is($j->{rt_dep_ts}, $new_dep->epoch, 'copied departure updated');
+	is_deeply($db->select('journeys', ['polyline_id','distance_polyline'], {id => $id})->hash,
+		$track, 'matching OSM geometry and distance retained');
+	is_deeply([$t->app->journeys->get_route_indexes($j)], [0,1], 'edited time still selects correct section');
+	like($t->app->journeys->update(db => $db, uid => $uid, id => $id,
+		route => [reverse map { $_->[0] } @route]), qr{Fahrtrichtung}, 'reversed route rejected');
+	is_deeply($db->select('journeys', ['polyline_id','distance_polyline'], {id => $id})->hash,
+		$track, 'invalid route does not modify track');
+	undef $tx; # An uncommitted Mojo::Pg transaction rolls back on destruction.
+	ok(!$db->select('journeys', ['id'], {id => $id})->hash, 'test journey rolled back');
+}
+
+# Browser form keeps invalid input available for correction, and the old
+# journey remains unchanged after rollback of the complete transaction.
+$t->post_ok('/journey/edit' => form => {action => 'edit', journey_id => 1})->status_is(200)
+	->element_exists('select[name=time_quality]');
+$csrf_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+my $before_invalid_edit = $t->app->pg->db->select('journeys', '*',
+	{id => 1, user_id => $uid})->hash;
+$t->post_ok('/journey/edit' => form => {
+	action => 'save', journey_id => 1, csrf_token => $csrf_token,
+	sched_departure => '16.10.2018 19:00', comment => 'Do not save',
+})->status_is(400)->content_like(qr{Ungültige Eingabe});
+is($t->tx->res->dom->at('input[name=comment]')->attr('value'), 'Do not save',
+	'invalid form retains entered comment');
+is_deeply($t->app->pg->db->select('journeys', '*',
+	{id => 1, user_id => $uid})->hash, $before_invalid_edit, 'invalid edit rolled back');
+$t->get_ok('/journey/1')->status_is(200)->content_like(qr{Original comment})
+	->content_unlike(qr{Do not save});
+
+# The add form also inserts and calculates distances before sanity checking.
+# A rejected multi-day input must never leave a new journey behind.
+$t->get_ok('/journey/add')->status_is(200);
+$csrf_token = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+my $count_before = $t->app->pg->db->select('journeys', 'count(*) as count',
+	{user_id => $uid})->hash->{count};
+$t->post_ok('/journey/add' => form => {
+	action => 'save', csrf_token => $csrf_token,
+	train => 'RE 42', dep_station => 'EMSTP', arr_station => 'EG',
+	sched_departure => '2018-10-20T12:00', sched_arrival => '2018-10-24T12:00',
+	time_quality => 'timetable', comment => 'Do not save',
+})->status_is(400)->content_like(qr{Die Fahrt ist länger als drei Tage});
+is($t->app->pg->db->select('journeys', 'count(*) as count',
+	{user_id => $uid})->hash->{count}, $count_before, 'invalid add rolled back');
+is($t->tx->res->dom->at('textarea[name=comment]')->text, 'Do not save',
+	'invalid add retains the comment');
 
 $t->app->pg->db->query('drop schema travelynx_test_12 cascade');
 done_testing();

@@ -106,11 +106,7 @@ sub test_history_visibility {
 		journey_id      => $jid,
 		with_visibility => 1,
 	);
-	my $token
-	  = q{?token=}
-	  . $status->{dep_eva} . q{-}
-	  . $journey->{checkin_ts} % 337 . q{-}
-	  . $status->{sched_departure}->epoch;
+	my $token = '?token=' . $t->app->share_token($opt{uid}, 'archive', $journey);
 
 	$opt{set_past_visibility} //= q{};
 	my $desc

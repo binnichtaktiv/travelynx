@@ -17,15 +17,19 @@ jobs:
       matrix:
         perl-version:
           - '5.40'
-          - 'latest'
+          - '5.44'
           - 'threaded'
+        postgres-version: ['17']
+        include:
+          - perl-version: '5.44'
+            postgres-version: '16'
 
     container:
       image: perl:${{ matrix.perl-version }}
 
     services:
       postgres:
-        image: postgres:17
+        image: postgres:${{ matrix.postgres-version }}
         env:
           POSTGRES_USER: travelynx
           POSTGRES_PASSWORD: whatever
@@ -35,7 +39,7 @@ jobs:
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
           submodules: 'true'
       - name: perl -V
@@ -44,9 +48,54 @@ jobs:
         run: |
           rm -f cpanfile.snapshot
           cp .github/travelynx.conf travelynx.conf
+          # Use a fixture only in this test checkout if the external dataset
+          # is absent, never in the runtime image or a deployment.
+          if [ ! -d ext/dbdb/s ]; then
+            mkdir -p ext/dbdb
+            cp -R t/fixtures/dbdb/s ext/dbdb/
+          fi
       - name: Install PostgreSQL Client Library
-        run: apt install libpq-dev
+        run: apt-get update && apt-get install -y --no-install-recommends libpq-dev cpanminus
       - name: Install Perl Dependencies
-        run: curl -sL https://raw.githubusercontent.com/skaji/cpm/master/cpm | perl - install -g --show-build-log-on-failure
+        run: perl "$(command -v cpanm)" --mirror https://cpan.metacpan.org/ --mirror-only --notest --installdeps .
+      - name: Verify installed runtime dependencies
+        run: perl scripts/check-dependencies.pl
       - name: Run Tests
         run: prove -l t
+
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: IRIS update startup tests
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 t/iris-update-test.py
+          PYTHONDONTWRITEBYTECODE=1 python3 t/docker-deployment-test.py
+      - name: Dependency checker tests
+        run: prove -l t/dependency-check.t t/traewelling-config.t
+      - name: Integration runner and public proxy checks
+        run: |
+          python3 -B t/integration-runner-test.py
+          python3 -B t/reverse-proxy-test.py
+          prove -l t/backend-error.t
+      - name: Runtime audit orchestration
+        run: python3 t/audit-runtime-test.py
+      - name: Local template tests
+        run: prove -l t/local-templates.t
+      - name: Router regression tests
+        run: |
+          python3 t/osm-router-test.py
+          python3 -B t/osm-route-regression-test.py
+          PYTHONDONTWRITEBYTECODE=1 python3 t/osm-update-test.py
+      - name: Worker subprocess regression test
+        run: perl t/osm-process-test.pl && perl t/osm-parallel-test.pl && prove -l t/osm-contract.t t/osm-worker-lock.t t/osm-diagnostics.t t/osm-correction.t t/security.t t/cookie-secrets.t
+      - name: Journey detail duration tests
+        run: prove -l t/journey-details.t t/journey-edit-logic.t t/history-consistency.t t/history-view.t t/wagon-formation.t
+      - name: Timed GPX export tests
+        run: prove -l t/gpx-export.t t/gpx-import.t t/journey-restore.t
+      - name: Unused route geometry predicates
+        run: python3 t/polyline-cleanup-test.py
+      - name: Journey map markers
+        run: prove -l t/map-markers.t && node t/map-markers-test.cjs
+      - name: Verify static assets
+        run: prove -l t/assets.t && node t/service-worker-test.cjs && node t/asset-theme-test.cjs && node t/action-csrf-test.cjs && node t/osm-job-status-test.cjs && node t/osm-waypoints-ui-test.cjs && node t/materialize-hardening-test.cjs

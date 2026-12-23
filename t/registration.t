@@ -38,6 +38,14 @@ $t->app->config->{mail}->{disabled} = 1;
 $ENV{__TRAVELYNX_TEST_MINI_IRIS} = 1;
 $t->app->start( 'database', 'migrate' );
 
+if ( $ENV{TRAVELYNX_TEST_DBDB_FIXTURE} ) {
+	# Check the actual migration output from the synthetic Docker fixture.
+	my $data = $t->app->stations->get_bahn_stationinfo(eva => 8000001);
+	is($data && $data->{1}{direction}, 'l', 'synthetic platform directions imported');
+	ok($data && $data->{1}{kopfgleis}, 'terminal platform imported');
+	is($data && $data->{2}{direction_from}{KD}, 'l', 'direction by origin imported');
+}
+
 my $csrf_token
   = $t->ua->get( $t->app->config->{registration}{link} )
   ->res->dom->at('input[name=csrf_token]')->attr('value');
@@ -202,7 +210,7 @@ $t->post_ok(
 		email      => 'foo@example.org',
 	}
 );
-$t->status_is(200)->content_like(qr{wird durchgeführt});
+$t->status_is(200)->text_is('.card-title', 'Passwort wird zurückgesetzt');
 
 $res = $t->app->pg->db->select( 'pending_passwords', ['token'],
 	{ user_id => $uid } );
@@ -223,6 +231,56 @@ $t->post_ok(
 	}
 );
 $t->status_is(302)->header_is( location => '/account' );
+
+# The reset token was consumed atomically with the password update.
+ok(!$t->app->users->verify_password_token(uid=>$uid, token=>$token), 'reset token is single-use');
+ok(!$t->app->users->set_password(uid=>$uid,password=>'not-used',reset_token=>$token),
+	'consumed token cannot replace the password');
+
+# Run the actual maintenance command in this dedicated test schema.
+{
+	my $db = $t->app->pg->db;
+	# One long-inactive verified user with an old notice, another without,
+	# one explicit deletion request, and one unverified registration.
+	$db->query(q{
+		update users set last_seen = now() - interval '3 years',
+			deletion_notified = now() - interval '2 years' where id = ?
+	}, $uid);
+	my $inactive = $db->query(q{
+		insert into users (name, status, public_level, email, registered_at, last_seen)
+		values ('inactive', 1, 10, 'inactive@example.org',
+			now() - interval '3 years', now() - interval '3 years') returning id
+	})->hash->{id};
+	my $delete = $db->query(q{
+		insert into users (name, status, public_level, email, registered_at, last_seen, deletion_requested)
+		values ('delete-me', 1, 10, 'delete@example.org', now(),
+			now(), now() - interval '4 days') returning id
+	})->hash->{id};
+	my $pending = $db->query(q{
+		insert into users (name, status, public_level, email, registered_at, last_seen)
+		values ('pending', 0, 10, 'pending@example.org',
+			now() - interval '3 days', now() - interval '3 days') returning id
+	})->hash->{id};
+	$db->insert('pending_registrations', {user_id => $pending, token => 'pending'});
+	$db->query(q{insert into pending_passwords (user_id, token, requested_at)
+		values (?, 'expired', now() - interval '3 days')}, $uid);
+	$db->query(q{insert into pending_mails (user_id, email, token, requested_at)
+		values (?, 'expired@example.org', 'expired', now() - interval '3 days')}, $uid);
+	$t->app->start('maintenance');
+	ok($db->select('users', ['id'], {id => $uid})->hash,
+		'verified account survives even with an expired inactivity notice');
+	my $retained = $db->select('users', ['id', 'deletion_notified'], {id => $inactive})->hash;
+	ok($retained, 'inactive account without notice survives');
+	is($retained->{deletion_notified}, undef, 'no inactivity notification scheduled');
+	ok(!$db->select('users', ['id'], {id => $delete})->hash, 'explicit deletion completed');
+	ok(!$db->select('users', ['id'], {id => $pending})->hash, 'old unverified account pruned');
+	ok(!$db->select('pending_registrations', ['user_id'], {user_id => $pending})->hash,
+		'expired registration token removed');
+	ok(!$db->select('pending_passwords', ['user_id'], {user_id => $uid})->hash,
+		'expired password request removed');
+	ok(!$db->select('pending_mails', ['user_id'], {user_id => $uid})->hash,
+		'expired mail change removed');
+}
 
 $t->app->pg->db->query('drop schema travelynx_test_02 cascade');
 done_testing();

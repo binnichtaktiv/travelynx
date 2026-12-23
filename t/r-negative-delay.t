@@ -89,6 +89,7 @@ $t->post_ok(
 		dep_station     => 'EMSTP',
 		sched_departure => '2018-10-16T17:36',
 		rt_departure    => '2018-10-16T17:35',
+		time_quality    => 'actual',
 		arr_station     => 'EG',
 		sched_arrival   => '2018-10-16T18:34',
 		rt_arrival      => '2018-10-16T18:32',
@@ -99,10 +100,10 @@ $t->status_is(302)->header_is( location => '/journey/1' )->content_is(q{});
 $t->get_ok('/history/2018/10')
   ->status_is(200)
   ->content_like(qr{62 km})
-  ->content_like(qr{00:57 Stunden})
-  ->content_like(qr{nach Fahrplan: 00:58})
-  ->content_like(qr{Bei Abfahrt: -00:01 Stunden})
-  ->content_like(qr{Bei Ankunft: -00:02 Stunden});
+  ->text_is('.tlx-history-stat-duration .tlx-journey-value', '57 min')
+  ->content_like(qr{nach Fahrplan: 58 min})
+  ->text_is('.tlx-history-stat-delay-dep .tlx-journey-value', '-1 min')
+  ->text_is('.tlx-history-stat-delay-arr .tlx-journey-value', '-2 min');
 
 $t->app->pg->db->query('drop schema travelynx_regr_negative_delay cascade');
 done_testing();

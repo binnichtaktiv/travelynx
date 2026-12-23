@@ -10,6 +10,7 @@ use Mojo::Base -strict;
 
 use Test::More;
 use Test::Mojo;
+use Mojo::Promise;
 
 use DateTime;
 use Travel::Status::DE::IRIS::Result;
@@ -89,16 +90,15 @@ sub test_intransit_visibility {
 		);
 	}
 
-	my $status = $t->app->get_user_status( $opt{uid} );
-	my $token
-	  = $status->{sched_departure}->epoch
-	  . q{?token=}
-	  . $status->{dep_eva} . q{-}
-	  . $status->{timestamp}->epoch % 337;
-	my $j_token
-	  = $status->{dep_eva} . q{-}
-	  . $status->{timestamp}->epoch % 337 . q{-}
-	  . $status->{sched_departure}->epoch;
+	my $status;
+	{
+		no warnings qw(redefine once);
+		local *Travelynx::Model::Traewelling::get = sub { die 'Disabled integration must not query journey status' };
+		$status = $t->app->get_user_status( $opt{uid} );
+	}
+	ok(!exists $status->{traewelling}, 'disabled integration has no journey status');
+	my $j_token = $t->app->share_token($opt{uid}, 'live', $status);
+	my $token = $status->{sched_departure}->epoch . '?token=' . $j_token;
 
 	my $desc
 	  = "in_transit vis=$opt{effective_visibility_str} (from $opt{visibility_str})";
@@ -389,6 +389,59 @@ $t->app->in_transit->set_arrival_eva(
 	uid         => $uid1,
 	arrival_eva => 8000002,
 );
+
+# An incomplete IRIS station response must not change this active journey.
+{
+	my $db = $t->app->pg->db;
+	my $columns = [qw(checkout_station_id sched_arrival real_arrival data)];
+	my $before = $db->select('in_transit', $columns, {user_id => $uid1})->hash;
+	{
+		no warnings qw(redefine once);
+		local *Travelynx::Helper::IRIS::get_departures_p = sub {
+			Mojo::Promise->resolve({results => [], errstr => 'timeout', station_eva => undef});
+		};
+		my @result;
+		$t->app->checkout_p(uid => $uid1, station => 8000003, force => 0, db => $db)
+		  ->then(sub { @result = @_; return; })->wait;
+		is($result[0], 1, 'incomplete IRIS checkout reports an error');
+		like($result[1] // '', qr/IRIS request failed/, 'checkout gives a retryable failure');
+	}
+	is_deeply($db->select('in_transit', $columns, {user_id => $uid1})->hash,
+		$before, 'failed IRIS checkout preserves active destination and recorded data');
+}
+
+# The regular worker does not need the full in-transit view. Exercise the
+# reduced query and JSONB updates on real rows in the isolated test database.
+{
+	my $db = $t->app->pg->db;
+	my $transit = $t->app->in_transit;
+	my ($active) = grep { $_->{user_id} == $uid1 } $transit->get_all_active(db => $db);
+	is($active->{train_id}, $train_dep->train_id, 'worker sees active IRIS train');
+	ok($active->{is_iris}, 'worker backend flag preserved');
+	ok(defined $active->{checkin_ts}, 'worker reads check-in identity');
+	{
+		my $tx = $db->begin;
+		ok($transit->lock_current($db,$uid1,$active), 'exact current check-in can be locked');
+		ok(!$transit->lock_current($db,$uid1,{%$active,checkin_ts=>$active->{checkin_ts}-1}),
+			'previous check-in cannot be modified');
+		ok(!$transit->lock_current($db,$uid1,{%$active,arr_eva=>undef}),
+			'old destination cannot be modified');
+	}
+	ok(exists $active->{use_history} && !exists $active->{polyline}, 'worker query excludes geometry');
+	my %target = (db => $db, uid => $uid1, train_id => $active->{train_id});
+	my $original = $db->select('in_transit', [qw(data user_data)], {user_id => $uid1})->hash;
+	$transit->update_data(%target, data => {test_merge_a => 1});
+	$transit->update_data(%target, data => {test_merge_b => 2});
+	$transit->update_data(%target, train_id => 'obsolete', data => {test_merge_a => 9});
+	my $data = $db->select('in_transit', ['data'], {user_id => $uid1})->expand->hash->{data};
+	is_deeply([@{$data}{qw(test_merge_a test_merge_b)}], [1,2], 'merge preserves unrelated key and ignores stale train');
+	$transit->update_user_data(%target, user_data => {test_merge_a => 3});
+	$transit->update_user_data(%target, user_data => {test_merge_b => 4});
+	my $user_data = $db->select('in_transit', ['user_data'], {user_id => $uid1})->expand->hash->{user_data};
+	is_deeply([@{$user_data}{qw(test_merge_a test_merge_b)}], [3,4], 'user data keys merged');
+	# Restore the fixture so later visibility tests see the original data.
+	$db->update('in_transit', $original, {user_id => $uid1});
+}
 
 test_intransit_visibility(
 	uid                      => $uid1,

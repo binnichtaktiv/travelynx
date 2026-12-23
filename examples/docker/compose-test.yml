@@ -1,0 +1,90 @@
+# Ephemeral integration tests only. Never merge into deployment Compose.
+services:
+  postgres:
+    image: postgres:16
+    pull_policy: never
+    environment:
+      POSTGRES_USER: travelynx
+      POSTGRES_PASSWORD: whatever
+      POSTGRES_DB: travelynx_ci_test
+    volumes:
+      - test-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U travelynx -d travelynx_ci_test"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  tests:
+    image: ${TRAVELYNX_TEST_IMAGE:-travelynx-local:2.22.11}
+    pull_policy: never
+    depends_on:
+      postgres:
+        condition: service_healthy
+    working_dir: /app
+    environment:
+      MOJO_MODE: development
+      MOJO_CONFIG: /local/travelynx.conf
+      TRAVELYNX_DOCKER_LOCAL: "0"
+      TRAVELYNX_OSM_NIGHTLY: "0"
+      TRAVELYNX_TEST_DBDB_FIXTURE: "1"
+    volumes:
+      - type: bind
+        source: ./t
+        target: /app/t
+        read_only: true
+        bind:
+          create_host_path: false
+      # Source-only inputs not necessarily present in a production image.
+      - type: bind
+        source: ./Dockerfile
+        target: /app/Dockerfile
+        read_only: true
+        bind:
+          create_host_path: false
+      # Real migration, controlled synthetic platform-direction data.
+      # Never substitute this dataset in the deployment Compose file.
+      - type: bind
+        source: ./t/fixtures/dbdb
+        target: /app/ext/dbdb
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.github/travelynx.conf
+        target: /local/travelynx.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    # Guard the configuration and actual connection before executing any test
+    # that creates/drops schemas. No app entrypoint, no web/worker process.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        test -r /app/Dockerfile || { echo "Test Dockerfile missing" >&2; exit 1; }
+        test -r /app/ext/dbdb/s/KA.txt || { echo "Test platform-direction fixture missing" >&2; exit 1; }
+        perl -Ilib -MTravelynx -e '
+          my $$app = Travelynx->new;
+          my $$db = $$app->config->{db};
+          die "Not the isolated database\n" unless
+            $$db && ($$db->{host} // "") eq "postgres" &&
+            ($$db->{database} // "") eq "travelynx_ci_test" &&
+            ($$db->{user} // "") eq "travelynx";
+          my $$name = $$app->pg->db->query("select current_database() as name")->hash->{name};
+          die "Wrong database\n" unless $$name eq "travelynx_ci_test";
+          print "Isolated test database verified\n";
+        '
+        # Optional test selection from the host runner; use the same DB guard.
+        if [ -n "$${TRAVELYNX_TEST_FILES:-}" ]; then
+          set -f
+          set -- $$TRAVELYNX_TEST_FILES
+          exec prove -l "$$@"
+        fi
+        exec prove -l t
+    security_opt:
+      - no-new-privileges:true
+    init: true
+volumes:
+  test-db:
+networks:
+  default:
+    internal: true

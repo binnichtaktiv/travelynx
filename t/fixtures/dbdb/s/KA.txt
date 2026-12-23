@@ -1,0 +1,4 @@
+# Synthetic test data only. Do not use for real platform directions.
+1 K l
+2 D r
+@ KD: 2 l

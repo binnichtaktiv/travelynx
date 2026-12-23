@@ -96,11 +96,7 @@ sub test_journey_visibility {
 		uid        => $opt{uid},
 		journey_id => $jid
 	);
-	my $token
-	  = q{?token=}
-	  . $status->{dep_eva} . q{-}
-	  . $journey->{checkin_ts} % 337 . q{-}
-	  . $status->{sched_departure}->epoch;
+	my $token = '?token=' . $t->app->share_token($opt{uid}, 'archive', $journey);
 
 	my $desc
 	  = "journey=$jid vis=$opt{effective_visibility_str} (from $opt{visibility_str})";
@@ -114,7 +110,11 @@ sub test_journey_visibility {
 	if ( $opt{public} ) {
 		$t->get_ok("/p/test1/j/$jid")
 		  ->status_is(200)
-		  ->content_like(qr{DPN\s*667});
+		  ->content_like(qr{DPN\s*667})
+		  ->element_exists('.tlx-journey-duration .tlx-journey-value')
+		  ->element_exists('.tlx-map-legend .is-start')
+		  ->element_exists_not('.tlx-journey-visibility[href]')
+		  ->element_exists_not('.tlx-journey-primary-actions');
 	}
 	else {
 		$t->get_ok("/p/test1/j/$jid")
@@ -125,7 +125,11 @@ sub test_journey_visibility {
 	if ( $opt{with_token} ) {
 		$t->get_ok("/p/test1/j/$jid$token")
 		  ->status_is(200)
-		  ->content_like(qr{DPN\s*667});
+		  ->content_like(qr{DPN\s*667})
+		  ->element_exists('.tlx-journey-duration .tlx-journey-value')
+		  ->element_exists('.tlx-map-legend .is-start')
+		  ->element_exists_not('.tlx-journey-visibility[href]')
+		  ->element_exists_not('.tlx-journey-primary-actions');
 	}
 	else {
 		$t->get_ok("/p/test1/j/$jid$token")
