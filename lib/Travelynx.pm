@@ -1433,23 +1433,6 @@ sub startup {
 					journey => $journey
 				);
 
-				my $cache_ts = DateTime->now( time_zone => 'Europe/Berlin' );
-				if ( $journey->{real_departure}
-					=~ m{ ^ (?<year> \d{4} ) - (?<month> \d{2} ) }x )
-				{
-					$cache_ts->set(
-						year  => $+{year},
-						month => $+{month},
-						day   => 1,
-					);
-				}
-
-				$self->journey_stats_cache->invalidate(
-					ts  => $cache_ts,
-					db  => $db,
-					uid => $uid
-				);
-
 				$tx->commit;
 			};
 			if ($@) {
@@ -1490,6 +1473,11 @@ sub startup {
 				return $promise->resolve( 0, 'You are not checked in' );
 			}
 
+			if ((defined $opt{expected_train_id} && $opt{expected_train_id} ne $train_id)
+				|| (defined $opt{expected_checkin_ts} && $opt{expected_checkin_ts} != $user->{checkin_ts})) {
+				return $promise->resolve(0, 'race condition');
+			}
+
 			if ( $dep_eva and $dep_eva != $user->{dep_eva} ) {
 				return $promise->resolve( 0, 'race condition' );
 			}
@@ -1503,14 +1491,11 @@ sub startup {
 				or $user->{is_motis}
 				or $train_id eq 'manual' )
 			{
-				return $self->_checkout_journey_p(%opt);
+				return $self->_checkout_journey_p(%opt, uid => $uid, db => $db, expected => $user);
 			}
 
 			my $now     = DateTime->now( time_zone => 'Europe/Berlin' );
-			my $journey = $self->in_transit->get(
-				uid       => $uid,
-				with_data => 1
-			);
+			my $journey;
 
 			$self->iris->get_departures_p(
 				station      => $station,
@@ -1520,6 +1505,21 @@ sub startup {
 			)->then(
 				sub {
 					my ($status) = @_;
+
+					# A failed or incomplete station response must not erase
+					# the selected destination or its already recorded times.
+					if (ref($status) ne 'HASH' || $status->{errstr}
+						|| !defined $status->{station_eva}
+						|| ref($status->{results}) ne 'ARRAY') {
+						return $promise->resolve(1, 'IRIS request failed; please try again.');
+					}
+
+					# Never hold a new transaction across the IRIS request.
+					my $tx = $opt{in_transaction} ? undef : $db->begin;
+					if (!$self->in_transit->lock_current($db, $uid, $user)) {
+						return $promise->resolve(0, 'race condition');
+					}
+					$journey = $self->in_transit->get(uid => $uid, db => $db, with_data => 1);
 
 					my $new_checkout_station_id = $status->{station_eva};
 
@@ -1607,6 +1607,7 @@ sub startup {
 
 							# mustn't be called during a transaction
 							if ( not $opt{in_transaction} ) {
+								$tx->commit;
 								$self->run_hook( $uid, 'update' );
 							}
 							$promise->resolve( 1, undef );
@@ -1616,11 +1617,6 @@ sub startup {
 					my $has_arrived = 0;
 
 					eval {
-
-						my $tx;
-						if ( not $opt{in_transaction} ) {
-							$tx = $db->begin;
-						}
 
 						if (    defined $train
 							and not $train->arrival
@@ -1674,22 +1670,6 @@ sub startup {
 								db  => $db
 							);
 
-							my $cache_ts = $now->clone;
-							if ( $journey->{real_departure}
-								=~ m{ ^ (?<year> \d{4} ) - (?<month> \d{2} ) }x
-							  )
-							{
-								$cache_ts->set(
-									year  => $+{year},
-									month => $+{month},
-									day   => 1,
-								);
-							}
-							$self->journey_stats_cache->invalidate(
-								ts  => $cache_ts,
-								db  => $db,
-								uid => $uid
-							);
 						}
 						elsif ( defined $train
 							and $train->arrival_is_cancelled )
@@ -1720,8 +1700,10 @@ sub startup {
 					};
 
 					if ($@) {
-						$self->app->log->error("Checkout($uid): $@");
-						$promise->resolve( 1, 'Checkout error: ' . $@ );
+						my $error = $@;
+						undef $tx; # rollback before returning to caller
+						$self->app->log->error("Checkout($uid): $error");
+						$promise->resolve( 1, 'Checkout failed; please try again.' );
 						return;
 					}
 
@@ -1781,6 +1763,10 @@ sub startup {
 
 			my $promise = Mojo::Promise->new;
 
+			my $tx = $opt{in_transaction} ? undef : $db->begin;
+			if (!$self->in_transit->lock_current($db, $uid, $opt{expected})) {
+				return $promise->resolve(0, 'race condition');
+			}
 			my $now     = DateTime->now( time_zone => 'Europe/Berlin' );
 			my $journey = $self->in_transit->get(
 				uid             => $uid,
@@ -1795,52 +1781,48 @@ sub startup {
 
 			my $found;
 			my $has_arrived;
-			for my $stop ( @{ $journey->{route_after} } ) {
-				if ( $station eq $stop->[0] or $station eq $stop->[1] ) {
-					$found = $stop;
-					$self->in_transit->set_arrival_eva(
-						uid         => $uid,
-						db          => $db,
-						arrival_eva => $stop->[1],
-					);
-					if ( defined $journey->{checkout_station_id}
-						and $journey->{checkout_station_id} != $stop->{eva} )
-					{
-						$self->in_transit->unset_arrival_data(
-							uid => $uid,
-							db  => $db
-						);
-					}
-					$self->in_transit->set_arrival_times(
-						uid           => $uid,
-						db            => $db,
-						sched_arrival => $stop->[2]{sched_arr},
-						rt_arrival    =>
-						  ( $stop->[2]{rt_arr} || $stop->[2]{sched_arr} )
-					);
-					if ( $stop->[2]{platform} ) {
-						$self->in_transit->set_arrival_platform(
-							uid              => $uid,
-							db               => $db,
-							arrival_platform => $stop->[2]{platform}
-						);
-					}
-					if (
-						$now > ( $stop->[2]{rt_arr} || $stop->[2]{sched_arr} ) )
-					{
-						$has_arrived = 1;
-					}
-					last;
-				}
-			}
-			if ( not $found and not $force ) {
-				return $promise->resolve( 1, 'station not found in route' );
-			}
-
 			eval {
-				my $tx;
-				if ( not $opt{in_transaction} ) {
-					$tx = $db->begin;
+				for my $stop ( @{ $journey->{route_after} } ) {
+					if ( $station eq $stop->[0] or $station eq $stop->[1] ) {
+						$found = $stop;
+						$self->in_transit->set_arrival_eva(
+							uid         => $uid,
+							db          => $db,
+							arrival_eva => $stop->[1],
+						);
+						if ( defined $journey->{checkout_station_id}
+							and $journey->{checkout_station_id} != $stop->[1] )
+						{
+							$self->in_transit->unset_arrival_data(
+								uid => $uid,
+								db  => $db
+							);
+						}
+						$self->in_transit->set_arrival_times(
+							uid           => $uid,
+							db            => $db,
+							sched_arrival => $stop->[2]{sched_arr},
+							rt_arrival    =>
+							  ( $stop->[2]{rt_arr} || $stop->[2]{sched_arr} )
+						);
+						if ( $stop->[2]{platform} ) {
+							$self->in_transit->set_arrival_platform(
+								uid              => $uid,
+								db               => $db,
+								arrival_platform => $stop->[2]{platform}
+							);
+						}
+						if (
+							($stop->[2]{rt_arr} || $stop->[2]{sched_arr})
+							&& $now > ( $stop->[2]{rt_arr} || $stop->[2]{sched_arr} ) )
+						{
+							$has_arrived = 1;
+						}
+						last;
+					}
+				}
+				if ( not $found and not $force ) {
+					return $promise->resolve( 1, 'station not found in route' );
 				}
 
 				if ( $has_arrived or $force ) {
@@ -1857,21 +1839,6 @@ sub startup {
 						db  => $db
 					);
 
-					my $cache_ts = $now->clone;
-					if ( $journey->{real_departure}
-						=~ m{ ^ (?<year> \d{4} ) - (?<month> \d{2} ) }x )
-					{
-						$cache_ts->set(
-							year  => $+{year},
-							month => $+{month},
-							day   => 1,
-						);
-					}
-					$self->journey_stats_cache->invalidate(
-						ts  => $cache_ts,
-						db  => $db,
-						uid => $uid
-					);
 				}
 				elsif ( $found and $found->[2]{isCancelled} ) {
 					$journey = $self->in_transit->get(
@@ -1907,8 +1874,10 @@ sub startup {
 			};
 
 			if ($@) {
-				$self->app->log->error("Checkout($uid): $@");
-				return $promise->resolve( 1, 'Checkout error: ' . $@ );
+				my $error = $@;
+				undef $tx;
+				$self->app->log->error("Checkout($uid): $error");
+				return $promise->resolve(1, 'Checkout failed; please try again.');
 			}
 
 			if ( $has_arrived or $force ) {
