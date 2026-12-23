@@ -5,11 +5,14 @@
  xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd"
  version="1.1"
  creator="travelynx <%= $version %>">
+ % for my $track (@{$tracks}) {
  <trk>
-  <name><%= $name %></name>
+  <name><%= $track->{name} %></name>
+  <desc><%= $track->{description} %></desc>
   <trkseg>
-  % for my $entry (@{$polyline // []}) {
+  % for my $entry (@{$track->{polyline}}) {
    <trkpt lon="<%= $entry->[0] %>" lat="<%= $entry->[1] %>">
+     <time><%= $entry->[3] %></time>
    % if ($entry->[2]) {
      <name><%= $entry->[2] %></name>
    % }
@@ -17,4 +20,5 @@
   % }
   </trkseg>
  </trk>
+ % }
 </gpx>

@@ -1757,33 +1757,27 @@ sub journey_details {
 	if ($journey) {
 
 		if ( $self->stash('polyline_export') ) {
-
-			if ( not( $journey->{polyline} and @{ $journey->{polyline} } ) ) {
-				$journey->{polyline}
-				  = [ map { [ $_->[2]{lon}, $_->[2]{lat}, $_->[1] ] }
-					  @{ $journey->{route} } ];
-			}
-
-			delete $self->stash->{layout};
-
-			my $xml = $self->render_to_string(
-				template => 'polyline',
-				name     => sprintf( '%s %s: %s → %s',
-					$journey->{type},      $journey->{no},
-					$journey->{from_name}, $journey->{to_name} ),
-				polyline => $journey->{polyline}
-			);
+			$self->res->headers->cache_control('private, no-store');
 			$self->respond_to(
-				gpx => {
-					text   => $xml,
-					format => 'gpx'
+				gpx => sub {
+					my ($gpx, $error) = prepare_gpx($journey);
+					return $self->render(text => $error, format => 'txt', status => 422)
+						unless $gpx;
+
+					delete $self->stash->{layout};
+					$self->res->headers->content_disposition($gpx->{disposition});
+					$self->render(template => 'polyline', format => 'gpx',
+						tracks => [$gpx]);
 				},
-				json => {
-					json => [
-						map {
-							$_->[2] ? [ $_->[0], $_->[1], int( $_->[2] ) ] : $_
-						} @{ $journey->{polyline} }
-					]
+				json => sub {
+					my $polyline = $journey->{polyline};
+					if ( not($polyline and @$polyline) ) {
+						$polyline = [map { [$_->[2]{lon}, $_->[2]{lat}, $_->[1]] }
+							@{$journey->{route}}];
+					}
+					$self->render(json => [
+						map { $_->[2] ? [$_->[0], $_->[1], int($_->[2])] : $_ } @$polyline
+					]);
 				},
 			);
 			return;

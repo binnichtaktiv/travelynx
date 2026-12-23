@@ -3394,6 +3394,11 @@ sub startup {
 					json   => { error => 'authentication required' },
 					status => 401
 				},
+				gpx => {
+					text   => 'Authentication required',
+					format => 'txt',
+					status => 401
+				},
 				any => {
 					template    => 'login',
 					status      => 401,
