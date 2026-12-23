@@ -73,51 +73,7 @@
 						% }
 					% }
 					% if (my $wr = $journey->{wagonorder}) {
-						<br/>
-						<a href="https://dbf.finalrewind.org/carriage-formation?<%= join('&', map { $_ . '=' . $journey->{extra_data}{wagonorder_param}{$_} } sort keys %{$journey->{extra_data}{wagonorder_param}}) %>&amp;e=<%= $journey->{dep_direction} // q{} %>">
-							% my $direction = $wr->direction == 100 ? '→' : '←';
-							% my $rev = 0;
-							% if ($journey->{dep_direction}) {
-								% $direction = $journey->{dep_direction} eq 'l' ? '◀' : '▶';
-								% $rev = (($journey->{dep_direction} eq 'l' ? 0 : 100) == $wr->direction) ? 0 : 1;
-							% }
-							%= $direction
-							% my $had_entry = 0;
-							% for my $group ($rev ? reverse $wr->groups : $wr->groups) {
-								% if ($had_entry) {
-									% $had_entry = 0;
-									•
-								% }
-								% for my $wagon ($rev ? reverse $group->carriages : $group->carriages) {
-									% if (not ($wagon->is_locomotive or $wagon->is_powercar)) {
-										% $had_entry = 1;
-										% if ($wagon->is_closed) {
-											X
-										% }
-										% elsif ( $wagon->number) {
-											%= $wagon->number
-										% }
-										% else {
-											% if ( $wagon->has_first_class ) {
-												% if ( $wagon->has_second_class ) {
-													½
-												% }
-												% else {
-													1.
-												% }
-											% }
-											% elsif ( $wagon->has_second_class ) {
-												2.
-											% }
-											% else {
-												%= $wagon->type;
-											% }
-										% }
-									% }
-								% }
-							% }
-							%= $direction
-						</a>
+						%= include '_wagon_formation', wr => $wr, journey => $journey
 					% }
 				</div>
 				<div class="progress" style="height: 1ex;">

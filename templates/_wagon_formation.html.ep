@@ -1,0 +1,49 @@
+% use Travelynx::Helper::WagonFormation qw(formation_display);
+% my $display = formation_display($wr, $journey->{dep_direction});
+% if (@{$display->{groups}}) {
+	% my $left = $display->{direction} eq 'l';
+	% my $params = $journey->{extra_data}{wagonorder_param} // {};
+	% my $url = 'https://dbf.finalrewind.org/carriage-formation?' . join('&', map { $_ . '=' . $params->{$_} } sort keys %$params) . '&e=' . ($journey->{dep_direction} // '');
+	<div class="tlx-wagon-formation">
+		<div class="tlx-wagon-heading">
+			<span><%= L('wagons.formation') %></span>
+			<span class="tlx-wagon-direction">
+				% if ($left) {
+					<span>←</span>
+				% }
+				<%= L('wagons.direction') %>
+				% if (!$display->{known_platform}) {
+					<small>(<%= L('wagons.schematic') %>)</small>
+				% }
+				% if (!$left) {
+					<span>→</span>
+				% }
+			</span>
+		</div>
+		<a class="tlx-wagon-scroll" href="<%= $url %>" title="<%= L('wagons.formation-details') %>">
+			<span class="tlx-wagon-track">
+				% for my $group (@{$display->{groups}}) {
+					<span class="tlx-wagon-group">
+						% for my $wagon (@$group) {
+							<span class="tlx-wagon tlx-wagon-<%= $wagon->{kind} %>">
+								% if ($wagon->{number}) {
+									<span class="tlx-wagon-number"><%= L('wagons.carriage') %> <%= $wagon->{number} %></span>
+								% }
+								% if ($wagon->{kind} eq 'closed') {
+									<span class="tlx-wagon-class"><%= L('wagons.closed') %></span>
+								% }
+								% elsif ($wagon->{kind} eq 'other') {
+									<span class="tlx-wagon-class"><%= $wagon->{type} || L('wagons.carriage') %></span>
+								% }
+								% else {
+									<span class="tlx-wagon-class"><%= $wagon->{kind} eq 'mixed' ? '1. + 2.' : $wagon->{kind} eq 'first' ? '1.' : '2.' %></span>
+									<span class="tlx-wagon-class-label"><%= L('wagons.class') %></span>
+								% }
+							</span>
+						% }
+					</span>
+				% }
+			</span>
+		</a>
+	</div>
+% }
