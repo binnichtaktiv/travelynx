@@ -8,6 +8,7 @@ use DateTime;
 use File::Slurp qw(read_file);
 use JSON;
 use Text::CSV;
+use Travelynx::Helper::JourneyRestore qw(exported_journey restore_track_options restore_corrections);
 
 has description => 'import stops or user data';
 
@@ -214,6 +215,7 @@ sub import_journeys {
 		}
 	}
 
+	close($fh);
 	my $import = JSON->new->utf8->decode( scalar read_file($json_filename) );
 
 	if ( not $import->{backends} ) {
@@ -246,6 +248,8 @@ sub import_journeys {
 	for my $journey (@journeys) {
 
 		my $backend_info = $backend{ $journey->{backend_id} };
+		die "Unknown source backend for journey $journey->{journey_id}\n"
+			unless $backend_info;
 		my %backend_query;
 		for my $type (qw(dbris efa hafas motis)) {
 			if ( $backend_info->{$type} ) {
@@ -260,39 +264,39 @@ sub import_journeys {
 			$journey->{dep_name},       $journey->{arr_name},
 		);
 
-		if ( $backend_query{motis} ) {
+		# Preserve the original route occurrence and backend identity for
+		# restoration of valid OSM correction metadata.
+		my $old = exported_journey($journey);
+		my ($old_start, $old_end) = ($journey->{polyline_source} // '') eq 'osm'
+			&& ref $old->{route} eq 'ARRAY'
+			? $self->app->journeys->get_route_indexes($old) : (-1, -1);
+		my $map_eva;
+		if ($backend_query{motis}) {
+			# MOTIS stop IDs are instance-specific. Remap every defined ID,
+			# including the track endpoints, markers and correction vias.
+			my %mapped;
+			$map_eva = sub {
+				my ($eva) = @_;
+				return undef unless defined $eva;
+				return $mapped{$eva} if exists $mapped{$eva};
+				my $extid = $id_to_extid_by_backend{$backend_id}{$eva};
+				die "Missing external ID for stop $eva in stops.csv\n" unless defined $extid;
+				my $station = $self->app->stations->get_by_external_id(
+					db => $db, backend_id => $backend_id, external_id => $extid);
+				die "Unknown imported stop $extid\n" unless $station && defined $station->{eva};
+				return $mapped{$eva} = $station->{eva};
+			};
+		}
 
-			# our DB has different station IDs than the export
-			$journey->{dep_eva} = $self->app->stations->get_by_external_id(
-				db          => $db,
-				backend_id  => $backend_id,
-				external_id =>
-				  $id_to_extid_by_backend{$backend_id}{ $journey->{dep_eva} }
-			)->{eva};
-			$journey->{arr_eva} = $self->app->stations->get_by_external_id(
-				db          => $db,
-				backend_id  => $backend_id,
-				external_id =>
-				  $id_to_extid_by_backend{$backend_id}{ $journey->{arr_eva} }
-			)->{eva};
-			for my $stop ( @{ $journey->{route} // [] } ) {
-				$stop->[1] = $self->app->stations->get_by_external_id(
-					db          => $db,
-					backend_id  => $backend_id,
-					external_id =>
-					  $id_to_extid_by_backend{$backend_id}{ $stop->[1] }
-				)->{eva};
-			}
-			for my $entry ( @{ $journey->{polyline} // [] } ) {
-				if ( @{$entry} > 2 ) {
-					$entry->[2] = $self->app->stations->get_by_external_id(
-						db          => $db,
-						backend_id  => $backend_id,
-						external_id =>
-						  $id_to_extid_by_backend{$backend_id}{ $entry->[2] }
-					)->{eva};
-				}
-			}
+		my ($track, $track_error) = restore_track_options($journey, $map_eva);
+		die "Journey $journey->{journey_id}: $track_error\n" if $track_error;
+		if ($map_eva) {
+			$journey->{dep_eva} = $map_eva->($journey->{dep_eva});
+			$journey->{arr_eva} = $map_eva->($journey->{arr_eva});
+			# Copy rather than mutating the old route used for signature checks.
+			$journey->{route} = [map {
+				[$_->[0], $map_eva->($_->[1]), $_->[2]]
+			} @{$journey->{route} // []}];
 		}
 
 		my ( $new_journey_id, $error ) = $self->app->journeys->add(
@@ -301,6 +305,7 @@ sub import_journeys {
 			backend_id      => $backend_id,
 			cancelled       => $journey->{cancelled},
 			checkin_time    => scalar epoch_to_dt( $journey->{checkin_ts} ),
+			checkout_time   => scalar epoch_to_dt( $journey->{checkout_ts} ),
 			edited          => $journey->{edited},
 			train_type      => $journey->{train_type},
 			train_line      => $journey->{train_line},
@@ -320,21 +325,23 @@ sub import_journeys {
 			visibility      => $journey->{visibility},
 		);
 
-		if ($error) {
-			$self->app->log->error(
-				"journeys->add(journey_id => $journey->{journey_id}): $error");
-			return;
-		}
+		die "Journey $journey->{journey_id}: $error\n" if $error;
 
-		if ( $journey->{polyline} ) {
+		if ($track) {
+			my $fresh = $self->app->journeys->get_single(
+				db => $db, uid => $uid, journey_id => $new_journey_id);
+			die "Restored journey not found\n" unless $fresh;
+			if ($track->{source} eq 'osm') {
+				my ($start, $end) = $self->app->journeys->get_route_indexes($fresh);
+				restore_corrections($track, $old, $old_start, $old_end,
+					$fresh, $start, $end, $map_eva);
+			}
 			$self->app->journeys->set_polyline(
 				db         => $db,
 				uid        => $uid,
 				journey_id => $new_journey_id,
-				edited     => $journey->{edited},
-				from_eva   => $journey->{dep_eva},
-				to_eva     => $journey->{dep_eva},
-				polyline   => $journey->{polyline},
+				edited     => $fresh->{edited},
+				%$track,
 			);
 		}
 	}

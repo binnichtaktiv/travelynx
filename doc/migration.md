@@ -14,9 +14,11 @@ Web-based migration / import without jumping through CLI hoops may or may not fo
 
 ## How-To
 
-* Create an account on the target instance and note down its *Account ID* as shown on the profile page.
+* Create a new, empty account on the target instance and note down its *Account ID* as shown on the profile page. Importing appends journeys; it does not deduplicate or overwrite an existing history.
 * Run `perl index.pl import stops stops.csv`
 * Run `perl index.pl import journeys` *AccountID* *AccountName* `stops.csv travelynx-export-`*username*`-`*date*`.json`
+
+Exports from the fork include route provenance and saved OSM corrections. Those fields are restored by the journey import. Older exports without route provenance retain the legacy backend classification; the importer cannot determine whether those tracks were originally reconstructed or uploaded. This migration restores completed journeys, not the entire PostgreSQL database or all account settings.
 
 ## Background
 
