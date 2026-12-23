@@ -4,7 +4,7 @@ package Travelynx::Command::account;
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 use Mojo::Base 'Mojolicious::Command';
-use UUID::Tiny qw(:std);
+use Travelynx::Helper::Security qw(secure_token);
 
 has description => 'Add or remove user accounts';
 
@@ -20,8 +20,8 @@ sub add_user {
 		die;
 	}
 
-	my $token    = "tmp";
-	my $password = substr( create_uuid_as_string(UUID_V4), 0, 18 );
+	my $token    = secure_token();
+	my $password = substr( secure_token(), 0, 24 );
 
 	my $tx      = $db->begin;
 	my $user_id = $self->app->users->add(

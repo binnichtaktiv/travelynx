@@ -8,12 +8,12 @@ use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
 use List::Util;
 use Mojo::JSON qw(encode_json);
-use UUID::Tiny qw(:std);
+use Travelynx::Helper::Security qw(secure_token);
 
 # Internal Helpers
 
 sub make_token {
-	return create_uuid_as_string(UUID_V4);
+	return secure_token();
 }
 
 sub sanitize {

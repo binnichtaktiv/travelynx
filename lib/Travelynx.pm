@@ -112,6 +112,9 @@ sub startup {
 			fail_render   => { template => 'login' },
 			load_user     => sub {
 				my ( $self, $uid ) = @_;
+				my $credentials = $self->users->get_login_data(uid => $uid);
+				return unless $credentials && $credentials->{status} == 1
+					&& token_matches(session_stamp($credentials->{password_hash}), $self->session('auth_stamp'));
 				return $self->get_user_data($uid);
 			},
 			validate_user => sub {
@@ -126,6 +129,7 @@ sub startup {
 				}
 				if ( check_password( $password, $user_info->{password_hash} ) )
 				{
+					$self->session(auth_stamp => session_stamp($user_info->{password_hash}));
 					return $user_info->{id};
 				}
 				return undef;

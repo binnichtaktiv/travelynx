@@ -11,6 +11,7 @@ use 5.020;
 use Crypt::Eksblowfish::Bcrypt qw(bcrypt en_base64);
 use DateTime;
 use JSON;
+use Travelynx::Helper::Security qw(random_bytes);
 
 my %visibility_itoa = (
 	100 => 'public',
@@ -56,8 +57,7 @@ sub new {
 
 sub hash_password {
 	my ( $self, $password ) = @_;
-	my @salt_bytes = map { int( rand(255) ) + 1 } ( 1 .. 16 );
-	my $salt       = en_base64( pack( 'C[16]', @salt_bytes ) );
+	my $salt = en_base64(random_bytes(16));
 
 	return bcrypt( substr( $password, 0, 10000 ), '$2a$12$' . $salt );
 }
@@ -163,6 +163,7 @@ sub verify_registration_token {
 		$tx = $db->begin;
 	}
 
+	return unless $db->query(q{select id from users where id = ? and status = 0 and registered_at > now() - interval '48 hours' for update}, $uid)->hash;
 	my $res = $db->select(
 		'pending_registrations',
 		'count(*) as count',
@@ -318,52 +319,26 @@ sub set_social {
 	);
 }
 
+# Bound reset lifetime at use time, independently of maintenance.
 sub mark_for_password_reset {
-	my ( $self, %opt ) = @_;
-	my $db    = $opt{db} // $self->{pg}->db;
-	my $uid   = $opt{uid};
-	my $token = $opt{token};
-
-	my $res = $db->select(
-		'pending_passwords',
-		'count(*) as count',
-		{ user_id => $uid }
-	);
-	if ( $res->hash->{count} ) {
-		return 'in progress';
-	}
-
-	$db->insert(
-		'pending_passwords',
-		{
-			user_id      => $uid,
-			token        => $token,
-			requested_at => DateTime->now( time_zone => 'Europe/Berlin' )
-		}
-	);
-
+	my ($self, %opt) = @_;
+	my $db = $opt{db} // $self->{pg}->db;
+	my $uid = $opt{uid};
+	return 'in progress' unless $db->query('select id from users where id = ? and status = 1 for update', $uid)->hash;
+	$db->query(q{delete from pending_passwords where user_id = ?
+		and requested_at <= now() - interval '1 hour'}, $uid);
+	return 'in progress' if $db->select('pending_passwords', ['user_id'], {user_id => $uid})->hash;
+	$db->query(q{insert into pending_passwords (user_id, token, requested_at)
+		values (?, ?, now())}, $uid, $opt{token});
 	return undef;
 }
 
 sub verify_password_token {
-	my ( $self, %opt ) = @_;
-	my $db    = $opt{db} // $self->{pg}->db;
-	my $uid   = $opt{uid};
-	my $token = $opt{token};
-
-	my $res = $db->select(
-		'pending_passwords',
-		'count(*) as count',
-		{
-			user_id => $uid,
-			token   => $token
-		}
-	);
-
-	if ( $res->hash->{count} ) {
-		return 1;
-	}
-	return;
+	my ($self, %opt) = @_;
+	my $db = $opt{db} // $self->{pg}->db;
+	return $db->query(q{select 1 from pending_passwords p join users u on u.id = p.user_id
+		where p.user_id = ? and p.token = ? and u.status = 1
+		and p.requested_at > now() - interval '1 hour'}, $opt{uid}, $opt{token})->hash ? 1 : 0;
 }
 
 sub mark_for_mail_change {
@@ -373,6 +348,7 @@ sub mark_for_mail_change {
 	my $email = $opt{email};
 	my $token = $opt{token};
 
+	die 'Account unavailable' unless $db->query('select id from users where id = ? and status = 1 for update', $uid)->hash;
 	$db->insert(
 		'pending_mails',
 		{
@@ -389,29 +365,17 @@ sub mark_for_mail_change {
 }
 
 sub change_mail_with_token {
-	my ( $self, %opt ) = @_;
-	my $db    = $opt{db} // $self->{pg}->db;
-	my $uid   = $opt{uid};
-	my $token = $opt{token};
-
+	my ($self, %opt) = @_;
+	my $db = $opt{db} // $self->{pg}->db;
+	my $uid = $opt{uid};
 	my $tx = $db->begin;
-
-	my $res_h = $db->select(
-		'pending_mails',
-		['email'],
-		{
-			user_id => $uid,
-			token   => $token
-		}
-	)->hash;
-
-	if ($res_h) {
-		$db->update( 'users', { email => $res_h->{email} }, { id => $uid } );
-		$db->delete( 'pending_mails', { user_id => $uid } );
-		$tx->commit;
-		return 1;
-	}
-	return;
+	return unless $db->query('select id from users where id = ? and status = 1 for update', $uid)->hash;
+	my $res = $db->query(q{delete from pending_mails where user_id = ? and token = ?
+		and requested_at > now() - interval '48 hours' returning email}, $uid, $opt{token})->hash;
+	return unless $res;
+	$db->update('users', {email => $res->{email}}, {id => $uid});
+	$tx->commit;
+	return 1;
 }
 
 sub is_name_invalid {
@@ -538,7 +502,7 @@ sub get_login_data {
 	my $res_h = $db->select(
 		'users',
 		'id, name, status, password as password_hash',
-		{ name => $name }
+		defined $opt{uid} ? {id => $opt{uid}} : { name => $name }
 	)->hash;
 
 	return $res_h;
@@ -661,12 +625,24 @@ sub delete {
 }
 
 sub set_password {
-	my ( $self, %opt ) = @_;
-	my $db       = $opt{db} // $self->{pg}->db;
-	my $uid      = $opt{uid};
-	my $password = $self->hash_password( $opt{password} );
-
-	$db->update( 'users', { password => $password }, { id => $uid } );
+	my ($self, %opt) = @_;
+	my $db = $opt{db} // $self->{pg}->db;
+	my $uid = $opt{uid};
+	my $password = $self->hash_password($opt{password});
+	my $tx = $db->begin;
+	my $locked = $db->query('select password from users where id = ? and status = 1 for update', $uid)->hash;
+	return unless $locked;
+	if (exists $opt{reset_token}) {
+		return unless $db->query(q{delete from pending_passwords where user_id = ? and token = ?
+			and requested_at > now() - interval '1 hour' returning user_id}, $uid, $opt{reset_token})->hash;
+	}
+	elsif (defined $opt{old_hash}) {
+		return unless $locked->{password} eq $opt{old_hash};
+	}
+	$db->update('users', {password => $password}, {id => $uid});
+	$db->delete('pending_passwords', {user_id => $uid});
+	$tx->commit;
+	return $password;
 }
 
 sub user_name_exists {

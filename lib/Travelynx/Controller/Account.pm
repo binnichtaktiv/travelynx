@@ -10,7 +10,7 @@ use JSON;
 use Math::Polygon;
 use Mojo::Util qw(xml_escape);
 use Text::Markdown;
-use UUID::Tiny qw(:std);
+use Travelynx::Helper::Security qw(secure_token session_stamp token_matches internal_redirect);
 
 my %visibility_itoa = (
 	100 => 'public',
@@ -31,7 +31,7 @@ my %visibility_atoi = (
 # Internal Helpers
 
 sub make_token {
-	return create_uuid_as_string(UUID_V4);
+	return secure_token();
 }
 
 sub send_registration_mail {
@@ -1399,10 +1399,17 @@ sub change_password {
 		return;
 	}
 
-	$self->users->set_password(
-		uid      => $self->current_user->{id},
-		password => $password
+	my $uid = $self->current_user->{id};
+	my $credentials = $self->users->get_login_data(uid => $uid);
+	# Revalidate the old credential if a concurrent reset took place.
+	if (!$credentials || !token_matches(session_stamp($credentials->{password_hash}), $self->session('auth_stamp'))) {
+		return $self->render('change_password', invalid => 'password');
+	}
+	my $new_hash = $self->users->set_password(
+		uid => $uid, password => $password, old_hash => $credentials->{password_hash}
 	);
+	return $self->render('change_password', invalid => 'password') unless $new_hash;
+	$self->session(auth_stamp => session_stamp($new_hash));
 
 	$self->flash( success => 'password' );
 	$self->redirect_to('account');
@@ -1502,25 +1509,22 @@ sub request_password_reset {
 			return;
 		}
 
-		$self->users->set_password(
-			uid      => $id,
-			password => $password
-		);
+		if (not $self->users->set_password(
+			uid => $id, password => $password, reset_token => $token
+		)) {
+			return $self->render('recover_password', invalid => 'change token');
+		}
 
 		my $account = $self->get_user_data($id);
 
 		if ( not $self->authenticate( $account->{name}, $password ) ) {
 			$self->render( 'set_password',
-				invalid => 'Authentication failure – WTF?' );
+				invalid => 'Authentication failure' );
+			return;
 		}
 
 		$self->flash( success => 'password' );
 		$self->redirect_to('account');
-
-		$self->users->remove_password_token(
-			uid   => $id,
-			token => $token
-		);
 
 		$self->send_lostpassword_notification_mail($account);
 	}
