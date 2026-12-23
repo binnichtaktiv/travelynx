@@ -218,7 +218,12 @@ $token = $res->hash->{token};
 
 $t->get_ok("/recover/${uid}/${token}")
   ->status_is(200)
-  ->content_like(qr{Neues Passwort eintragen});
+  ->content_like(qr{Neues Passwort eintragen})
+  ->element_exists('form.tlx-auth-card input[name=id][type=hidden]')
+  ->element_exists('form.tlx-auth-card input[name=token][type=hidden]')
+  ->element_exists('form.tlx-auth-card input[name=newpw][autocomplete=new-password]')
+  ->element_exists('form.tlx-auth-card input[name=newpw2][autocomplete=new-password]')
+  ->element_exists('[data-navigation-back][href="/login"]');
 
 $t->post_ok(
 	'/recover' => form => {

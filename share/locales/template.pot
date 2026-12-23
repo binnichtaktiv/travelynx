@@ -4335,3 +4335,51 @@ msgstr ""
 
 msgid "ui.navigation.back"
 msgstr ""
+
+msgid "ui.public.heading"
+msgstr ""
+
+msgid "ui.public.intro"
+msgstr ""
+
+msgid "ui.public.log-title"
+msgstr ""
+
+msgid "ui.public.log-description"
+msgstr ""
+
+msgid "ui.public.map-title"
+msgstr ""
+
+msgid "ui.public.map-description"
+msgstr ""
+
+msgid "ui.public.stats-title"
+msgstr ""
+
+msgid "ui.public.stats-description"
+msgstr ""
+
+msgid "ui.public.gpx-title"
+msgstr ""
+
+msgid "ui.public.gpx-description"
+msgstr ""
+
+msgid "ui.auth.no-account"
+msgstr ""
+
+msgid "ui.auth.have-account"
+msgstr ""
+
+msgid "ui.auth.email-use"
+msgstr ""
+
+msgid "ui.auth.retention"
+msgstr ""
+
+msgid "ui.auth.recover-intro"
+msgstr ""
+
+msgid "ui.auth.back-to-login"
+msgstr ""

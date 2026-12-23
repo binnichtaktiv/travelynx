@@ -105,45 +105,41 @@
 	%= include '_history_trains', date_format => L('landingpage.date-format'), journeys => [journeys->get(uid => $user->{id}, limit => 5, with_datetime => 1)], order => 'desc';
 % }
 % else {
-	<div class="row">
-		<div class="col s12">
-			<p>
-				%= L('landingpage.about')
-			</p>
-			<p>
-				%= L('landingpage.traewelling.pre')
-				<a href="https://traewelling.de/">Träwelling</a>
-				%= L('landingpage.traewelling.post')
-			</p>
-			<p>
-				%= L('landingpage.features')
-				<ul>
-					<li><%= L('landingpage.features.log') %></li>
-					<li><%= L('landingpage.features.share') %></li>
-					<li><%= L('landingpage.features.api-pre') %> <a href="/api"><%= L('landingpage.features.api-link') %></a> <%= L('landingpage.features.api-post') %></li>
-					<li><%= L('landingpage.features.stats') %></li>
-					<li><%= L('landingpage.features.passenger-rights') %></li>
-					<li><%= L('landingpage.features.public') %></li>
-				</ul>
-			</p>
-			<p>
-				%= L('landingpage.disclaimer.lead')
-				%= L('landingpage.disclaimer.source-pre')
-				<a href="https://finalrewind.org/projects/travelynx"><%= L('landingpage.disclaimer.source-link') %></a>
-				%= L('landingpage.disclaimer.source-post')
-			</p>
+	<section class="tlx-public-hero" aria-labelledby="public-heading">
+		<div class="tlx-public-intro">
+			<h1 id="public-heading"><%= L('ui.public.heading') %></h1>
+			<p><%= L('ui.public.intro') %></p>
 		</div>
-	</div>
-	<div class="row">
-		<div class="col s1 m1 l3">
-		</div>
-		<div class="col s10 m10 l6 center-align">
+		<div class="tlx-public-actions">
+			<a href="/login" class="btn"><i class="material-icons" aria-hidden="true">account_circle</i><%= L('button.login') %></a>
 			% if (not app->config->{registration}{disabled}) {
-				<a href="<%= $self->url_for('registration_form') %>" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">add</i><%= L('button.register') %></a>
+				<a href="<%= $self->url_for('registration_form') %>" class="btn tlx-secondary"><i class="material-icons" aria-hidden="true">person_add</i><%= L('button.register') %></a>
 			% }
-			<a href="/login" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">account_circle</i><%= L('button.login') %></a>
+			% else {
+				<p class="tlx-auth-hint"><%= L('login.registration-disabled') %></p>
+			% }
 		</div>
-		<div class="col s1 m1 l3">
-		</div>
+	</section>
+	<section class="tlx-public-features" aria-label="<%= L('landingpage.features') %>">
+		<article class="tlx-public-feature">
+			<i class="material-icons" aria-hidden="true">train</i>
+			<div><h2><%= L('ui.public.log-title') %></h2><p><%= L('ui.public.log-description') %></p></div>
+		</article>
+		<article class="tlx-public-feature">
+			<i class="material-icons" aria-hidden="true">map</i>
+			<div><h2><%= L('ui.public.map-title') %></h2><p><%= L('ui.public.map-description') %></p></div>
+		</article>
+		<article class="tlx-public-feature">
+			<i class="material-icons" aria-hidden="true">bar_chart</i>
+			<div><h2><%= L('ui.public.stats-title') %></h2><p><%= L('ui.public.stats-description') %></p></div>
+		</article>
+		<article class="tlx-public-feature">
+			<i class="material-icons" aria-hidden="true">file_download</i>
+			<div><h2><%= L('ui.public.gpx-title') %></h2><p><%= L('ui.public.gpx-description') %></p></div>
+		</article>
+	</section>
+	<div class="tlx-public-attribution">
+		<p><%= L('landingpage.disclaimer.lead') %></p>
+		<p><%= L('landingpage.traewelling.pre') %> <a href="https://traewelling.de/">Träwelling</a><%= L('landingpage.traewelling.post') %>. <%= L('landingpage.disclaimer.source-pre') %> <a href="<%= app->config->{ref}{source} // 'https://git.finalrewind.org/derf/travelynx' %>"><%= L('landingpage.disclaimer.source-link') %></a> <%= L('landingpage.disclaimer.source-post') %></p>
 	</div>
 % }

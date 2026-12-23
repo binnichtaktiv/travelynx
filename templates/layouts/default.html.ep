@@ -132,6 +132,7 @@
 				% }
 				% else {
 					<li class="<%= navbar_class('/about') %>"><a href='/about' title="<%= L('ui.default.about-travelynx') %>"><i class="material-icons" aria-label="<%= L('ui.default.about-travelynx') %>">info_outline</i><span><%= L('ui.default.about') %></span></a></li>
+					<li class="<%= navbar_class('/login') %>"><a href="/login" title="<%= L('button.login') %>"><i class="material-icons" aria-hidden="true">account_circle</i><span><%= L('button.login') %></span></a></li>
 				% }
 			</ul>
 		</div>

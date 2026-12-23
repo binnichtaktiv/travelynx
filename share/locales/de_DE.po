@@ -4335,3 +4335,51 @@ msgstr "Follower oder Freigabelink"
 
 msgid "ui.navigation.back"
 msgstr "Zurück"
+
+msgid "ui.public.heading"
+msgstr "Dein persönliches Zugtagebuch"
+
+msgid "ui.public.intro"
+msgstr "Erfasse aktuelle und vergangene Zugfahrten, ergänze fehlende Strecken und behalte deine Reisehistorie im Blick."
+
+msgid "ui.public.log-title"
+msgstr "Fahrten erfassen"
+
+msgid "ui.public.log-description"
+msgstr "Checke in deinen Zug ein oder trage vergangene Fahrten nach."
+
+msgid "ui.public.map-title"
+msgstr "Strecken auf der Karte"
+
+msgid "ui.public.map-description"
+msgstr "Sieh deine gefahrenen Strecken und ergänze fehlende Routendaten entlang des Schienennetzes."
+
+msgid "ui.public.stats-title"
+msgstr "Reisestatistiken"
+
+msgid "ui.public.stats-description"
+msgstr "Entfernungen, Fahrzeiten und Verspätungen nach Jahren auswerten."
+
+msgid "ui.public.gpx-title"
+msgstr "GPX-Export"
+
+msgid "ui.public.gpx-description"
+msgstr "Exportiere einzelne Fahrten oder einen ganzen Reisetag als GPX-Datei."
+
+msgid "ui.auth.no-account"
+msgstr "Noch kein Konto?"
+
+msgid "ui.auth.have-account"
+msgstr "Bereits ein Konto?"
+
+msgid "ui.auth.email-use"
+msgstr "Deine E-Mail-Adresse wird ausschließlich für die Kontobestätigung, Passwort-Zurücksetzung und wichtige Kontoinformationen verwendet und nicht an Dritte weitergegeben."
+
+msgid "ui.auth.retention"
+msgstr "Bestätigte Konten werden bei Inaktivität nicht automatisch gelöscht."
+
+msgid "ui.auth.recover-intro"
+msgstr "Gib deinen Benutzernamen und die zugehörige E-Mail-Adresse ein."
+
+msgid "ui.auth.back-to-login"
+msgstr "Zurück zur Anmeldung"

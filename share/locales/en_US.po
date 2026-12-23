@@ -4335,3 +4335,51 @@ msgstr "Followers or shared link"
 
 msgid "ui.navigation.back"
 msgstr "Back"
+
+msgid "ui.public.heading"
+msgstr "Your personal train log"
+
+msgid "ui.public.intro"
+msgstr "Log current and past train journeys, reconstruct missing tracks, and explore your travel history."
+
+msgid "ui.public.log-title"
+msgstr "Log journeys"
+
+msgid "ui.public.log-description"
+msgstr "Check in to a train or add past journeys manually."
+
+msgid "ui.public.map-title"
+msgstr "Routes on the map"
+
+msgid "ui.public.map-description"
+msgstr "View your routes and reconstruct missing track geometry along the rail network."
+
+msgid "ui.public.stats-title"
+msgstr "Travel statistics"
+
+msgid "ui.public.stats-description"
+msgstr "Review distances, travel times, and delays by year."
+
+msgid "ui.public.gpx-title"
+msgstr "GPX export"
+
+msgid "ui.public.gpx-description"
+msgstr "Export individual journeys or an entire day of travel as a GPX file."
+
+msgid "ui.auth.no-account"
+msgstr "Don’t have an account?"
+
+msgid "ui.auth.have-account"
+msgstr "Already have an account?"
+
+msgid "ui.auth.email-use"
+msgstr "Your email address is used only for account verification, password resets, and important account information. It is not shared with third parties."
+
+msgid "ui.auth.retention"
+msgstr "Verified accounts are not automatically deleted for inactivity."
+
+msgid "ui.auth.recover-intro"
+msgstr "Enter your username and the email address associated with your account."
+
+msgid "ui.auth.back-to-login"
+msgstr "Back to login"

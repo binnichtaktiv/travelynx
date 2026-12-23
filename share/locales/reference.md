@@ -7087,3 +7087,83 @@
 
 * de-DE: Zurück
 * en-US: Back
+
+### ui.public.heading
+
+* de-DE: Dein persönliches Zugtagebuch
+* en-US: Your personal train log
+
+### ui.public.intro
+
+* de-DE: Erfasse aktuelle und vergangene Zugfahrten, ergänze fehlende Strecken und behalte deine Reisehistorie im Blick.
+* en-US: Log current and past train journeys, reconstruct missing tracks, and explore your travel history.
+
+### ui.public.log-title
+
+* de-DE: Fahrten erfassen
+* en-US: Log journeys
+
+### ui.public.log-description
+
+* de-DE: Checke in deinen Zug ein oder trage vergangene Fahrten nach.
+* en-US: Check in to a train or add past journeys manually.
+
+### ui.public.map-title
+
+* de-DE: Strecken auf der Karte
+* en-US: Routes on the map
+
+### ui.public.map-description
+
+* de-DE: Sieh deine gefahrenen Strecken und ergänze fehlende Routendaten entlang des Schienennetzes.
+* en-US: View your routes and reconstruct missing track geometry along the rail network.
+
+### ui.public.stats-title
+
+* de-DE: Reisestatistiken
+* en-US: Travel statistics
+
+### ui.public.stats-description
+
+* de-DE: Entfernungen, Fahrzeiten und Verspätungen nach Jahren auswerten.
+* en-US: Review distances, travel times, and delays by year.
+
+### ui.public.gpx-title
+
+* de-DE: GPX-Export
+* en-US: GPX export
+
+### ui.public.gpx-description
+
+* de-DE: Exportiere einzelne Fahrten oder einen ganzen Reisetag als GPX-Datei.
+* en-US: Export individual journeys or an entire day of travel as a GPX file.
+
+### ui.auth.no-account
+
+* de-DE: Noch kein Konto?
+* en-US: Don’t have an account?
+
+### ui.auth.have-account
+
+* de-DE: Bereits ein Konto?
+* en-US: Already have an account?
+
+### ui.auth.email-use
+
+* de-DE: Deine E-Mail-Adresse wird ausschließlich für die Kontobestätigung, Passwort-Zurücksetzung und wichtige Kontoinformationen verwendet und nicht an Dritte weitergegeben.
+* en-US: Your email address is used only for account verification, password resets, and important account information. It is not shared with third parties.
+
+### ui.auth.retention
+
+* de-DE: Bestätigte Konten werden bei Inaktivität nicht automatisch gelöscht.
+* en-US: Verified accounts are not automatically deleted for inactivity.
+
+### ui.auth.recover-intro
+
+* de-DE: Gib deinen Benutzernamen und die zugehörige E-Mail-Adresse ein.
+* en-US: Enter your username and the email address associated with your account.
+
+### ui.auth.back-to-login
+
+* de-DE: Zurück zur Anmeldung
+* en-US: Back to login
