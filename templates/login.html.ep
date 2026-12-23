@@ -73,13 +73,15 @@
 			<label for="password">Passwort</label>
 		</div>
 	</div>
-	<div class="row">
-		<div class="col s12 m12 l12">
-			%= L('login.accept-tos-pre')
-			<a href="/tos"><%= L('login.tos') %></a>
-			%= L('login.accept-tos-post')
+	% if (legal_page_available('terms-of-service')) {
+		<div class="row">
+			<div class="col s12 m12 l12">
+				%= L('login.accept-tos-pre')
+				<a href="/tos"><%= L('login.tos') %></a>
+				%= L('login.accept-tos-post')
+			</div>
 		</div>
-	</div>
+	% }
 	<div class="row">
 		<div class="col s3 m3 l3">
 		</div>

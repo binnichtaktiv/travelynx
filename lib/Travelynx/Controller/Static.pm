@@ -20,6 +20,8 @@ sub changelog {
 sub imprint {
 	my ($self) = @_;
 
+	return $self->render( 'not_found', status => 404 )
+	  unless $self->legal_page_available('imprint');
 	$self->render( 'imprint', title => 'travelynx: Impressum' );
 }
 
@@ -38,6 +40,8 @@ sub offline {
 sub tos {
 	my ($self) = @_;
 
+	return $self->render( 'not_found', status => 404 )
+	  unless $self->legal_page_available('terms-of-service');
 	$self->render('terms-of-service');
 }
 

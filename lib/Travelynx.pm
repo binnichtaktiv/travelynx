@@ -105,6 +105,17 @@ sub startup {
 		}
 	);
 
+	# Only the container uses these additional, administrator-owned template
+	# directories. Built-in application templates always take precedence.
+	if ( $ENV{TRAVELYNX_DOCKER_LOCAL} ) {
+		push @{ $self->renderer->paths }, '/local', '/app/local';
+	}
+	$self->helper(
+		legal_page_available => sub {
+			my ( $c, $name ) = @_;
+			return legal_template_available( $c->app->renderer->paths, $name );
+		}
+	);
 
 	if ( $self->config->{secrets} ) {
 		$self->secrets( $self->config->{secrets} );

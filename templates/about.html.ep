@@ -40,6 +40,6 @@
 	</div>
 </div>
 
-% if (-e 'templates/imprint.html.ep') {
+% if (legal_page_available('imprint')) {
 %= include 'imprint'
 % }
