@@ -3353,7 +3353,7 @@ sub startup {
 	  ->to( 'traveling#cancelled', format => undef );
 	$authed_r->get('/checkin/add')->to('traveling#add_intransit_form');
 	$authed_r->get('/fgr')->to('passengerrights#list_candidates');
-	$authed_r->get('/account/download-export')->to('account#download_export')->name('account_download_export');
+	$authed_r->get('/account/download-export')->to('account#json_export')->name('account_download_export');
 	$authed_r->get('/account/password')->to('account#password_form');
 	$authed_r->get('/account/mail')->to('account#change_mail');
 	$authed_r->get('/account/name')->to('account#change_name');

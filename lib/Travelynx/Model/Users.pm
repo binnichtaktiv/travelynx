@@ -83,73 +83,40 @@ sub mark_seen {
 	);
 }
 
-sub mark_deletion_notified {
+# Full account export, scoped to the authenticated user supplied by the
+# controller. Never include the password hash in the downloadable data.
+sub get_export_data {
 	my ( $self, %opt ) = @_;
 	my $uid = $opt{uid};
-	my $db  = $opt{db} // $self->{pg}->db;
+	return if not defined $uid;
 
-	$db->update(
-		'users',
-		{
-			deletion_notified => DateTime->now( time_zone => 'Europe/Berlin' ),
-		},
-		{ id => $uid }
-	);
-}
-
-sub set_export {
-	my ( $self, %opt ) = @_;
-	my $uid             = $opt{uid};
-	my $db              = $opt{db} // $self->{pg}->db;
-	my $request_status  = $opt{status};
-	my $export_filename = $opt{filename};
-
-	$db->update(
-		'users',
-		{
-			export_requested => $request_status,
-			export_filename  => $export_filename,
-		},
-		{ id => $uid }
-	);
-}
-
-sub get_export {
-	my ( $self, %opt ) = @_;
-	my $uid = $opt{uid};
-	my $db  = $opt{db} // $self->{pg}->db;
-
-	my $res = $db->select(
-		'users',
-		[ 'export_requested', 'export_filename' ],
-		{ id => $uid }
-	)->hash;
-
-	return ( $res->{export_requested}, $res->{export_filename} );
-}
-
-sub get_export_filenames {
-	my ( $self, %opt ) = @_;
 	my $db = $opt{db} // $self->{pg}->db;
 
-	my $res = $db->select(
-		'users',
-		[ 'id', 'export_filename' ],
-		{ export_requested => 2 }
-	);
+	my $account = $db->select( 'users', '*', { id => $uid } )->expand->hash;
+	return if not $account;
+	delete $account->{password};
 
-	return $res->hashes->each;
-}
-
-sub get_export_requests {
-	my ( $self, %opt ) = @_;
-	my $db = $opt{db} // $self->{pg}->db;
-
-	my $res = $db->select( 'users', ['id'], { export_requested => 1 } );
-
-	my @uids = map { $_->{id} } $res->hashes->each;
-
-	return @uids;
+	return {
+		account    => $account,
+		in_transit => [
+			$db->select( 'in_transit_str', '*', { user_id => $uid } )
+			  ->expand->hashes->each
+		],
+		journeys => [
+			# Fetch provenance and geometry in one statement, so a concurrent
+			# correction cannot mix a track with another track's metadata.
+			$db->query(q{
+				select v.*, p.source as polyline_source,
+					p.source_metadata as polyline_source_metadata,
+					p.origin_eva as polyline_origin_eva,
+					p.destination_eva as polyline_destination_eva
+				from journeys_str v
+				join journeys j on j.id = v.journey_id and j.user_id = v.user_id
+				left join polylines p on p.id = j.polyline_id
+				where v.user_id = ?
+			}, $uid)->expand->hashes->each
+		],
+	};
 }
 
 sub verify_registration_token {

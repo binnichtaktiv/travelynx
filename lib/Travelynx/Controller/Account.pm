@@ -739,26 +739,8 @@ sub social_action {
 	$self->redirect_to(internal_redirect($redirect_to));
 }
 
-sub download_export {
-	my ($self) = @_;
-	my $user = $self->current_user;
-	my ( $export_status, $export_filename )
-	  = $self->users->get_export( uid => $user->{id} );
-
-	if ( $export_status == 2 ) {
-		$self->res->headers->content_disposition(
-			"attachment; filename=${export_filename};");
-		$self->reply->static("tmp/${export_filename}");
-	}
-	else {
-		$self->redirect_to('/account');
-	}
-
-}
-
 sub export {
 	my ($self) = @_;
-	my $user = $self->current_user;
 
 	if ( $self->validation->csrf_protect->has_error('csrf_token') ) {
 		$self->render(
@@ -769,18 +751,8 @@ sub export {
 		return;
 	}
 
-	if ( $self->param('action') and $self->param('action') eq 'export' ) {
-		my ( $export_status, $export_filename )
-		  = $self->users->get_export( uid => $user->{id} );
-		if ($export_filename) {
-			unlink("public/tmp/${export_filename}");
-		}
-		$self->users->set_export(
-			uid      => $user->{id},
-			status   => 1,
-			filename => undef,
-		);
-		$self->flash( success => 'export' );
+	if ( ( $self->param('action') // '' ) eq 'export' ) {
+		return $self->json_export;
 	}
 	$self->redirect_to('account');
 }
@@ -1597,8 +1569,6 @@ sub account {
 	my $followers = $self->users->has_followers( uid => $uid );
 	my $following = $self->users->has_followees( uid => $uid );
 	my $blocked   = $self->users->has_blocked_users( uid => $uid );
-	my ( $export_status, $export_filename )
-	  = $self->users->get_export( uid => $uid );
 
 	$self->render(
 		'account',
@@ -1608,39 +1578,31 @@ sub account {
 		num_followers          => $followers,
 		num_following          => $following,
 		num_blocked            => $blocked,
-		export_status          => $export_status,
-		export_filename        => $export_filename,
 	);
 	$self->users->mark_seen( uid => $uid );
 }
 
 sub json_export {
 	my ($self) = @_;
-	my $user   = $self->current_user;
-	my $uid    = $user->{id};
-	my $name   = $user->{name};
+	my $uid    = $self->current_user->{id};
+	my $db     = $self->pg->db;
 
-	my $db = $self->pg->db;
+	my $data = $self->users->get_export_data( uid => $uid, db => $db );
+	if ( not $data ) {
+		return $self->render( 'not_found', status => 404 );
+	}
 
+	# Backend identifiers are required by 'index.pl import journeys'.
+	$data->{backends} = [ $self->stations->get_backends( db => $db ) ];
+
+	my $name = $data->{account}{name};
+	$name =~ s/[^a-zA-Z0-9_-]/_/g;
+	my $date = DateTime->now( time_zone => 'Europe/Berlin' )->strftime('%Y%m%d');
+
+	$self->res->headers->cache_control('private, no-store');
 	$self->res->headers->content_disposition(
-		"attachment; filename=travelynx-export-${name}.json;");
-
-	# backends are required for 'index.pl import journeys'
-	$self->render(
-		json => {
-			account =>
-			  $db->select( 'users', '*', { id => $uid } )->expand->hash,
-			backends   => [ $self->stations->get_backends( db => $db ) ],
-			in_transit => [
-				$db->select( 'in_transit_str', '*', { user_id => $uid } )
-				  ->expand->hashes->each
-			],
-			journeys => [
-				$db->select( 'journeys_str', '*', { user_id => $uid } )
-				  ->expand->hashes->each
-			],
-		}
-	);
+		qq{attachment; filename="travelynx-export-${name}-${date}.json"});
+	return $self->render( json => $data );
 }
 
 sub webfinger {
