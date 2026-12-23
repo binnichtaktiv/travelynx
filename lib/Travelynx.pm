@@ -155,26 +155,39 @@ sub startup {
 
 	$self->sessions->default_expiration( 60 * 60 * 24 * 180 );
 
-	# Starting with v8.11, Mojolicious sends SameSite=Lax Cookies by default.
-	# In theory, "The default lax value provides a reasonable balance between
-	# security and usability for websites that want to maintain user's logged-in
-	# session after the user arrives from an external link". In practice,
-	# Safari (both iOS and macOS) does not send a SameSite=lax cookie when
-	# following a link from an external site. So, bahn.expert providing a
-	# checkin link to travelynx.de/s/whatever does not work because the user
-	# is not logged in due to Safari not sending the cookie.
-	#
-	# This looks a lot like a Safari bug, but we can't do anything about it. So
-	# we don't set the SameSite flag at all for now.
-	#
-	# --derf, 2019-05-01
-	$self->sessions->samesite(undef);
+	$self->sessions->samesite('Lax');
+	# Infer Secure from the configured public HTTPS URL, not a possibly
+	# untrusted forwarding header. Keep an explicit override for HTTP-only
+	# development/test instances.
+	my $secure_cookies = $self->config->{secure_cookies}
+	  // ( ($self->config->{base_url} // '') =~ m{\Ahttps://}i ? 1 : 0 );
+	$self->sessions->secure($secure_cookies);
 
 	$self->defaults( layout => 'default' );
 
 	$self->hook(
 		before_dispatch => sub {
 			my ($self) = @_;
+
+			# Legacy account exports must never reach the static file server.
+			# Normalize decoded separators too, as static dispatch joins path parts.
+			my $path = $self->req->url->path->clone;
+			$path->parts([grep { length } split m{/+}, join '/', @{$path->parts}]);
+			my $first = $path->canonicalize->parts->[0] // '';
+			# Dynamic pages can contain personal journeys or CSRF tokens.
+			# Do not alter the HTTP caching policy of versioned public assets
+			# or the standalone offline page. The public autocomplete endpoint
+			# explicitly sets its own cache policy.
+			if ($first !~ /\A(?:static|offline[.]html|service-worker[.]js|favicon[.]ico)\z/) {
+				my $headers = $self->res->headers;
+				$headers->cache_control('private, no-store');
+				$headers->header('X-Content-Type-Options' => 'nosniff');
+				$headers->header('X-Frame-Options' => 'SAMEORIGIN');
+				$headers->header('Referrer-Policy' => 'strict-origin');
+			}
+			if ( $first eq 'tmp' ) {
+				return $self->render( text => 'Not found', status => 404 );
+			}
 
 			# The "theme" cookie is set client-side if the theme we delivered was
 			# changed by dark mode detection or by using the theme switcher. It's

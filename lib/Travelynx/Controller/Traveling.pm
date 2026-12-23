@@ -1465,6 +1465,7 @@ sub sorted_history {
 
 sub json_history {
 	my ($self) = @_;
+	$self->res->headers->cache_control('private, no-store');
 
 	$self->render(
 		json => [
@@ -1479,6 +1480,7 @@ sub json_history {
 
 sub csv_history {
 	my ($self) = @_;
+	$self->res->headers->cache_control('private, no-store');
 
 	my $csv = Text::CSV->new( { eol => "\r\n" } );
 	my $buf = q{};
