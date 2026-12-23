@@ -7,6 +7,7 @@ package Travelynx::Controller::Account;
 use Mojo::Base 'Mojolicious::Controller';
 
 use JSON;
+use Mojo::URL;
 use Math::Polygon;
 use Mojo::Util qw(xml_escape);
 use Text::Markdown;
@@ -34,6 +35,29 @@ sub make_token {
 	return secure_token();
 }
 
+# Account emails carry bearer tokens. The configured public origin, not
+# an incoming Host or X-Forwarded-Host header, determines their destination.
+sub _mail_url {
+	my ($self, $route) = @_;
+	my $configured = $self->app->config->{base_url};
+	if (defined $configured && length "$configured") {
+		my $base = Mojo::URL->new("$configured");
+		my $scheme = lc($base->scheme // '');
+		if (($scheme eq 'https' || ($scheme eq 'http' && $self->app->mode ne 'production'))
+			&& $base->host && !length($base->userinfo // '')
+			&& !length($base->query->to_string) && !length($base->fragment // '')) {
+			return $self->url_for($route)->base($base)->to_abs;
+		}
+	}
+	# Keep source-checkout development usable, but never send a token to a
+	# request-supplied host on a production installation without a base URL.
+	if ($self->app->mode ne 'production') {
+		return $self->url_for($route)->to_abs->scheme('https');
+	}
+	$self->app->log->error('Account email suppressed: configure a valid HTTPS base_url');
+	return;
+}
+
 sub send_registration_mail {
 	my ( $self, %opt ) = @_;
 
@@ -46,9 +70,9 @@ sub send_registration_mail {
 	  ->strftime('%d.%m.%Y %H:%M:%S %z');
 
 	my $ua          = $self->req->headers->user_agent;
-	my $reg_url     = $self->url_for('reg')->to_abs->scheme('https');
-	my $tos_url     = $self->url_for('tos')->to_abs->scheme('https');
-	my $imprint_url = $self->url_for('impressum')->to_abs->scheme('https');
+	my $reg_url     = $self->_mail_url('reg') or return 0;
+	my $tos_url     = $self->_mail_url('tos') or return 0;
+	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
 	my $body = "Hallo, ${user}!\n\n";
 	$body .= "Mit deiner E-Mail-Adresse (${email}) wurde ein Account bei\n";
@@ -78,16 +102,13 @@ sub send_address_confirmation_mail {
 	my ( $self, $email, $token ) = @_;
 
 	my $name = $self->current_user->{name};
-	my $ip   = $self->req->headers->header('X-Forwarded-For');
+	my $ip   = $self->tx->remote_address // 'unknown';
 	my $ua   = $self->req->headers->user_agent;
 	my $date = DateTime->now( time_zone => 'Europe/Berlin' )
 	  ->strftime('%d.%m.%Y %H:%M:%S %z');
 
-	# In case Mojolicious is not running behind a reverse proxy
-	$ip
-	  //= sprintf( '%s:%s', $self->tx->remote_address, $self->tx->remote_port );
-	my $confirm_url = $self->url_for('confirm_mail')->to_abs->scheme('https');
-	my $imprint_url = $self->url_for('impressum')->to_abs->scheme('https');
+	my $confirm_url = $self->_mail_url('confirm_mail') or return 0;
+	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
 	my $body = "Hallo ${name},\n\n";
 	$body .= "Bitte bestätige unter <${confirm_url}/${token}>,\n";
@@ -108,16 +129,13 @@ sub send_address_confirmation_mail {
 sub send_name_notification_mail {
 	my ( $self, $old_name, $new_name ) = @_;
 
-	my $ip   = $self->req->headers->header('X-Forwarded-For');
+	my $ip   = $self->tx->remote_address // 'unknown';
 	my $ua   = $self->req->headers->user_agent;
 	my $date = DateTime->now( time_zone => 'Europe/Berlin' )
 	  ->strftime('%d.%m.%Y %H:%M:%S %z');
 
-	# In case Mojolicious is not running behind a reverse proxy
-	$ip
-	  //= sprintf( '%s:%s', $self->tx->remote_address, $self->tx->remote_port );
-	my $confirm_url = $self->url_for('confirm_mail')->to_abs->scheme('https');
-	my $imprint_url = $self->url_for('impressum')->to_abs->scheme('https');
+	my $confirm_url = $self->_mail_url('confirm_mail') or return 0;
+	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
 	my $body = "Hallo ${new_name},\n\n";
 	$body .= "Der Name deines Travelynx-Accounts wurde erfolgreich geändert.\n";
@@ -139,15 +157,12 @@ sub send_password_notification_mail {
 	my ($self) = @_;
 	my $user   = $self->current_user->{name};
 	my $email  = $self->current_user->{email};
-	my $ip     = $self->req->headers->header('X-Forwarded-For');
+	my $ip     = $self->tx->remote_address // 'unknown';
 	my $ua     = $self->req->headers->user_agent;
 	my $date   = DateTime->now( time_zone => 'Europe/Berlin' )
 	  ->strftime('%d.%m.%Y %H:%M:%S %z');
 
-	# In case Mojolicious is not running behind a reverse proxy
-	$ip
-	  //= sprintf( '%s:%s', $self->tx->remote_address, $self->tx->remote_port );
-	my $imprint_url = $self->url_for('impressum')->to_abs->scheme('https');
+	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
 	my $body = "Hallo ${user},\n\n";
 	$body
@@ -168,16 +183,13 @@ sub send_lostpassword_confirmation_mail {
 	my $uid   = $opt{uid};
 	my $token = $opt{token};
 
-	my $ip   = $self->req->headers->header('X-Forwarded-For');
+	my $ip   = $self->tx->remote_address // 'unknown';
 	my $ua   = $self->req->headers->user_agent;
 	my $date = DateTime->now( time_zone => 'Europe/Berlin' )
 	  ->strftime('%d.%m.%Y %H:%M:%S %z');
 
-	# In case Mojolicious is not running behind a reverse proxy
-	$ip
-	  //= sprintf( '%s:%s', $self->tx->remote_address, $self->tx->remote_port );
-	my $recover_url = $self->url_for('recover')->to_abs->scheme('https');
-	my $imprint_url = $self->url_for('impressum')->to_abs->scheme('https');
+	my $recover_url = $self->_mail_url('recover') or return 0;
+	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
 	my $body = "Hallo ${name},\n\n";
 	$body .= "Unter ${recover_url}/${uid}/${token}\n";
@@ -202,15 +214,12 @@ sub send_lostpassword_notification_mail {
 	my ( $self, $account ) = @_;
 	my $user  = $account->{name};
 	my $email = $account->{email};
-	my $ip    = $self->req->headers->header('X-Forwarded-For');
+	my $ip    = $self->tx->remote_address // 'unknown';
 	my $ua    = $self->req->headers->user_agent;
 	my $date  = DateTime->now( time_zone => 'Europe/Berlin' )
 	  ->strftime('%d.%m.%Y %H:%M:%S %z');
 
-	# In case Mojolicious is not running behind a reverse proxy
-	$ip
-	  //= sprintf( '%s:%s', $self->tx->remote_address, $self->tx->remote_port );
-	my $imprint_url = $self->url_for('impressum')->to_abs->scheme('https');
+	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
 	my $body = "Hallo ${user},\n\n";
 	$body .= "Das Passwort deines travelynx-Accounts wurde soeben über die";
@@ -284,11 +293,8 @@ sub register {
 	my $email     = $self->req->param('email');
 	my $password  = $self->req->param('password');
 	my $password2 = $self->req->param('password2');
-	my $ip        = $self->req->headers->header('X-Forwarded-For');
+	my $ip        = $self->tx->remote_address // 'unknown';
 
-	# In case Mojolicious is not running behind a reverse proxy
-	$ip
-	  //= sprintf( '%s:%s', $self->tx->remote_address, $self->tx->remote_port );
 
 	if ( $self->validation->csrf_protect->has_error('csrf_token') ) {
 		$self->render(

@@ -39,7 +39,7 @@ sub custom {
 	if ( $self->{config}->{disabled} ) {
 
 		# Do not send mail in dev mode
-		$self->{log}->info("sendmail to ${to}: ${subject}\n\n${body}");
+		$self->{log}->info("sendmail disabled: ${subject}");
 		return 1;
 	}
 
