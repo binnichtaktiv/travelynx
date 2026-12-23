@@ -7,15 +7,24 @@
 
 set -e
 
-if ! [ -r travelynx.conf ]; then
+if ! [ -f travelynx.conf ] || ! [ -r travelynx.conf ]; then
 	echo "Configuration file (travelynx.conf) is missing. Did you set up the '/local' mountpoint?"
 	exit 1
 fi
 
-. local/email-transport.sh
+# /local is the canonical mount. Retain the old /app/local layout as
+# a fallback for existing deployments of the standalone image.
+if [ -f /local/email-transport.sh ] && [ -r /local/email-transport.sh ]; then
+	. /local/email-transport.sh
+elif [ -f local/email-transport.sh ] && [ -r local/email-transport.sh ]; then
+	. local/email-transport.sh
+else
+	echo "Missing or unreadable email-transport.sh (expected a regular file)" >&2
+	exit 1
+fi
 
-if [ "$1" = worker ]; then
-	exec perl index.pl worker
+if [ "$1" = worker ] || [ "$1" = osmworker ]; then
+	exec perl index.pl "$1"
 fi
 
 perl index.pl database migrate

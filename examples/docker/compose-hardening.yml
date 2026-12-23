@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Optional override for the private db/web/worker/osm-worker deployment.
+# Copy into its deployment directory as docker-compose.override.yml.
+# Does not change image tags, data volumes, credentials, or exposed ports.
+x-travelynx-logging: &travelynx-logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-travelynx-runtime: &travelynx-runtime
+  logging: *travelynx-logging
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  db:
+    logging: *travelynx-logging
+
+  web:
+    <<: *travelynx-runtime
+    healthcheck:
+      # An HTTP response from the existing public offline page proves that
+      # the web server is serving requests after its startup migration.
+      test:
+        - CMD
+        - python3
+        - -c
+        - >-
+          from http.client import HTTPConnection;
+          c = HTTPConnection('127.0.0.1', 8093, timeout=3);
+          c.request('GET', '/offline.html');
+          r = c.getresponse();
+          r.read();
+          c.close();
+          raise SystemExit(0 if r.status == 200 else 1)
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5m
+
+  worker:
+    <<: *travelynx-runtime
+    depends_on:
+      web:
+        condition: service_healthy
+
+  osm-worker:
+    <<: *travelynx-runtime
+    depends_on:
+      web:
+        condition: service_healthy

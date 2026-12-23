@@ -2,26 +2,75 @@
 #
 # SPDX-License-Identifier: CC0-1.0
 
+# Legacy standalone example; the private fork's db/web/worker/osm-worker
+# deployment uses examples/docker/compose-hardening.yml instead.
+x-travelynx-logging: &travelynx-logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   travelynx:
     build: .
     volumes:
-      - ./travelynx.conf:/app/travelynx.conf
-      - ./travelynx-conf:/app/local
+      - type: bind
+        source: ./travelynx.conf
+        target: /local/travelynx.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./travelynx-conf
+        target: /app/local
+        read_only: true
+        bind:
+          create_host_path: false
     ports:
       - 127.0.0.1:8000:8093
-    links:
-      - db
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - >-
+          from http.client import HTTPConnection;
+          c = HTTPConnection('127.0.0.1', 8093, timeout=3);
+          c.request('GET', '/offline.html');
+          r = c.getresponse();
+          r.read();
+          c.close();
+          raise SystemExit(0 if r.status == 200 else 1)
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5m
+    logging: *travelynx-logging
     restart: unless-stopped
 
   cron:
     build: .
     volumes:
-      - ./travelynx.conf:/app/travelynx.conf
-      - ./travelynx-conf:/app/local
+      - type: bind
+        source: ./travelynx.conf
+        target: /local/travelynx.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./travelynx-conf
+        target: /app/local
+        read_only: true
+        bind:
+          create_host_path: false
     command: worker
-    links:
-      - db
+    depends_on:
+      travelynx:
+        condition: service_healthy
+    logging: *travelynx-logging
     restart: unless-stopped
 
   db:
@@ -29,5 +78,13 @@ services:
     env_file: db.env
     volumes:
       - ./db-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER:-postgres}" -d "$${POSTGRES_DB:-$${POSTGRES_USER:-postgres}}"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    logging: *travelynx-logging
     restart: unless-stopped
 
