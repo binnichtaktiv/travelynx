@@ -7,6 +7,7 @@ use Mojo::Base 'Mojolicious::Command';
 use Mojo::Promise;
 
 use DateTime;
+use Travelynx::Helper::TraewellingConfig qw(traewelling_enabled);
 use JSON;
 use List::Util;
 
@@ -135,6 +136,7 @@ sub push_sync {
 
 sub run {
 	my ( $self, $direction ) = @_;
+	return unless traewelling_enabled( $self->app->config );
 
 	my $now        = DateTime->now( time_zone => 'Europe/Berlin' );
 	my $started_at = $now;

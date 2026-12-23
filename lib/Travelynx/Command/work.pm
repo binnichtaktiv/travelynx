@@ -10,6 +10,7 @@ use Mojo::Promise;
 use utf8;
 
 use DateTime;
+use Travelynx::Helper::TraewellingConfig qw(traewelling_enabled);
 use File::Slurp qw(write_file);
 use JSON;
 use List::Util;
@@ -991,7 +992,9 @@ sub run {
 		}
 	}
 
-	if ( not $self->app->config->{traewelling}->{separate_worker} ) {
+	if ( traewelling_enabled( $self->app->config )
+		and not $self->app->config->{traewelling}{separate_worker} )
+	{
 		$self->app->start('traewelling');
 	}
 

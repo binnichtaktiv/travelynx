@@ -47,7 +47,6 @@
 % }
 
 % my $acc = current_user();
-% my $traewelling = traewelling->get(uid => $acc->{id});
 % my $use_history = users->use_history(uid => $acc->{id});
 <div class="row">
 	<div class="col s12">
@@ -131,36 +130,10 @@
 				</td>
 			</tr>
 			% }
-			% if (config->{traewelling}{oauth}) {
+			% if (traewelling_enabled()) {
 				<tr>
 					<th scope="row">Träwelling</th>
-					<td>
-						<%= L('account.traewelling.unsupported') %>
-					<!--
-						<a href="/account/traewelling"><i class="material-icons">edit</i></a>
-						% if (not ($traewelling->{token})) {
-							<span style="color: #999999;">Nicht verknüpft</span>
-						% }
-						% elsif ($traewelling->{errored}) {
-							Fehlerhaft <i class="material-icons" aria-hidden="true">error</i>
-						% }
-						% else {
-							Verknüpft mit <%= $traewelling->{data}{user_name} // $traewelling->{email} %>
-							% if ($traewelling->{expired}) {
-								– Login-Token abgelaufen <i class="material-icons" aria-hidden="true">error</i>
-							% }
-							% elsif ($traewelling->{expiring}) {
-								– Login-Token läuft bald ab <i class="material-icons" aria-hidden="true">warning</i>
-							% }
-							% elsif ($traewelling->{pull_sync}) {
-								– Checkins in Träwelling werden von travelynx übernommen
-							% }
-							% elsif ($traewelling->{push_sync}) {
-								– Checkins in travelynx werden zu Träwelling weitergereicht
-							% }
-						% }
-					-->
-					</td>
+					<td><%= L('account.traewelling.unsupported') %></td>
 				</tr>
 			% }
 			<tr>

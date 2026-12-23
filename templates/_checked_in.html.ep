@@ -401,7 +401,7 @@
 						</ul>
 					</p>
 				% }
-				% if ($journey->{traewelling}{errored} and $journey->{traewelling_log_latest}) {
+				% if ($journey->{traewelling} and $journey->{traewelling}{errored} and $journey->{traewelling_log_latest}) {
 					<p style="margin-bottom: 2ex;">
 						<ul>
 							<li> <i class="material-icons tiny">warning</i> Träwelling: <%= $journey->{traewelling_log_latest} %></li>

@@ -97,6 +97,14 @@ sub startup {
 
 	# User-defined outbound requests are opt-in for this private fork.
 	$self->config->{disable_webhooks} //= 1;
+	$self->config->{disable_traewelling} //= 1;
+	$self->helper(
+		traewelling_enabled => sub {
+			return Travelynx::Helper::TraewellingConfig::traewelling_enabled(
+				shift->app->config );
+		}
+	);
+
 
 	if ( $self->config->{secrets} ) {
 		$self->secrets( $self->config->{secrets} );
@@ -140,7 +148,8 @@ sub startup {
 		}
 	);
 
-	if ( my $oa = $self->config->{traewelling}{oauth} ) {
+	if ( $self->traewelling_enabled ) {
+		my $oa = $self->config->{traewelling}{oauth};
 		$self->plugin(
 			OAuth2 => {
 				providers => {
@@ -2496,24 +2505,26 @@ sub startup {
 			if ($in_transit) {
 				my $ret = $in_transit;
 
-				my $traewelling = $self->traewelling->get(
-					uid => $uid,
-					db  => $db
-				);
-				if ( $traewelling->{latest_run}
-					>= epoch_to_dt( $in_transit->{checkin_ts} ) )
-				{
-					$ret->{traewelling} = $traewelling;
-					if ( @{ $traewelling->{data}{log} // [] }
-						and ( my $log_entry = $traewelling->{data}{log}[0] ) )
+				if ( $self->traewelling_enabled ) {
+					my $traewelling = $self->traewelling->get(
+						uid => $uid,
+						db  => $db
+					);
+					if ( $traewelling->{latest_run}
+						>= epoch_to_dt( $in_transit->{checkin_ts} ) )
 					{
-						if ( $log_entry->[2] ) {
-							$ret->{traewelling_status} = $log_entry->[2];
-							$ret->{traewelling_url}
-							  = 'https://traewelling.de/status/'
-							  . $log_entry->[2];
+						$ret->{traewelling} = $traewelling;
+						if ( @{ $traewelling->{data}{log} // [] }
+							and ( my $log_entry = $traewelling->{data}{log}[0] ) )
+						{
+							if ( $log_entry->[2] ) {
+								$ret->{traewelling_status} = $log_entry->[2];
+								$ret->{traewelling_url}
+								  = 'https://traewelling.de/status/'
+								  . $log_entry->[2];
+							}
+							$ret->{traewelling_log_latest} = $log_entry->[1];
 						}
-						$ret->{traewelling_log_latest} = $log_entry->[1];
 					}
 				}
 
@@ -3280,7 +3291,7 @@ sub startup {
 	$r->post('/login')->to('account#do_login');
 	$r->post('/recover')->to('account#request_password_reset');
 
-	if ( $self->config->{traewelling}{oauth} ) {
+	if ( $self->traewelling_enabled ) {
 		$r->get('/oauth/traewelling')->to('traewelling#oauth');
 		$r->post('/oauth/traewelling')->to('traewelling#oauth');
 	}
@@ -3320,7 +3331,10 @@ sub startup {
 	$authed_r->get('/account/social/:kind')->to('account#social_list');
 	$authed_r->get('/account/profile')->to('account#profile');
 	$authed_r->get('/account/hooks')->to('account#webhook');
-	$authed_r->get('/account/traewelling')->to('traewelling#settings');
+	if ( $self->traewelling_enabled ) {
+		$authed_r->get('/account/traewelling')->to('traewelling#settings');
+		$authed_r->post('/account/traewelling')->to('traewelling#settings');
+	}
 	$authed_r->get('/account/insight')->to('account#insight');
 	$authed_r->get('/account/language')->to('account#change_language');
 	$authed_r->get('/ajax/status_card.html')->to('traveling#status_card');
@@ -3362,7 +3376,6 @@ sub startup {
 	$authed_r->post('/account/social')->to('account#social');
 	$authed_r->post('/account/profile')->to('account#profile');
 	$authed_r->post('/account/hooks')->to('account#webhook');
-	$authed_r->post('/account/traewelling')->to('traewelling#settings');
 	$authed_r->post('/account/insight')->to('account#insight');
 	$authed_r->post('/account/language')->to('account#change_language');
 	$authed_r->post('/account/select_backend')->to('account#change_backend');

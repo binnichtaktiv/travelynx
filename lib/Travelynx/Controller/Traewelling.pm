@@ -8,6 +8,8 @@ use Mojo::Promise;
 
 sub oauth {
 	my ($self) = @_;
+	return $self->render('not_found', status => 404)
+	  unless $self->traewelling_enabled;
 
 	if (    $self->param('action')
 		and $self->validation->csrf_protect->has_error('csrf_token') )
@@ -75,6 +77,8 @@ sub oauth {
 
 sub settings {
 	my ($self) = @_;
+	return $self->render('not_found', status => 404)
+	  unless $self->traewelling_enabled;
 
 	my $uid = $self->current_user->{id};
 
