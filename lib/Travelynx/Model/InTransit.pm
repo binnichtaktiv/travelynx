@@ -722,17 +722,43 @@ sub get_timeline {
 	}
 }
 
+# Caller must own a transaction. Compare the complete check-in identity
+# and old destination, not merely a recurring train number or user ID.
+sub lock_current {
+	my ($self, $db, $uid, $expected) = @_;
+	if ($expected) {
+		return $db->query(q{
+			select user_id from in_transit where user_id = ?
+			and train_id = ? and extract(epoch from checkin_time) = ?::numeric
+			and checkin_station_id = ? and checkout_station_id is not distinct from ?::integer
+			for update
+		}, $uid, @{$expected}{qw(train_id checkin_ts dep_eva arr_eva)})->hash;
+	}
+	return $db->query('select user_id from in_transit where user_id = ? for update', $uid)->hash;
+}
+
 sub get_all_active {
 	my ( $self, %opt ) = @_;
 	my $db = $opt{db} // $self->{pg}->db;
 
-	my @res = $db->select(
-		'in_transit_str', '*',
-		{ cancelled => 0 },
-		{ -asc      => 'real_arr_ts' }
-	)->hashes->each;
-
-	return @res;
+	# Work only needs identifiers, timestamps and the suggestion flag.
+	# Avoid loading every route, polyline, and wagon formation on each poll.
+	return $db->query(q{
+		select i.user_id, i.backend_id, b.name as backend_name,
+			b.iris as is_iris, b.dbris as is_dbris, b.efa as is_efa,
+			b.hafas as is_hafas, b.motis as is_motis, i.train_id,
+			i.checkin_station_id as dep_eva, i.checkout_station_id as arr_eva,
+			extract(epoch from i.checkin_time) as checkin_ts,
+			extract(epoch from i.real_departure) as real_dep_ts,
+			extract(epoch from i.real_arrival) as real_arr_ts,
+			extract(epoch from i.sched_departure) as sched_dep_ts,
+			u.use_history
+		from in_transit i
+		join users u on u.id = i.user_id
+		left join backends b on b.id = i.backend_id
+		where not i.cancelled
+		order by i.real_arrival, i.user_id
+	})->hashes->each;
 }
 
 sub get_checkout_ids {
@@ -930,39 +956,20 @@ sub set_polyline_id {
 }
 
 sub set_route_data {
-	my ( $self, %opt ) = @_;
-
-	my $uid       = $opt{uid};
-	my $db        = $opt{db} // $self->{pg}->db;
-	my $route     = $opt{route};
-	my $delay_msg = $opt{delay_messages};
-	my $qos_msg   = $opt{qos_messages};
-	my $him_msg   = $opt{him_messages};
-
-	my %where = ( user_id => $uid );
-
-	if ( $opt{train_id} ) {
-		$where{train_id} = $opt{train_id};
+	my ($self, %opt) = @_;
+	my $db = $opt{db} // $self->{pg}->db;
+	my $sql = q{update in_transit set route = ?::jsonb,
+		data = (case when jsonb_typeof(data) = 'object' then data else '{}'::jsonb end) || ?::jsonb
+		where user_id = ?};
+	my @bind = (JSON->new->encode($opt{route}), JSON->new->encode({
+		delay_msg => $opt{delay_messages}, qos_msg => $opt{qos_messages},
+		him_msg => $opt{him_messages},
+	}), $opt{uid});
+	if ($opt{train_id}) {
+		$sql .= ' and train_id = ?';
+		push @bind, $opt{train_id};
 	}
-
-	my $res_h = $db->select( 'in_transit', ['data'], { user_id => $uid } )
-	  ->expand->hash;
-
-	my $data = $res_h ? $res_h->{data} : {};
-
-	$data->{delay_msg} = $opt{delay_messages};
-	$data->{qos_msg}   = $opt{qos_messages};
-	$data->{him_msg}   = $opt{him_messages};
-
-	# no need to merge $route, it already contains HAFAS data
-	$db->update(
-		'in_transit',
-		{
-			route => JSON->new->encode($route),
-			data  => JSON->new->encode($data)
-		},
-		\%where
-	);
+	return $db->query($sql, @bind);
 }
 
 sub unset_arrival_data {
@@ -998,10 +1005,10 @@ sub update_departure {
 		route => $route
 	);
 
-	# selecting on user_id and train_no avoids a race condition if a user checks
+	# selecting on user_id and train_id avoids a race condition if a user checks
 	# into a new train while we are fetching data for their previous journey. In
 	# this case, the new train would receive data from the previous journey.
-	$db->update(
+	return 0 + $db->update(
 		'in_transit',
 		{
 			dep_platform   => $train->platform,
@@ -1013,11 +1020,11 @@ sub update_departure {
 		},
 		{
 			user_id             => $uid,
-			train_no            => $train->train_no,
+			train_id            => $train->train_id,
 			checkin_station_id  => $dep_eva,
 			checkout_station_id => $arr_eva,
 		}
-	);
+	)->rows;
 }
 
 sub update_departure_cancelled {
@@ -1031,7 +1038,7 @@ sub update_departure_cancelled {
 	# depending on the amount of users in transit, some time may
 	# have passed between fetching $entry from the database and
 	# now. Ensure that the user is still checked into this train
-	# by selecting on uid, train no, and checkin/checkout station ID.
+	# by selecting on uid, train ID, and checkin/checkout station ID.
 	my $rows = $db->update(
 		'in_transit',
 		{
@@ -1039,13 +1046,13 @@ sub update_departure_cancelled {
 		},
 		{
 			user_id             => $uid,
-			train_no            => $train->train_no,
+			train_id            => $train->train_id,
 			checkin_station_id  => $dep_eva,
 			checkout_station_id => $arr_eva,
 		}
 	)->rows;
 
-	return $rows;
+	return 0 + $rows;
 }
 
 sub update_departure_dbris {
@@ -1058,10 +1065,8 @@ sub update_departure_dbris {
 	my $stop    = $opt{stop};
 	my $json    = JSON->new;
 
-	my $res_h = $db->select( 'in_transit', [ 'data', 'user_data' ],
-		{ user_id => $uid } )->expand->hash;
-	my $ephemeral_data  = $res_h ? $res_h->{data}      : {};
-	my $persistent_data = $res_h ? $res_h->{user_data} : {};
+	my $ephemeral_data = {};
+	my $persistent_data = {};
 
 	if ( $stop->{rt_dep} ) {
 		$ephemeral_data->{rt} = 1;
@@ -1101,20 +1106,14 @@ sub update_departure_dbris {
 	# selecting on user_id and train_no avoids a race condition if a user checks
 	# into a new train while we are fetching data for their previous journey. In
 	# this case, the new train would receive data from the previous journey.
-	$db->update(
-		'in_transit',
-		{
-			real_departure => $stop->{rt_dep},
-			data           => $json->encode($ephemeral_data),
-			user_data      => $json->encode($persistent_data),
-		},
-		{
-			user_id             => $uid,
-			train_id            => $opt{train_id},
-			checkin_station_id  => $dep_eva,
-			checkout_station_id => $arr_eva,
-		}
-	);
+	return $db->query(q{
+		update in_transit set real_departure = ?,
+			data = (case when jsonb_typeof(data) = 'object' then data else '{}'::jsonb end) || ?::jsonb,
+			user_data = (case when jsonb_typeof(user_data) = 'object' then user_data else '{}'::jsonb end) || ?::jsonb
+		where user_id = ? and train_id = ? and checkin_station_id = ?
+			and checkout_station_id is not distinct from ?::integer
+	}, $stop->{rt_dep}, $json->encode($ephemeral_data), $json->encode($persistent_data),
+		$uid, $opt{train_id}, $dep_eva, $arr_eva);
 }
 
 sub update_departure_efa {
@@ -1236,7 +1235,7 @@ sub update_arrival {
 		route => $route
 	);
 
-	# selecting on user_id, train_no and checkout_station_id avoids a
+	# selecting on user_id, train_id and checkout_station_id avoids a
 	# race condition when a user checks into a new train or changes
 	# their destination station while we are fetching times based on no
 	# longer valid database entries.
@@ -1253,13 +1252,13 @@ sub update_arrival {
 		},
 		{
 			user_id             => $uid,
-			train_no            => $train->train_no,
+			train_id            => $train->train_id,
 			checkin_station_id  => $dep_eva,
 			checkout_station_id => $arr_eva,
 		}
 	)->rows;
 
-	return $rows;
+	return 0 + $rows;
 }
 
 sub update_arrival_dbris {
@@ -1568,55 +1567,37 @@ sub update_arrival_hafas {
 	);
 }
 
+# Merge only the supplied top-level keys in PostgreSQL. Separate web and
+# worker requests can update unrelated keys without losing each other's data.
+sub _merge_data {
+	my ($self, $column, %opt) = @_;
+	die 'Invalid in-transit data column' unless $column eq 'data' || $column eq 'user_data';
+	my $db = $opt{db} // $self->{pg}->db;
+	my $patch = $opt{$column} // {};
+	die 'Invalid in-transit data patch' unless ref $patch eq 'HASH';
+
+	my $sql = qq{
+		update in_transit
+		set $column = (case when jsonb_typeof($column) = 'object'
+			then $column else '{}'::jsonb end) || ?::jsonb
+		where user_id = ?
+	};
+	my @bind = (JSON->new->encode($patch), $opt{uid});
+	if (defined $opt{train_id} && length $opt{train_id}) {
+		$sql .= ' and train_id = ?';
+		push @bind, $opt{train_id};
+	}
+	return $db->query($sql, @bind);
+}
+
 sub update_data {
-	my ( $self, %opt ) = @_;
-
-	my $uid      = $opt{uid};
-	my $db       = $opt{db}   // $self->{pg}->db;
-	my $new_data = $opt{data} // {};
-
-	my %where = ( user_id => $uid );
-
-	if ( $opt{train_id} ) {
-		$where{train_id} = $opt{train_id};
-	}
-
-	my $res_h = $db->select( 'in_transit', ['data'], { user_id => $uid } )
-	  ->expand->hash;
-
-	my $data = $res_h ? $res_h->{data} : {};
-
-	while ( my ( $k, $v ) = each %{$new_data} ) {
-		$data->{$k} = $v;
-	}
-
-	$db->update( 'in_transit', { data => JSON->new->encode($data) }, \%where );
+	my ($self, %opt) = @_;
+	return $self->_merge_data('data', %opt);
 }
 
 sub update_user_data {
-	my ( $self, %opt ) = @_;
-
-	my $uid      = $opt{uid};
-	my $db       = $opt{db}        // $self->{pg}->db;
-	my $new_data = $opt{user_data} // {};
-
-	my %where = ( user_id => $uid );
-
-	if ( $opt{train_id} ) {
-		$where{train_id} = $opt{train_id};
-	}
-
-	my $res_h = $db->select( 'in_transit', ['user_data'], { user_id => $uid } )
-	  ->expand->hash;
-
-	my $data = $res_h ? $res_h->{user_data} : {};
-
-	while ( my ( $k, $v ) = each %{$new_data} ) {
-		$data->{$k} = $v;
-	}
-
-	$db->update( 'in_transit',
-		{ user_data => JSON->new->encode($data) }, \%where );
+	my ($self, %opt) = @_;
+	return $self->_merge_data('user_data', %opt);
 }
 
 sub update_visibility {

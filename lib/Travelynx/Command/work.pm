@@ -64,7 +64,7 @@ sub run {
 		my $arr      = $entry->{arr_eva};
 		my $train_id = $entry->{train_id};
 
-		my $use_history         = $self->app->users->use_history( uid => $uid );
+		my $use_history         = $entry->{use_history} // 0;
 		my $suggestions_enabled = $use_history & 0x02;
 
 		if ( $train_id eq 'manual'
@@ -75,6 +75,8 @@ sub run {
 				and $now->epoch - $entry->{real_arr_ts} > 900 )
 			{
 				$self->app->checkout_p(
+					expected_train_id => $train_id,
+					expected_checkin_ts => $entry->{checkin_ts},
 					station => $arr,
 					force   => 2,
 					dep_eva => $dep,
@@ -183,6 +185,8 @@ sub run {
 							# check out (adds a cancelled journey and resets journey state
 							# to destination selection)
 							$self->app->checkout_p(
+								expected_train_id => $train_id,
+								expected_checkin_ts => $entry->{checkin_ts},
 								station => $arr,
 								force   => 0,
 								dep_eva => $dep,
@@ -212,6 +216,8 @@ sub run {
 				{
 					if ( $now->epoch - $entry->{real_arr_ts} > 900 ) {
 						$self->app->checkout_p(
+							expected_train_id => $train_id,
+							expected_checkin_ts => $entry->{checkin_ts},
 							station => $arr,
 							force   => 2,
 							dep_eva => $dep,
@@ -328,6 +334,8 @@ sub run {
 							# check out (adds a cancelled journey and resets journey state
 							# to destination selection)
 							$self->app->checkout_p(
+								expected_train_id => $train_id,
+								expected_checkin_ts => $entry->{checkin_ts},
 								station => $arr,
 								force   => 0,
 								dep_eva => $dep,
@@ -351,6 +359,8 @@ sub run {
 				{
 					if ( $now->epoch - $entry->{real_arr_ts} > 900 ) {
 						$self->app->checkout_p(
+							expected_train_id => $train_id,
+							expected_checkin_ts => $entry->{checkin_ts},
 							station => $arr,
 							force   => 2,
 							dep_eva => $dep,
@@ -496,6 +506,8 @@ sub run {
 					and $now->epoch - $entry->{real_arr_ts} > 900 )
 				{
 					$self->app->checkout_p(
+						expected_train_id => $train_id,
+						expected_checkin_ts => $entry->{checkin_ts},
 						station => $arr,
 						force   => 2,
 						dep_eva => $dep,
@@ -633,6 +645,8 @@ sub run {
 					and $now->epoch - $entry->{real_arr_ts} > 900 )
 				{
 					$self->app->checkout_p(
+						expected_train_id => $train_id,
+						expected_checkin_ts => $entry->{checkin_ts},
 						station => $arr,
 						force   => 2,
 						dep_eva => $dep,
@@ -648,9 +662,6 @@ sub run {
 			}
 		}
 
-		# TODO irgendwo ist hier ne race condition wo ein neuer checkin (in HAFAS) mit IRIS-Daten überschrieben wird.
-		# Die ganzen updates brauchen wirklich mal sanity checks mit train id ...
-
 		# Note: IRIS data is not always updated in real-time. Both departure and
 		# arrival delays may take several minutes to appear, especially in case
 		# of large-scale disturbances. We work around this by continuing to
@@ -662,78 +673,83 @@ sub run {
 			and $train_id ne 'manual' )
 		{
 			eval {
-				if ( $now->epoch - $entry->{real_dep_ts} < 900 ) {
-					my $status = $self->app->iris->get_departures(
-						station    => $dep,
-						lookbehind => 30,
-						lookahead  => 30
-					);
-					if ( $status->{errstr} ) {
-						die("get_departures($dep): $status->{errstr}\n");
-					}
+				IRIS_DEPARTURE: {
+					if ( $now->epoch - $entry->{real_dep_ts} < 900 ) {
+						my $status = $self->app->iris->get_departures(
+							station    => $dep,
+							lookbehind => 30,
+							lookahead  => 30
+						);
+						if ( $status->{errstr} ) {
+							die("get_departures($dep): $status->{errstr}\n");
+						}
 
-					my ($train)
-					  = List::Util::first { $_->train_id eq $train_id }
-					@{ $status->{results} };
+						my ($train)
+						  = List::Util::first { $_->train_id eq $train_id }
+						@{ $status->{results} };
 
-					if ( not $train ) {
-						$self->app->log->debug(
-							"could not find train $train_id at $dep\n");
-						return;
-					}
+						if ( not $train ) {
+							$self->app->log->debug(
+								"could not find train $train_id at $dep\n");
+							last IRIS_DEPARTURE;
+						}
 
-					$self->app->in_transit->update_departure(
-						uid     => $uid,
-						train   => $train,
-						dep_eva => $dep,
-						arr_eva => $arr,
-						route   => [ $self->app->iris->route_diff($train) ]
-					);
-
-					if ( $train->departure_is_cancelled and $arr ) {
-						my $checked_in
-						  = $self->app->in_transit->update_departure_cancelled(
+						my $updated = $self->app->in_transit->update_departure(
 							uid     => $uid,
 							train   => $train,
 							dep_eva => $dep,
 							arr_eva => $arr,
-						  );
+							route   => [ $self->app->iris->route_diff($train) ]
+						);
+						last IRIS_DEPARTURE unless $updated;
 
-						# depending on the amount of users in transit, some time may
-						# have passed between fetching $entry from the database and
-						# now. Only check out if the user is still checked into this
-						# train.
-						if ($checked_in) {
-
-							# check out (adds a cancelled journey and resets journey state
-							# to checkin
-							$self->app->checkout_p(
-								station => $arr,
-								force   => 2,
+						if ( $train->departure_is_cancelled and $arr ) {
+							my $checked_in
+							  = $self->app->in_transit->update_departure_cancelled(
+								uid     => $uid,
+								train   => $train,
 								dep_eva => $dep,
 								arr_eva => $arr,
-								uid     => $uid
-							)->wait;
+							  );
+
+							# depending on the amount of users in transit, some time may
+							# have passed between fetching $entry from the database and
+							# now. Only check out if the user is still checked into this
+							# train.
+							if ($checked_in) {
+
+								# check out (adds a cancelled journey and resets journey state
+								# to checkin
+								$self->app->checkout_p(
+									expected_train_id => $train_id,
+									expected_checkin_ts => $entry->{checkin_ts},
+									station => $arr,
+									force   => 2,
+									dep_eva => $dep,
+									arr_eva => $arr,
+									uid     => $uid
+								)->wait;
+							}
 						}
-					}
-					else {
-						$self->app->add_route_timestamps(
-							uid      => $uid,
-							train    => $train,
-							from_eva => $dep,
-							to_eva   => $arr
-						);
-						$self->app->add_wagonorder(
-							uid          => $uid,
-							train_id     => $train->train_id,
-							is_departure => 1,
-							eva          => $dep,
-							datetime     => $train->sched_departure,
-							train_type   => $train->type,
-							train_no     => $train->train_no
-						);
-						$self->app->add_stationinfo( $uid, 1, $train->train_id,
-							$dep, $arr );
+						else {
+							$self->app->add_route_timestamps(
+								uid      => $uid,
+								train    => $train,
+								from_eva => $dep,
+								to_eva   => $arr
+							);
+							$self->app->add_wagonorder(
+								uid          => $uid,
+								train_id     => $train->train_id,
+								is_departure => 1,
+								eva          => $dep,
+								datetime     => $train->sched_departure,
+								train_type   => $train->type,
+								train_no     => $train->train_no
+							);
+							$self->app->add_stationinfo( $uid, 1, $train->train_id,
+								$dep, $arr );
+						}
 					}
 				}
 			};
@@ -743,142 +759,150 @@ sub run {
 			}
 
 			eval {
-				if (
-					$arr
-					and ( not $entry->{real_arr_ts}
-						or $now->epoch - $entry->{real_arr_ts} < 600 )
-				  )
-				{
-					my $status = $self->app->iris->get_departures(
-						station    => $arr,
-						lookbehind => 20,
-						lookahead  => 220
-					);
-					if ( $status->{errstr} ) {
-						die("get_departures($arr): $status->{errstr}\n");
+				IRIS_ARRIVAL: {
+					if (
+						$arr
+						and ( not $entry->{real_arr_ts}
+							or $now->epoch - $entry->{real_arr_ts} < 600 )
+					  )
+					{
+						my $status = $self->app->iris->get_departures(
+							station    => $arr,
+							lookbehind => 20,
+							lookahead  => 220
+						);
+						if ( $status->{errstr} ) {
+							die("get_departures($arr): $status->{errstr}\n");
+						}
+
+						# Note that a train may pass the same station several times.
+						# Notable example: S41 / S42 ("Ringbahn") both starts and
+						# terminates at Berlin Südkreuz
+						my ($train) = List::Util::first {
+							$_->train_id eq $train_id
+							  and $_->sched_arrival
+							  and $_->sched_arrival->epoch > $entry->{sched_dep_ts}
+						}
+						@{ $status->{results} };
+
+						$train //= List::Util::first { $_->train_id eq $train_id }
+						@{ $status->{results} };
+
+						if ( not $train ) {
+
+							# If we haven't seen the train yet, its arrival is probably
+							# too far in the future. This is not critical.
+							last IRIS_ARRIVAL;
+						}
+
+						my $checked_in = $self->app->in_transit->update_arrival(
+							uid     => $uid,
+							train   => $train,
+							route   => [ $self->app->iris->route_diff($train) ],
+							dep_eva => $dep,
+							arr_eva => $arr,
+						);
+
+						last IRIS_ARRIVAL unless $checked_in;
+
+						if ( $train->arrival_is_cancelled ) {
+
+							# check out (adds a cancelled journey and resets journey state
+							# to destination selection)
+							$self->app->checkout_p(
+								expected_train_id => $train_id,
+								expected_checkin_ts => $entry->{checkin_ts},
+								station => $arr,
+								force   => 0,
+								dep_eva => $dep,
+								arr_eva => $arr,
+								uid     => $uid
+							)->wait;
+						}
+						else {
+							$self->app->add_route_timestamps(
+								uid             => $uid,
+								train           => $train,
+								from_eva        => $dep,
+								to_eva          => $arr,
+								update_polyline => (
+									defined $entry->{real_arr_ts}
+									  and $now->epoch > $entry->{real_arr_ts}
+								) ? 1 : 0
+							);
+							$self->app->add_wagonorder(
+								uid        => $uid,
+								train_id   => $train->train_id,
+								is_arrival => 1,
+								eva        => $arr,
+								datetime   => $train->sched_departure,
+								train_type => $train->type,
+								train_no   => $train->train_no
+							);
+							$self->app->add_stationinfo( $uid, 0, $train->train_id,
+								$dep, $arr );
+						}
+						if (    $suggestions_enabled
+							and defined $entry->{real_arr_ts}
+							and $now->epoch - $entry->{real_arr_ts} < 900 )
+						{
+							my @destinations
+							  = $self->app->journeys->get_connection_targets(
+								uid        => $uid,
+								backend_id => $entry->{backend_id},
+								eva        => $arr,
+								exclude    => $dep,
+							  );
+							$self->app->iris->get_connections_p(
+								station   => $arr,
+								timestamp => DateTime->from_epoch(
+									epoch     => $entry->{real_arr_ts},
+									time_zone => 'Europe/Berlin'
+								),
+								destinations => \@destinations
+							)->then(
+								sub {
+									my ($suggestions) = @_;
+									$self->app->in_transit->update_data(
+										uid      => $uid,
+										train_id => $train_id,
+										data     => {
+											connection_suggestions_iris =>
+											  $suggestions
+										},
+									);
+									return;
+								}
+							)->catch(
+								sub {
+									my ($err) = @_;
+									$self->app->log->debug(
+	"work($uid) @ IRIS: get_departures_p($arr): $err"
+									);
+									return;
+								}
+							)->wait;
+						}
 					}
-
-					# Note that a train may pass the same station several times.
-					# Notable example: S41 / S42 ("Ringbahn") both starts and
-					# terminates at Berlin Südkreuz
-					my ($train) = List::Util::first {
-						$_->train_id eq $train_id
-						  and $_->sched_arrival
-						  and $_->sched_arrival->epoch > $entry->{sched_dep_ts}
-					}
-					@{ $status->{results} };
-
-					$train //= List::Util::first { $_->train_id eq $train_id }
-					@{ $status->{results} };
-
-					if ( not $train ) {
-
-						# If we haven't seen the train yet, its arrival is probably
-						# too far in the future. This is not critical.
-						return;
-					}
-
-					my $checked_in = $self->app->in_transit->update_arrival(
-						uid     => $uid,
-						train   => $train,
-						route   => [ $self->app->iris->route_diff($train) ],
-						dep_eva => $dep,
-						arr_eva => $arr,
-					);
-
-					if ( $checked_in and $train->arrival_is_cancelled ) {
-
-						# check out (adds a cancelled journey and resets journey state
-						# to destination selection)
-						$self->app->checkout_p(
+					elsif ( $entry->{real_arr_ts} ) {
+						my ( undef, $error ) = $self->app->checkout_p(
+							expected_train_id => $train_id,
+							expected_checkin_ts => $entry->{checkin_ts},
 							station => $arr,
-							force   => 0,
+							force   => 2,
 							dep_eva => $dep,
 							arr_eva => $arr,
 							uid     => $uid
-						)->wait;
-					}
-					else {
-						$self->app->add_route_timestamps(
-							uid             => $uid,
-							train           => $train,
-							from_eva        => $dep,
-							to_eva          => $arr,
-							update_polyline => (
-								defined $entry->{real_arr_ts}
-								  and $now->epoch > $entry->{real_arr_ts}
-							) ? 1 : 0
-						);
-						$self->app->add_wagonorder(
-							uid        => $uid,
-							train_id   => $train->train_id,
-							is_arrival => 1,
-							eva        => $arr,
-							datetime   => $train->sched_departure,
-							train_type => $train->type,
-							train_no   => $train->train_no
-						);
-						$self->app->add_stationinfo( $uid, 0, $train->train_id,
-							$dep, $arr );
-					}
-					if (    $suggestions_enabled
-						and defined $entry->{real_arr_ts}
-						and $now->epoch - $entry->{real_arr_ts} < 900 )
-					{
-						my @destinations
-						  = $self->app->journeys->get_connection_targets(
-							uid        => $uid,
-							backend_id => $entry->{backend_id},
-							eva        => $arr,
-							exclude    => $dep,
-						  );
-						$self->app->iris->get_connections_p(
-							station   => $arr,
-							timestamp => DateTime->from_epoch(
-								epoch     => $entry->{real_arr_ts},
-								time_zone => 'Europe/Berlin'
-							),
-							destinations => \@destinations
-						)->then(
-							sub {
-								my ($suggestions) = @_;
-								$self->app->in_transit->update_data(
-									uid      => $uid,
-									train_id => $train_id,
-									data     => {
-										connection_suggestions_iris =>
-										  $suggestions
-									},
-								);
-								return;
-							}
 						)->catch(
 							sub {
-								my ($err) = @_;
-								$self->app->log->debug(
-"work($uid) @ DBRIS $entry->{backend_name}: get_departures_p($arr): $err"
-								);
-								return;
+								my ($error) = @_;
+								$backend_issues += 1;
+								$self->app->log->error(
+									"work($uid) @ IRIS: arrival: $error");
+								$errors += 1;
 							}
 						)->wait;
 					}
-				}
-				elsif ( $entry->{real_arr_ts} ) {
-					my ( undef, $error ) = $self->app->checkout_p(
-						station => $arr,
-						force   => 2,
-						dep_eva => $dep,
-						arr_eva => $arr,
-						uid     => $uid
-					)->catch(
-						sub {
-							my ($error) = @_;
-							$backend_issues += 1;
-							$self->app->log->error(
-								"work($uid) @ IRIS: arrival: $error");
-							$errors += 1;
-						}
-					)->wait;
 				}
 			};
 			if ($@) {
