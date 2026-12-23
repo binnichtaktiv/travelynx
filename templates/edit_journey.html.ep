@@ -24,7 +24,7 @@
 			</div>
 		</div>
 	% }
-	%= form_for '/journey/edit' => (method => 'POST') => begin
+	%= form_for '/journey/edit' => (method => 'POST', class => 'tlx-form-card') => begin
 		%= csrf_field
 		%= hidden_field 'journey_id' => param('journey_id')
 		<div class="row">
@@ -40,89 +40,65 @@
 				<p>
 					<%= L('ui.edit-journey.after-editing-the-original-data-cannot-be') %>
 				</p>
-				<table class="striped">
-					<tr>
-						<th scope="row"><%= L('ui.add-journey.journey') %></th>
-						<td>
-							<%= $journey->{type} %> <%= $journey->{no} %>
-							% if ($journey->{line}) {
-								<%= L('ui.journey-overview.line') %> <%= $journey->{line} %>)
+				<div class="tlx-edit-train">
+					<strong>
+						<%= $journey->{type} %> <%= $journey->{no} %>
+						% if ($journey->{line}) {
+							(<%= L('ui.journey-overview.line') %> <%= $journey->{line} %>)
+						% }
+					</strong>
+					<label>
+						%= check_box cancelled => 1
+						<span><%= L('ui.edit-journey.journey-is-canceled') %></span>
+					</label>
+				</div>
+				<div class="tlx-edit-grid">
+					<div class="tlx-edit-field input-field">
+						<label for="from_name"><%= L('ui.edit-journey.origin') %></label>
+						%= text_field 'from_name', id => 'from_name', class => 'autocomplete validate', autocomplete => 'off', required => undef
+					</div>
+					<div class="tlx-edit-field input-field">
+						<label for="to_name"><%= L('ui.edit-journey.destination') %></label>
+						%= text_field 'to_name', id => 'to_name', class => 'autocomplete validate', autocomplete => 'off', required => undef
+					</div>
+					<div class="tlx-edit-field">
+						<label for="sched_departure"><%= L('ui.add-intransit.scheduled-departure') %></label>
+						%= text_field 'sched_departure', id => 'sched_departure', class => 'validate', required => undef, pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
+					</div>
+					<div class="tlx-edit-field">
+						<label for="sched_arrival"><%= L('ui.add-intransit.scheduled-arrival') %></label>
+						%= text_field 'sched_arrival', id => 'sched_arrival', class => 'validate', required => undef, pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
+					</div>
+					<div class="tlx-edit-field">
+						<label for="real_departure"><%= L('ui.add-journey.actual-departure') %></label>
+						%= text_field 'rt_departure', id => 'real_departure', class => 'validate', pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
+					</div>
+					<div class="tlx-edit-field">
+						<label for="real_arrival"><%= L('ui.add-journey.actual-arrival') %></label>
+						%= text_field 'rt_arrival', id => 'real_arrival', class => 'validate', pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
+					</div>
+				</div>
+				% if ($journey->{is_manual}) {
+					<div class="tlx-edit-field">
+						<label for="edit_time_quality"><%= L('ui.edit-journey.time-quality') %></label>
+						<select id="edit_time_quality" name="time_quality" class="browser-default">
+							% my $quality = param('time_quality') // '';
+							% for my $item (['', L('ui.time.unspecified')], ['actual', L('ui.time.actual')], ['timetable', L('ui.time.scheduled')], ['estimated', L('ui.time.estimated')]) {
+								<option value="<%= $item->[0] %>" <%= $quality eq $item->[0] ? 'selected' : '' %>><%= $item->[1] %></option>
 							% }
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"></th>
-						<td>
-							<label>
-								%= check_box cancelled => 1
-								<span><%= L('ui.edit-journey.journey-is-canceled') %></span>
-							</label>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><%= L('ui.edit-journey.origin') %></th>
-						<td class="input-field">
-							%= text_field 'from_name', id => 'from_name', class => 'autocomplete validate', autocomplete => 'off', required => undef
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><%= L('ui.add-intransit.scheduled-departure') %></th>
-						<td class="input-field">
-							%= text_field 'sched_departure', id => 'sched_departure', class => 'validate', required => undef, pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><%= L('ui.add-journey.actual-departure') %></th>
-						<td class="input-field">
-							%= text_field 'rt_departure', id => 'real_departure', class => 'validate', pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><%= L('ui.edit-journey.destination') %></th>
-						<td class="input-field">
-							%= text_field 'to_name', id => 'to_name', class => 'autocomplete validate', autocomplete => 'off', required => undef
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><%= L('ui.add-intransit.scheduled-arrival') %></th>
-						<td class="input-field">
-							%= text_field 'sched_arrival', id => 'sched_arrival', class => 'validate', required => undef, pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><%= L('ui.add-journey.actual-arrival') %></th>
-						<td class="input-field">
-							%= text_field 'rt_arrival', id => 'real_arrival', class => 'validate', pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
-						</td>
-					</tr>
-					% if ($journey->{is_manual}) {
-					<tr>
-						<th scope="row"><%= L('ui.edit-journey.time-quality') %></th>
-						<td>
-							<select id="edit_time_quality" name="time_quality" class="browser-default">
-								% my $quality = param('time_quality') // '';
-								% for my $item (['', L('ui.time.unspecified')], ['actual', L('ui.time.actual')], ['timetable', L('ui.time.scheduled')], ['estimated', L('ui.time.estimated')]) {
-									<option value="<%= $item->[0] %>" <%= $quality eq $item->[0] ? 'selected' : '' %>><%= $item->[1] %></option>
-								% }
-							</select>
-							<span class="grey-text"><%= L('ui.edit-journey.for-scheduled-or-estimated-times-copied-actual') %></span>
-						</td>
-					</tr>
-					% }
-					<tr>
-						<th scope="row"><%= L('ui.edit-journey.route') %></th>
-						<td class="input-field">
-							%= text_area 'route', id => 'route', class => 'materialize-textarea'
-							<span class="grey-text"><%= L('ui.edit-journey.all-stops-in-the-direction-of-travel') %></span>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><%= L('journey.comment') %></th>
-						<td class="input-field">
-							%= text_field 'comment'
-						</td>
-					</tr>
-				</table>
+						</select>
+						<span class="grey-text"><%= L('ui.edit-journey.for-scheduled-or-estimated-times-copied-actual') %></span>
+					</div>
+				% }
+					<div class="tlx-edit-field input-field">
+						<label for="route"><%= L('ui.edit-journey.route') %></label>
+						%= text_area 'route', id => 'route', class => 'materialize-textarea'
+						<span class="grey-text"><%= L('ui.edit-journey.all-stops-in-the-direction-of-travel') %></span>
+					</div>
+					<div class="tlx-edit-field">
+						<label for="edit_comment"><%= L('journey.comment') %></label>
+						%= text_field 'comment', id => 'edit_comment'
+					</div>
 			</div>
 		</div>
 		<div class="row">

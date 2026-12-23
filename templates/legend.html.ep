@@ -1,3 +1,4 @@
+<div class="tlx-document-page">
 <div class="row">
 	<div class="col s12">
 		<h2><%= L('footer.legend') %></h2>
@@ -108,4 +109,6 @@
 			</tbody>
 		</table>
 	</div>
+</div>
+
 </div>

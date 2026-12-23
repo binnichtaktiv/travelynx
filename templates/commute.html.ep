@@ -6,7 +6,7 @@
 	</div>
 </div>
 
-%= form_for '/history/commute' => begin
+%= form_for '/history/commute' => (class => 'tlx-form-card') => begin
 	<div class="row">
 		<div class="input-field col s12 m12 l12">
 			%= text_field 'year', id => 'year', class => 'validate', pattern => '[0-9][0-9][0-9][0-9]'

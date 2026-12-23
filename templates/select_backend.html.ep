@@ -4,7 +4,6 @@
 			<h1><%= L('ui.select-backend.select-backend') %></h1>
 			<p><%= L('ui.select-backend.intro') %> <a href="#help"><%= L('ui.select-backend.details') %></a>.</p>
 		</div>
-		<a class="btn tlx-secondary" href="<%= $redirect_to %>"><i class="material-icons" aria-hidden="true">arrow_back</i><%= L('ui.select-backend.back') %></a>
 	</header>
 
 	<section class="tlx-backend-active" aria-labelledby="active-backend-label" data-active-backend="<%= $user->{backend_id} %>">

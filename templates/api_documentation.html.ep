@@ -1,3 +1,4 @@
+<div class="tlx-document-page">
 % my $api_root = $self->url_for('/api/v1')->to_abs->scheme('https');
 % my $token = stash('api_token') // {};
 % my $uid = stash('uid') // q{};
@@ -246,4 +247,6 @@
 }
 		</pre>
 	</div>
+</div>
+
 </div>

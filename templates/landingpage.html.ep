@@ -51,7 +51,7 @@
 					%= include '_timeline_link', timeline => stash('timeline')
 				% }
 				%= form_for 'list_departures' => begin
-					<div class="card">
+					<div class="card tlx-station-search">
 						<div class="card-content">
 							<span class="card-title"><%= L('landingpage.greeting-prefix') %> <%= $user->{name} %><%= L('landingpage.greeting-suffix') %></span>
 							<p><%= L('landingpage.not-checked-in') %>.</p>

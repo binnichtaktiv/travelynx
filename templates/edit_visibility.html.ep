@@ -12,7 +12,7 @@
 	</div>
 % }
 % else {
-	%= form_for '/journey/visibility' => (method => 'POST') => begin
+	%= form_for '/journey/visibility' => (method => 'POST', class => 'tlx-form-card') => begin
 		%= csrf_field
 		%= hidden_field 'dep_ts' => param('dep_ts')
 		%= hidden_field 'id' => param('id')

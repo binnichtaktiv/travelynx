@@ -1,3 +1,4 @@
+<div class="tlx-data-page">
 <div class="row">
 	<div class="col s12">
 		<div class="card info-color">
@@ -11,10 +12,12 @@
 
 <div class="row">
 	<div class="col s12">
-		<ul class="suggestions">
+		<div class="collection tlx-station-suggestions">
 			% for my $suggestion (@{$suggestions // []}) {
-				<li><a href="<%= url_for('station' => $suggestion->{eva}) . (param('hafas') ? '?hafas=' . param('hafas') : q{}) %>"><%= $suggestion->{name} %></a></li>
+				<a class="collection-item" href="<%= url_for('station' => $suggestion->{eva}) . (param('hafas') ? '?hafas=' . param('hafas') : q{}) %>"><%= $suggestion->{name} %></a>
 			% }
-		</ul>
+		</div>
 	</div>
+</div>
+
 </div>

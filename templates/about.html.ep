@@ -1,3 +1,4 @@
+<div class="tlx-document-page">
 <div class="row">
 	<div class="col s12">
 		<a href="https://finalrewind.org/projects/travelynx">travelynx</a> v<%= stash('version') // '???' %><br/>
@@ -43,3 +44,5 @@
 % if (legal_page_available('imprint')) {
 %= include 'imprint'
 % }
+
+</div>

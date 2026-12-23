@@ -4332,3 +4332,6 @@ msgstr ""
 
 msgid "ui.account.visibility-followers-link"
 msgstr ""
+
+msgid "ui.navigation.back"
+msgstr ""

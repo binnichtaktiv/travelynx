@@ -99,5 +99,7 @@ jobs:
         run: prove -l t/map-markers.t && node t/map-markers-test.cjs
       - name: Verify localization catalogs
         run: python3 -B t/localization-test.py
+      - name: Verify in-app navigation
+        run: prove -l t/navigation.t && node t/navigation-test.cjs
       - name: Verify static assets
         run: prove -l t/assets.t && node t/service-worker-test.cjs && node t/asset-theme-test.cjs && node t/action-csrf-test.cjs && node t/osm-job-status-test.cjs && node t/osm-waypoints-ui-test.cjs && node t/materialize-hardening-test.cjs

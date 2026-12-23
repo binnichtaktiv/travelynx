@@ -4850,8 +4850,8 @@
 
 ### ui.use-history.for-dbris-efa-and-iris-backends-travelynx
 
-* de-DE: Travelynx kann bei DBRIS-, EFA- und IRIS-Backends anhand deiner vergangenen Fahrten Verbindungen zum Einchecken vorschlagen. Fährst zu z.B regelmäßig von Dortmund Hbf nach Essen Hbf, werden dir in Dortmund bevorzugt Fahrten angezeigt, die Essen passieren. Bei Auswahl dieser wird nicht nur in die Fahrt eingecheckt, sondern auch direkt Essen Hbf als Ziel eingetragen.
-* en-US: For DBRIS, EFA, and IRIS backends, travelynx can suggest connections based on past journeys. For example, if you regularly travel from Dortmund Hbf to Essen Hbf, departures in Dortmund that pass Essen will be prioritized. Selecting one checks you in and automatically sets Essen Hbf as your destination.
+* de-DE: Travelynx schlägt bei DBRIS, EFA und IRIS Verbindungen anhand deiner bisherigen Fahrten vor. Bei Auswahl einer vorgeschlagenen Fahrt wird das Ziel automatisch eingetragen.
+* en-US: Travelynx suggests connections based on past journeys for DBRIS, EFA, and IRIS. Selecting a suggested journey automatically sets your destination.
 
 ### ui.use-history.enable-suggestions-for
 
@@ -7082,3 +7082,8 @@
 
 * de-DE: Follower oder Freigabelink
 * en-US: Followers or shared link
+
+### ui.navigation.back
+
+* de-DE: Zurück
+* en-US: Back

@@ -148,7 +148,8 @@ $t->text_is('#account-personal-heading', 'Profil & Anmeldung')
 $t->get_ok('/account/language')->status_is(200)
 	->element_exists('input[name=language][value="de-DE"]')
 	->element_exists('input[name=language][value="en-US"]')
-	->element_exists('input[name=language][value="none"]');
+	->element_exists('input[name=language][value="none"]')
+	->element_exists('a[data-navigation-back][href="/account"]');
 is($t->tx->res->dom->find('input[name=language]')->size, 3, 'only supported language choices');
 my $language_csrf = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
 $t->post_ok('/account/language' => form => {
@@ -165,6 +166,7 @@ $t->get_ok('/account')->status_is(200)
 $t->get_ok('/history')->status_is(200)
 	->content_like(qr{Reconstruct journey tracks});
 $t->get_ok('/account/select_backend')->status_is(200)
+	->text_is('a[data-navigation-back]', 'Back')
 	->text_is('#active-backend-label', 'Active backend')
 	->text_like('button[name=backend]' => qr{Select});
 $t->get_ok('/journey/add')->status_is(200)
@@ -277,9 +279,20 @@ $t->post_ok('/account/export' => form => {
 $t->app->pg->db->update('users', {export_requested => undef}, {id => $uid});
 
 for my $subpage (qw(privacy social profile insight language)) {
-	$t->get_ok("/account/${subpage}")->status_is(200);
+	$t->get_ok("/account/${subpage}")->status_is(200)
+		->element_exists('a[data-navigation-back][href="/account"]')
+		->element_exists('form.tlx-form-card input[name=csrf_token]');
 	$t->text_like( 'button' => qr{Speichern} );
 }
+
+$t->get_ok('/account/insight')->status_is(200)
+	->element_exists('label.tlx-choice input[name=on_departure][type=checkbox]')
+	->element_exists('label.tlx-choice input[name=on_arrival][type=checkbox]')
+	->element_exists('label.tlx-choice span small');
+$t->get_ok('/account/select_backend?redirect_to=/')->status_is(200)
+	->element_exists('a[data-navigation-back][href="/"]');
+$t->get_ok('/account/select_backend?redirect_to=https://example.invalid')->status_is(200)
+	->element_exists('a[data-navigation-back][href="/account"]');
 
 # Profile edits must preserve private templates, and public rendering must
 # ignore cached HTML even when the data predates this fix.

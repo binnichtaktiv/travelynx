@@ -1,3 +1,4 @@
+<div class="tlx-data-page">
 %= include '_history_months';
 
 % if (stash('statistics')) {
@@ -13,3 +14,5 @@
 % if (stash('journeys')) {
 	%= include '_history_trains', date_format => '%d.%m.', journeys => stash('journeys'), km_by_day => stash('km_by_day'), order => 'asc', day_gpx => 1;
 % }
+
+</div>

@@ -1554,3 +1554,255 @@ a.tlx-account-social-item:focus-visible { outline: 2px solid var(--tlx-accent); 
   .tlx-account-export > form { margin: 0 14px 14px; }
   .tlx-account-export > form > .btn, .tlx-account-delete-form > .btn { width: 100%; }
 }
+
+/* Shared page shell and account/journey navigation. */
+html { background: var(--tlx-bg); }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.tlx-container { flex: 1 0 auto; min-width: 0; }
+.tlx-footer {
+  flex: 0 0 auto;
+  width: min(100% - 32px, 1040px);
+  max-width: 1040px;
+  padding: 18px 0 max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--tlx-border);
+  color: var(--tlx-secondary);
+}
+.tlx-footer .grey-text { color: var(--tlx-secondary) !important; }
+.tlx-footer .config a { display: inline-block; padding: 6px 3px; cursor: pointer; }
+.tlx-backbar { margin: 0 0 16px; }
+.tlx-back-link.btn {
+  min-height: 40px;
+  padding: .5rem .85rem;
+  justify-content: flex-start;
+}
+.tlx-back-link .material-icons { font-size: 19px; }
+.tlx-backbar + :is(h1, .tlx-account-page, .tlx-backend-page) { margin-top: 0; }
+.tlx-page-intro { color: var(--tlx-secondary); max-width: 76ch; margin: 0 0 1.15rem; }
+
+/* Shared settings and legacy-edit forms. Existing field names, validation,
+ * autocomplete widgets and submission handlers remain unchanged. */
+.tlx-form-card {
+  min-width: 0;
+  background: var(--tlx-surface);
+  border: 1px solid var(--tlx-border);
+  border-radius: var(--tlx-radius);
+  padding: 20px;
+  margin: 0 0 20px;
+}
+.tlx-form-card > :is(h1, h2, h3):first-child { margin-top: 0; }
+.tlx-form-card h2 { font-size: 1.15rem; }
+.tlx-form-card .row { margin-bottom: 10px; }
+.tlx-form-card .row:last-child { margin-bottom: 0; }
+.tlx-container .tlx-form-card .input-field { margin-top: .35rem; margin-bottom: .65rem; }
+.tlx-form-card .input-field:not(td):has(> label[for]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.tlx-container .tlx-form-card .input-field > label[for] {
+  position: static;
+  order: -1;
+  width: auto;
+  transform: none !important;
+  transform-origin: initial;
+  margin: 0 0 5px !important;
+  color: var(--tlx-secondary) !important;
+  font-size: .9rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.tlx-form-card .input-field:has(> label[for]) > .prefix { display: none; }
+.tlx-form-card .input-field > label[for] + br { display: none; }
+.tlx-container .tlx-form-card :is(input:not([type]), input[type=text], input[type=password], input[type=email],
+  input[type=url], input[type=number], input[type=search], input[type=date], input[type=datetime-local],
+  input[type=time], textarea, select.browser-default) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  height: auto;
+  padding: .62rem .75rem;
+  margin: 0;
+  background: var(--tlx-surface-soft);
+  color: var(--tlx-text) !important;
+  border: 1px solid var(--tlx-border-strong) !important;
+  border-radius: var(--tlx-radius);
+  line-height: 1.45;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .tlx-form-card :is(input, textarea, select) { color-scheme: dark; }
+.tlx-container .tlx-form-card .input-field .prefix ~ :is(input, textarea) {
+  width: 100%;
+  margin-left: 0;
+}
+.tlx-form-card textarea { min-height: 100px !important; resize: vertical; }
+.tlx-container .tlx-form-card :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--tlx-accent);
+  outline-offset: 1px;
+}
+.tlx-container .tlx-form-card :is(input, textarea).invalid { border-color: var(--tlx-danger) !important; }
+.tlx-form-card .autocomplete-content { max-height: 300px; }
+.tlx-form-actions { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 18px; }
+
+/* Native choices remove Materialize's fixed-height text and invisible
+ * positioned inputs. Long translated labels can wrap without overlap. */
+.tlx-form-card label:has(> input:is([type=checkbox], [type=radio])),
+.tlx-container .input-field > label:has(> input:is([type=checkbox], [type=radio])) {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: static;
+  transform: none !important;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  padding: 12px;
+  border: 1px solid var(--tlx-border);
+  border-radius: var(--tlx-radius);
+  background: var(--tlx-surface-soft);
+  color: var(--tlx-text) !important;
+  font-size: 1rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.tlx-form-card label:has(> input:checked),
+.tlx-container .input-field > label:has(> input:checked) { border-color: var(--tlx-accent); }
+.tlx-form-card label:has(> input:is([type=checkbox], [type=radio])):hover { background: var(--tlx-hover); }
+.tlx-form-card label:has(> input:is([type=checkbox], [type=radio])) > input,
+.tlx-container .input-field > label:has(> input:is([type=checkbox], [type=radio])) > input {
+  appearance: auto;
+  position: static;
+  opacity: 1;
+  pointer-events: auto;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--tlx-accent);
+}
+.tlx-form-card label:has(> input:is([type=checkbox], [type=radio])) > span,
+.tlx-container .input-field > label:has(> input:is([type=checkbox], [type=radio])) > span {
+  flex: 1;
+  display: block;
+  min-width: 0;
+  height: auto !important;
+  padding: 0 !important;
+  line-height: 1.5 !important;
+  font-size: inherit !important;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.tlx-form-card label > input:is([type=checkbox], [type=radio]) + span::before,
+.tlx-form-card label > input:is([type=checkbox], [type=radio]) + span::after,
+.tlx-container .input-field > label > input:is([type=checkbox], [type=radio]) + span::before,
+.tlx-container .input-field > label > input:is([type=checkbox], [type=radio]) + span::after {
+  content: none !important;
+  display: none !important;
+}
+.tlx-form-card label:has(> input:is([type=checkbox], [type=radio])) > input:disabled { cursor: not-allowed; }
+.tlx-form-card label:has(> input:is([type=checkbox], [type=radio])):has(> input:disabled) { opacity: .65; cursor: not-allowed; }
+.tlx-form-card .input-field > div + div:has(> label) { margin-top: 7px; }
+.tlx-choice-list { display: grid; gap: 10px; }
+.tlx-choice strong { display: block; font-size: 1rem; }
+.tlx-choice small { display: block; color: var(--tlx-secondary); font-size: .9rem; margin-top: 4px; }
+
+/* Data lists and help pages use the same surfaces as the history screens. */
+.tlx-data-page :is(table, .collection), .tlx-form-card table {
+  width: 100%;
+  background: var(--tlx-surface);
+  border: 1px solid var(--tlx-border);
+  border-radius: var(--tlx-radius);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.tlx-data-page :is(th, td), .tlx-form-card :is(th, td) { padding: .75rem; }
+.tlx-data-page table tr > :is(th, td), .tlx-form-card table tr > :is(th, td) {
+  border-bottom: 1px solid var(--tlx-border);
+}
+.tlx-data-page table tr:last-child > :is(th, td), .tlx-form-card table tr:last-child > :is(th, td) { border-bottom: 0; }
+.tlx-data-page .collection .collection-item { padding: 12px 16px; }
+.tlx-container .tlx-data-page .tablerow { min-height: 44px; padding: 10px 12px; }
+.tlx-document-page {
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--tlx-surface);
+  border: 1px solid var(--tlx-border);
+  border-radius: var(--tlx-radius);
+  overflow-wrap: anywhere;
+}
+.tlx-document-page > h1:first-child { margin-top: 0; }
+.tlx-document-page :is(pre, code) { background: var(--tlx-surface-soft); border-radius: 4px; }
+.tlx-document-page pre { padding: 12px; overflow-x: auto; }
+.tlx-document-page h2:not(:first-child) { border-top: 1px solid var(--tlx-border); padding-top: 1rem; }
+.tlx-document-page ul:not(.browser-default) { padding-left: 1.5rem; }
+.tlx-document-page ul:not(.browser-default) > li { list-style-type: disc; }
+@media (max-width: 600px) {
+  .tlx-backbar { margin-bottom: 12px; }
+  .tlx-back-link.btn { min-height: 44px; }
+  .tlx-form-card { padding: 14px; }
+  .tlx-form-actions > .btn { flex: 1; }
+  .tlx-data-page :is(th, td), .tlx-form-card :is(th, td) { padding: .5rem; }
+  .tlx-form-card table { table-layout: fixed; }
+  .tlx-form-card table th { width: 36%; overflow-wrap: anywhere; }
+}
+.tlx-edit-train {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--tlx-border);
+}
+.tlx-edit-train > strong { font-size: 1.2rem; }
+.tlx-edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tlx-form-card .tlx-edit-field { min-width: 0; margin: 0 0 14px; }
+.tlx-form-card .tlx-edit-field > label { display: block; color: var(--tlx-secondary); font-size: .9rem; margin-bottom: 5px; }
+.tlx-form-card .tlx-edit-field > .grey-text { display: block; font-size: .88rem; margin-top: 5px; }
+.tlx-container .tlx-form-card .tlx-edit-field.input-field { margin: 0 0 14px; }
+@media (max-width: 600px) {
+  .tlx-edit-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+.tlx-station-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--tlx-surface);
+  border: 1px solid var(--tlx-border);
+  border-radius: var(--tlx-radius);
+  margin-bottom: 16px;
+}
+.tlx-station-header h1 { margin: 0; font-size: 1.55rem; overflow-wrap: anywhere; }
+.tlx-station-header > div { min-width: 0; }
+.tlx-station-suggestions .collection-item { display: block; min-height: 44px; }
+.tlx-station-suggestions a:hover { background: var(--tlx-hover); color: var(--tlx-accent); }
+.tlx-profile-title { font-size: 1.5rem; margin: 0 0 .75rem; overflow-wrap: anywhere; }
+.tlx-station-search .card-title { font-size: 1.3rem; text-transform: none; letter-spacing: 0; color: var(--tlx-text); }
+.tlx-station-search .input-field { display: flex; flex-direction: column; }
+.tlx-station-search .input-field > label[for] {
+  order: -1;
+  position: static;
+  transform: none !important;
+  color: var(--tlx-secondary) !important;
+  margin-bottom: 5px;
+}
+.tlx-container .tlx-station-search input[type=text] {
+  box-sizing: border-box;
+  min-height: 44px;
+  height: auto;
+  padding: .62rem .75rem;
+  margin: 0;
+  background: var(--tlx-surface-soft);
+  border: 1px solid var(--tlx-border-strong) !important;
+  border-radius: var(--tlx-radius);
+}
+.tlx-station-search input[type=text]:focus-visible { outline: 2px solid var(--tlx-accent); outline-offset: 1px; }
+.tlx-station-search .card-action { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .tlx-station-header { padding: 14px; }
+  .tlx-station-backend { width: 100%; }
+  .tlx-station-backend .btn { width: 100%; }
+}

@@ -3,7 +3,7 @@
 		<h1><%= L('ui.edit-profile.edit-profile') %></h1>
 	</div>
 </div>
-%= form_for '/account/profile' => (method => 'POST') => begin
+%= form_for '/account/profile' => (method => 'POST', class => 'tlx-form-card') => begin
 	%= csrf_field
 	<div class="row">
 		<div class="col s12">

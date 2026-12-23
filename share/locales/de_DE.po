@@ -2985,7 +2985,7 @@ msgid "ui.use-history.preferred-connections"
 msgstr "Bevorzugte Verbindungen"
 
 msgid "ui.use-history.for-dbris-efa-and-iris-backends-travelynx"
-msgstr "Travelynx kann bei DBRIS-, EFA- und IRIS-Backends anhand deiner vergangenen Fahrten Verbindungen zum Einchecken vorschlagen. Fährst zu z.B regelmäßig von Dortmund Hbf nach Essen Hbf, werden dir in Dortmund bevorzugt Fahrten angezeigt, die Essen passieren. Bei Auswahl dieser wird nicht nur in die Fahrt eingecheckt, sondern auch direkt Essen Hbf als Ziel eingetragen."
+msgstr "Travelynx schlägt bei DBRIS, EFA und IRIS Verbindungen anhand deiner bisherigen Fahrten vor. Bei Auswahl einer vorgeschlagenen Fahrt wird das Ziel automatisch eingetragen."
 
 msgid "ui.use-history.enable-suggestions-for"
 msgstr "Vorschläge aktiv für:"
@@ -4332,3 +4332,6 @@ msgstr "Token für %s neu generieren"
 
 msgid "ui.account.visibility-followers-link"
 msgstr "Follower oder Freigabelink"
+
+msgid "ui.navigation.back"
+msgstr "Zurück"

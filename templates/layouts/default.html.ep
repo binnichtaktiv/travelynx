@@ -92,6 +92,7 @@
 	%= javascript "${asset_base}/js/jquery-3.6.1.min.js"
 	%= javascript "${asset_base}/js/materialize.min.js"
 	%= javascript "${asset_base}/js/materialize-hardening.js"
+	%= javascript "${asset_base}/js/navigation.js", defer => undef
 	% my $min = ".min";
 	% if (app->mode eq 'development') {
 		% $min = q{};
@@ -158,12 +159,19 @@
 </div>
 % }
 
-<main class="container tlx-container">
+<main class="container tlx-container" data-navigation-get="<%= $self->req->method eq 'GET' ? 1 : 0 %>">
+	% if (my $back = navigation_back_target()) {
+		<div class="tlx-backbar">
+			<a href="<%= $back %>" class="btn tlx-secondary tlx-back-link" data-navigation-back><i class="material-icons" aria-hidden="true">arrow_back</i><%= L('ui.navigation.back') %></a>
+		</div>
+	% }
 	% if ($acc and $acc->{deletion_requested}) {
 		%= include '_deletion_note', timestamp => $acc->{deletion_requested}
 	% }
 	%= content
-	<div class="row" style="margin-top: 5em;">
+</main>
+<footer class="container tlx-footer">
+	<div class="row">
 		<div class="col s12 center-align grey-text">
 			<a href="/about">travelynx</a> v<%= $version // '???' %>
 			% if (legal_page_available('imprint')) {
@@ -186,7 +194,7 @@
 			<a onClick="javascript:setTheme('default')"><%= L('footer.colour-scheme.auto') %></a>
 		</div>
 	</div>
-</main>
+</footer>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

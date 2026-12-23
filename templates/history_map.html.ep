@@ -32,7 +32,7 @@
 
 %= include '_map', station_coordinates => $station_coordinates, polyline_groups => $polyline_groups
 
-%= form_for '/history/map' => begin
+%= form_for '/history/map' => (class => 'tlx-form-card') => begin
 	<p>
 		<%= L('ui.history-map.level-of-detail') %>
 	</p>
@@ -101,7 +101,7 @@
 	<div class="row">
 		<div class="input-field col s12">
 			%= text_field 'filter_type', id => 'filter_type'
-			<label for="filter_tpye"><%= L('ui.history-map.mode-of-transportation') %></label>
+			<label for="filter_type"><%= L('ui.history-map.mode-of-transportation') %></label>
 		</div>
 	</div>
 	<div class="row">

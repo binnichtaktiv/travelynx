@@ -22,6 +22,7 @@ use List::UtilsBy   qw(uniq_by);
 use List::MoreUtils qw(first_index);
 use Travel::Status::DE::DBRIS::Formation;
 use Travelynx::Helper::Assets qw(prepare_assets);
+use Travelynx::Helper::Navigation qw(back_target);
 use Travelynx::Helper::Security qw(session_stamp share_signature token_matches);
 use Travelynx::Helper::DBRIS;
 use Travelynx::Helper::EFA;
@@ -3293,6 +3294,19 @@ sub startup {
 			}
 
 			return $ret;
+		}
+	);
+
+	$self->helper(
+		navigation_back_target => sub {
+			my ($self) = @_;
+			return back_target(
+				$self->req->url->path->to_string,
+				authenticated => $self->is_user_authenticated,
+				redirect_to => $self->param('redirect_to'),
+				id => $self->param('journey_id') // $self->param('id'),
+				registration_path => ($self->app->config->{registration} // {})->{link},
+			);
 		}
 	);
 

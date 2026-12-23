@@ -33,7 +33,7 @@
 			<%= L('ui.webhooks.the-configured-webhook-url-is-called-when-your-current-journey-status-ch') %>
 		</p>
 	</div>
-	%= form_for '/account/hooks' => (method => 'POST') => begin
+	%= form_for '/account/hooks' => (method => 'POST', class => 'tlx-form-card') => begin
 		%= csrf_field
 		<div class="col s12 center-align">
 			<label>

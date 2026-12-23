@@ -1,46 +1,23 @@
 <h1><%= L('language.language') %></h1>
-%= form_for '/account/language' => (method => 'POST') => begin
+%= form_for '/account/language' => (method => 'POST', class => 'tlx-form-card') => begin
 	%= csrf_field
-	<div class="row">
-		<div class="input-field col s12">
-			<div>
-				<label>
-					%= radio_button language => 'none'
-					<span>–: <%= L('language.browser-default') %></span>
-				</label>
-			</div>
-		</div>
+	<div class="tlx-choice-list">
+		<label class="tlx-choice">
+			%= radio_button language => 'none'
+			<span><strong><%= L('language.browser-default') %></strong></span>
+		</label>
+		<label class="tlx-choice">
+			%= radio_button language => 'de-DE'
+			<span><strong>Deutsch</strong></span>
+		</label>
+		<label class="tlx-choice">
+			%= radio_button language => 'en-US'
+			<span><strong>English (United States)</strong></span>
+		</label>
 	</div>
-	<div class="row">
-		<div class="input-field col s12">
-			<div>
-				<label>
-					%= radio_button language => 'de-DE'
-					<span>de-DE: Deutsch (hochdeutsch)</span>
-				</label>
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="input-field col s12">
-			<div>
-				<label>
-					%= radio_button language => 'en-US'
-					<span>en-US: English (United States)</span>
-				</label>
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col s3 m3 l3">
-		</div>
-		<div class="col s6 m6 l6 center-align">
-			<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-				<%= L('ui.language.save') %>
-				<i class="material-icons right">send</i>
-			</button>
-		</div>
-		<div class="col s3 m3 l3">
-		</div>
+	<div class="tlx-form-actions">
+		<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
+			<i class="material-icons" aria-hidden="true">check</i><%= L('ui.language.save') %>
+		</button>
 	</div>
 %= end

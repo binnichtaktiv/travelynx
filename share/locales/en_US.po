@@ -2985,7 +2985,7 @@ msgid "ui.use-history.preferred-connections"
 msgstr "Preferred connections"
 
 msgid "ui.use-history.for-dbris-efa-and-iris-backends-travelynx"
-msgstr "For DBRIS, EFA, and IRIS backends, travelynx can suggest connections based on past journeys. For example, if you regularly travel from Dortmund Hbf to Essen Hbf, departures in Dortmund that pass Essen will be prioritized. Selecting one checks you in and automatically sets Essen Hbf as your destination."
+msgstr "Travelynx suggests connections based on past journeys for DBRIS, EFA, and IRIS. Selecting a suggested journey automatically sets your destination."
 
 msgid "ui.use-history.enable-suggestions-for"
 msgstr "Enable suggestions for:"
@@ -4332,3 +4332,6 @@ msgstr "Regenerate token for %s"
 
 msgid "ui.account.visibility-followers-link"
 msgstr "Followers or shared link"
+
+msgid "ui.navigation.back"
+msgstr "Back"

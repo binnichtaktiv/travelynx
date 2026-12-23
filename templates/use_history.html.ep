@@ -1,50 +1,21 @@
 <h1><%= L('ui.use-history.preferred-connections') %></h1>
-<div class="row">
-	<div class="col s12">
-		<p>
-			<%= L('ui.use-history.for-dbris-efa-and-iris-backends-travelynx') %>
-		<p/>
-	</div>
-</div>
-<h2><%= L('ui.use-history.enable-suggestions-for') %></h2>
-%= form_for '/account/insight' => (method => 'POST') => begin
+<p class="tlx-page-intro"><%= L('ui.use-history.for-dbris-efa-and-iris-backends-travelynx') %></p>
+%= form_for '/account/insight' => (method => 'POST', class => 'tlx-form-card') => begin
 	%= csrf_field
-	<div class="row">
-		<div class="input-field col s12">
-			<label>
-				%= check_box on_departure => 1
-				<span><%= L('ui.use-history.departure-board') %></span>
-			</label>
-		</div>
+	<h2><%= L('ui.use-history.enable-suggestions-for') %></h2>
+	<div class="tlx-choice-list">
+		<label class="tlx-choice">
+			%= check_box on_departure => 1
+			<span><strong><%= L('ui.use-history.departure-board') %></strong><small><%= L('ui.use-history.show-frequent-journeys-on-the-departure-board') %></small></span>
+		</label>
+		<label class="tlx-choice">
+			%= check_box on_arrival => 1
+			<span><strong><%= L('ui.use-history.journey-status') %></strong><small><%= L('ui.use-history.show-possible-connections-shortly-before-arriving-at') %></small></span>
+		</label>
 	</div>
-	<div class="row">
-		<div class="col s12">
-			<%= L('ui.use-history.show-frequent-journeys-on-the-departure-board') %>
-		</div>
-	</div>
-	<div class="row">
-		<div class="input-field col s12">
-			<label>
-				%= check_box on_arrival => 1
-				<span><%= L('ui.use-history.journey-status') %></span>
-			</label>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col s12">
-			<%= L('ui.use-history.show-possible-connections-shortly-before-arriving-at') %>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col s3 m3 l3">
-		</div>
-		<div class="col s6 m6 l6 center-align">
-			<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-				<%= L('ui.edit-comment.save') %>
-				<i class="material-icons right">send</i>
-			</button>
-		</div>
-		<div class="col s3 m3 l3">
-		</div>
+	<div class="tlx-form-actions">
+		<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
+			<i class="material-icons" aria-hidden="true">check</i><%= L('ui.edit-comment.save') %>
+		</button>
 	</div>
 %= end

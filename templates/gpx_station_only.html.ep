@@ -4,6 +4,5 @@
 	<span><%= L('ui.gpx-station-only.for') %> <%= $missing_count %> <%= $missing_count == 1 ? L('ui.gpx.missing-one') : L('ui.gpx.missing-many') %> <%= L('ui.gpx-station-only.the-track-is-missing-in-the-gpx') %></span>
 </div>
 <div class="tlx-history-actions">
-	<a class="btn tlx-secondary" href="<%= url_for('/history/' . $year) %>"><%= L('ui.gpx-station-only.back') %></a>
 	<a class="btn" href="<%= url_for('daily_gpx', date => $date, format => 'gpx')->query(allow_station_only => 1) %>"><i class="material-icons left" aria-hidden="true">file_download</i><%= L('ui.gpx-station-only.download-anyway') %></a>
 </div>
