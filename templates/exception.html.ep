@@ -2,12 +2,12 @@
 	<div class="col s12">
 		<div class="card caution-color">
 			<div class="card-content white-text">
-				<span class="card-title">500 – Interner Serverfehler</span>
-				<p>Das hätte nicht passieren sollen.</p>
+				<span class="card-title"><%= L('ui.exception.500-internal-server-error') %></span>
+				<p><%= L('ui.exception.this-should-not-have-happened') %></p>
 			</div>
 			<div class="card-action">
 				<a href="https://github.com/derf/travelynx/issues" class="waves-effect waves-light btn-flat white-text">
-					<i class="material-icons left">bug_report</i>Fehler melden
+					<i class="material-icons left">bug_report</i><%= L('ui.exception.report-error') %>
 				</a>
 			</div>
 		</div>
@@ -15,19 +15,19 @@
 </div>
 <div class="row">
 	<div class="col s12">
-		<p>Angaben für einen Fehlerbericht:</p>
+		<p><%= L('ui.exception.information-for-an-error-report') %></p>
 		<p style="font-family: monospace;">
-			Zeitstempel:
+			<%= L('ui.exception.timestamp') %>
 			%= DateTime->now(time_zone => 'Europe/Berlin')->strftime("%d.%m.%Y %H:%M:%S %z")
 			<br/><br/>
 			% if (ref($exception)) {
-				Fehlerprotokoll:<br/>
+				<%= L('ui.exception.error-log') %><br/>
 				% for my $line (split(qr{\n}, $exception->message)) {
 					<%= $line %><br/>
 				% }
 			% }
 			% else {
-				Meldung: <%= $exception %>
+				<%= L('ui.exception.message') %> <%= $exception %>
 			% }
 		</p>
 	</div>

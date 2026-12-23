@@ -53,19 +53,19 @@ function upd_journey_data() {
 function upd_countdown() {
 	const now = Date.now() / 1000;
 	if (j_departure > now) {
-			$('.countdown').text('Abfahrt in ' + Math.round((j_departure - now)/60) + ' Minuten');
+			$('.countdown').text(tlxText("departure-in","Departure in ") + Math.round((j_departure - now)/60) + tlxText("minutes"," min"));
 	} else if (j_arrival > 0) {
 		if (j_arrival > now) {
 			var diff = Math.round((j_arrival - now)/60);
 			if (diff >= 120) {
-				$('.countdown').text('Ankunft in ' + Math.floor(diff/60) + ' Stunden und ' + (diff%60) + ' Minuten');
+				$('.countdown').text(tlxText("arrival-in","Arrival in ") + Math.floor(diff/60) + tlxText("hours-and"," hours and ") + (diff%60) + tlxText("minutes"," min"));
 			} else if (diff >= 60) {
-				$('.countdown').text('Ankunft in 1 Stunde und ' + (diff%60) + ' Minuten');
+				$('.countdown').text(tlxText("one-hour-and","Arrival in 1 hour and ") + (diff%60) + tlxText("minutes"," min"));
 			} else {
-				$('.countdown').text('Ankunft in ' + diff + ' Minuten');
+				$('.countdown').text(tlxText("arrival-in","Arrival in ") + diff + tlxText("minutes"," min"));
 			}
 		} else {
-			$('.countdown').text('Ziel erreicht');
+			$('.countdown').text(tlxText("destination-reached","Destination reached"));
 		}
 	}
 }
@@ -118,12 +118,12 @@ function tvly_run(link, req, err_callback) {
 		if (data && data.success) {
 			$(location).attr('href', data.redirect_to);
 		} else {
-			failed(data && data.error || 'Aktion fehlgeschlagen.', true);
+			failed(data && data.error || tlxText("action-failed","Action failed."), true);
 		}
 	}, 'json').fail(function() {
 		// The server may already have processed the action. Never retry or
 		// offer a forced checkout automatically on transport failure.
-		failed('Verbindung fehlgeschlagen. Prüfe den aktuellen Status.', false);
+		failed(tlxText("connection-failed","Connection failed. Check the current status."), false);
 	});
 }
 function tvly_update() {
@@ -190,7 +190,7 @@ function tvly_journey_progress() {
 			}
 			if ((rt_arr != 0) && (rt_arr - now > 0)) {
 				if (is_cancelled) {
-					$('.next-stop').html(htmlText(stop_name) + '<br/>entfällt');
+					$('.next-stop').html(htmlText(stop_name) + '<br/>'+htmlText(tlxText("canceled-stop","canceled")));
 				} else {
 					$('.next-stop').html(htmlText(stop_name) + '<br/>' + hhmm(rt_arr) + odelay(sched_arr, rt_arr));
 				}
@@ -198,7 +198,7 @@ function tvly_journey_progress() {
 			}
 			if ((rt_dep != 0) && (rt_dep - now > 0)) {
 				if (is_cancelled) {
-					$('.next-stop').html(htmlText(stop_name) + '<br/>entfällt');
+					$('.next-stop').html(htmlText(stop_name) + '<br/>'+htmlText(tlxText("canceled-stop","canceled")));
 				} else if (rt_arr != 0) {
 					$('.next-stop').html(htmlText(stop_name) + '<br/>' + hhmm(rt_arr) + ' → ' + hhmm(rt_dep) + odelay(sched_dep, rt_dep));
 				} else {
@@ -240,7 +240,7 @@ function tvly_reg_handlers() {
 		};
 		tvly_run(link, req, function() {
 			if (!link.data('force')) {
-				link.append(' – Ohne Echtzeitdaten auschecken?')
+				link.append(tlxText("checkout-without-realtime"," – Check out without real-time data?"))
 				link.data('force', true);
 			}
 		});
@@ -255,7 +255,7 @@ function tvly_reg_handlers() {
 		};
 		var do_checkout = true;
 		if (now - checkints > 900) {
-			do_checkout = confirm("Check-in wirklich rückgängig machen? Er kann ggf. nicht wiederholt werden.");
+			do_checkout = confirm(tlxText("confirm-undo","Undo check-in? You may not be able to repeat it."));
 		}
 		if (do_checkout) {
 			tvly_run(link, req);
@@ -296,7 +296,7 @@ function tvly_reg_handlers() {
 			checkin: link.data('checkin'),
 			checkout: link.data('checkout'),
 		};
-		var really_delete = confirm("Diese Fahrt wirklich löschen? Der Eintrag wird sofort aus der Datenbank entfernt und kann nicht wiederhergestellt werden.");
+		var really_delete = confirm(tlxText("confirm-delete","Delete this journey? It will be permanently removed from the database and cannot be restored."));
 		if (really_delete) {
 			tvly_run(link, req);
 		}
@@ -326,7 +326,7 @@ function tvly_reg_handlers() {
 			el.setSelectionRange(0, 99999);
 			document.execCommand('copy');
 			document.body.removeChild(el);
-			M.toast({html: 'Text kopiert: „' + htmlText(text) + '“'});
+			M.toast({html: tlxText("copied","Text copied: “") + htmlText(text) + tlxText("quote-end","”")});
 		}
 	});
 }

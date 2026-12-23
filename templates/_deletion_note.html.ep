@@ -2,19 +2,16 @@
 	<div class="col s12">
 		<div class="card caution-color">
 			<div class="card-content white-text">
-				<span class="card-title">Konto wird gelöscht</span>
+				<span class="card-title"><%= L('ui.deletion-note.account-scheduled-for-deletion') %></span>
 				<p>
-					Dein Konto wird am <%= $timestamp->clone->add(days => 3)->strftime('%d.%m.%Y ab %H:%M') %> Uhr
-					gelöscht, da es am <%= $timestamp->strftime('%d.%m.%Y um %H:%M') %> Uhr
-					zum Löschen vorgemerkt wurde.
+					<%= L('ui.deletion-note.your-account-will-be-deleted-on') %> <%= $timestamp->clone->add(days => 3)->strftime(L('ui.format.deletion')) %> <%= L('ui.deletion-note.as-deletion-was-requested-on') %> <%= $timestamp->strftime(L('ui.format.request')) %> <%= L('ui.deletion-note.text') %>
 				</p>
 				<p>
-					Falls du dich umentschieden hast, kannst du den Löschauftrag
-					hier zurücknehmen.
+					<%= L('ui.deletion-note.if-you-have-changed-your-mind-you') %>
 					%= form_for 'delete' => begin
 						%= csrf_field
 						<button class="btn-flat waves-effect waves-light white black-text" type="submit" name="action" value="undelete">
-							Konto nicht löschen
+							<%= L('ui.deletion-note.keep-account') %>
 						</button>
 					%= end
 				</p>

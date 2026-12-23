@@ -34,3 +34,21 @@ So, in order for an import to work, there are two requirements:
 * When importing, numeric stop IDs used for MOTIS trips must be mapped from the IDs on the source instance to the corresponding IDs on the target instance.
   These are typically *not* identical, but can be mapped via the source instance's stops.csv export and (slow) extID lookups on the target instance.
   `import journeys takes care of this – it may take a while to do so, though.
+
+
+## Language preferences (schema v82)
+
+The supported application languages are German (`de-DE`) and US English
+(`en-US`). The migration automatically converts existing English variants,
+retains German preferences, and uses US English for unsupported preferences.
+Automatic language selection (no saved preference) continues to use the
+browser's supported language preferences, with US English as fallback.
+No journeys or account credentials are changed. Date/time formats and
+metric units retain their previous conventions.
+
+New user-facing text should use the existing `L()` helper and both catalogs.
+Run `python3 -B t/localization-test.py` and `prove -l t/localization.t` when
+changing translations. To regenerate the reference, run
+`perl index.pl translation update-ref` with the application dependencies
+installed. Third-party service messages, station names, personal comments,
+and instance-specific legal templates remain in their original language.

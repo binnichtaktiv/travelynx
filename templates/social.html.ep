@@ -1,25 +1,22 @@
-<h1>Interaktion</h1>
+<h1><%= L('account.interaction') %></h1>
 <div class="row">
 	<div class="col s12">
-		Hier kannst du einstellen, ob und wie andere Nutzer dir folgen können.
-		Die hier vorgenommenen Einstellungen haben keinen Einfluss
-		darauf, ob/wie du anderen Nutzern folgen kannst.
+		<%= L('ui.social.choose-whether-and-how-other-users-can-follow-you-these-settings-do-not') %>
 	</div>
 </div>
 %= form_for '/account/social' => (method => 'POST') => begin
 %= csrf_field
-<h2>Folgen</h2>
+<h2><%= L('ui.profile.follow') %></h2>
 	<div class="row">
 		<div class="input-field col s12">
 			<p>
-				Nutzer, die dir folgen, können alle Check-ins sehen, die nicht als privat oder nur mit Link zugänglich vermerkt sind.
-				Später werden sie zusätzlich die Möglichkeit haben, deinen aktuellen Check-in (sofern sichtbar) als Teil einer Übersicht über die Check-ins aller Nutzer, denen du folgst, direkt anzusehen (ähnlich dem Zeitstrahl im Fediverse).
+				<%= L('ui.social.users-following-you-can-view-all-check-ins-not-marked-private-or-availab') %>
 			</p>
 			<p>
-				Du hast jederzeit die Möglichkeit, Nutzer aus deiner Liste der dir folgenden Nutzer zu entfernen, Folge-Anfragen abzulehnen oder Nutzer zu blockieren, so dass sie dir weder folgen noch neue Folge-Anfragen stellen können.
+				<%= L('ui.social.you-can-remove-followers-decline-follow-requests-or-block-users-at-any-t') %>
 			</p>
 			<p>
-				Angaben zu Nutzern, denen du folgst oder die dir folgen, sind grundsätzlich nur für dich sichtbar.
+				<%= L('ui.social.information-about-users-you-follow-or-who-follow-you-is-visible-only-to') %>
 			</p>
 		</div>
 	</div>
@@ -28,7 +25,7 @@
 			<div>
 				<label>
 					%= radio_button accept_follow => 'yes'
-					<span>Andere Nutzer können dir direkt (ohne eine Anfrage zu stellen) folgen.</span>
+					<span><%= L('ui.social.other-users-can-follow-you-directly-without-sending-a-request') %></span>
 				</label>
 			</div>
 		</div>
@@ -38,7 +35,7 @@
 			<div>
 				<label>
 					%= radio_button accept_follow => 'request'
-					<span>Andere Nutzer können dir Folge-Anfragen stellen. Du musst sie explizit annehmen, bevor sie dir folgen.</span>
+					<span><%= L('ui.social.other-users-can-send-follow-requests-you-must-explicitly-accept-them-bef') %></span>
 				</label>
 			</div>
 		</div>
@@ -48,7 +45,7 @@
 			<div>
 				<label>
 					%= radio_button accept_follow => 'no'
-					<span>Andere Nutzer können dir nicht folgen. Nutzer, die dir bereits folgen, werden hiervon nicht berührt.</span>
+					<span><%= L('ui.social.other-users-cannot-follow-you-existing-followers-are-unaffected') %></span>
 				</label>
 			</div>
 		</div>
@@ -58,7 +55,7 @@
 		</div>
 		<div class="col s6 m6 l6 center-align">
 			<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-				Speichern
+				<%= L('ui.edit-comment.save') %>
 				<i class="material-icons right">send</i>
 			</button>
 		</div>

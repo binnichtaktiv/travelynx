@@ -1,11 +1,11 @@
-<h1>Sichtbarkeit ändern</h1>
+<h1><%= L('ui.edit-visibility.change-visibility') %></h1>
 % if ($error) {
 	<div class="row">
 		<div class="col s12">
 			<div class="card caution-color">
 				<div class="card-content white-text">
-					<span class="card-title">Fehler</span>
-					<p><%= $error // 'Du bist gerade nicht eingecheckt' %></p>
+					<span class="card-title"><%= L('header.error') %></span>
+					<p><%= $error // L('ui.status.not-checked-in') %></p>
 				</div>
 			</div>
 		</div>
@@ -19,13 +19,13 @@
 		<div class="row">
 			<div class="col s12">
 				<p>
-					Fahrt mit
+					<%= L('ui.edit-visibility.journey-on') %>
 					<b><%= $journey->{train_type} // $journey->{type} %> <%= $journey->{train_no} // $journey->{no} %></b>
-					von
+					<%= L('review.high-scores.from') %>
 					<b><%= $journey->{dep_name} // $journey->{from_name} %></b>
-					nach
+					<%= L('review.high-scores.to') %>
 					<b><%= $journey->{arr_name} // $journey->{to_name} // 'irgendwo' %></b>
-					am
+					<%= L('ui.edit-comment.on') %>
 					<b><%= $journey->{sched_departure}->strftime('%d.%m.%Y') %></b>
 				</p>
 			</div>
@@ -35,23 +35,23 @@
 				<div>
 					<label>
 						%= radio_button status_level => 'default'
-						<span>Einstellung aus dem Profil verwenden: <strong>
+						<span><%= L('ui.edit-visibility.use-profile-setting') %> <strong>
 						% if ($user_level eq 'public') {
-							Die Fahrt ist öffentlich sichtbar.
+							<%= L('ui.edit-visibility.the-journey-is-publicly-visible') %>
 						% }
 						% elsif ($user_level eq 'travelynx') {
-							Die Fahrt ist nur für auf dieser Seite angemeldete Konten oder mit Link sichtbar.
+							<%= L('ui.edit-visibility.the-journey-is-visible-only-to-signed') %>
 						% }
 						% elsif ($user_level eq 'followers') {
-							Die Fahrt ist nur für dir folgende Konten oder mit Link sichtbar.
+							<%= L('ui.edit-visibility.the-journey-is-visible-only-to-accounts') %>
 						% }
 						% elsif ($user_level eq 'unlisted') {
-							Die Fahrt ist nur mit Link sichtbar.
+							<%= L('ui.edit-visibility.the-journey-is-visible-only-via-a-link') %>
 						% }
 						% else {
-							Die Fahrt ist nur für dich sichtbar.
+							<%= L('ui.edit-visibility.the-journey-is-visible-only-to-you') %>
 						% }
-						</strong> Änderungen der Profil-Einstellung werden auch nachträglich für diese Fahrt wirksam.</span>
+						</strong> <%= L('ui.edit-visibility.changes-to-the-profile-setting-also-apply') %></span>
 					</label>
 				</div>
 			</div>
@@ -61,7 +61,7 @@
 				<div>
 					<label>
 						%= radio_button status_level => 'public'
-						<span><i class="material-icons left"><%= visibility_icon('public') %></i>Öffentlich: Im Profil verlinkt und beliebig zugänglich.</span>
+						<span><i class="material-icons left"><%= visibility_icon('public') %></i><%= L('ui.edit-visibility.public-linked-in-your-profile-and-accessible-to-everyone') %></span>
 					</label>
 				</div>
 			</div>
@@ -71,7 +71,7 @@
 				<div>
 					<label>
 						%= radio_button status_level => 'travelynx'
-						<span><i class="material-icons left"><%= visibility_icon('travelynx') %></i>Intern: Personen, die dir folgen, die auf dieser Seite angemeldet sind oder denen du mithilfe der Teilen-Funktion einen Link schickst.</span>
+						<span><i class="material-icons left"><%= visibility_icon('travelynx') %></i><%= L('ui.edit-visibility.internal-people-following-you-signed-in-accounts') %></span>
 					</label>
 				</div>
 			</div>
@@ -81,7 +81,7 @@
 				<div>
 					<label>
 						%= radio_button status_level => 'followers'
-						<span><i class="material-icons left"><%= visibility_icon('followers') %></i>Personen, die dir folgen oder denen du mithilfe der Teilen-Funktion einen Link schickst.</span>
+						<span><i class="material-icons left"><%= visibility_icon('followers') %></i><%= L('ui.edit-visibility.people-following-you-or-anyone-you-send') %></span>
 					</label>
 				</div>
 			</div>
@@ -91,7 +91,7 @@
 				<div>
 					<label>
 						%= radio_button status_level => 'unlisted'
-						<span><i class="material-icons left"><%= visibility_icon('unlisted') %></i>Verlinkbar: Personen, denen du mithilfe der Teilen-Funktion einen Link schickst.</span>
+						<span><i class="material-icons left"><%= visibility_icon('unlisted') %></i><%= L('ui.edit-visibility.unlisted-anyone-you-send-a-link-using-the-share-feature') %></span>
 					</label>
 				</div>
 			</div>
@@ -101,7 +101,7 @@
 				<div>
 					<label>
 						%= radio_button status_level => 'private'
-						<span><i class="material-icons left"><%= visibility_icon('private') %></i>Privat: nur für dich sichtbar.</span>
+						<span><i class="material-icons left"><%= visibility_icon('private') %></i><%= L('ui.edit-visibility.private-visible-only-to-you') %></span>
 					</label>
 				</div>
 			</div>
@@ -109,12 +109,12 @@
 		<div class="row">
 			<div class="col s6 m6 l6 center-align">
 				<a href="/" class="waves-effect waves-light btn">
-					Abbrechen
+					<%= L('ui.edit-comment.cancel') %>
 				</a>
 			</div>
 			<div class="col s6 m6 l6 center-align">
 				<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-					Speichern
+					<%= L('ui.edit-comment.save') %>
 					<i class="material-icons right">send</i>
 				</button>
 			</div>

@@ -73,27 +73,10 @@ sub send_registration_mail {
 	my $tos_url     = $self->_mail_url('tos') or return 0;
 	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
-	my $body = "Hallo, ${user}!\n\n";
-	$body .= "Mit deiner E-Mail-Adresse (${email}) wurde ein Account bei\n";
-	$body .= "travelynx angelegt.\n\n";
-	$body
-	  .= "Falls die Registrierung von dir ausging, kannst du den Account unter\n";
-	$body .= "${reg_url}/${user_id}/${token}\n";
-	$body .= "freischalten.\n";
-	$body .= "Beachte dabei die Nutzungsbedingungen: ${tos_url}\n\n";
-	$body
-	  .= "Falls nicht, ignoriere diese Mail bitte. Nach etwa 48 Stunden wird deine\n";
-	$body
-	  .= "Mail-Adresse erneut zur Registrierung freigeschaltet. Falls auch diese fehlschlägt,\n";
-	$body
-	  .= "werden wir sie dauerhaft sperren und keine Mails mehr dorthin schicken.\n\n";
-	$body .= "Daten zur Registrierung:\n";
-	$body .= " * Datum: ${date}\n";
-	$body .= " * Client: ${ip}\n";
-	$body .= " * UserAgent: ${ua}\n\n\n";
-	$body .= "Impressum: ${imprint_url}\n";
+	my $body = sprintf($self->L('mail.registration.body'), $user, $email, "${reg_url}/${user_id}/${token}", $tos_url);
+	$body .= sprintf($self->L('mail.request-details'), $date, $ip, $ua // '', $imprint_url);
 
-	return $self->sendmail->custom( $email, 'Registrierung bei travelynx',
+	return $self->sendmail->custom( $email, $self->L('mail.registration.subject'),
 		$body );
 }
 
@@ -109,20 +92,11 @@ sub send_address_confirmation_mail {
 	my $confirm_url = $self->_mail_url('confirm_mail') or return 0;
 	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
-	my $body = "Hallo ${name},\n\n";
-	$body .= "Bitte bestätige unter <${confirm_url}/${token}>,\n";
-	$body .= "dass du mit dieser Adresse E-Mail empfangen kannst.\n\n";
-	$body
-	  .= "Du erhältst diese Mail, da eine Änderung der deinem travelynx-Account\n";
-	$body .= "zugeordneten Mail-Adresse beantragt wurde.\n\n";
-	$body .= "Daten zur Anfrage:\n";
-	$body .= " * Datum: ${date}\n";
-	$body .= " * Client: ${ip}\n";
-	$body .= " * UserAgent: ${ua}\n\n\n";
-	$body .= "Impressum: ${imprint_url}\n";
+	my $body = sprintf($self->L('mail.confirm-email.body'), $name, "${confirm_url}/${token}");
+	$body .= sprintf($self->L('mail.request-details'), $date, $ip, $ua // '', $imprint_url);
 
 	return $self->sendmail->custom( $email,
-		'travelynx: Mail-Adresse bestätigen', $body );
+		$self->L('mail.confirm-email.subject'), $body );
 }
 
 sub send_name_notification_mail {
@@ -136,20 +110,11 @@ sub send_name_notification_mail {
 	my $confirm_url = $self->_mail_url('confirm_mail') or return 0;
 	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
-	my $body = "Hallo ${new_name},\n\n";
-	$body .= "Der Name deines Travelynx-Accounts wurde erfolgreich geändert.\n";
-	$body
-	  .= "Bitte beachte, dass du dich ab sofort nur mit dem neuen Namen anmelden kannst.\n\n";
-	$body .= "Alter Name: ${old_name}\n\n";
-	$body .= "Neue Name: ${new_name}\n\n";
-	$body .= "Daten zur Anfrage:\n";
-	$body .= " * Datum: ${date}\n";
-	$body .= " * Client: ${ip}\n";
-	$body .= " * UserAgent: ${ua}\n\n\n";
-	$body .= "Impressum: ${imprint_url}\n";
+	my $body = sprintf($self->L('mail.name-changed.body'), $new_name, $old_name, $new_name);
+	$body .= sprintf($self->L('mail.request-details'), $date, $ip, $ua // '', $imprint_url);
 
 	return $self->sendmail->custom( $self->current_user->{email},
-		'travelynx: Name geändert', $body );
+		$self->L('mail.name-changed.subject'), $body );
 }
 
 sub send_password_notification_mail {
@@ -163,16 +128,10 @@ sub send_password_notification_mail {
 
 	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
-	my $body = "Hallo ${user},\n\n";
-	$body
-	  .= "Das Passwort deines travelynx-Accounts wurde soeben geändert.\n\n";
-	$body .= "Daten zur Änderung:\n";
-	$body .= " * Datum: ${date}\n";
-	$body .= " * Client: ${ip}\n";
-	$body .= " * UserAgent: ${ua}\n\n\n";
-	$body .= "Impressum: ${imprint_url}\n";
+	my $body = sprintf($self->L('mail.password-changed.body'), $user);
+	$body .= sprintf($self->L('mail.request-details'), $date, $ip, $ua // '', $imprint_url);
 
-	$self->sendmail->custom( $email, 'travelynx: Passwort geändert', $body );
+	$self->sendmail->custom( $email, $self->L('mail.password-changed.subject'), $body );
 }
 
 sub send_lostpassword_confirmation_mail {
@@ -190,23 +149,11 @@ sub send_lostpassword_confirmation_mail {
 	my $recover_url = $self->_mail_url('recover') or return 0;
 	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
-	my $body = "Hallo ${name},\n\n";
-	$body .= "Unter ${recover_url}/${uid}/${token}\n";
-	$body
-	  .= "kannst du ein neues Passwort für deinen travelynx-Account vergeben.\n\n";
-	$body
-	  .= "Du erhältst diese Mail, da mit deinem Accountnamen und deiner Mail-Adresse\n";
-	$body
-	  .= "ein Passwort-Reset angefordert wurde. Falls diese Anfrage nicht von dir\n";
-	$body .= "ausging, kannst du sie ignorieren.\n\n";
-	$body .= "Daten zur Anfrage:\n";
-	$body .= " * Datum: ${date}\n";
-	$body .= " * Client: ${ip}\n";
-	$body .= " * UserAgent: ${ua}\n\n\n";
-	$body .= "Impressum: ${imprint_url}\n";
+	my $body = sprintf($self->L('mail.reset-password.body'), $name, "${recover_url}/${uid}/${token}");
+	$body .= sprintf($self->L('mail.request-details'), $date, $ip, $ua // '', $imprint_url);
 
 	my $success
-	  = $self->sendmail->custom( $email, 'travelynx: Neues Passwort', $body );
+	  = $self->sendmail->custom( $email, $self->L('mail.reset-password.subject'), $body );
 }
 
 sub send_lostpassword_notification_mail {
@@ -220,16 +167,10 @@ sub send_lostpassword_notification_mail {
 
 	my $imprint_url = $self->_mail_url('impressum') or return 0;
 
-	my $body = "Hallo ${user},\n\n";
-	$body .= "Das Passwort deines travelynx-Accounts wurde soeben über die";
-	$body .= " 'Passwort vergessen'-Funktion geändert.\n\n";
-	$body .= "Daten zur Änderung:\n";
-	$body .= " * Datum: ${date}\n";
-	$body .= " * Client: ${ip}\n";
-	$body .= " * UserAgent: ${ua}\n\n\n";
-	$body .= "Impressum: ${imprint_url}\n";
+	my $body = sprintf($self->L('mail.password-reset.body'), $user);
+	$body .= sprintf($self->L('mail.request-details'), $date, $ip, $ua // '', $imprint_url);
 
-	return $self->sendmail->custom( $email, 'travelynx: Passwort geändert',
+	return $self->sendmail->custom( $email, $self->L('mail.password-reset.subject'),
 		$body );
 }
 
@@ -904,6 +845,10 @@ sub change_language {
 			);
 			return;
 		}
+		unless ( defined $language and $language =~ /\A(?:none|de-DE|en-US)\z/ ) {
+			$self->render( 'bad_request', csrf => 0, status => 400 );
+			return;
+		}
 		$self->users->set_language(
 			uid      => $self->current_user->{id},
 			language => $language eq 'none' ? undef : $language,
@@ -913,7 +858,7 @@ sub change_language {
 	}
 	else {
 		my @languages = @{ $self->current_user->{languages} };
-		$self->param( language => $languages[0] // 'none' );
+		$self->param( language => @languages ? Travelynx::Helper::Locales::select_language(@languages) : 'none' );
 		$self->render('language');
 	}
 }
@@ -1075,31 +1020,31 @@ sub backend_form {
 	my @suggested_backends;
 
 	my %place_map = (
-		AT       => 'Österreich',
-		CH       => 'Schweiz',
-		'CH-BE'  => 'Kanton Bern',
-		'CH-GE'  => 'Kanton Genf',
-		'CH-LU'  => 'Kanton Luzern',
-		'CH-ZH'  => 'Kanton Zürich',
-		DE       => 'Deutschland',
+		AT => $self->L('ui.region.at'),
+		CH => $self->L('ui.region.ch'),
+		'CH-BE' => $self->L('ui.region.ch-be'),
+		'CH-GE' => $self->L('ui.region.ch-ge'),
+		'CH-LU' => $self->L('ui.region.ch-lu'),
+		'CH-ZH' => $self->L('ui.region.ch-zh'),
+		DE => $self->L('ui.region.de'),
 		'DE-BB'  => 'Brandenburg',
 		'DE-BW'  => 'Baden-Württemberg',
 		'DE-BE'  => 'Berlin',
-		'DE-BY'  => 'Bayern',
+		'DE-BY' => $self->L('ui.region.de-by'),
 		'DE-HB'  => 'Bremen',
-		'DE-HE'  => 'Hessen',
-		'DE-MV'  => 'Mecklenburg-Vorpommern',
-		'DE-NI'  => 'Niedersachsen',
-		'DE-NW'  => 'Nordrhein-Westfalen',
-		'DE-RP'  => 'Rheinland-Pfalz',
+		'DE-HE' => $self->L('ui.region.de-he'),
+		'DE-MV' => $self->L('ui.region.de-mv'),
+		'DE-NI' => $self->L('ui.region.de-ni'),
+		'DE-NW' => $self->L('ui.region.de-nw'),
+		'DE-RP' => $self->L('ui.region.de-rp'),
 		'DE-SH'  => 'Schleswig-Holstein',
-		'DE-ST'  => 'Sachsen-Anhalt',
-		'DE-TH'  => 'Thüringen',
-		DK       => 'Dänemark',
-		'GB-NIR' => 'Nordirland',
+		'DE-ST' => $self->L('ui.region.de-st'),
+		'DE-TH' => $self->L('ui.region.de-th'),
+		DK => $self->L('ui.region.dk'),
+		'GB-NIR' => $self->L('ui.region.gb-nir'),
 		LI       => 'Liechtenstein',
 		LU       => 'Luxembourg',
-		IE       => 'Irland',
+		IE => $self->L('ui.region.ie'),
 		'US-CA'  => 'California',
 		'US-TX'  => 'Texas',
 	);

@@ -1127,3 +1127,3052 @@ msgstr "Gesperrt"
 
 msgid "wagons.class"
 msgstr "Klasse"
+
+# Additional interface strings
+
+msgid "ui.backend-line.currently-selected"
+msgstr "(aktuell ausgewählt)"
+
+msgid "ui.cancelled-departure.journey-canceled"
+msgstr "Fahrtausfall"
+
+msgid "ui.cancelled-departure.the-departure-of"
+msgstr "Die Abfahrt von"
+
+msgid "ui.cancelled-departure.is-canceled-the-cancellation-of-the-journey-to"
+msgstr "entfällt. Der Ausfall der Fahrt nach"
+
+msgid "ui.cancelled-departure.has-already-been-recorded"
+msgstr "wurde bereits dokumentiert."
+
+msgid "ui.checked-in.the-stop-at-the-destination-station"
+msgstr "Der Halt an der Zielstation"
+
+msgid "ui.checked-in.is-canceled-the-corresponding-journey-has-already"
+msgstr "entfällt. Die zugehörige Fahrt wurde bereits als ausgefallen eingetragen. Bitte wähle ein neues Reiseziel."
+
+msgid "ui.checked-in.manual-entry-without-real-time-data"
+msgstr "Manuelle Erfassung ohne Echtzeitdaten"
+
+msgid "ui.checked-in.select-a-connection-to-check-in-with-a-destination"
+msgstr "Verbindung auswählen, um mit Zielwahl einzuchecken."
+
+msgid "ui.checked-in.manual-journey"
+msgstr "Manuelle Fahrt"
+
+msgid "ui.checked-in.additional-stop"
+msgstr "Zusatzhalt"
+
+msgid "ui.checked-out.checked-out"
+msgstr "Ausgecheckt"
+
+msgid "ui.checked-out.from"
+msgstr "Aus"
+
+msgid "ui.checked-out.to"
+msgstr "bis"
+
+msgid "ui.checked-out.undo"
+msgstr "Rückgängig?"
+
+msgid "ui.connections-dbris.platform"
+msgstr "Steig"
+
+msgid "ui.connections-dbris.platform-2"
+msgstr "Gleis"
+
+msgid "ui.deletion-note.account-scheduled-for-deletion"
+msgstr "Konto wird gelöscht"
+
+msgid "ui.deletion-note.your-account-will-be-deleted-on"
+msgstr "Dein Konto wird am"
+
+msgid "ui.deletion-note.as-deletion-was-requested-on"
+msgstr "Uhr gelöscht, da es am"
+
+msgid "ui.deletion-note.text"
+msgstr "Uhr zum Löschen vorgemerkt wurde."
+
+msgid "ui.deletion-note.if-you-have-changed-your-mind-you"
+msgstr "Falls du dich umentschieden hast, kannst du den Löschauftrag hier zurücknehmen."
+
+msgid "ui.deletion-note.keep-account"
+msgstr "Konto nicht löschen"
+
+msgid "ui.departures-dbris.request-time"
+msgstr "— Anfragezeitpunkt —"
+
+msgid "ui.departures-dbris.no-real-time-data-available"
+msgstr "Keine Echtzeitdaten vorhanden"
+
+msgid "ui.departures-dbris.journey-to"
+msgstr "Fahrt nach"
+
+msgid "ui.departures-dbris.someone-you-follow-is-checked-in-here"
+msgstr "Eine Person, der du folgst, ist hier eingecheckt"
+
+msgid "ui.history-trains.download-all-journeys-on-this-day-as-gpx"
+msgstr "Alle Fahrten dieses Tages als GPX herunterladen"
+
+msgid "ui.history-years.journeys-by-year"
+msgstr "Fahrten nach Jahr"
+
+msgid "ui.history-years.no-journeys-found"
+msgstr "Keine Fahrten gefunden."
+
+msgid "ui.history-years-list.no-journeys-recorded-yet"
+msgstr "Noch keine Fahrten erfasst."
+
+msgid "ui.invalid-input.invalid-login-credentials"
+msgstr "Ungültige Anmeldedaten"
+
+msgid "ui.invalid-input.incorrect-username-or-password"
+msgstr "Falscher Benutzername oder falsches Passwort."
+
+msgid "ui.invalid-input.invalid-data"
+msgstr "Ungültige Daten"
+
+msgid "ui.invalid-input.incorrect-username-or-email-address"
+msgstr "Falscher Benutzername oder falsche E-Mail-Adresse."
+
+msgid "ui.invalid-input.username-missing"
+msgstr "Leerer Nutzername"
+
+msgid "ui.invalid-input.please-enter-a-username"
+msgstr "Bitte gib einen Nutzernamen an."
+
+msgid "ui.invalid-input.email-address-missing"
+msgstr "Leere E-Mail-Adresse"
+
+msgid "ui.invalid-input.please-enter-an-email-address"
+msgstr "Bitte gib eine E-Mail-Adresse an."
+
+msgid "ui.invalid-input.invalid-username"
+msgstr "Ungültiger Nutzername"
+
+msgid "ui.invalid-input.usernames-may-contain-0-9-a-z-a-z-underscores-and-hyphens"
+msgstr "Für den Nutzernamen erlaubte Zeichen sind 0-9, a-z, A-Z sowie Unterstrich (_) und Bindestrich (-)."
+
+msgid "ui.invalid-input.username-already-taken"
+msgstr "Name bereits vergeben"
+
+msgid "ui.invalid-input.an-account-with-this-name-already-exists"
+msgstr "Unter diesem Namen existiert bereits ein Benutzerkonto."
+
+msgid "ui.invalid-input.email-address-unavailable"
+msgstr "E-Mail-Adresse nicht nutzbar"
+
+msgid "ui.invalid-input.this-email-address-cannot-currently-be-used"
+msgstr "Mit der angegebenen E-Mail-Adresse können derzeit keine travelynx-Konten registriert werden."
+
+msgid "ui.invalid-input.email-delivery-failed"
+msgstr "E-Mail-Versand fehlgeschlagen"
+
+msgid "ui.invalid-input.the-account-was-not-created-because-the"
+msgstr "Das Benutzerkonto wurde nicht angelegt, da die Bestätigungs-E-Mail nicht verschickt werden konnte. Überprüfe bitte, ob die Adresse gültig ist."
+
+msgid "ui.invalid-input.invalid-confirmation-token"
+msgstr "Ungültiger Bestätigungstoken"
+
+msgid "ui.invalid-input.email-verification-may-have-failed-or-you"
+msgstr "Möglicherweise ist die Verifikation deiner E-Mail-Adresse fehlgeschlagen oder du hast den Bestätigungstoken schon einmal verwendet."
+
+msgid "ui.invalid-input.account-not-activated"
+msgstr "Benutzerkonto nicht freigeschaltet"
+
+msgid "ui.invalid-input.please-open-the-confirmation-link-sent-by-email-first"
+msgstr "Bitte besuche zuerst den per E-Mail verschickten Bestätigungslink."
+
+msgid "ui.invalid-input.invalid-password"
+msgstr "Ungültiges Passwort"
+
+msgid "ui.invalid-input.the-current-password-was-entered-incorrectly"
+msgstr "Das aktuelle Passwort wurde nicht korrekt eingegeben."
+
+msgid "ui.invalid-input.invalid-password-2"
+msgstr "Passwort ungültig"
+
+msgid "ui.invalid-input.the-passwords-do-not-match"
+msgstr "Die angegebenen Passwörter sind nicht identisch."
+
+msgid "ui.invalid-input.password-too-short"
+msgstr "Passwort zu kurz"
+
+msgid "ui.invalid-input.the-password-must-be-at-least-eight-characters-long"
+msgstr "Das Passwort muss mindestens acht Zeichen lang sein."
+
+msgid "ui.invalid-input.password-reset-pending"
+msgstr "Passwort wird zurückgesetzt"
+
+msgid "ui.invalid-input.a-password-reset-link-has-already-been-sent"
+msgstr "Es wurde bereits ein Link zum Zurücksetzen des Passworts verschickt."
+
+msgid "ui.invalid-input.the-confirmation-token-is-invalid-or-has-expired-request-a-new-one"
+msgstr "Der Bestätigungstoken ist ungültig oder abgelaufen. Einen neuen anfordern?"
+
+msgid "ui.invalid-input.for-security-reasons-you-must-enter-your"
+msgstr "Aus Sicherheitsgründen kann das Benutzerkonto nur nach Passworteingabe gelöscht werden."
+
+msgid "ui.invalid-input.registration-disabled"
+msgstr "Registrierung deaktiviert"
+
+msgid "ui.invalid-input.registration-is-currently-unavailable-through-this-link"
+msgstr "Für diesen Zugang ist derzeit keine Registrierung möglich."
+
+msgid "ui.journey-fields.train-formation"
+msgstr "Wagenverbund"
+
+msgid "ui.journey-fields.cars"
+msgstr "– Wagen"
+
+msgid "ui.journey-overview.line"
+msgstr "(Linie"
+
+msgid "ui.journey-overview.check-in-by"
+msgstr "Check-in von"
+
+msgid "ui.journey-overview.check-in-on"
+msgstr "Check-in vom"
+
+msgid "ui.journey-overview.approx"
+msgstr "ca."
+
+msgid "ui.journey-overview.data-entered-manually"
+msgstr "∗ Daten wurden manuell eingetragen"
+
+msgid "ui.map.start"
+msgstr "Start"
+
+msgid "ui.map.intermediate-stop"
+msgstr "Zwischenhalt"
+
+msgid "ui.map.destination"
+msgstr "Ziel"
+
+msgid "ui.map.estimated-train-position"
+msgstr "Geschätzte Zugposition"
+
+msgid "ui.map.track-or-straight-line"
+msgstr "Streckenverlauf oder Luftlinie"
+
+msgid "ui.map.boarding-alighting-station"
+msgstr "Ein-/Ausstiegsstation"
+
+msgid "ui.osm-correction-via.via-station"
+msgstr "Zwischenstation"
+
+msgid "ui.osm-correction-via.remove-via-station"
+msgstr "Zwischenstation entfernen"
+
+msgid "ui.osm-job-result.journeys-processed"
+msgstr "Fahrten verarbeitet"
+
+msgid "ui.osm-job-result.calculation-progress"
+msgstr "Berechnungsfortschritt"
+
+msgid "ui.osm-job-result.newly-reconstructed"
+msgstr "Neu ergänzt"
+
+msgid "ui.osm-job-result.already-available"
+msgstr "Bereits vorhanden"
+
+msgid "ui.osm-job-result.not-reconstructed"
+msgstr "Nicht ergänzt"
+
+msgid "ui.osm-job-result.error"
+msgstr "Fehler:"
+
+msgid "ui.osm-job-result.journeys-not-reconstructed"
+msgstr "Nicht ergänzte Fahrten"
+
+msgid "ui.osm-job-result.journey"
+msgstr "Fahrt #"
+
+msgid "ui.osm-job-result.no-longer-available"
+msgstr "(nicht mehr vorhanden)"
+
+msgid "ui.osm-job-result.section"
+msgstr "Abschnitt:"
+
+msgid "ui.osm-job-result.open-journey"
+msgstr "Fahrt öffnen"
+
+msgid "ui.osm-job-result.another"
+msgstr "Weitere"
+
+msgid "ui.osm-job-result.journeys-could-not-be-reconstructed-see-the-server-log-for-details"
+msgstr "nicht ergänzte Fahrten. Einzelheiten stehen im Serverprotokoll."
+
+msgid "ui.osm-job-result.no-individual-errors-were-recorded-for-this-calculation"
+msgstr "Für diese Berechnung sind keine Einzelfehler gespeichert."
+
+msgid "ui.osm-job-result.calculation-is-running-in-the-background"
+msgstr "Die Berechnung läuft im Hintergrund."
+
+msgid "ui.osm-job-result.refresh-the-page-to-view-progress"
+msgstr "Aktualisiere die Seite, um den Fortschritt zu sehen."
+
+msgid "ui.public-status-card.traveling-on"
+msgstr "Unterwegs mit"
+
+msgid "ui.public-status-card.departure-in"
+msgstr "Abfahrt in"
+
+msgid "ui.public-status-card.departure-in-less-than-a-minute"
+msgstr "Abfahrt in weniger als einer Minute"
+
+msgid "ui.public-status-card.destination-reached"
+msgstr "Ziel erreicht"
+
+msgid "ui.public-status-card.on-platform"
+msgstr "auf Gleis"
+
+msgid "ui.public-status-card.journey-without-a-destination"
+msgstr "Fahrt ins Blaue"
+
+msgid "ui.public-status-card.next-stop"
+msgstr "Nächster Halt:"
+
+msgid "ui.public-status-card.current-stop"
+msgstr "Aktueller Halt:"
+
+msgid "ui.public-status-card.is-canceled"
+msgstr "entfällt."
+
+msgid "ui.public-status-card.not-currently-checked-in"
+msgstr "Aktuell nicht eingecheckt"
+
+msgid "ui.public-status-card.last-seen"
+msgstr "Zuletzt gesehen"
+
+msgid "ui.timeline-checked-in.no-users-with-check-ins-visible-to-you-are-currently-traveling"
+msgstr "Gerade sind keine Nutzer mit für dich sichtbaren Check-ins unterwegs"
+
+msgid "ui.timeline-link.is-currently"
+msgstr "ist gerade"
+
+msgid "ui.timeline-link.traveling"
+msgstr "unterwegs"
+
+msgid "ui.timeline-link.are-currently"
+msgstr "sind gerade"
+
+msgid "ui.timeline-link.users-are-currently"
+msgstr "Nutzer sind gerade"
+
+msgid "ui.account.followers"
+msgstr "Dir folg"
+
+msgid "ui.account.no-users"
+msgstr "keine Nutzer"
+
+msgid "ui.account.one"
+msgstr "ein"
+
+msgid "ui.account.users"
+msgstr "Nutzer"
+
+msgid "ui.account.following"
+msgstr "Du folgst"
+
+msgid "ui.account.no-users-2"
+msgstr "keinen Nutzern"
+
+msgid "ui.account.one-2"
+msgstr "einem"
+
+msgid "ui.account.users-2"
+msgstr "Nutzern"
+
+msgid "ui.account.blocked"
+msgstr "Blockiert"
+
+msgid "ui.account.public-profile"
+msgstr "Öffentliches Profil"
+
+msgid "ui.account.the-following-api-tokens-allow-automated-access-to-api-endpoints-without"
+msgstr "Die folgenden API-Token erlauben den passwortlosen automatisierten Zugriff auf API-Endpunkte. Bitte umsichtig behandeln – sobald ein Token gesetzt ist, können damit ohne Anmeldedaten alle zugehörigen API-Aktionen ausgeführt werden."
+
+msgid "ui.account.documentation"
+msgstr "Dokumentation"
+
+msgid "ui.account.generate"
+msgstr "Generieren"
+
+msgid "ui.account.journeys"
+msgstr "Fahrten"
+
+msgid "ui.account.data-import"
+msgstr "Datenimport"
+
+msgid "ui.account.data-export"
+msgstr "Datenexport"
+
+msgid "ui.account.you-can-export-all-data-associated-with-your-account-settings-profile-an"
+msgstr "Hier besteht die Möglichkeit, sämtliche Daten (Einstellungen, Profil und Fahrten) des eigenen Kontos zu exportieren. Diese können beispielsweise als Sicherungskopie, DSGVO-Export oder (zusammen mit"
+
+msgid "ui.account.to-migrate-to-another-travelynx-instance"
+msgstr ") zur Migration auf eine andere travelynx-Instanz genutzt werden."
+
+msgid "ui.account.download-raw-data"
+msgstr "Rohdaten herunterladen"
+
+msgid "ui.account.deletion-is-scheduled-for-three-days-later-and-can-be-canceled-at-any-ti"
+msgstr "Der Löschauftrag wird vorgemerkt und erst nach drei Tagen umgesetzt, bis dahin kann er jederzeit zurückgenommen werden. Nach Ablauf der drei Tage wird das Konto mit allen zugehörigen Reisedaten ohne weitere Rückfragen entfernt."
+
+msgid "ui.account.delete-account"
+msgstr "Konto löschen"
+
+msgid "ui.add-intransit.check-in-manually"
+msgstr "Manuell einchecken"
+
+msgid "ui.add-intransit.invalid-input"
+msgstr "Ungültige Eingabe"
+
+msgid "ui.add-intransit.if-the-selected-backend-does-not-provide"
+msgstr "Falls die gesuchte Abfahrt nicht vom ausgewählten Backend verfügbar ist, z.B. da es sich um eine Sonderfahrt handelt, ist hier ein manueller Check-in möglich. Nach dem Check-in werden alle Daten so beibehalten wie sie eingegeben wurden; Änderungen sind erst nach dem Auschecken möglich."
+
+msgid "ui.add-intransit.enter-the-journey-as-type-line-number"
+msgstr "Eingabe der Fahrt als „Typ Linie Nummer“ oder „Typ Nummer“, z.B. „ICE 100“, „S 1 31133“ oder „ABR RE11 26720“"
+
+msgid "ui.add-intransit.if-the-number-is-unknown-or-unavailable"
+msgstr "Wenn Nummer nicht bekannt oder vorhanden: einen beliebigen Integer eintragen, z.B. „S 5X 0“ oder „U 11 0“"
+
+msgid "ui.add-intransit.enter-times-as-yyyy-mm-ddthh-mm"
+msgstr "Zeitangaben im Format YYYY-MM-DDTHH:MM. Bei den Zwischenhalten kann auch nur HH:MM angegeben werden"
+
+msgid "ui.add-intransit.the-selected-backend-determines-the-available-stops"
+msgstr "Das ausgewählte Backend bestimmt die verfügbaren Halte für Start, Ziel und Route. Siehe auch"
+
+msgid "ui.add-intransit.journey-type-line-number"
+msgstr "Fahrt (Typ Linie Nummer)"
+
+msgid "ui.add-intransit.origin-name-or-id"
+msgstr "Start (Name oder ID)"
+
+msgid "ui.add-intransit.scheduled-departure"
+msgstr "Geplante Abfahrt"
+
+msgid "ui.add-intransit.destination-name-or-id"
+msgstr "Ziel (Name oder ID)"
+
+msgid "ui.add-intransit.scheduled-arrival"
+msgstr "Geplante Ankunft"
+
+msgid "ui.add-intransit.stops-optional"
+msgstr "Halte (optional)"
+
+msgid "ui.add-intransit.one-station-per-line-either-intermediate-stops-or-the-complete-route"
+msgstr "Eine Station pro Zeile, wahlweise Unterwegshalte oder komplette Route"
+
+msgid "ui.add-intransit.or"
+msgstr "oder"
+
+msgid "ui.add-intransit.time"
+msgstr "Zeitpunkt"
+
+msgid "ui.add-intransit.see-format-above-an-omitted-date-will-be-filled-in"
+msgstr "(Format siehe oben, ein ggf. ausgelassenes Datum wird ergänzt)"
+
+msgid "ui.add-intransit.check-in"
+msgstr "Einchecken"
+
+msgid "ui.add-journey.add-journey-manually"
+msgstr "Fahrt manuell eintragen"
+
+msgid "ui.add-journey.note"
+msgstr "Hinweis"
+
+msgid "ui.add-journey.manual-entry-is-intended-for-past-journeys"
+msgstr "Die manuelle Eingabe ist für vergangene Fahrten gedacht. Für neue Fahrten ist die Echtzeit-Erfassung über die Startseite weiterhin der normale Weg."
+
+msgid "ui.add-journey.template-saved-dates-and-times-are-not-saved-in-templates"
+msgstr "Vorlage gespeichert. Das Datum und die Uhrzeiten werden nicht in Vorlagen übernommen."
+
+msgid "ui.add-journey.connecting-journey-the-destination-station-and-date"
+msgstr "Anschlussfahrt: Der Zielbahnhof und das Datum der vorherigen Fahrt wurden übernommen. Zug und Uhrzeiten sind absichtlich leer."
+
+msgid "ui.add-journey.details-from-the-previous-journey-were-copied"
+msgstr "Die Angaben der vorherigen Fahrt wurden übernommen. Datum und Uhrzeiten bleiben leer."
+
+msgid "ui.add-journey.template"
+msgstr "Vorlage"
+
+msgid "ui.add-journey.no-template-selected"
+msgstr "Keine Vorlage auswählen"
+
+msgid "ui.add-journey.load-saved-route"
+msgstr "Gespeicherte Strecke laden"
+
+msgid "ui.add-journey.delete-template"
+msgstr "Vorlage löschen"
+
+msgid "ui.add-journey.journey"
+msgstr "Fahrt"
+
+msgid "ui.add-journey.e-g-ice-612-or-re-1-3145"
+msgstr "z. B. ICE 612 oder RE 1 3145"
+
+msgid "ui.add-journey.train-type-line-number"
+msgstr "Zug (Typ Linie Nummer)"
+
+msgid "ui.add-journey.e-g-db-fernverkehr"
+msgstr "z. B. DB Fernverkehr"
+
+msgid "ui.add-journey.operator"
+msgstr "Betreiber"
+
+msgid "ui.add-journey.origin-station"
+msgstr "Startbahnhof"
+
+msgid "ui.add-journey.destination-station"
+msgstr "Zielbahnhof"
+
+msgid "ui.add-journey.only-scheduled-times-known"
+msgstr "Nur Fahrplanzeiten bekannt"
+
+msgid "ui.add-journey.time-data-quality"
+msgstr "Datenqualität der Uhrzeiten"
+
+msgid "ui.add-journey.journey-canceled"
+msgstr "Fahrt ausgefallen"
+
+msgid "ui.add-journey.advanced-settings"
+msgstr "Erweiterte Angaben"
+
+msgid "ui.add-journey.enter-scheduled-and-actual-times-separately-add"
+msgstr "Hier kannst du Fahrplan- und Ist-Zeiten getrennt eintragen, Unterwegshalte ergänzen oder einen Kommentar speichern. Ausgefüllte Zeitfelder haben Vorrang vor den einfachen Zeitangaben oben."
+
+msgid "ui.add-journey.actual-departure"
+msgstr "Tatsächliche Abfahrt"
+
+msgid "ui.add-journey.actual-arrival"
+msgstr "Tatsächliche Ankunft"
+
+msgid "ui.add-journey.intermediate-stops-optional"
+msgstr "Unterwegshalte (optional)"
+
+msgid "ui.add-journey.one-station-per-line-optionally-add-a-time-station-dd-mm-yyyy-hh-mm"
+msgstr "Eine Station pro Zeile. Optional mit Zeitangabe: Bahnhof @ TT.MM.JJJJ HH:MM"
+
+msgid "ui.add-journey.e-g-commute"
+msgstr "z. B. Pendelstrecke"
+
+msgid "ui.add-journey.template-name"
+msgstr "Vorlagenname"
+
+msgid "ui.add-journey.save-current-details-as-a-template"
+msgstr "Aktuelle Angaben als Vorlage speichern"
+
+msgid "ui.add-journey.reuse-the-saved-track-as-well"
+msgstr "Gespeicherte Fahrtroute ebenfalls übernehmen"
+
+msgid "ui.add-journey.only-when-the-entire-route-stops-and"
+msgstr "Nur wenn die gesamte Strecke, Halte und Fahrtrichtung übereinstimmen. Verwende dies nur, wenn der Zug tatsächlich dieselbe Strecke gefahren ist."
+
+msgid "ui.add-journey.add-journey"
+msgstr "Fahrt hinzufügen"
+
+msgid "ui.add-journey.active-data-backend"
+msgstr "Aktives Daten-Backend:"
+
+msgid "ui.add-journey.the-backend-determines-which-stations-can-be-found"
+msgstr "Das Backend bestimmt, welche Bahnhöfe gefunden werden können."
+
+msgid "ui.api-documentation.the-following-api-endpoints-are-currently-supported"
+msgstr "Die folgenden API-Endpunkte werden aktuell unterstützt."
+
+msgid "ui.api-documentation.example-structure"
+msgstr "Beispiel / Layout:"
+
+msgid "ui.api-documentation.if-true-this-api-version-will-eventually"
+msgstr "(falls true: Diese API-Version wird irgendwann abgeschaltet, bitte auf eine neue umsteigen)"
+
+msgid "ui.api-documentation.unix-timestamp-of-the-last-check-in-check-out"
+msgstr "(Unix-Zeitstempel des letzten Check-in/Check-out)"
+
+msgid "ui.api-documentation.last-check-in"
+msgstr "(letzter Check-in)"
+
+msgid "ui.api-documentation.may-be-null"
+msgstr "(ggf. null)"
+
+msgid "ui.api-documentation.corresponding-check-out-all-fields-are-null-if-not-yet-recorded"
+msgstr "(zugehöriger Check-out. Wenn noch nicht eingetragen, sind alle Felder null)"
+
+msgid "ui.api-documentation.intermediate-stops-between-fromstation-and-tostation"
+msgstr "(Unterwegshalte zwischen fromStation und toStation)"
+
+msgid "ui.api-documentation.may-be-null-after-arrival-matches-scheduledarrival"
+msgstr "(ggf. null, nach Ankunft identisch mit scheduledArrival)"
+
+msgid "ui.api-documentation.may-be-null-after-departure-matches-scheduleddeparture"
+msgstr "(ggf. null, nach Abfahrt identisch mit scheduledDeparture)"
+
+msgid "ui.api-documentation.current-last-journey-type"
+msgstr "(aktueller / letzter Fahrttyp)"
+
+msgid "ui.api-documentation.line-as-a-string-not-always-numeric-may-be-null"
+msgstr "(Linie als String, nicht immer numerisch, ggf. null)"
+
+msgid "ui.api-documentation.journey-number-as-a-string-may-be-null-or-empty"
+msgstr "(Fahrtnummer als String, ggf. null oder leer)"
+
+msgid "ui.api-documentation.iris-or-hafas-specific-journey-id"
+msgstr "(IRIS- oder HAFAS-spezifische Fahrt-ID)"
+
+msgid "ui.api-documentation.hafas-specific-journey-id-if-known-otherwise-null"
+msgstr "(HAFAS-spezifische Fahrt-ID falls bekannt, ggf. null)"
+
+msgid "ui.api-documentation.on-error"
+msgstr "Im Fehlerfall:"
+
+msgid "ui.api-documentation.check-in-via-the-api-once-a"
+msgstr "Check-in per API. Sobald eine Zielstation bekannt ist, erfolgt der Check-out wie beim Webinterface automatisch spätestens eine halbe Stunde nach Ankunft. Bitte beachten: Es wird nicht überprüft, ob die angegebene Zielstation in der vorgesehenen Route der Fahrt vorkommt oder nicht."
+
+msgid "ui.api-documentation.if-you-are-already-checked-in-to"
+msgstr "Falls du zum Check-in-Zeitpunkt bereits in eine andere Fahrt eingecheckt bist, wirst du zunächst am gewählten Startbahnhof aus diesem ausgecheckt. Der Check-out erfolgt unabhängig davon, ob die vorherige Fahrt an dieser Station verkehrt oder nicht. Falls nach einem Check-in ohne Zielwahl innerhalb von 48 Stunden kein Zielbahnhof nachgetragen wird, wird der Check-in automatisch rückgängig gemacht."
+
+msgid "ui.api-documentation.the-behavior-of-the-check-out-endpoint"
+msgstr "Das Verhalten des Check-out-Endpunkts hängt vom Zeitpunkt ab. Wenn die Fahrt den angegebenen Zielbahnhof bereits erreicht hat, wird dort ausgecheckt. Andernfalls wird das Reiseziel aktualisiert und spätestens eine halbe Stunde nach Ankunft automatisch ausgecheckt."
+
+msgid "ui.api-documentation.request-body-for-check-in-via-the"
+msgstr "Nutzdaten zum Einchecken per IRIS-Backend (Schienenverkehr DE/DB), optional mit Zielwahl:"
+
+msgid "ui.api-documentation.ds100-or-eva-number-is-also-accepted"
+msgstr "(DS100 oder EVA-Nummer sind ebenfalls möglich)"
+
+msgid "ui.api-documentation.optional-ds100-or-eva-number-is-also-accepted"
+msgstr "(optional, DS100 oder EVA-Nummer sind ebenfalls möglich)"
+
+msgid "ui.api-documentation.optional-replaces-the-previous-comment"
+msgstr "(optional, überschreibt vorherigen Kommentar)"
+
+msgid "ui.api-documentation.request-body-for-check-in-via-the-2"
+msgstr "Nutzdaten zum Einchecken per HAFAS-Backend (Nahverkehr und außerhalb DE/DB), optional mit Zielwahl. fromStation und toStation müssen mit den Unterwegshalten übereinstimmen, z.B. \"Hauptbahnhof (U Gleis 2+4), Essen (Ruhr)\" statt \"Essen Hbf\"."
+
+msgid "ui.api-documentation.dbris-instance-default-bahn-de"
+msgstr "(DBRIS-Instanz – Default: bahn.de)"
+
+msgid "ui.api-documentation.hafas-instance-if-used-otherwise-null"
+msgstr "(HAFAS-Instanz, falls verwendet, sonste null)"
+
+msgid "ui.api-documentation.name-or-eva-number-for-bahn-de-eva-number-only"
+msgstr "(Name oder EVA-Nummer – bei bahn.de nur EVA-Nummer)"
+
+msgid "ui.api-documentation.optional-name-or-eva-number-for-bahn-de-eva-number-only"
+msgstr "(optional, Name oder EVA-Nummer – bei bahn.de nur EVA-Nummer)"
+
+msgid "ui.api-documentation.request-body-for-check-in-via-the-3"
+msgstr "Nutzdaten zum Einchecken per MOTIS-Backend (Transitous), optional mit Zielwahl. toStation muss mit den Unterwegshalten übereinstimmen, z.B. \"Hauptbahnhof (U Gleis 2+4), Essen (Ruhr)\" statt \"Essen Hbf\"."
+
+msgid "ui.api-documentation.motis-instance"
+msgstr "(MOTIS-Instanz)"
+
+msgid "ui.api-documentation.optional-currently-name-see"
+msgstr "(optional, zurzeit Name, siehe"
+
+msgid "ui.api-documentation.codeberg-issue"
+msgstr "Codeberg-Issue"
+
+msgid "ui.api-documentation.request-body-for-selecting-a-new-destination"
+msgstr "Nutzdaten zur Wahl eines neuen Ziels, wenn bereits eingecheckt:"
+
+msgid "ui.api-documentation.if-true-check-out-now-and-ignore"
+msgstr "(wenn true: Check-out jetzt durchführen und auftretende Fehler ignorieren. Kann zu Logeinträgen ohne Ankunftszeit führen.)"
+
+msgid "ui.api-documentation.request-body-for-undoing-a-check-in"
+msgstr "Nutzdaten zum Rückgängigmachen eines Check-ins (nur während der Fahrt möglich):"
+
+msgid "ui.api-documentation.success-response"
+msgstr "Antwort bei Erfolg:"
+
+msgid "ui.api-documentation.current-user-status-according-to-the-status-api"
+msgstr "aktueller Nutzerstatus gemäß Status-API"
+
+msgid "ui.api-documentation.error-response"
+msgstr "Antwort bei Fehler:"
+
+msgid "ui.api-documentation.only-with-a-valid-token"
+msgstr "(nur bei gültigem Token)"
+
+msgid "ui.api-documentation.import-past-journeys-manually-one-journey-per-api-call"
+msgstr "Manueller Datenimport vergangener Fahrten (eine Fahrt pro API-Aufruf)."
+
+msgid "ui.api-documentation.note-fromstation-tostation-and-intermediatestops-are-matched"
+msgstr "Bitte beachten: fromStation, toStation und intermediateStops werden mit unscharfem Abgleich eingelesen. Falls ein unbekannter Stationsname einer anderen, bekannten Station hinreichend ähnelt, kann dieser dadurch ersetzt werden. Bei Unsicherheiten empfiehlt sich ein"
+
+msgid "ui.api-documentation.and-compare-the-returned-station-names-with"
+msgstr "und ein Vergleich der zurückgegebenen Stationsnamen mit den eingegebenen. Komplett unbekannte Stationsnamen führen standardmäßig zu einem Fehler (siehe"
+
+msgid "ui.api-documentation.request-body-all-fields-not-marked-optional-are-required"
+msgstr "Nutzdaten (alle nicht als optional markierten Felder sind Pflicht):"
+
+msgid "ui.api-documentation.optional-if-true-validates-the-input-without-creating-a-journey"
+msgstr "(optional: wenn true, wird die Eingabe validiert, aber keine Fahrt angelegt)"
+
+msgid "ui.api-documentation.optional-if-true-unknown-intermediate-stops-are-accepted"
+msgstr "(optional: wenn true, werden unbekannte Unterwegshalte akzeptiert)"
+
+msgid "ui.api-documentation.canceled"
+msgstr "(Ausfall?)"
+
+msgid "ui.api-documentation.type-e-g-ice-re-s-u"
+msgstr "(Typ, z.B. ICE, RE, S, U)"
+
+msgid "ui.api-documentation.line-as-a-string-null-for-trains-without-a-line-such-as-ic-ice"
+msgstr "(Linie als String, bei Zügen ohne Linie wie IC/ICE u.ä. null)"
+
+msgid "ui.api-documentation.number-as-a-string-may-be-null-or-empty"
+msgstr "(Nummer als String, ggf. null oder leer)"
+
+msgid "ui.api-documentation.origin-check-in"
+msgstr "(Start / Check-in)"
+
+msgid "ui.api-documentation.name-or-ds100"
+msgstr "(Name oder DS100)"
+
+msgid "ui.api-documentation.unix-timestamp"
+msgstr "(Unix-Zeitstempel)"
+
+msgid "ui.api-documentation.unix-timestamp-optional-defaults-to-scheduledtime"
+msgstr "(Unix-Zeitstempel, optional, Standardwert == scheduledTime)"
+
+msgid "ui.api-documentation.destination-check-out"
+msgstr "(Ziel / Check-out)"
+
+msgid "ui.api-documentation.optional-list-of-intermediate-stops-by-name"
+msgstr "(optionale Liste mit Unterwegshalten als Name oder DS100, darf keine Stationen vor Check-in oder nach Check-out beinhalten)"
+
+msgid "ui.api-documentation.optional-free-text-comment"
+msgstr "(optionaler Freitext-Kommentar)"
+
+msgid "ui.api-documentation.success-response-the-contents-of-result-are"
+msgstr "Antwort bei Erfolg (der Inhalt von \"result\" ist von dryRun unabhängig):"
+
+msgid "ui.api-documentation.id-of-the-recorded-journey"
+msgstr "(ID der eingetragenen Fahrt)"
+
+msgid "ui.api-documentation.recorded-data-the-format-may-change-independently"
+msgstr "(Eingetragene Daten. Das Datenformat kann sich ohne Berücksichtigung der API-Version ändern)"
+
+msgid "ui.bad-gateway.502-bad-gateway"
+msgstr "502 – Gateway-Fehler"
+
+msgid "ui.bad-gateway.the-backend-used-by-travelynx-returned-an"
+msgstr "Das von travelynx genutzte Backend hat einen Fehler zurückgegeben. travelynx hat keine Möglichkeiten, diese Situation zu beheben."
+
+msgid "ui.bad-gateway.try-again-in-a-few-seconds-or-minutes-or"
+msgstr "Versuche es in ein paar Sekunden bis Minuten noch einmal oder"
+
+msgid "ui.bad-gateway.select-another-backend"
+msgstr "wähle ein anderes Backend"
+
+msgid "ui.bad-gateway.try-again-in-a-few-seconds-or-minutes"
+msgstr "Versuche es in ein paar Sekunden bis Minuten noch einmal."
+
+msgid "ui.bad-gateway.details"
+msgstr "Einzelheiten:"
+
+msgid "ui.bad-request.400-bad-request"
+msgstr "400 – Ungültige Anfrage"
+
+msgid "ui.bad-request.invalid-csrf-token-this-token-protects-against"
+msgstr "Ungültiger CSRF-Token. Dieser dient zum Schutz vor Cross-Site Request Forgery."
+
+msgid "ui.bad-request.if-you-were-redirected-here-from-another"
+msgstr "Falls du von einer externen Seite hierhin geleitet wurdest, wurde möglicherweise (erfolglos) versucht, dein Benutzerkonto anzugreifen. Falls du von travelynx selbst aus hier angekommen bist, kann es sich um eine fehlerhafte Cookie-Konfiguration im Browser, eine abgelaufene Sitzung (→ bitte nochmal versuchen) oder um einen Fehler in travelynx handeln (→ bitte melden)."
+
+msgid "ui.bad-request.this-request-is-invalid-the-cause-may"
+msgstr "Diese Anfrage ist ungültig. Ursache kann z.B. eine abgelaufene Sitzung oder ein Fehler in travelynx sein."
+
+msgid "ui.cancelled.cancellations"
+msgstr "Ausfälle"
+
+msgid "ui.cancelled.the-following-journeys-did-not-take-place-as-planned"
+msgstr "Die folgenden Fahrten haben nicht wie geplant stattgefunden."
+
+msgid "ui.cancelled.regular-journeys"
+msgstr "Reguläre Fahrten"
+
+msgid "ui.cancelled.json-export"
+msgstr "JSON-Export"
+
+msgid "ui.change-mail.email-address-change-pending"
+msgstr "Änderung der E-Mail-Adresse wird durchgeführt"
+
+msgid "ui.change-mail.a-confirmation-link-valid-for-two-days"
+msgstr "Ein für zwei Tage gültiger Bestätigungs-Link wurde an die angegebene E-Mail-Adresse verschickt. Sobald du ihn aufgerufen hast, wird die neue Adresse in deinem Benutzerkonto eingetragen."
+
+msgid "ui.change-mail.change-email-address"
+msgstr "E-Mail-Adresse ändern"
+
+msgid "ui.change-mail.current-password"
+msgstr "Aktuelles Passwort"
+
+msgid "ui.change-mail.new-email-address"
+msgstr "Neue E-Mail-Adresse"
+
+msgid "ui.change-mail.change"
+msgstr "Ändern"
+
+msgid "ui.change-name.change-name"
+msgstr "Name ändern"
+
+msgid "ui.change-name.you-can-change-your-account-name-here"
+msgstr "Hier kannst du den Namen deines Kontos ändern. Dieser bestimmt die URL deiner"
+
+msgid "ui.change-name.profile-page"
+msgstr "Profilseite"
+
+msgid "ui.change-name.and-the-account-name-you-use-to-log-in"
+msgstr "und den Kontonamen beim Anmelden."
+
+msgid "ui.change-name.note-that-your-old-name-becomes-immediately"
+msgstr "Beachte, dass der alte Name direkt nach der Umbenennung freigegeben wird und von anderen Konten belegt werden kann. Für die alten Status- und Profilseiten werden keine Weiterleitungen eingerichtet."
+
+msgid "ui.change-name.new-name"
+msgstr "Neuer Name"
+
+msgid "ui.change-password.change-password"
+msgstr "Passwort ändern"
+
+msgid "ui.change-password.new-password"
+msgstr "Neues Passwort"
+
+msgid "ui.commute.only-journeys-whose-origin-or-destination-matches-the-specified-criteria"
+msgstr "Hier werden nur Fahrten angezeigt, deren Start- oder Zielstation den angegebenen Kriterien entpricht. Diese Daten können zum Beispiel für die Angaben zur Pendlerpauschale bei der Steuererklärung genutzt werden."
+
+msgid "ui.commute.year"
+msgstr "Jahr"
+
+msgid "ui.commute.station-name-is"
+msgstr "Name der Station ist:"
+
+msgid "ui.commute.station-name-contains"
+msgstr "Name der Station enthält:"
+
+msgid "ui.commute.station-name-matches-the-regular-expression"
+msgstr "Name der Station erfüllt den regulären Ausdruck:"
+
+msgid "ui.commute.destination"
+msgstr "Fahrtziel"
+
+msgid "ui.commute.on"
+msgstr "An"
+
+msgid "ui.commute.days-of-the-year-at-least-one-journey-to-or-from"
+msgstr "Tagen im Jahr wurde mindestens eine Fahrt von oder zu"
+
+msgid "ui.commute.the-selected-station"
+msgstr "der ausgewählten Station"
+
+msgid "ui.commute.the-selected-stations"
+msgstr "den ausgewählten Stationen"
+
+msgid "ui.commute.was-recorded"
+msgstr "eingetragen."
+
+msgid "ui.commute.month"
+msgstr "Monat"
+
+msgid "ui.commute.days-with-journeys"
+msgstr "Tage mit Fahrten"
+
+msgid "ui.departures.currently-checked-in"
+msgstr "Aktuell eingecheckt"
+
+msgid "ui.departures.from"
+msgstr "ab"
+
+msgid "ui.departures.check-out-here"
+msgstr "Hier auschecken"
+
+msgid "ui.departures.frequent-connections-select-a-journey-to-check-in-with-a-destination"
+msgstr "Häufig genutzte Verbindungen – Fahrt auswählen zum Einchecken mit Zielwahl"
+
+msgid "ui.departures.earlier"
+msgstr "früher"
+
+msgid "ui.departures.now"
+msgstr "Jetzt"
+
+msgid "ui.departures.later"
+msgstr "später"
+
+msgid "ui.departures.all-departures"
+msgstr "Alle Abfahrten –"
+
+msgid "ui.departures.this-station-is-not-on-the-route-of-your"
+msgstr "Diese Station liegt nicht auf der Route deines"
+
+msgid "ui.departures.current-check-in"
+msgstr "aktuellen Check-ins"
+
+msgid "ui.departures.if-you-are-not-currently-traveling-on"
+msgstr ". Falls du aktuell nicht mit"
+
+msgid "ui.departures.you-can-undo-the-check-in-if"
+msgstr "unterwegs bist, kannst du den Check-in rückgängig machen. Falls es sich bei"
+
+msgid "ui.departures.is-an-additional-stop-missing-from-real"
+msgstr "um einen nicht in den Echtzeitdaten abgebildeten Zusatzhalt handelt, kannst du hier auchecken. Da travelynx nicht weiß, welcher der beiden Fälle zutrifft, sind bis dahin keine neuen Check-ins möglich."
+
+msgid "ui.departures.you-are-already-checked-in-and-have"
+msgstr "Du bist bereits eingecheckt und hast noch kein Fahrtziel angegeben. Bitte"
+
+msgid "ui.departures.select-a-destination-first"
+msgstr "wähle zunächst ein Ziel"
+
+msgid "ui.departures.new-check-ins-are-only-possible-after-the-current-journey-has-arrived"
+msgstr ". Neue Check-ins sind erst nach Ankunft der aktuellen Fahrt möglich."
+
+msgid "ui.departures.your-current-journey-is"
+msgstr "Deine aktuelle Fahrt ist"
+
+msgid "ui.departures.still-in-progress"
+msgstr "noch unterwegs"
+
+msgid "ui.departures.you-can-only-check-in-again-after-arriving-at-the-selected-destination"
+msgstr ". Ein neuer Check-in ist erst nach Ankunft am ausgewählten Ziel möglich."
+
+msgid "ui.departures.select-a-journey-to-check-in"
+msgstr "Fahrt auswählen zum Einchecken."
+
+msgid "ui.departures.no-departures-in-the-selected-time-window"
+msgstr "Keine Abfahrten im ausgewählten Zeitfenster ("
+
+msgid "ui.departures.30-min"
+msgstr "± 30min)."
+
+msgid "ui.departures.no-departures-found-check-in-is-possible"
+msgstr "Keine Abfahrten gefunden. Ein Check-in ist frühestens 30 Minuten vor und maximal 120 Minuten nach Abfahrt möglich."
+
+msgid "ui.departures.check-in-manually"
+msgstr "manuell einchecken"
+
+msgid "ui.disambiguation.ambiguous-input"
+msgstr "Mehrdeutige Eingabe"
+
+msgid "ui.disambiguation.is-ambiguous-please-select-one-of-the-following-options"
+msgstr "“ ist nicht eindeutig. Bitte wähle eine der folgenden Optionen aus."
+
+msgid "ui.edit-comment.comment-on-journey"
+msgstr "Fahrt kommentieren"
+
+msgid "ui.edit-comment.you-are-not-currently-checked-in-to"
+msgstr "Du bist gerade nicht eingecheckt. Vergangene Fahrten kannst du über die Editierfunktion in der Fahrtenübersicht kommentieren."
+
+msgid "ui.edit-comment.entry-for"
+msgstr "Eintrag zu"
+
+msgid "ui.edit-comment.on"
+msgstr "am"
+
+msgid "ui.edit-comment.the-text-entered-here-is-publicly-visible-as-part-of-your-user-status"
+msgstr "Der hier eingetragene Text ist als Teil deines Nutzerstatus öffentlich sichtbar."
+
+msgid "ui.edit-comment.cancel"
+msgstr "Abbrechen"
+
+msgid "ui.edit-comment.save"
+msgstr "Speichern"
+
+msgid "ui.edit-journey.edit-journey"
+msgstr "Fahrt bearbeiten"
+
+msgid "ui.edit-journey.journey-not-found"
+msgstr "Fahrt nicht gefunden."
+
+msgid "ui.edit-journey.journey-from"
+msgstr "Fahrt von"
+
+msgid "ui.edit-journey.after-editing-the-original-data-cannot-be"
+msgstr "Nach einer Änderung können die ursprünglich eingetragenen Daten nicht wiederhergestellt werden. Passt eine berechnete OSM-Strecke nicht mehr zum geänderten Fahrweg, muss sie erneut ergänzt werden."
+
+msgid "ui.edit-journey.journey-is-canceled"
+msgstr "Fahrt ist ausgefallen"
+
+msgid "ui.edit-journey.origin"
+msgstr "Start:"
+
+msgid "ui.edit-journey.destination"
+msgstr "Ziel:"
+
+msgid "ui.edit-journey.time-quality"
+msgstr "Zeitqualität"
+
+msgid "ui.edit-journey.for-scheduled-or-estimated-times-copied-actual"
+msgstr "Bei Fahrplan- oder Schätzzeiten werden kopierte Ist-Zeiten mitgeändert. Abweichende Ist-Zeiten bleiben erhalten."
+
+msgid "ui.edit-journey.route"
+msgstr "Fahrweg"
+
+msgid "ui.edit-journey.all-stops-in-the-direction-of-travel"
+msgstr "Alle Halte in Fahrtrichtung, jeweils eine Zeile. Start und Ziel müssen enthalten sein."
+
+msgid "ui.edit-profile.edit-profile"
+msgstr "Profil bearbeiten"
+
+msgid "ui.edit-profile.markdown-supported-maximum-2-000-characters-http"
+msgstr "Markdown möglich, maximal 2000 Zeichen. Links mit HTTP(S), keine eingebetteten Bilder."
+
+msgid "ui.edit-profile.metadata-http-s-links-in-markdown-format"
+msgstr "Metadaten: HTTP(S)-Links in Markdown-Schreibweise erlaubt, jeweils maximal 500 Zeichen"
+
+msgid "ui.edit-profile.attribute"
+msgstr "Attribut"
+
+msgid "ui.edit-profile.content"
+msgstr "Inhalt"
+
+msgid "ui.edit-visibility.change-visibility"
+msgstr "Sichtbarkeit ändern"
+
+msgid "ui.edit-visibility.journey-on"
+msgstr "Fahrt mit"
+
+msgid "ui.edit-visibility.use-profile-setting"
+msgstr "Einstellung aus dem Profil verwenden:"
+
+msgid "ui.edit-visibility.the-journey-is-publicly-visible"
+msgstr "Die Fahrt ist öffentlich sichtbar."
+
+msgid "ui.edit-visibility.the-journey-is-visible-only-to-signed"
+msgstr "Die Fahrt ist nur für auf dieser Seite angemeldete Konten oder mit Link sichtbar."
+
+msgid "ui.edit-visibility.the-journey-is-visible-only-to-accounts"
+msgstr "Die Fahrt ist nur für dir folgende Konten oder mit Link sichtbar."
+
+msgid "ui.edit-visibility.the-journey-is-visible-only-via-a-link"
+msgstr "Die Fahrt ist nur mit Link sichtbar."
+
+msgid "ui.edit-visibility.the-journey-is-visible-only-to-you"
+msgstr "Die Fahrt ist nur für dich sichtbar."
+
+msgid "ui.edit-visibility.changes-to-the-profile-setting-also-apply"
+msgstr "Änderungen der Profil-Einstellung werden auch nachträglich für diese Fahrt wirksam."
+
+msgid "ui.edit-visibility.public-linked-in-your-profile-and-accessible-to-everyone"
+msgstr "Öffentlich: Im Profil verlinkt und beliebig zugänglich."
+
+msgid "ui.edit-visibility.internal-people-following-you-signed-in-accounts"
+msgstr "Intern: Personen, die dir folgen, die auf dieser Seite angemeldet sind oder denen du mithilfe der Teilen-Funktion einen Link schickst."
+
+msgid "ui.edit-visibility.people-following-you-or-anyone-you-send"
+msgstr "Personen, die dir folgen oder denen du mithilfe der Teilen-Funktion einen Link schickst."
+
+msgid "ui.edit-visibility.unlisted-anyone-you-send-a-link-using-the-share-feature"
+msgstr "Verlinkbar: Personen, denen du mithilfe der Teilen-Funktion einen Link schickst."
+
+msgid "ui.edit-visibility.private-visible-only-to-you"
+msgstr "Privat: nur für dich sichtbar."
+
+msgid "ui.exception.500-internal-server-error"
+msgstr "500 – Interner Serverfehler"
+
+msgid "ui.exception.this-should-not-have-happened"
+msgstr "Das hätte nicht passieren sollen."
+
+msgid "ui.exception.report-error"
+msgstr "Fehler melden"
+
+msgid "ui.exception.information-for-an-error-report"
+msgstr "Angaben für einen Fehlerbericht:"
+
+msgid "ui.exception.timestamp"
+msgstr "Zeitstempel:"
+
+msgid "ui.exception.error-log"
+msgstr "Fehlerprotokoll:"
+
+msgid "ui.exception.message"
+msgstr "Meldung:"
+
+msgid "ui.gateway-timeout.504-gateway-timeout"
+msgstr "504 – Zeitüberschreitung beim Gateway"
+
+msgid "ui.gateway-timeout.the-backend-used-by-travelynx-did-not"
+msgstr "Das von travelynx genutzte Backend hat nicht rechtzeitig reagiert. travelynx hat keine Möglichkeiten, diese Situation zu beheben."
+
+msgid "ui.gpx-station-only.gpx-export"
+msgstr "GPX-Export"
+
+msgid "ui.gpx-station-only.for"
+msgstr "Bei"
+
+msgid "ui.gpx-station-only.the-track-is-missing-in-the-gpx"
+msgstr "der Streckenverlauf. Diese Fahrten werden im GPX nur durch direkte Linien zwischen den Stationen dargestellt."
+
+msgid "ui.gpx-station-only.back"
+msgstr "Zurück"
+
+msgid "ui.gpx-station-only.download-anyway"
+msgstr "Trotzdem herunterladen"
+
+msgid "ui.history.reconstruct-journey-tracks"
+msgstr "Fahrtrouten ergänzen"
+
+msgid "ui.history.reconstruct-missing-tracks-so-that-your-journeys-follow-the-rail-network"
+msgstr "Ergänze fehlende Strecken deiner Fahrten, damit sie auf der Karte entlang des Schienennetzes angezeigt werden. Bereits vorhandene Strecken bleiben unverändert."
+
+msgid "ui.history.calculation-uses-the-current-openstreetmap-rail-network-historical-route"
+msgstr "Die Berechnung nutzt das heutige OpenStreetMap-Bahnnetz. Historische Fahrwege können davon abweichen."
+
+msgid "ui.history.calculate-missing-tracks"
+msgstr "Fehlende Routen berechnen"
+
+msgid "ui.history.track-calculation-has-started"
+msgstr "Die Routenberechnung wurde gestartet."
+
+msgid "ui.history.journey-analysis"
+msgstr "Fahrtenauswertung"
+
+msgid "ui.history.journeys-on-the-map"
+msgstr "Fahrten auf der Karte"
+
+msgid "ui.history.filter-by-station"
+msgstr "Nach Bahnhof filtern"
+
+msgid "ui.history.filter-by-delay-and-journey-duration"
+msgstr "Nach Verspätung und Fahrtdauer filtern"
+
+msgid "ui.history.cancellations-and-delays"
+msgstr "Ausfälle und Verspätungen"
+
+msgid "ui.history.passenger-rights"
+msgstr "Fahrgastrechte"
+
+msgid "ui.history.raw-data"
+msgstr "Rohdaten"
+
+msgid "ui.history.csv-export"
+msgstr "CSV-Export"
+
+msgid "ui.history.new-journey"
+msgstr "Neue Fahrt"
+
+msgid "ui.history-by-year.search"
+msgstr "Suche"
+
+msgid "ui.history-by-year.station-re-6-ice-123"
+msgstr "Bahnhof, RE 6, ICE 123 …"
+
+msgid "ui.history-by-year.recording-method"
+msgstr "Erfassung"
+
+msgid "ui.history-by-year.all-journeys"
+msgstr "Alle Fahrten"
+
+msgid "ui.history-by-year.added-manually"
+msgstr "Nachgetragen"
+
+msgid "ui.history-by-year.recorded-live"
+msgstr "Live erfasst"
+
+msgid "ui.history-by-year.track-data"
+msgstr "Streckendaten"
+
+msgid "ui.history-by-year.all-tracks"
+msgstr "Alle Strecken"
+
+msgid "ui.history-by-year.without-track"
+msgstr "Ohne Streckenverlauf"
+
+msgid "ui.history-by-year.with-track"
+msgstr "Mit Streckenverlauf"
+
+msgid "ui.history-by-year.unusable-track-data"
+msgstr "Unbrauchbare Streckendaten"
+
+msgid "ui.history-by-year.more-filters"
+msgstr "Weitere Filter"
+
+msgid "ui.history-by-year.from-date"
+msgstr "Von Datum"
+
+msgid "ui.history-by-year.to-date"
+msgstr "Bis Datum"
+
+msgid "ui.history-by-year.train-type-backend"
+msgstr "Zugtyp (Backend)"
+
+msgid "ui.history-by-year.e-g-ice"
+msgstr "z. B. ICE"
+
+msgid "ui.history-by-year.time-quality-manual-entries"
+msgstr "Zeitqualität (Nachträge)"
+
+msgid "ui.history-by-year.all"
+msgstr "Alle"
+
+msgid "ui.history-by-year.actual-times-known"
+msgstr "Tatsächlich bekannt"
+
+msgid "ui.history-by-year.scheduled-times"
+msgstr "Fahrplanzeit"
+
+msgid "ui.history-by-year.estimated"
+msgstr "Geschätzt"
+
+msgid "ui.history-by-year.not-yet-specified"
+msgstr "Noch nicht markiert"
+
+msgid "ui.history-by-year.data-completeness"
+msgstr "Datenstand"
+
+msgid "ui.history-by-year.complete"
+msgstr "Vollständig"
+
+msgid "ui.history-by-year.incomplete"
+msgstr "Unvollständig"
+
+msgid "ui.history-by-year.reset"
+msgstr "Zurücksetzen"
+
+msgid "ui.history-by-year.filter"
+msgstr "Filtern"
+
+msgid "ui.history-by-year.only-routes-traveled-once"
+msgstr "Nur einmalige Verbindungen."
+
+msgid "ui.history-by-year.the-daily-gpx-still-includes-all-journeys-on-that-day"
+msgstr "Der Tages-GPX enthält weiterhin alle Fahrten des jeweiligen Tages."
+
+msgid "ui.history-by-year.year-in-review"
+msgstr "Jahresrückblick"
+
+msgid "ui.history-map.no-journeys"
+msgstr "Keine Fahrten"
+
+msgid "ui.history-map.in"
+msgstr "im Jahr"
+
+msgid "ui.history-map.between"
+msgstr "zwischen dem"
+
+msgid "ui.history-map.and"
+msgstr "und dem"
+
+msgid "ui.history-map.from"
+msgstr "ab dem"
+
+msgid "ui.history-map.through"
+msgstr "bis einschließlich"
+
+msgid "ui.history-map.in-travelynx"
+msgstr "in travelynx"
+
+msgid "ui.history-map.found"
+msgstr "gefunden"
+
+msgid "ui.history-map.level-of-detail"
+msgstr "Detailgrad:"
+
+msgid "ui.history-map.include-only-journeys-with-a-known-track"
+msgstr "Nur Fahrten mit bekanntem Streckenverlauf eintragen"
+
+msgid "ui.history-map.use-the-track-when-available-otherwise-use"
+msgstr "Streckenverlauf wenn bekannt, sonst Luftlinie zwischen Unterweghalten"
+
+msgid "ui.history-map.always-show-straight-lines-between-stops"
+msgstr "Immer Luftlinie zwischen Unterwegshalten zeigen"
+
+msgid "ui.history-map.include-manual-entries-without-intermediate-stops"
+msgstr "Manuelle Einträge ohne Unterwegshalte mitberücksichtigen"
+
+msgid "ui.history-map.more-filters"
+msgstr "Weitere Filter:"
+
+msgid "ui.history-map.departure-from"
+msgstr "Abfahrt ab"
+
+msgid "ui.history-map.departure-through"
+msgstr "Abfahrt bis"
+
+msgid "ui.history-map.mode-of-transportation"
+msgstr "Verkehrsmittel"
+
+msgid "ui.history-map.the-displayed-routes-come-from-the-backend"
+msgstr "Die eingezeichneten Routen stammen aus dem Backend, mit dem die Fahrt aufgezeichnet wurde. Die Datenqualität variiert."
+
+msgid "ui.history-map.the-following-journeys-were-not-plotted"
+msgstr "Die folgenden Fahrten wurden nicht eingezeichnet:"
+
+msgid "ui.journey.no-track-available-a-gpx-export-will-connect-only-the-stations"
+msgstr "Kein Streckenverlauf vorhanden. Ein GPX-Export verbindet nur die Stationen."
+
+msgid "ui.journey.the-saved-track-data-is-incompatible-with-this-journey-it-will-be-retain"
+msgstr "Die gespeicherten Streckendaten passen nicht zur Fahrt. Sie bleiben erhalten und können durch eine passende GPX-Datei ersetzt werden."
+
+msgid "ui.journey.correct-route"
+msgstr "Route korrigieren"
+
+msgid "ui.landingpage.backend-error"
+msgstr "Backend-Fehler"
+
+msgid "ui.landingpage.record-cancellation"
+msgstr "Ausfall dokumentieren"
+
+msgid "ui.landingpage.you-would-now-be-checked-in-to"
+msgstr "Prinzipiell wärest du nun eingecheckt in"
+
+msgid "ui.landingpage.but-this-journey-is-canceled"
+msgstr ", doch diese Fahrt fällt aus."
+
+msgid "ui.landingpage.if-you-want-to-record-the-cancellation"
+msgstr "Falls du den Ausfall z.B. für Fahrgastrechte dokumentieren möchtest, wähle bitte jetzt das vorgesehene Ziel aus."
+
+msgid "ui.landingpage.undo-check-in-attempt"
+msgstr "Eincheckversuch rückgängig machen?"
+
+msgid "ui.landingpage.outdated-backend-selected"
+msgstr "Veraltetes Backend ausgewählt"
+
+msgid "ui.landingpage.the-currently-selected-iris-backend-is-no"
+msgstr "Das aktuell aktive IRIS-Backend wird nicht mehr weiterentwickelt und voraussichtlich bald von der Deutschen Bahn abgeschaltet. Schon jetzt ist die Datenqualität wegen zunehmend schlechter Datenaufbereitungsmöglichkeiten oft unzureichend. Das bahn.de-Backend ist in fast jeder Hinsicht besser geeignet; lediglich bei Verspätungs- und Servicemeldungen ist es geringfügig weniger detailliert und Check-in-Vorschläge werden derzeit nicht unterstützt."
+
+msgid "ui.landingpage.switch-backend"
+msgstr "Backend wechseln"
+
+msgid "ui.default.travelynx-home-page"
+msgstr "travelynx Startseite"
+
+msgid "ui.default.add-past-journey"
+msgstr "Fahrt nachtragen"
+
+msgid "ui.default.past-journeys"
+msgstr "Vergangene Fahrten"
+
+msgid "ui.default.about-travelynx"
+msgstr "Über Travelynx"
+
+msgid "ui.default.about"
+msgstr "Über"
+
+msgid "ui.default.development-mode"
+msgstr "Entwicklungsmodus –"
+
+msgid "ui.legend.travelynx-uses-the-following-symbols-for-information-about-trains-and-st"
+msgstr "travelynx verwendet bei Angaben zu Zügen und Stationen die folgenden Symbole."
+
+msgid "ui.legend.departures-and-route"
+msgstr "Abfahrtstafel und Route"
+
+msgid "ui.legend.no-real-time-data-available-the-displayed-times-are-scheduled-times"
+msgstr "Keine Echtzeitdaten vorhanden. Bei den angegebenen Zeiten handelt es sich um Angaben aus dem Fahrplan."
+
+msgid "ui.legend.boarding-departures-or-alighting-route-may-not-be-planned-at-this-statio"
+msgstr "Ein Einstieg (Abfahrtstafel) bzw. Ausstieg (Route) ist an dieser Station möglicherweise nicht vorgesehen."
+
+msgid "ui.legend.backend-deutsche-bahn-bahn-de-or-iris-tts"
+msgstr "Backend: Deutsche Bahn (bahn.de oder IRIS-TTS)."
+
+msgid "ui.legend.backend-hafas"
+msgstr "Backend: HAFAS."
+
+msgid "ui.legend.connecting-trains"
+msgstr "Anschlusszüge"
+
+msgid "ui.legend.tight-connection-you-may-miss-the-connecting-train"
+msgstr "Knapper Umstieg. Anschluss wird möglicherweise nicht erreicht."
+
+msgid "ui.legend.the-train-is-overcrowded-seats-may-not-be-available"
+msgstr "Der Zug ist überbesetzt. Möglicherweise sind keine freien Sitzplätze vorhanden."
+
+msgid "ui.legend.limited-accessibility-e-g-missing-or-defective-wheelchair-accessible-res"
+msgstr "Eingeschränkte Barrierefreihet, z.B. fehlendes oder defektes rollstuhlgerechtes WC."
+
+msgid "ui.legend.at-least-one-car-is-missing"
+msgstr "Mindestens ein Wagen fehlt."
+
+msgid "ui.legend.changed-train-formation"
+msgstr "Abweichende Wagenreihung."
+
+msgid "ui.legend.wi-fi-entirely-or-partially-unavailable"
+msgstr "WLAN ganz oder teilweise ausgefallen."
+
+msgid "ui.legend.occupancy"
+msgstr "Auslastung"
+
+msgid "ui.legend.expected-occupancy-in-first-and-second-class-is-shown-for-suggested-conn"
+msgstr "Die erwartete Auslastung der ersten und zweiten Wagenklasse wird bei Anschlussvorschlägen sowie bei Unterwegshalten des aktuellen Zuges angegeben, sofern verfügbar."
+
+msgid "ui.legend.occupancy-unknown"
+msgstr "Auslastung unbekannt"
+
+msgid "ui.legend.low-occupancy"
+msgstr "Niedrige Auslastung"
+
+msgid "ui.legend.high-occupancy"
+msgstr "Hohe Auslastung"
+
+msgid "ui.legend.very-high-occupancy"
+msgstr "Sehr hohe Auslastung"
+
+msgid "ui.legend.the-train-is-fully-booked"
+msgstr "Der Zug ist ausgebucht"
+
+msgid "ui.legend.profile-and-timeline"
+msgstr "Profil und Zeitstrahl"
+
+msgid "ui.legend.public-check-in"
+msgstr "Öffentlicher Check-in"
+
+msgid "ui.legend.only-signed-in-users"
+msgstr "Nur für Angemeldete"
+
+msgid "ui.legend.only-people-following-you"
+msgstr "Nur für Personen, die dir folgen"
+
+msgid "ui.legend.only-with-link-access-token"
+msgstr "Nur mit Link / Zugriffstoken"
+
+msgid "ui.legend.private-check-in"
+msgstr "Privater Check-in"
+
+msgid "ui.login.you-are-already-signed-in-if-you-have-multiple-accounts-and-want-to-swit"
+msgstr "Du bist bereits angemeldet. Falls du mehrere Benutzerkonten hast und auf einen anderen wechseln möchtest, musst du dich vorher"
+
+msgid "ui.login.log-out"
+msgstr "Abmelden"
+
+msgid "ui.login.please-wait"
+msgstr "Bitte warten"
+
+msgid "ui.login.a-verification-link-was-sent-to-the-email-address-you-entered-once-you-o"
+msgstr "Ein Verifizierungslink wurde an die von dir angegebene E-Mail-Adresse geschickt. Sobald du diesen angeklickt hast, kannst du dich hier anmelden."
+
+msgid "ui.login.account-activated"
+msgstr "Benutzerkonto freigeschaltet"
+
+msgid "ui.login.you-can-now-log-in"
+msgstr "Du kannst dich nun anmelden."
+
+msgid "ui.login.login-required"
+msgstr "Anmeldung erforderlich"
+
+msgid "ui.login.this-page-is-only-accessible-with-a-travelynx-account"
+msgstr "Die aufgerufene Seite ist nur mit einem travelynx-Benutzerkonto zugänglich."
+
+msgid "ui.login.about-travelynx"
+msgstr "Über travelynx"
+
+msgid "ui.login.username"
+msgstr "Benutzername"
+
+msgid "ui.not-found.404-not-found"
+msgstr "404 – Nicht gefunden"
+
+msgid "ui.not-found.this-page-does-not-exist"
+msgstr "Diese Seite gibt es hier nicht."
+
+msgid "ui.osm-correction.saved-route"
+msgstr "Gespeicherte Route"
+
+msgid "ui.osm-correction.new-route-preview"
+msgstr "Neue Route (Vorschau)"
+
+msgid "ui.osm-correction.the-existing-route-remains-unchanged-you-can-leave-this-page"
+msgstr "Die bisherige Route bleibt unverändert. Du kannst diese Seite verlassen."
+
+msgid "ui.osm-correction.calculating-route"
+msgstr "Routenberechnung läuft"
+
+msgid "ui.osm-correction.refresh-status"
+msgstr "Status aktualisieren"
+
+msgid "ui.osm-correction.compare-new-route"
+msgstr "Neue Route vergleichen"
+
+msgid "ui.osm-correction.the-new-geometry-includes-the-waypoints-for"
+msgstr "Die neue Geometrie berücksichtigt die Wegpunkte aller korrigierten Abschnitte. Die Reise und ihre Halte bleiben gleich; nur die Geometrie und die daraus berechnete Entfernung ändern sich."
+
+msgid "ui.osm-correction.preview-no-longer-current"
+msgstr "Vorschau nicht mehr aktuell"
+
+msgid "ui.osm-correction.the-journey-has-changed-since-calculation-started"
+msgstr "Die Fahrt wurde seit dem Start der Berechnung geändert. Die bisherige Route bleibt erhalten."
+
+msgid "ui.osm-correction.no-new-route-found"
+msgstr "Keine neue Route gefunden"
+
+msgid "ui.osm-correction.apply-route"
+msgstr "Route übernehmen"
+
+msgid "ui.osm-correction.discard-preview"
+msgstr "Vorschau verwerfen"
+
+msgid "ui.osm-correction.route-via-intermediate-stations"
+msgstr "Strecke über Zwischenstationen führen"
+
+msgid "ui.osm-correction.select-the-incorrect-section-and-enter-the"
+msgstr "Wähle den falschen Streckenabschnitt aus und gib die Zwischenstationen in Fahrtrichtung an. Sie dienen nur als Wegpunkte; es werden keine neuen Halte eingetragen. Übernimm eine Vorschau, bevor du den nächsten Abschnitt korrigierst. Bereits übernommene Wegpunkte anderer Abschnitte bleiben erhalten."
+
+msgid "ui.osm-correction.saved-waypoints"
+msgstr "Gespeicherte Wegpunkte"
+
+msgid "ui.osm-correction.to-remove-a-section-s-waypoints-select"
+msgstr "Um die Wegpunkte eines Abschnitts zu entfernen, wähle ihn aus, leere seine Felder und berechne eine Vorschau."
+
+msgid "ui.osm-correction.route-section"
+msgstr "Streckenabschnitt"
+
+msgid "ui.osm-correction.add-via-station"
+msgstr "Zwischenstation hinzufügen"
+
+msgid "ui.osm-correction.calculate-route-preview"
+msgstr "Routenvorschau berechnen"
+
+msgid "ui.osm-correction.back-to-journey"
+msgstr "Zurück zur Fahrt"
+
+msgid "ui.passengerrights.with-a-delay-of-at-least-60"
+msgstr "Ab 60 Minuten Verspätung am Ziel besteht in einigen Fällen ein Entschädigungsanspruch gegenüber dem Verkehrsunternehmen. Dieser kann mit dem Fahrgastrechteformular oder online geltend gemacht werden."
+
+msgid "ui.passengerrights.the-following-journeys-are-likely-candidates-journey"
+msgstr "Die folgenden Fahrten sind wahrscheinliche Kandidaten dafür. Details zur jeweiligen Fahrt sind bereits im Formular eingetragen."
+
+msgid "ui.passengerrights.reason"
+msgstr "Grund"
+
+msgid "ui.passengerrights.form"
+msgstr "Formular"
+
+msgid "ui.passengerrights.cancellation-alternative-connection"
+msgstr "Ausfall, Ersatzverbindung"
+
+msgid "ui.passengerrights.cancellation-without-alternative-connection"
+msgstr "Ausfall ohne Ersatzverbindung"
+
+msgid "ui.passengerrights.some-season-tickets-allow-multiple-claims-for"
+msgstr "Bei Abo-Tickets besteht teilweise die Möglichkeit, bereits ab 20 Minuten Verspätung Fahrten gesammelt zu Entschädigungszwecken einzureichen. Die folgenden Fahrten sind Kandidaten dafür. Fahrten mit einer Verspätung von 60 Minuten oder mehr werden hier nicht aufgeführt."
+
+msgid "ui.privacy.public-data"
+msgstr "Öffentliche Daten"
+
+msgid "ui.privacy.choose-who-can-view-your-journeys-in-travelynx-you-can-also-limit-visibi"
+msgstr "Hier kannst du auswählen, welche Personengruppen deine Fahrten bei travelynx einsehen können. Zusätzlich kannst du die Sichtbarkeit vergangener Fahrten auf die letzten vier Wochen einschränken. Nach dem Einchecken hast du im Check-in-Fenster die Möglichkeit, für die aktuelle Fahrt eine abweichende Sichtbarkeit einzustellen."
+
+msgid "ui.privacy.public-embedded-in-the-profile-and-status-page-accessible-to-everyone"
+msgstr "Öffentlich: Im Profil und auf der Statusseite eingebunden und beliebig zugänglich."
+
+msgid "ui.privacy.when-not-checked-in-show-the-last-destination-if-the-corresponding-journ"
+msgstr "Wenn nicht eingecheckt: letztes Fahrtziel anzeigen, sofern die zugehörige Reise für die aufrufende Person sichtbar ist. Hinweis: Die derzeitige Implementierung dieser Funktion gibt preis, ob deine letzte Fahrt öffentlich / lokal sichtbar war (→ Ziel angegeben) oder nicht (→ kein Ziel angegeben)."
+
+msgid "ui.privacy.when-you-are-checked-in-with-suitable-visibility-the-pages-at"
+msgstr "Wenn du (mit passender Sichtbarkeit) eingecheckt bist, werden unter"
+
+msgid "ui.privacy.and"
+msgstr "sowie"
+
+msgid "ui.privacy.show-the-journey-origin-destination-departure-and-arrival-time-otherwise"
+msgstr "Fahrt, Start- und Zielstation sowie Abfahrts- und Ankunftszeit gezeigt. Andernfalls wird angegeben, dass du gerade nicht eingecheckt seist."
+
+msgid "ui.privacy.public-accessible-to-everyone"
+msgstr "Öffentlich: Beliebig zugänglich."
+
+msgid "ui.privacy.internal-people-following-you-or-signed-in-to-this-site"
+msgstr "Intern: Personen, die dir folgen oder die auf dieser Seite angemeldet sind."
+
+msgid "ui.privacy.people-following-you"
+msgstr "Personen, die dir folgen."
+
+msgid "ui.privacy.this-setting-controls-the-visibility-of-past-journeys-at"
+msgstr "Diese Einstellung bestimmt die Sichtbarkeit vergangener Fahrten unter"
+
+msgid "ui.privacy.past-journeys-visible-to-the-visitor-through-the-default-or-individual-s"
+msgstr ". Vergangene Fahrten, die über die Standardeinstellung (siehe oben) oder per individueller Einstellung für die aufrufende Person sichtbar sind, werden hier verlinkt. Derzeit werden nur die letzten zehn Fahrten angezeigt; in Zukunft wird dies ggf. auf sämtliche Fahrten im gewählten Zeitraum erweitert."
+
+msgid "ui.privacy.last-four-weeks"
+msgstr "Letzte vier Wochen"
+
+msgid "ui.privacy.choose-whether-all-past-journeys-are-eligible-for-your-profile-and-detai"
+msgstr "Hier kannst du auswählen, ob alle deiner vergangenen Fahrten für Profil und Detailseiten in Frage kommen oder nur die letzten vier Wochen zugänglich sein sollen. Sofern du sie auf die letzten vier Wochen beschränkst, sind ältere Fahrten nur über einen mit Hilfe des „Teilen“-Knopfs erstellten Links zugänglich."
+
+msgid "ui.privacy.other-settings"
+msgstr "Sonstiges"
+
+msgid "ui.privacy.show-comments"
+msgstr "Kommentare anzeigen"
+
+msgid "ui.privacy.when-enabled-your-free-text-comments-are-visible-in-your-current-status"
+msgstr "Wenn aktiv, sind von dir eingetragene Freitext-Kommentare in deinem aktuellen Status sowie bei deinen vergangenen Fahrten sichtbar. Diese Einstellung kann nicht pro Fahrt verändert werden."
+
+msgid "ui.profile.unfollow"
+msgstr "Nicht mehr folgen"
+
+msgid "ui.profile.withdraw-follow-request"
+msgstr "Folge-Anfrage zurücknehmen"
+
+msgid "ui.profile.follow-back"
+msgstr "Zurückfolgen"
+
+msgid "ui.profile.follow"
+msgstr "Folgen"
+
+msgid "ui.profile.request"
+msgstr "anfragen"
+
+msgid "ui.recover-password.reset-password"
+msgstr "Passwort zurücksetzen"
+
+msgid "ui.recover-password.a-password-reset-link-valid-for-two"
+msgstr "Ein zwei Tage gültiger Link zum Zurücksetzen des Passworts wurde an deine E-Mail-Adresse verschickt. Sobald du damit ein neues Passwort gesetzt hast, kannst du dich wieder anmelden."
+
+msgid "ui.register.your-email-address-is-used-only-to-confirm-registration-reset-your-passw"
+msgstr "Die E-Mail-Adresse wird ausschließlich zur Bestätigung der Anmeldung, für die \"Passwort vergessen\"-Funktionalität und für wichtige Informationen über das Benutzerkonto verwendet und nicht an Dritte weitergegeben. Die"
+
+msgid "ui.register.describes-other-collected-data-their-purpose-and-retention-periods-verif"
+msgstr "beschreibt weitere erhobene Daten sowie deren Zweck und Speicherfristen. Bestätigte Benutzerkonten werden bei Inaktivität nicht automatisch gelöscht."
+
+msgid "ui.register.please-note-travelynx-is-a-privately-operated-project-with-no-availabili"
+msgstr "Bitte beachten: Travelynx ist ein privat betriebenes Projekt ohne Verfügbarkeitsgarantie. Unangekündigte Downtimes oder eine kurzfristige Einstellung dieser Seite sind nicht vorgesehen, aber möglich."
+
+msgid "ui.select-backend.select-backend"
+msgstr "Backend auswählen"
+
+msgid "ui.select-backend.the-selected-backend-determines-the-data-source"
+msgstr "Das ausgewählte Backend bestimmt die Datenquelle für Fahrten in travelynx."
+
+msgid "ui.select-backend.details"
+msgstr "Details"
+
+msgid "ui.select-backend.frequently-used"
+msgstr "Häufig genutzt"
+
+msgid "ui.select-backend.the-following-backends-were-used-for-check"
+msgstr "Die folgenden Backends wurden innerhalb der letzten vier Monate für Check-ins verwendet."
+
+msgid "ui.select-backend.recommended"
+msgstr "Empfohlen"
+
+msgid "ui.select-backend.for-regional-and-long-distance-transportation-in-germany"
+msgstr "für Regional- und Fernverkehr in Deutschland."
+
+msgid "ui.select-backend.for-local-regional-and-long-distance-transportation"
+msgstr "für Nah-, Regional- und Fernverkehr in Österreich sowie Regional- und Fernverkehr in der EU."
+
+msgid "ui.select-backend.transit-associations"
+msgstr "Verbünde"
+
+msgid "ui.select-backend.where-available-see-below-for-local-transit"
+msgstr "(sofern verfügbar, siehe unten) für Nahverkehr."
+
+msgid "ui.select-backend.if-none-of-the-above-backends-is-suitable"
+msgstr "für den Fall, dass keines der obigen Backends geeignet ist."
+
+msgid "ui.select-backend.suggestions"
+msgstr "Vorschläge"
+
+msgid "ui.select-backend.based-on-your-last-journey-s-destination"
+msgstr "Anhand der Zielstation der letzten Fahrt und den empfohlenen Nutzungsbereichen der verfügbaren Backends (soweit bekannt)."
+
+msgid "ui.select-backend.these-backends-are-usually-the-best-choice"
+msgstr "Diese Backends sind meist die beste Wahl für Nahverkehrsfahrten in der jeweiligen Region. Backends außerhalb Deutschlands sind im Regelfall auch für dortigen Regional- und Fernverkehr die beste Wahl."
+
+msgid "ui.select-backend.experimental-problematic-or-deprecated"
+msgstr "Experimentell, problematisch oder abgekündigt"
+
+msgid "ui.select-backend.check-in-at-your-own-risk-bahn"
+msgstr "Einchecken auf eigene Gefahr. bahn.de ist prinzipiell nutzbar, kann jedoch wegen agressiver Lastkontrolle seitens bahn.de oft erst bei Ankunft am Ziel die Echtzeitdaten aktualisieren."
+
+msgid "ui.select-backend.is-generally-a-good-choice-for-local"
+msgstr "ist prinzipiell eine gute Wahl für Fahrten des Nah-, Regional- und Fernverkehrs innerhalb Deutschlands. Dieses Backend bietet überwiegend korrekte Echtzeit- und Kartendaten sowie Wagenreihungen. Bei Nahverkehrsfahrten sind die Echtzeit- und Kartendaten meist nicht so gut wie bei den APIs des jeweiligen Verkehrsverbunds. Derzeit (Februar 2026) wird travelynx von der vor bahn.de geschalteten Web Application Firewall ausgebremst, so dass Echtzeitdaten für aktuelle Check-ins zu Stoßzeiten teils nur mit ein bis zwei Stunden Verzögerung verfügbar sind."
+
+msgid "ui.select-backend.provides-real-time-data-usually-only-at"
+msgstr "liefert Echtzeitdaten (meist nur am Start- und Zielbahnhof) und Verspätungsmeldungen für Regional- und Fernverkehr in Deutschland. Wagenreihungen, Kartendaten und Angaben zu Unterwegshalten sind meist ebenfalls verfügbar. Die zugehörige API wird seit einigen Jahren „sehr bald“ abgeschaltet."
+
+msgid "ui.select-backend.provide-map-data-and-train-formations-for"
+msgstr "liefern Kartendaten und Wagenreihungen für Fernverkehr in Deutschland und Umgebung, jedoch keine Meldungen. Echtzeitdaten sind teilweise verfügbar. In Österreich und dem europäischen Ausland sind sie meist die beste Wahl."
+
+msgid "ui.select-backend.is-an-aggregator-for-many-transportation-companies"
+msgstr "ist ein Aggregator für eine Vielzahl von Verkehrsunternehmen. Die Datenqualität variiert."
+
+msgid "ui.set-password.set-new-password"
+msgstr "Neues Passwort eintragen"
+
+msgid "ui.set-password.submit"
+msgstr "Eintragen"
+
+msgid "ui.social.choose-whether-and-how-other-users-can-follow-you-these-settings-do-not"
+msgstr "Hier kannst du einstellen, ob und wie andere Nutzer dir folgen können. Die hier vorgenommenen Einstellungen haben keinen Einfluss darauf, ob/wie du anderen Nutzern folgen kannst."
+
+msgid "ui.social.users-following-you-can-view-all-check-ins-not-marked-private-or-availab"
+msgstr "Nutzer, die dir folgen, können alle Check-ins sehen, die nicht als privat oder nur mit Link zugänglich vermerkt sind. Später werden sie zusätzlich die Möglichkeit haben, deinen aktuellen Check-in (sofern sichtbar) als Teil einer Übersicht über die Check-ins aller Nutzer, denen du folgst, direkt anzusehen (ähnlich dem Zeitstrahl im Fediverse)."
+
+msgid "ui.social.you-can-remove-followers-decline-follow-requests-or-block-users-at-any-t"
+msgstr "Du hast jederzeit die Möglichkeit, Nutzer aus deiner Liste der dir folgenden Nutzer zu entfernen, Folge-Anfragen abzulehnen oder Nutzer zu blockieren, so dass sie dir weder folgen noch neue Folge-Anfragen stellen können."
+
+msgid "ui.social.information-about-users-you-follow-or-who-follow-you-is-visible-only-to"
+msgstr "Angaben zu Nutzern, denen du folgst oder die dir folgen, sind grundsätzlich nur für dich sichtbar."
+
+msgid "ui.social.other-users-can-follow-you-directly-without-sending-a-request"
+msgstr "Andere Nutzer können dir direkt (ohne eine Anfrage zu stellen) folgen."
+
+msgid "ui.social.other-users-can-send-follow-requests-you-must-explicitly-accept-them-bef"
+msgstr "Andere Nutzer können dir Folge-Anfragen stellen. Du musst sie explizit annehmen, bevor sie dir folgen."
+
+msgid "ui.social.other-users-cannot-follow-you-existing-followers-are-unaffected"
+msgstr "Andere Nutzer können dir nicht folgen. Nutzer, die dir bereits folgen, werden hiervon nicht berührt."
+
+msgid "ui.social-list.received-follow-requests"
+msgstr "Erhaltene Folge-Anfragen"
+
+msgid "ui.social-list.mark-as-read"
+msgstr "Als gelesen markieren"
+
+msgid "ui.social-list.block"
+msgstr "Blockieren"
+
+msgid "ui.social-list.decline"
+msgstr "Ablehnen"
+
+msgid "ui.social-list.accept"
+msgstr "Annehmen"
+
+msgid "ui.social-list.decline-all"
+msgstr "Alle ablehnen"
+
+msgid "ui.social-list.accept-all"
+msgstr "Alle annehmen"
+
+msgid "ui.social-list.sent-follow-requests"
+msgstr "Gestellte Folge-Anfragen"
+
+msgid "ui.social-list.withdraw"
+msgstr "Zurücknehmen"
+
+msgid "ui.social-list.one-user-follows-you"
+msgstr "Dir folgt ein Nutzer"
+
+msgid "ui.social-list.your-followers"
+msgstr "Dir folgen"
+
+msgid "ui.social-list.remove"
+msgstr "Entfernen"
+
+msgid "ui.social-list.follow-requested"
+msgstr "Folgen angefragt"
+
+msgid "ui.social-list.you-follow-this-user"
+msgstr "Du folgst diesem Nutzer"
+
+msgid "ui.social-list.you-follow-one-user"
+msgstr "Du folgst einem Nutzer"
+
+msgid "ui.social-list.follows-you"
+msgstr "Folgt dir"
+
+msgid "ui.social-list.blocked-users"
+msgstr "Blockierte Nutzer"
+
+msgid "ui.social-list.blocked-users-cannot-follow-you-or-send"
+msgstr "Blockierte Nutzer können dir nicht folgen und keine Folge-Anfragen stellen. Sie haben weiterhin Zugriff auf deine als öffentlich oder travelynx-intern markierten Check-ins."
+
+msgid "ui.social-list.unblock"
+msgstr "Entblockieren"
+
+msgid "ui.social-list.block-2"
+msgstr "blockieren"
+
+msgid "ui.social-list.decline-2"
+msgstr "ablehnen"
+
+msgid "ui.social-list.accept-2"
+msgstr "annehmen"
+
+msgid "ui.social-list.withdraw-2"
+msgstr "zurücknehmen"
+
+msgid "ui.social-list.remove-2"
+msgstr "entfernen"
+
+msgid "ui.social-list.you-follow-each-other"
+msgstr "ihr folgt euch gegenseitig"
+
+msgid "ui.social-list.follow-back-requested"
+msgstr "Zurückfolgen angefragt"
+
+msgid "ui.social-list.follow-back"
+msgstr "zurückfolgen"
+
+msgid "ui.social-list.unfollow"
+msgstr "entfolgen"
+
+msgid "ui.social-list.remove-from-block-list"
+msgstr "von Blockliste entefrnen"
+
+msgid "ui.traewelling.tr-welling-linked"
+msgstr "Träwelling verknüpft"
+
+msgid "ui.traewelling.your-travelynx-account-is-now-linked-to-the-tr-welling-account"
+msgstr "Dein travelynx-Benutzerkonto ist nun mit dem Träwelling-Konto"
+
+msgid "ui.traewelling.text"
+msgstr "verbunden."
+
+msgid "ui.traewelling.login-error"
+msgstr "Anmeldefehler"
+
+msgid "ui.traewelling.tr-welling-login-failed"
+msgstr "Die Anmeldung bei Träwelling ist fehlgeschlagen:"
+
+msgid "ui.traewelling.logout-error"
+msgstr "Abmeldefehler"
+
+msgid "ui.traewelling.tr-welling-logout-failed"
+msgstr "Die Abmeldung bei Träwelling ist fehlgeschlagen:"
+
+msgid "ui.traewelling.your-access-token-in-travelynx-was-deleted"
+msgstr ". Dein Zugriffstoken bei travelynx wurde dennoch gelöscht, so dass nun kein Zugriff von travelynx auf Träwelling mehr möglich ist. In den"
+
+msgid "ui.traewelling.tr-welling-settings"
+msgstr "Träwelling-Einstellungen"
+
+msgid "ui.traewelling.you-can-delete-it-completely"
+msgstr "kannst du ihn vollständig löschen."
+
+msgid "ui.traewelling.access-token-expired"
+msgstr "Zugriffstoken abgelaufen"
+
+msgid "ui.traewelling.access-token-expires-soon"
+msgstr "Zugriffstoken läuft bald ab"
+
+msgid "ui.traewelling.unlink-your-travelynx-account-from-tr-welling"
+msgstr "Melde dein travelynx-Benutzerkonto von Träwelling ab und verbinde es mit deinem Träwelling-Passwort erneut, um ein neues Zugriffstoken zu erhalten."
+
+msgid "ui.traewelling.here-you-can-link-your-travelynx-account-with-an-account-on"
+msgstr "Hier hast du die Möglichkeit, dein travelynx-Benutzerkonto mit einem Konto bei"
+
+msgid "ui.traewelling.this-allows-future-check-ins-to-synchronize"
+msgstr "zu verknüpfen. Dies erlaubt die automatische Übernahme zukünftiger Check-ins zwischen den beiden Diensten. Check-ins, die vor dem Verknüpfen der Konten stattgefunden haben, werden nicht synchronisiert. Bei synchronisierten Check-ins wird der zugehörige Träwelling-Status von deiner travelynx-Statusseite aus verlinkt."
+
+msgid "ui.traewelling.link-account"
+msgstr "Verknüpfen"
+
+msgid "ui.traewelling.this-travelynx-account-is-linked-to-the-tr-welling-account"
+msgstr "Dieses travelynx-Benutzerkonto ist mit dem Träwelling-Konto"
+
+msgid "ui.traewelling.the-current-access-token-expires"
+msgstr "verknüpft. Das aktuelle Zugriffstoken läuft"
+
+msgid "ui.traewelling.text-2"
+msgstr "ab."
+
+msgid "ui.traewelling.no-synchronization"
+msgstr "Keine Synchronisierung"
+
+msgid "ui.traewelling.check-in-synchronization-travelynx-tr-welling"
+msgstr "Check-in-Synchronisierung travelynx → Träwelling"
+
+msgid "ui.traewelling.publish-check-in-to-the-fediverse"
+msgstr "… Check-in im Fediverse veröffentlichen"
+
+msgid "ui.traewelling.synchronization-occurs-within-three-minutes-of-choosing"
+msgstr "Die Synchronisierung erfolgt spätestens drei Minuten nach der Zielwahl. Es werden ausschließlich Check-ins mittels DB (IRIS-TTS) und DB (HAFAS) synchronisiert. Beachte, dass die Synchronisierung travelynx → Träwelling unabhängig von der eingestellten Sichtbarkeit des Check-ins erfolgt. travelynx reicht die Sichtbarkeit aber an Träwelling weiter. Träwelling-Check-ins können von travelynx aktuell nicht rückgängig gemacht werden. Eine nachträgliche Änderung der Zielstation wird nicht übernommen. Fediverse bezieht sich auf den in den"
+
+msgid "ui.traewelling.text-3"
+msgstr "verknüpften Konto."
+
+msgid "ui.traewelling.check-in-synchronization-tr-welling-travelynx"
+msgstr "Check-in-Synchronisierung Träwelling → travelynx"
+
+msgid "ui.traewelling.your-tr-welling-status-is-checked-every"
+msgstr "Alle fünf Minuten wird dein Status auf Träwelling abgefragt. Falls du gerade eingecheckt bist, wird der Check-in von travelynx übernommen. Träwelling-Check-ins in Züge außerhalb des deutschen Schienennetzes werden noch nicht unterstützt. Die Sichtbarkeit von Träwelling-Check-ins wird derzeit von travelynx nicht berücksichtigt."
+
+msgid "ui.use-history.preferred-connections"
+msgstr "Bevorzugte Verbindungen"
+
+msgid "ui.use-history.for-dbris-efa-and-iris-backends-travelynx"
+msgstr "Travelynx kann bei DBRIS-, EFA- und IRIS-Backends anhand deiner vergangenen Fahrten Verbindungen zum Einchecken vorschlagen. Fährst zu z.B regelmäßig von Dortmund Hbf nach Essen Hbf, werden dir in Dortmund bevorzugt Fahrten angezeigt, die Essen passieren. Bei Auswahl dieser wird nicht nur in die Fahrt eingecheckt, sondern auch direkt Essen Hbf als Ziel eingetragen."
+
+msgid "ui.use-history.enable-suggestions-for"
+msgstr "Vorschläge aktiv für:"
+
+msgid "ui.use-history.departure-board"
+msgstr "Abfahrtstafel"
+
+msgid "ui.use-history.show-frequent-journeys-on-the-departure-board"
+msgstr "Zeige häufige Fahrten im Abfahrtsmonitor."
+
+msgid "ui.use-history.journey-status"
+msgstr "Reisestatus"
+
+msgid "ui.use-history.show-possible-connections-shortly-before-arriving-at"
+msgstr "Zeige Anschlussmöglichkeiten kurz vor Ankunft am Ziel der aktuellen Reise. Sobald es erreicht wurde, ist über diese Liste auch ein Check-in ohne Umweg über die Abfahrtstafel möglich."
+
+msgid "ui.webhooks.webhooks"
+msgstr "Web Hooks"
+
+msgid "ui.webhooks.webhook-failed"
+msgstr "Web-Hook fehlerhaft"
+
+msgid "ui.webhooks.webhook-tested-successfully"
+msgstr "Web-Hook erfolgreich getestet"
+
+msgid "ui.webhooks.the-configured-webhook-url-is-called-when-your-current-journey-status-ch"
+msgstr "Die im Web Hook konfigurierte URL wird bei Änderungen des aktuellen Reisestatus (z. B. Check-in oder Ankunft am Ziel) aufgerufen. Falls ein Token eingetragen ist, wird er als Bearer Token verwendet."
+
+msgid "ui.webhooks.access-token"
+msgstr "Zugriffstoken"
+
+msgid "ui.webhooks.last-executed"
+msgstr "Zuletzt ausgeführt"
+
+msgid "ui.webhooks.server-response"
+msgstr "Server-Antwort:"
+
+msgid "ui.webhooks.not-yet-executed"
+msgstr "Noch nicht ausgeführt."
+
+msgid "ui.webhooks.events-are-sent-as-json-post-requests-with-the-following-payload"
+msgstr "Ereignisse werden als JSON-POST mit folgenden Nutzdaten übertragen."
+
+msgid "ui.webhooks.current-user-status"
+msgstr "Aktueller Nutzerstatus"
+
+msgid "ui.webhooks.current-valid-values-for-reason"
+msgstr "Gültige Werte für reason sind derzeit:"
+
+msgid "ui.webhooks.after-every-saved-change-to-this-form"
+msgstr "(nach jeder gespeicherten Änderung in diesem Formular)"
+
+msgid "ui.webhooks.checked-in-destination-not-yet-known"
+msgstr "(eingecheckt – Zielstation ist noch nicht bekannt)"
+
+msgid "ui.webhooks.checked-in-and-destination-comment-visibility-changed"
+msgstr "(eingecheckt und Ziel/Kommentar/Sichtbarkeit geändert)"
+
+msgid "ui.webhooks.checked-out"
+msgstr "(ausgecheckt)"
+
+msgid "ui.webhooks.check-in-or-check-out-was-undone"
+msgstr "(checkin oder checkout wurde rückgängig gemacht)"
+
+msgid "ui.webhooks.if-the-journey-has-already-reached-the-destination-when-it-is-selected-a"
+msgstr "Falls die Fahrt das Ziel bei der Zielwahl schon erreicht hat, wird ohne"
+
+msgid "ui.webhooks.is-sent-directly-instead-of-an"
+msgstr "direkt ein"
+
+msgid "ui.webhooks.text"
+msgstr "abgeschickt."
+
+msgid "ui.year-in-review.distinct-boarding-and-alighting-stations"
+msgstr "verschiedene Ein- und Ausstiegsbahnhöfe"
+
+msgid "ui.year-in-review.distance-by-month"
+msgstr "Fahrleistung nach Monaten"
+
+msgid "ui.year-in-review.most-frequently-visited-stations"
+msgstr "Häufigste Bahnhöfe"
+
+msgid "ui.year-in-review.boardings-and-alightings"
+msgstr "Ein- und Ausstiege"
+
+msgid "ui.year-in-review.no-station-data-available"
+msgstr "Keine Bahnhofsdaten vorhanden."
+
+msgid "ui.year-in-review.most-frequently-used-trains"
+msgstr "Häufigste Züge"
+
+msgid "ui.year-in-review.no-train-names-available"
+msgstr "Keine Zugbezeichnungen vorhanden."
+
+msgid "ui.year-in-review.most-frequent-connections"
+msgstr "Häufigste Verbindungen"
+
+msgid "ui.year-in-review.connections-traveled-only-once"
+msgstr "Verbindungen nur einmal gefahren"
+
+msgid "ui.year-in-review.no-connection-data-available"
+msgstr "Keine Verbindungsdaten vorhanden."
+
+msgid "ui.year-in-review.average-per-journey"
+msgstr "Durchschnitt pro Fahrt"
+
+msgid "ui.year-in-review.notable-journeys"
+msgstr "Besondere Fahrten"
+
+msgid "ui.year-in-review.punctuality-and-cancellations"
+msgstr "Pünktlichkeit und Ausfälle"
+
+msgid "ui.year-in-review.exactly-on-schedule"
+msgstr "Genau nach Fahrplan"
+
+msgid "ui.year-in-review.journeys-with-usable-data"
+msgstr "Fahrten auswertbar"
+
+msgid "ui.year-in-review.at-least-60-min-arrival-delay"
+msgstr "Mind. 60 min Ankunftsverspätung"
+
+msgid "ui.year-in-review.known-arrival-delays"
+msgstr "bekannte Ankunftsverspätungen"
+
+msgid "ui.year-in-review.canceled"
+msgstr "Ausgefallen"
+
+msgid "ui.year-in-review.longest-arrival-delay"
+msgstr "Größte Ankunftsverspätung:"
+
+msgid "ui.year-in-review.largest-increase-in-delay"
+msgstr "Größter Verspätungsaufbau:"
+
+msgid "ui.year-in-review.largest-reduction-in-delay"
+msgstr "Meiste Verspätung aufgeholt:"
+
+msgid "ui.year-in-review.most-frequent-service-messages"
+msgstr "Häufigste Fahrtmeldungen"
+
+# Dynamic interface strings
+
+msgid "ui.locale.tag"
+msgstr "de-DE"
+
+msgid "ui.meta.description"
+msgstr "Check-in-Service und Verspätungslog für Bahnfahrten"
+
+msgid "ui.language.save"
+msgstr "Speichern"
+
+msgid "ui.account.one-follower"
+msgstr "Dir folgt"
+
+msgid "ui.account.followers-label"
+msgstr "Dir folgen"
+
+msgid "ui.account.user"
+msgstr "Nutzer"
+
+msgid "ui.count.journey"
+msgstr "Fahrt"
+
+msgid "ui.count.journeys"
+msgstr "Fahrten"
+
+msgid "ui.review.longest-journey"
+msgstr "Weiteste Fahrt"
+
+msgid "ui.review.longest-time"
+msgstr "Längste Fahrzeit"
+
+msgid "ui.review.shortest-distance"
+msgstr "Kürzeste Strecke"
+
+msgid "ui.review.shortest-time"
+msgstr "Kürzeste Fahrzeit"
+
+msgid "ui.time.unspecified"
+msgstr "Nicht festgelegt"
+
+msgid "ui.time.actual"
+msgstr "Tatsächliche Zeiten bekannt"
+
+msgid "ui.time.scheduled"
+msgstr "Nur Fahrplanzeiten bekannt"
+
+msgid "ui.time.estimated"
+msgstr "Zeiten geschätzt"
+
+msgid "ui.osm.queued"
+msgstr "Wartet auf Berechnung"
+
+msgid "ui.osm.running"
+msgstr "Berechnung läuft"
+
+msgid "ui.osm.done"
+msgstr "Abgeschlossen"
+
+msgid "ui.osm.failed"
+msgstr "Fehlgeschlagen"
+
+msgid "ui.osm.last-nightly"
+msgstr "Letzte automatische Berechnung"
+
+msgid "ui.osm.last"
+msgstr "Letzte Berechnung"
+
+msgid "ui.osm.train"
+msgstr "Zug"
+
+msgid "ui.osm.unknown-station"
+msgstr "Unbekannter Bahnhof"
+
+msgid "ui.osm.correct-running"
+msgstr "Route wird berechnet"
+
+msgid "ui.osm.preview-failed"
+msgstr "Die Vorschau konnte nicht erstellt werden."
+
+msgid "ui.status.not-checked-in"
+msgstr "Du bist gerade nicht eingecheckt"
+
+msgid "ui.filter.one"
+msgstr " passende Fahrt"
+
+msgid "ui.filter.many"
+msgstr " passende Fahrten"
+
+msgid "ui.filter.none"
+msgstr "Keine passenden Fahrten"
+
+msgid "ui.gpx.missing-one"
+msgstr "Fahrt fehlt"
+
+msgid "ui.gpx.missing-many"
+msgstr "Fahrten fehlt"
+
+msgid "ui.format.checkin"
+msgstr "%d.%m.%Y um %H:%M Uhr"
+
+msgid "ui.format.deletion"
+msgstr "%d.%m.%Y ab %H:%M"
+
+msgid "ui.format.request"
+msgstr "%d.%m.%Y um %H:%M"
+
+msgid "ui.format.arrival"
+msgstr "(Ankunft um %H:%M Uhr)"
+
+msgid "ui.format.approx-arrival"
+msgstr " – Ankunft gegen %H:%M Uhr"
+
+msgid "ui.format.date"
+msgstr "am %d.%m.%Y um %H:%M Uhr"
+
+msgid "ui.format.date-seconds"
+msgstr "am %d.%m.%Y um %H:%M:%S"
+
+msgid "ui.extra.join"
+msgstr "Mitfahren (Check-in übernehmen)"
+
+msgid "ui.extra.follow-all"
+msgstr "Allen zurückfolgen"
+
+msgid "ui.extra.no-sync"
+msgstr "Bisher wurde noch kein Check-in übernommen."
+
+msgid "ui.extra.last-sync"
+msgstr "Letzter Check-in"
+
+msgid "ui.title.history"
+msgstr "travelynx: Fahrten"
+
+msgid "ui.title.commute"
+msgstr "travelynx: Reisen nach Station"
+
+msgid "ui.title.map"
+msgstr "travelynx: Karte"
+
+msgid "ui.title.gpx"
+msgstr "GPX-Export"
+
+msgid "ui.title.about"
+msgstr "Über travelynx"
+
+msgid "ui.title.imprint"
+msgstr "travelynx: Impressum"
+
+msgid "ui.title.legend"
+msgstr "travelynx: Legende"
+
+msgid "ui.title.review"
+msgstr "travelynx: Jahresrückblick"
+
+msgid "ui.month.1"
+msgstr "Januar"
+
+msgid "ui.month.2"
+msgstr "Februar"
+
+msgid "ui.month.3"
+msgstr "März"
+
+msgid "ui.month.4"
+msgstr "April"
+
+msgid "ui.month.5"
+msgstr "Mai"
+
+msgid "ui.month.6"
+msgstr "Juni"
+
+msgid "ui.month.7"
+msgstr "Juli"
+
+msgid "ui.month.8"
+msgstr "August"
+
+msgid "ui.month.9"
+msgstr "September"
+
+msgid "ui.month.10"
+msgstr "Oktober"
+
+msgid "ui.month.11"
+msgstr "November"
+
+msgid "ui.month.12"
+msgstr "Dezember"
+
+msgid "ui.message.route-calculation-failed"
+msgstr "Routenberechnung fehlgeschlagen"
+
+msgid "ui.message.no-suitable-rail-connection-found"
+msgstr "Keine passende Bahnverbindung gefunden"
+
+msgid "ui.message.time-limit-reached"
+msgstr "Zeitlimit erreicht"
+
+msgid "ui.message.existing-track-does-not-match-the-journey"
+msgstr "Vorhandene Strecke passt nicht zur Fahrt"
+
+msgid "ui.message.not-a-rail-journey"
+msgstr "Kein Schienenverkehr"
+
+msgid "ui.message.journey-contains-fewer-than-two-stops"
+msgstr "Fahrt enthält weniger als zwei Halte"
+
+msgid "ui.message.origin-destination-not-found-on-the-route"
+msgstr "Start/Ziel nicht in Route gefunden"
+
+msgid "ui.message.at-least-one-stop-has-no-coordinates"
+msgstr "Mindestens ein Halt hat keine Koordinaten"
+
+msgid "ui.message.at-least-one-stop-is-too-far-from-a-usable-osm-rail-node"
+msgstr "Mindestens ein Halt liegt nicht nahe genug an einem verwendbaren OSM-Bahnknoten"
+
+msgid "ui.message.journey-was-deleted"
+msgstr "Fahrt wurde gelöscht"
+
+msgid "ui.message.journey-has-changed-in-the-meantime"
+msgstr "Fahrt wurde zwischenzeitlich geändert"
+
+msgid "ui.message.invalid-router-coordinates"
+msgstr "Ungültige Router-Koordinaten"
+
+msgid "ui.message.invalid-stop-assignment"
+msgstr "Ungültige Haltezuordnung"
+
+msgid "ui.message.the-continuous-route-could-not-be-reconstructed"
+msgstr "Die zusammenhängende Route konnte nicht rekonstruiert werden"
+
+msgid "ui.message.osm-router-process-error"
+msgstr "OSM-Router Prozessfehler"
+
+msgid "ui.message.see-the-server-log-for-more-information"
+msgstr "Weitere Informationen stehen im Serverprotokoll."
+
+msgid "ui.message.please-select-a-valid-route-section"
+msgstr "Bitte einen gültigen Streckenabschnitt auswählen."
+
+msgid "ui.message.a-route-calculation-is-already-running-please-wait-for-it-to"
+msgstr "Eine Routenberechnung läuft bereits. Bitte warte auf deren Abschluss."
+
+msgid "ui.message.this-preview-is-no-longer-available"
+msgstr "Diese Vorschau ist nicht mehr verfügbar."
+
+msgid "ui.message.the-journey-has-changed-or-no-valid-preview-is-available"
+msgstr "Die Fahrt wurde geändert oder es liegt keine gültige Vorschau vor."
+
+msgid "ui.message.the-new-route-is-invalid-the-existing-route-is-retained"
+msgstr "Die neue Route ist ungültig. Die bisherige Route bleibt erhalten."
+
+msgid "ui.message.the-corrected-route-has-been-applied"
+msgstr "Die korrigierte Route wurde übernommen."
+
+msgid "ui.message.invalid-action"
+msgstr "Ungültige Aktion"
+
+msgid "ui.message.a-route-calculation-is-already-running"
+msgstr "Eine Routenberechnung läuft bereits."
+
+msgid "ui.message.route-calculation-has-started"
+msgstr "Die Routenberechnung wurde gestartet."
+
+msgid "ui.message.schedule-service-is-currently-unavailable"
+msgstr "Fahrplandienst derzeit nicht verfügbar."
+
+msgid "ui.message.schedule-service-timed-out"
+msgstr "Zeitlimit beim Fahrplandienst erreicht."
+
+msgid "ui.message.station-not-found"
+msgstr "Bahnhof nicht gefunden."
+
+msgid "ui.message.invalid-date"
+msgstr "Ungültiges Datum"
+
+msgid "ui.message.invalid-date-range"
+msgstr "Ungültiger Zeitraum"
+
+msgid "ui.message.the-current-year-in-review-becomes-available-on-december-31"
+msgstr "Der aktuelle Jahresrückblick wird erst zum Jahresende (am 31.12.) freigeschaltet"
+
+msgid "ui.message.no-journeys-found-in-the-requested-year"
+msgstr "Keine Fahrten im angefragten Jahr gefunden."
+
+msgid "ui.message.no-journeys-found-in-the-requested-month"
+msgstr "Keine Fahrten im angefragten Monat gefunden."
+
+msgid "ui.message.invalid-time-quality"
+msgstr "Ungültige Zeitqualität."
+
+msgid "ui.message.please-select-a-gpx-file-and-the-track-type"
+msgstr "Bitte wähle eine GPX-Datei und die Art der Strecke."
+
+msgid "ui.message.gpx-file-exceeds-10-mib"
+msgstr "GPX-Datei ist größer als 10 MiB."
+
+msgid "ui.message.the-journey-or-its-route-has-changed-please-try-again"
+msgstr "Die Fahrt oder ihre Route wurde zwischenzeitlich geändert. Bitte versuche es erneut."
+
+msgid "ui.message.a-template-requires-a-train-origin-and-destination"
+msgstr "Für eine Vorlage müssen Zug, Start und Ziel ausgefüllt sein."
+
+msgid "ui.message.invalid-date-or-time"
+msgstr "Datum oder Uhrzeit ist ungültig."
+
+msgid "ui.message.please-enter-the-date-departure-time-and-arrival-time-or-use"
+msgstr "Bitte Datum, Abfahrtszeit und Ankunftszeit ausfüllen oder die erweiterten Zeitfelder verwenden."
+
+msgid "ui.message.the-saved-route-from-the-previous-journey-has-been-copied"
+msgstr "Die gespeicherte Route der vorherigen Fahrt wurde übernommen."
+
+msgid "ui.message.the-previous-route-no-longer-matches-or-is-unavailable-the-j"
+msgstr "Die vorherige Route passt nicht mehr oder ist nicht verfügbar. Die Fahrt wurde ohne Route gespeichert."
+
+msgid "ui.message.journey-not-found"
+msgstr "Fahrt nicht gefunden."
+
+msgid "ui.message.the-journey-has-no-matchable-stop-list"
+msgstr "Die Fahrt hat keine zuordenbare Halteliste."
+
+msgid "ui.message.the-ridden-section-could-not-be-uniquely-identified"
+msgstr "Gefahrener Streckenabschnitt nicht eindeutig gefunden."
+
+msgid "ui.message.please-enter-a-template-name-of-up-to-48-characters"
+msgstr "Bitte einen Vorlagennamen mit maximal 48 Zeichen eingeben."
+
+msgid "ui.message.enter-the-journey-as-type-number-or-type-line-number"
+msgstr "Fahrt muss als „Typ Nummer“ oder „Typ Linie Nummer“ eingegeben werden."
+
+msgid "ui.message.arrival-time-must-be-after-departure-time"
+msgstr "Ankunftszeit muss nach Abfahrtszeit liegen"
+
+msgid "ui.message.security-check-failed-please-reload-the-page"
+msgstr "Sicherheitscheck fehlgeschlagen. Bitte die Seite neu laden."
+
+msgid "ui.message.ridden-section-not-found-in-the-track"
+msgstr "Gefahrener Streckenabschnitt nicht im Track gefunden"
+
+msgid "ui.message.unknown-origin-station"
+msgstr "Unbekannter Startbahnhof"
+
+msgid "ui.message.unknown-destination-station"
+msgstr "Unbekannter Zielbahnhof"
+
+msgid "ui.message.origin-and-destination-must-appear-in-travel-order-on-the-ro"
+msgstr "Start und Ziel müssen in Fahrtrichtung im Fahrweg vorkommen."
+
+msgid "ui.message.journey-distance-could-not-be-updated"
+msgstr "Fahrtdistanz konnte nicht aktualisiert werden"
+
+msgid "ui.message.the-scheduled-duration-of-this-journey-is-0"
+msgstr "Die geplante Dauer dieser Fahrt ist ≤ 0."
+
+msgid "ui.message.the-duration-of-this-journey-is-0"
+msgstr "Die Dauer dieser Fahrt ist ≤ 0."
+
+msgid "ui.message.the-journey-takes-more-than-three-days"
+msgstr "Die Fahrt ist länger als drei Tage."
+
+msgid "ui.message.the-calculated-speed-exceeds-2-000-km-h"
+msgstr "Die berechnete Geschwindigkeit beträgt über 2000 km/h."
+
+msgid "ui.message.invalid-gpx-file-utf-8-required"
+msgstr "Ungültige GPX-Datei (UTF-8 erforderlich)."
+
+msgid "ui.message.invalid-gpx-file-xml-declaration"
+msgstr "Ungültige GPX-Datei (XML-Deklaration)."
+
+msgid "ui.message.gpx-files-with-dtds-are-not-supported"
+msgstr "GPX-Dateien mit DTD werden nicht unterstützt."
+
+msgid "ui.message.invalid-gpx-file-xml"
+msgstr "Ungültige GPX-Datei (XML)."
+
+msgid "ui.message.only-gpx-1-0-and-1-1-with-track-points-are-supported"
+msgstr "Nur GPX 1.0 und 1.1 mit Trackpunkten werden unterstützt."
+
+msgid "ui.message.the-file-contains-multiple-tracks-or-track-segments-upload-o"
+msgstr "Die Datei enthält mehrere Tracks oder Tracksegmente. Bitte lade nur einen durchgehenden Track für diese Fahrt hoch."
+
+msgid "ui.message.the-gpx-file-contains-no-track-points"
+msgstr "Die GPX-Datei enthält keine Trackpunkte."
+
+msgid "ui.message.invalid-gpx-coordinates-or-more-than-200-000-track-points"
+msgstr "Ungültige GPX-Koordinaten oder mehr als 200.000 Trackpunkte."
+
+msgid "ui.message.the-gpx-file-requires-at-least-two-track-points"
+msgstr "Die GPX-Datei benötigt mindestens zwei Trackpunkte."
+
+msgid "ui.message.the-journey-requires-at-least-two-known-stops"
+msgstr "Die Fahrt benötigt mindestens zwei bekannte Halte."
+
+msgid "ui.message.invalid-gpx-coordinates"
+msgstr "Ungültige GPX-Koordinaten."
+
+msgid "ui.message.the-gpx-file-contains-no-track"
+msgstr "Die GPX-Datei enthält keine Strecke."
+
+msgid "ui.message.track-or-stop-list-too-large-please-simplify-the-gpx-file"
+msgstr "Track oder Halteliste zu groß. Bitte vereinfache die GPX-Datei."
+
+msgid "ui.message.too-many-possible-stop-assignments-please-simplify-the-gpx-f"
+msgstr "Zu viele mögliche Haltezuordnungen. Bitte vereinfache die GPX-Datei."
+
+# Browser interface
+
+msgid "ui.js.departure-in"
+msgstr "Abfahrt in "
+
+msgid "ui.js.arrival-in"
+msgstr "Ankunft in "
+
+msgid "ui.js.hours-and"
+msgstr " Stunden und "
+
+msgid "ui.js.one-hour-and"
+msgstr "Ankunft in 1 Stunde und "
+
+msgid "ui.js.minutes"
+msgstr " Minuten"
+
+msgid "ui.js.destination-reached"
+msgstr "Ziel erreicht"
+
+msgid "ui.js.action-failed"
+msgstr "Aktion fehlgeschlagen."
+
+msgid "ui.js.connection-failed"
+msgstr "Verbindung fehlgeschlagen. Prüfe den aktuellen Status."
+
+msgid "ui.js.canceled-stop"
+msgstr "entfällt"
+
+msgid "ui.js.checkout-without-realtime"
+msgstr " – Ohne Echtzeitdaten auschecken?"
+
+msgid "ui.js.confirm-undo"
+msgstr "Check-in wirklich rückgängig machen? Er kann ggf. nicht wiederholt werden."
+
+msgid "ui.js.confirm-delete"
+msgstr "Diese Fahrt wirklich löschen? Der Eintrag wird sofort aus der Datenbank entfernt und kann nicht wiederhergestellt werden."
+
+msgid "ui.js.copied"
+msgstr "Text kopiert: „"
+
+msgid "ui.js.quote-end"
+msgstr "“"
+
+msgid "ui.js.backend-error"
+msgstr "Backend-Fehler:"
+
+msgid "ui.js.no-stations"
+msgstr "Keine Bahnhöfe in 70km Umkreis gefunden"
+
+msgid "ui.js.location-denied"
+msgstr "Standortanfrage nicht möglich."
+
+msgid "ui.js.location-permission"
+msgstr "Vermutlich fehlen die Rechte im Browser oder der Android Location Service ist deaktiviert."
+
+msgid "ui.js.location-failed"
+msgstr "Standort konnte nicht ermittelt werden"
+
+msgid "ui.js.location-unavailable"
+msgstr "(Service nicht verfügbar)"
+
+msgid "ui.js.location-unknown"
+msgstr "(unbekannter Fehler)"
+
+msgid "ui.js.location-unsupported"
+msgstr "Standortanfragen werden von diesem Browser nicht unterstützt"
+
+msgid "ui.js.nearby"
+msgstr "Stationen in der Umgebung:"
+
+msgid "ui.js.map-start"
+msgstr "Start"
+
+msgid "ui.js.map-stop"
+msgstr "Zwischenhalt"
+
+msgid "ui.js.map-end"
+msgstr "Ziel"
+
+msgid "ui.js.map-now"
+msgstr "Geschätzte Zugposition"
+
+# Additional interface strings
+
+msgid "ui.changelog.new-feature"
+msgstr "Neue Funktion"
+
+msgid "ui.changelog.manual-check-ins-these-work-like-manually-added-journeys-but-remain-acti"
+msgstr "Manuelle Check-ins. Diese verhalten sich analog zu manuell eingetragenen Fahrten, werden jedoch bis zur planmäßigen Ankunftszeit als Check-in behandelt. Manuelle Echtzeitdaten-Updates werden nicht unterstützt. Manuelle Check-ins sind nur an Halten möglich, die dem ausgewählten Backend bekannt sind. Ggf. wird diese Funktion später um eine Möglichkeit für Echtzeitdaten-Updates und/oder eine API erweitert."
+
+msgid "ui.changelog.record-the-operator-of-a-journey-when-available"
+msgstr "Erfassung des Betreibers einer Fahrt, sofern verfügbar."
+
+msgid "ui.changelog.efa-backends-are-now-almost-fully-supported-and-are-no-longer-experiment"
+msgstr "EFA-Backends werden nun fast vollständig unterstützt und sind nicht mehr experimentell."
+
+msgid "ui.changelog.bug-fix"
+msgstr "Fehlerbehebung"
+
+msgid "ui.changelog.manual-journey-entry-works-again-any-backend-can-now-be-selected-the-sel"
+msgstr "Das manuelle Eintragen von Fahrten ist nun wieder möglich. Zudem kann dabei nun ein beliebiges Backend ausgewählt werden; das ausgewählte Backend bestimmt die verfügbaren Halte."
+
+msgid "ui.changelog.experimental-support-for-check-ins-via-efa-backends-some-journeys-can-on"
+msgstr "Experimentelle Unterstützung für Check-ins via EFA-Backends. Teilweise ist ein Check-in nur bei Fahrten mit Echtzeitdaten möglich. Hierbei handelt es sich nach aktuellem Stand um eine Einschränkung der verwendeten Backends. Unterstützung für ausfallende Fahrten folgt später."
+
+msgid "ui.changelog.experimental-support-for-motis-check-ins-currently-transitous-and-rnv-ma"
+msgstr "Experimentelle Unterstützung für Check-ins via MOTIS-Backends (derzeit transitous und RNV). Vielen Dank an"
+
+msgid "ui.changelog.for-implementing-the-api-and-integrating-it-into-travelynx-tr-welling-sy"
+msgstr "für die Implementierung der API und Einbindung in travelynx. Träwelling-Synchronisierung ist noch nicht wiederhergestellt. Time zones are currently somewhat wibbly-wobbly timey-wimey."
+
+msgid "ui.changelog.map-visualization-of-routes-for-your-own-check-ins-and-on-the-status-pag"
+msgstr "Kartografische Visualisierung der Route bei eigenen Check-ins und auf der Statusseite sowie Angaben zu Meldungen, Rollmaterial, Route und Auslastung auf der Statusseite. Feinheiten wie die Markierung der geschätzten aktuellen Zugposition oder eine regelmäßige Aktualisierung ohne Zurücksetzen der Kartenansicht folgen später. Die Kartenlinks zu dbf.finalrewind.org entfallen."
+
+msgid "ui.changelog.deutsche-bahn-s-iris-tts-backend-is-no-longer-being-developed-due-to-inc"
+msgstr "Das IRIS-TTS-Backend der Deutschen Bahn wird wegen zunehmend schlechter Datenanreicherunngsmöglichkeiten nicht mehr weiterentwickelt. Bei Check-ins per IRIS-TTS stehen regelmäßig keine Echtzeitdaten und insbesondere bei Nebenbahnen auch keine Kartendaten zur Verfügung. In diesem Fall fehlt auch die ersatzwiese Visualisierung der Luftlinie zwischen den Unterwegshalten. Dies betrifft auch die Visualisierung in der Fahrtenkarte."
+
+msgid "ui.changelog.synchronization-between-tr-welling-transitous-motis-and-travelynx-db-iri"
+msgstr "Derzeit besteht wegen inkompatibler Backends keine Synchronisierungsmöglichkeit zwischen Träwelling (transitous MOTIS) und travelynx (DB IRIS-TTS / DB HAFAS / bahn.de). MOTIS-Unterstützung in travelynx ist in Arbeit."
+
+msgid "ui.changelog.new-backend-bahn-de-following-the-shutdown-of-db-hafas-and-vrn-hafas-a-b"
+msgstr "Neues Backend: bahn.de. Somit steht nach Abschaltung von DB HAFAS und VRN HAFAS wieder ein Backend zur Verfügung, welches für innerdeutschen Nah-, Regional- und Fernverkehr geeignet ist und eine Synchronisierung mit Träwelling unterstützt. Teile der Implementierung können noch unvollständig sein. Ebenso besteht die Möglichkeit, dass es wegen Rate Limits auf Seiten von bahn.de nicht immer zuverlässig nutzbar ist."
+
+msgid "ui.changelog.new-hafas-backends-pkp-saarvv"
+msgstr "Neue HAFAS-Backends: PKP, SaarVV."
+
+msgid "ui.changelog.administration"
+msgstr "Administration"
+
+msgid "ui.changelog.the-db-hafas-backend-was-discontinued-on-january-8-2025-and-has-therefor"
+msgstr "Das DB HAFAS-Backend wurde am 8. Januar 2025 abgeschaltet und wird von travelynx daher seit v2.9.11 nicht mehr angeboten. Als vorläufiger Ersatz bietet sich das VRN HAFAS-Backend an. Eine Wieder-Anbindung der DB mittels Travel::Status::DE::DBRIS ist in Arbeit. Bis dahin ist keine Synchronisierung mit Traewelling möglich."
+
+msgid "ui.changelog.pkp-hafas-is-behind-a-geoip-filter-and-is-therefore-not-offered-by-defau"
+msgstr "Das PKP HAFAS befindet sich hinter einem GeoIP-Filter und wird daher in travelynx-Installationen außerhalb von travelynx.de standardmäßig nicht angeboten. Sofern die travelynx-Instanz auf einer geeigneten IP-Adresse betrieben wird oder eine solche per Proxy erreichbar ist, lässt es sich über einen Eintrag in travelynx.conf aktivieren. Als Nebenwirkung davon kann auch auf beliebige andere HAFAS-Instanzen bei Bedarf über einen Instanz-spezifischen Proxy zugegriffen werden."
+
+msgid "ui.changelog.new-hafas-backends-bvg-kvb-mobiliteit-rmv-rsag-stv-vmt-vos-vrn-zvv"
+msgstr "Neue HAFAS-Backends: BVG, KVB, mobiliteit, RMV, RSAG, STV, VMT, VOS, VRN, ZVV."
+
+msgid "ui.changelog.hafas-backends-improved-support-for-circular-lines"
+msgstr "HAFAS-Backends: verbesserte Unterstützung für Ringlinien."
+
+msgid "ui.changelog.improved-support-for-ambiguous-station-names-for-example-berlin-hbf-is-i"
+msgstr "Verbesserte Unterstützung für uneindeutige Stationsnamen. Berlin Hbf ist beispielsweise intern in „Berlin Hbf“ (Gleise 1 bis 8), „Berlin Hbf“ (Gleise 11 bis 14) und „Berlin Hbf (S-Bahn)“ (Gleise 15 und 16) getrennt. Teile von travelynx gingen in der Vergangenheit fälschlich davon aus, dass es keine Stationen mit identischen Namen, aber unterschiedlichen internen IDs gebe. Dies hat u.a. bei Fahrten von/nach Berlin Hbf und innerhalb von Karlsruhe zu interessanten Fehlern geführt."
+
+msgid "ui.changelog.journeys-logged-via-iris-in-travelynx-2-8-0-through-2-8-30-may-occasiona"
+msgstr "Reisen, die in travelynx 2.8.0 bis 2.8.30 mittels IRIS-Backend geloggt wurden, können in Einzelfällen fehlerhafte Stationsangaben enthalten. Der Fehler betrifft alle Fahrten von/zu Stationen, die in der von travelynx genutzten Stationsdatenbank zum Check-in-Zeitpunkt nicht bekannt waren. Eine nachträgliche Korrektur dieser Fahrten folgt ggf. in einem späteren Release."
+
+msgid "ui.changelog.travelynx-now-links-to-instance-specific"
+msgstr "travelynx verlinkt bei Registrierung und Anmeldung nun instanzspezifische"
+
+msgid "ui.changelog.terms-of-service"
+msgstr "Nutzungsbedingungen"
+
+msgid "ui.changelog.during-registration-and-login-administrators-should-create-templates-ter"
+msgstr ". Admins sollten beim Update auf diese Version templates/terms-of-service.html.ep anlegen. Die Nutzungsbedingungen können beispielsweise Richtlinien für die Freitexte in Check-in-Kommentaren und auf der Profilseite vorgeben oder allgemeine Hinweise und Bedingungen zur Verfügbarkeit der jeweiligen Instanz beinhalten."
+
+msgid "ui.changelog.support-for-hafas-backends-other-than-deutsche-bahn-this-generally-provi"
+msgstr "Unterstützung von HAFAS-Backends abseits der Deutschen Bahn. Somit sind zumeist akkurate Echtzeit- und Routendaten für Check-ins u.a. in Aachen, Berlin/Brandenburg, Hessen, Sachsen-Anhalt, Schleswig-Holstein, Österreich und der Schweiz verfügbar. Das Backend muss vor dem Check-in explizit ausgewählt werden. Eine Synchronisierung mit Traewelling wird nur für DB (IRIS-TTS) – vormals „Schienenverkehr“ – und DB (HAFAS) – vormals „Nahverkehr“ – durchgeführt. Manuell eingetragene Fahrten sind vorerst ebenfalls auf DB (HAFAS) beschränkt."
+
+msgid "ui.changelog.station-search-and-connection-suggestions-now-consider-only-the-selected"
+msgstr "Stationssuche und Verbindungsvorschläge berücksichtigen nur noch das ausgewählte Backend. Die bisherige Verknüpfung von DB (IRIS-TTS) und DB (HAFAS) entfällt."
+
+msgid "ui.changelog.local-transit-hafas-check-ins-now-save-polylines-routes-for-the-journey"
+msgstr "Check-ins via Nahverkehr (HAFAS) speichern nun Polylines (Routen für die Fahrtenkarte) und Wagenreihungen, sofern verfügbar. Sie sind damit fast identisch zu Check-ins via Schienenverkehr (IRIS); es fehlen im Wesentlichen lediglich die mit Zeitstempel versehenen Verspätungs- und Störungsmeldungen."
+
+msgid "ui.changelog.improved-but-still-imperfect-support-for-circular-lines"
+msgstr "Verbesserte (aber weiterhin nicht perfekte) Unterstützung für Ringlinien."
+
+msgid "ui.changelog.correct-links-to-hafas-departure-boards-at-intermediate-stops-of-the-cur"
+msgstr "Korrekte Verlinkung von HAFAS-basierten Abfahrtstafeln bei den Unterwegshalten des aktuellen Check-ins im Nahverkehrsmodus. Die Konfigurationsmöglichkeit zur Auswahl zwischen bahn.expert und DBF unter Konto → Externe Dienste besteht wegen der Abhängigkeit des Diensts vom genutzten Backend und zwecks besserer Wartbarkeit von travelynx nun nicht mehr."
+
+msgid "ui.changelog.clearer-display-of-past-journeys-patch-by-cass-dingenskirchen-thank-you"
+msgstr "Übersichtlichere Darstellung vergangener Fahrten. Patch von Cass Dingenskirchen, vielen Dank!"
+
+msgid "ui.changelog.local-transit-hafas-check-ins-for-journeys-more-than-30-minutes-before-o"
+msgstr "Nahverkehr (HAFAS-Backend): Check-ins in Fahrten, die mehr als 30 Minuten vor/nach dem Anfragezeitpunkt liegen."
+
+msgid "ui.changelog.clearer-departure-board-identifying-the-different-modes-of-transportatio"
+msgstr "Übersichtlichere Abfahrstafel mit Kennzeichnung der verschiedenen Arten von Verkehrsmitteln. Patch von Cass Dingenskirchen, vielen Dank!"
+
+msgid "ui.changelog.related-stations-stations-with-the-same-name-but-different-internal-ids"
+msgstr "Berücksichtigung verwandter Stationen (d.h. Stationen, die zwar gleich heißen, aber intern unterschiedliche IDs haben) bei Check-in-Vorschlägen für Nahverkehrsfahrten. Vorschläge für Zugverbindungen gibt es aus dem Nahverkehrsmenü in vielen Fällen ebenfalls, andersherum meist noch nicht. Die restlichen Feinheiten dieses Themenkomplexes werden im Laufe der Zeit ausgebügelt."
+
+msgid "ui.changelog.check-in-suggestions-for-local-transit-journeys-manually-specifying-loca"
+msgstr "Check-in-Vorschläge für Nahverkehrsfahrten. Die manuelle Angabe von Nahverkehrszielen für Anschlusshinweise entfällt damit. Bei größeren oder aus anderen Gründen im Backend komplexen Stationen werden derzeit teilweise nicht alle möglichen Verbindungen angegeben – dieser Aspekt wird in einem späteren Release verbessert. Eine von der Auswahl von Nah- vs. Fernverkehr unabhängige Liste mit Verbindungsvorschlägen folgt ebenfalls später."
+
+msgid "ui.changelog.indication-of-missing-real-time-data-only-scheduled-data-available-for-t"
+msgstr "Hinweis für fehlende Echtzeitdaten (→ nur Fahrplandaten verfügbar) bei der aktuellen Reise."
+
+msgid "ui.changelog.correct-intermediate-stops-even-when-real-time-data-is-unavailable"
+msgstr "Korrekte Angabe der Unterwegshalte auch bei fehlenden Echtzeitdaten."
+
+msgid "ui.changelog.suggest-suitable-stations-when-an-ambiguous-name-is-entered-on-the-home"
+msgstr "Vorschlag geeigneter Stationen bei Eingabe eines uneindeutigen Namens auf der Startseite."
+
+msgid "ui.changelog.journeys-starting-before-midnight-now-display-correct-real-time-data-aft"
+msgstr "Fahrten, die vor Mitternacht begannen, zeigen nun auch nach Mitternacht korrekte Echtzeitdaten an und gehen nicht fälschlich von 24 Stunden Verspätung aus."
+
+msgid "ui.changelog.past-journeys-and-last-destinations-are-now-selected-by-departure-time-i"
+msgstr "Vergangene Fahrten und letzte Fahrtziele werden nun anhand der Abfahrtszeit und nicht anhand der Nummer des Eintrags ausgewählt. Somit können manuelle Einträge für weit in der Vergangenheit liegende Fahrten keine vor kurzem geloggten Fahrten mehr verdecken."
+
+msgid "ui.changelog.check-ins-to-local-transit-bus-and-rail-and-trains-outside-the-db-networ"
+msgstr "Check-ins in Nahverkehrsmittel (Bus und Bahn) und Züge außerhalb des DB-Netzes per HAFAS-Backend. Die verfügbaren Backends werden per Icon Identifiziert:"
+
+msgid "ui.changelog.iris-and"
+msgstr "IRIS und"
+
+msgid "ui.changelog.hafas-integration-is-currently-limited-to-station-search-check-ins-and-t"
+msgstr "Aktuell beschränkt die HAFAS-Anbindung auf Stationssuche, Check-ins und Träwelling-Synchronisierung. Eine Einbindung in die Verbindungssuche und das manuelle Nachtragen von HAFAS-Fahrten folgen zu einem späteren Zeitpunkt."
+
+msgid "ui.changelog.breaking-change"
+msgstr "Nicht Rückwärtskompatibel"
+
+msgid "ui.changelog.station-names-e-g-on-the-home-page-during-import-or-in-the-api-must-now"
+msgstr "Stationsangaben (z.B. auf der Hauptseite, beim Import oder in der API) müssen nun genau mit der gewünschten Station übereinstimmen. Unbekannte Stationen werden an das HAFAS weitergereicht, welches meist weniger Details bereitstellt als das IRIS. Der unscharfe Abgleich wird nicht mehr in der bisherigen Form unterstützt. Sofern eine Station sowohl via IRIS als auch via HAFAS bekannt ist, wird die IRIS-Version bevorzugt."
+
+msgid "ui.changelog.the-ds100-field-in-the-api-and-webhook-is-now-optional-and-null-for-hafa"
+msgstr "Das ds100-Feld in API und Web Hook ist nun optional und bei HAFAS-Check-ins null."
+
+msgid "ui.changelog.change"
+msgstr "Änderung"
+
+msgid "ui.changelog.linking-travelynx-and-tr-welling-now-uses-oauth2-instead-of-password-bas"
+msgstr "Die Verknüpfung von travelynx zu Träwelling nutzt nun OAuth2 anstelle eines passwortbasierten Anmeldungen. Einerseits ist OAuth2 eine bedeutend elegantere Lösung; andererseits wird die Träwelling-API für Passwortlogin bald abgeschaltet. Für bestehende Träwelling-Verknüpfungen ergeben sich keine Veränderungen. Neue Verknüpfungen sind weiterhin möglich und benötigen nun keine Angabe von E-Mail und Passwort mehr. Selbst gehostete travelynx-Instanzen, die die Träwelling-Verknüpfung anbieten möchten, müssen ab soforn bei Träwelling eine eigene"
+
+msgid "ui.changelog.create-their-own-application"
+msgstr "Anwendung anlegen"
+
+msgid "ui.changelog.in-tr-welling-and-configure-it-in-travelynx-note-the-new-mojolicious-plu"
+msgstr "und in travelynx konfigurieren. Bitte auch die neue Dependency Mojolicious::Plugin::OAuth2 im cpanfile beachten."
+
+msgid "ui.changelog.travelynx-currently-supports-station-names-eva-ids-and-ds100-ril100-code"
+msgstr "Derzeit unterstützt travelynx neben Bahnhofsnamen auch EVA-IDs und DS100/Ril100-Codes. In Zukunft werden in einzelnen Fällen nur noch Bahnhofsnamen und EVA-IDs unterstützt."
+
+msgid "ui.changelog.synchronize-check-in-visibility-from-travelynx-to-tr-welling-patch-by-ne"
+msgstr "Synchronisierung der Check-in-Sichtbarkeit von travelynx zu Träwelling (Patch von networkException)."
+
+msgid "ui.changelog.timeline"
+msgstr "Verlaufsansicht"
+
+msgid "ui.changelog.with-current-check-ins-from-users-you-follow-the-timeline-is-linked-from"
+msgstr "mit aktuellen Check-ins von Nutzern, denen du folgst. Die Verlaufsansicht wird von der Startseite verlinkt, wenn passende Check-ins vorliegen."
+
+msgid "ui.changelog.show-matching-check-ins-from-users-you-follow-on-the-departure-board-ind"
+msgstr "Angabe von passenden Check-ins von Nutzern, denen du folgst in der Abfahrtstafel (im Sinne von: „der folgende Nutzer ist auch mit diesem Zug unterwegs“)."
+
+msgid "ui.changelog.include-comments-and-visibility-in-the-json-api"
+msgstr "Angabe von Kommentaren und Sichtbarkeit in der JSON-API"
+
+msgid "ui.changelog.editable-description-and-optional-links-on-the-profile-page-for-example"
+msgstr "Editierbare Beschreibung und optionale Links auf der Profilseite. Hier können beispielsweise Träwelling oder andere Social Media-Konten eingetragen werden."
+
+msgid "ui.changelog.optional-follow-other-users-visibility-of-check-ins-and-past-journeys-ca"
+msgstr "Optional: anderen Nutzern folgen. Die Sichtbarkeit von Check-ins und vergangenen Fahrten kann somit auf Personen, die dir folgen eingeschränkt werden. Eine Übersichtsseite mit aktuellen Check-ins von Nutzern, denen du folgst (ähnlich zum Zeitstrahl im Fediverse) folgt in einem späteren Release."
+
+msgid "ui.changelog.each-account-can-individually-specify-whether-others-can-follow-it-direc"
+msgstr "Für jedes Konto kann individuell eingestellt werden, ob Konten ihm folgen können, ob Folge-Anfragen zunächst angenommen werden müssen oder ob Folgen grundsätzlich nicht möglich ist. Standardmäßig ist diese Funktion inaktiv: Folge(anfrage)n müssen zunächst in den Einstellungen aktiviert werden. Falls notwendig, können einzelne Nutzer blockiert und dadurch am Folgen und am Stellen von Folge-Anfragen gehindert werden."
+
+msgid "ui.changelog.retain-real-time-data-for-intermediate-stops"
+msgstr "Vorhalten der Echtzeitdaten von Unterwegshalten."
+
+msgid "ui.changelog.individual-visibility-for-each-journey-optionally-journeys-and-check-ins"
+msgstr "Individuelle Sichtbarkeit für jede Fahrt. Optional können Fahrten und Check-Ins nur mit einem explizit geteilten Link für andere Personen sichtbar sein."
+
+msgid "ui.changelog.year-in-review-with-extended-statistics-available-from-december-31-each"
+msgstr "Jahresrückblick mit erweiterten Statistiken. Der Rückblick ist jeweils ab dem 31.12. verfügbar."
+
+msgid "ui.changelog.handle-stations-no-longer-listed-in-iris-for-past-journeys-previously-th"
+msgstr "Behandlung von nicht mehr im IRIS eingepflegten Stationen bei vergangenen Reisen. Bislang hatten diese zu unvollständigen Reisestatistiken geführt."
+
+msgid "ui.changelog.indicate-no-boarding-departure-board-or-no-alighting-route-using-times-i"
+msgstr "Angabe von „Kein Zustieg“ (Abfahrtstafel) bzw. „Kein Ausstieg“ (Route) durch eingeklammerte Uhrzeiten „(HH:MM)“."
+
+msgid "ui.changelog.show-expected-train-occupancy-at-intermediate-stops-and-suggested-connec"
+msgstr "Angabe der erwarteten Zugauslastung bei Unterwegshalten und Anschlussvorschlägen, sofern verfügbar."
+
+msgid "ui.changelog.internal-changes"
+msgstr "Interne Änderungen"
+
+msgid "ui.changelog.migrate-tr-welling-integration-to-tr-welling-api-v1-because-v0-is-being"
+msgstr "Umstellung der Träwelling-Anbindung auf Träwelling-API v1, da v0 sukzessive abgeschaltet wird. API v1 ist noch nicht stabil."
+
+msgid "ui.changelog.use-an-internal-hafas-mgate-exe-client-instead-of-transport-rest"
+msgstr "Nutzung eines internen HAFAS-mgate.exe-Clients anstelle von transport.rest."
+
+msgid "ui.changelog.show-estimated-arrival-at-the-destination-in-check-in-suggestions"
+msgstr "Angabe der geschätzten Ankunft am Ziel bei Check-in-Vorschlägen."
+
+msgid "ui.changelog.show-local-transit-connections-bus-and-light-rail-below-connecting-train"
+msgstr "Anzeige von Anschlussmöglichkeiten an den Nahverkehr (Bus und Stadtbahn) unterhalb der Anschlusszüge. Da travelynx derzeit keine Check-ins in Nahverkehrsmittel unterstützt, muss die Liste relevanter Ziele händisch unter Konto → Verbindungen gepflegt werden. Sofern eine zukünftige travelynx-Version Nahverkehrs-Check-ins unterstützt, entfällt diese Liste."
+
+msgid "ui.changelog.optional-links-to-external-services-e-g-dbf-or-bahn-expert-in-your-own-c"
+msgstr "Optionale Verlinkung externer Dienste (z.B. DBF oder bahn.expert) in der eigenen Check-in-Ansicht. Somit können von dort aus alle Abfahrten an einer Ziel- oder Unterwegsstation eingesehen werden. Diese Funktion ist standardmäßig deaktiviert und kann über Konto → Externe Dienste konfiguriert werden."
+
+msgid "ui.changelog.check-in-suggestions-for-connections-look-further-ahead-and-contain-fewe"
+msgstr "Check-in-Vorschläge für Anschlussverbindungen schauen weiter in die Zukunft und enthalten weniger nutzlose Vorschläge (z.B. Rückfahrt zur Ursprungsstation oder Weiterfahrt zu einem späteren Ziel mit dem Folgetakt)."
+
+msgid "ui.changelog.optional-links-to-external-departure-boards-in-the-current-train-s-stop"
+msgstr "Optionale Links zu externen Abfahrtsmonitoren in der Halteliste des aktuell ausgewählten Zugs. Die Abfahrtstafelseite kann bei den Konto-Einstellungen konfiguriert werden."
+
+msgid "ui.changelog.improved-linking-and-synchronization-with"
+msgstr "Verbesserte Verknüpfung und Synchronisierung mit"
+
+msgid "ui.changelog.inactive-user-accounts-receive-an-email-after-one-year-warning-that-dele"
+msgstr "Inaktive Nutzerkonten erhalten nach einem Jahr eine E-Mail, die auf die in vier Wochen folgende Löschung hinweist. Betreiber:innen einer selbstgehosteten travelynx-Instanz müssen hierzu"
+
+msgid "ui.changelog.in-travelynx-conf-see-examples-travelynx-conf"
+msgstr "in travelynx.conf setzen (siehe examples/travelynx.conf)."
+
+msgid "ui.changelog.mark-departures-without-real-time-data-on-the-departure-board-real-time"
+msgstr "Annotation von Fahrten mit fehlenden Echtzeitdaten in der Abfahrtstafel. Derzeit wird das Vorhandensein von Echtzeitdaten noch nicht im Fahrtenbuch gespeichert."
+
+msgid "ui.changelog.support-measures-to-prevent-email-spam-through-the-registration-form"
+msgstr "Unterstützung von Maßnahmen zum Schutz vor E-Mail-Spam über das Registrierungsformular."
+
+msgid "ui.changelog.account-names-can-now-be-changed-in-settings"
+msgstr "Kontonamen können jetzt in den Einstellungen geändert werden."
+
+msgid "ui.changelog.warning-for-tight-connections"
+msgstr "Hinweis bei knapper Umstiegszeit zu Anschlussverbindungen."
+
+msgid "ui.changelog.clearer-navigation-in-the-journey-list-and-statistics-view"
+msgstr "Übersichtlichere Navigation in der Fahrtenliste / Statistikansicht."
+
+msgid "ui.changelog.automatic-check-in-synchronization-with"
+msgstr "Automatische Check-in-Synchronisierung mit"
+
+msgid "ui.changelog.check-ins-can-be-transferred-either-from-tr-welling-to-travelynx-or-from"
+msgstr ". Check-ins können entweder von Träwelling zu travelynx oder von travelynx zu Träwelling übernommen werden. Die Funktion läuft vorerst als öffentliche Betaversion."
+
+msgid "ui.changelog.public-profile-the-current-status-and-last-ten-train-journeys-can-option"
+msgstr "Öffentliches Profil. Hier können auf Wunsch der aktuelle Status sowie die letzten zehn Zugfahrten angezeigt werden. Diese sind wahlweise gar nicht, nur mit Anmeldung oder öffentlich sichtbar. Zugfahrten, die älter als vier Wochen sind, können komplett verborgen werden."
+
+msgid "ui.changelog.analyze-train-journeys-to-and-from-specific-stations-by-year-and-month-t"
+msgstr "Auswertung von Zugfahrten von/nach bestimmten Stationen aufgeschlüsselt nach Jahr und Monat. Diese Daten können für die Angaben zur Pendlerpauschale bei der Steuererklärung nützlich sein."
+
+msgid "ui.changelog.csv-export-of-all-journeys"
+msgstr "CSV-Export aller Fahrten."
+
+msgid "ui.changelog.the-journey-status-page-available-through-share-can-now-display-details"
+msgstr "Die über „Teilen“ verfügbare Reisestatus-Seite kann nun auch Details beendeter Zugfahrten anzeigen, wenn die entsprechende Option in den"
+
+msgid "ui.changelog.privacy-settings"
+msgstr "Privatsphäre-Einstellungen"
+
+msgid "ui.changelog.is-enabled"
+msgstr "aktiv ist."
+
+msgid "ui.changelog.handle-canceled-stops-during-a-journey-or-after-check-in"
+msgstr "Behandlung von Haltausfällen während der Reise bzw. nach dem Check-in."
+
+msgid "ui.changelog.api-endpoint-to-import-train-journeys-not-tracked-in-travelynx"
+msgstr "API-Endpunkt zum Import nicht in travelynx getrackter Zugfahrten."
+
+msgid "ui.changelog.status-api-include-intermediate-stops-between-origin-and-destination"
+msgstr "Status-API: Angabe der Unterwegshalte zwischen Start und Ziel."
+
+msgid "ui.changelog.api-endpoint-for-checking-in-to-trains-updating-the-destination-and-undo"
+msgstr "API-Endpunkt zum Einchecken in Züge, aktualisieren der Zielwahl und Zurücknehmen des letzten Check-ins."
+
+msgid "ui.changelog.support-stations-added-or-changed-in-the-2020-timetable-year-the-origin"
+msgstr "Unterstützung der im Fahrplanjahr 2020 hinzugekommenen und geänderten Stationen. Start und Ziel von mit travelynx geloggten Fahrten sind nun vom Stationsnamen unabhängig (d.h. Namensänderungen werden automatisch übernommen)."
+
+msgid "ui.changelog.optional-comments-for-train-journeys-the-comment-for-the-current-journey"
+msgstr "Optionale Kommentare für Zugfahrten. Der Eintrag zur aktuellen Zugfahrt kann im öffentlichen Nutzerstatus angezeigt werden, wenn die entsprechende Option in den"
+
+msgid "ui.changelog.map-display-of-past-train-journeys-on-the-journey-history-page"
+msgstr "Kartographische Darstellung vergangener Zugfahrten auf der Fahrtenübersichtsseite."
+
+msgid "ui.changelog.generate-prefilled-passenger-rights-forms-for-train-cancellations-and-de"
+msgstr "Generierung vorausgefüllter Fahrgastrechteformulare bei Zugausfällen und Verspätungen ab 60 Minuten."
+
+msgid "ui.changelog.show-the-exit-side-for-individual-trains-and-destination-stations"
+msgstr "Angabe der Ausstiegsseite für einzelne Züge und Zielbahnhöfe."
+
+msgid "ui.changelog.show-train-formation-before-departure-train-formations-are-currently-onl"
+msgstr "Angabe der Wagenreihung vor der Abfahrt. Derzeit sind Wagenreihungen nur für Fernverkehrszüge verfügbar."
+
+msgid "ui.changelog.show-arrival-at-the-next-intermediate-stop-in-the-journey-status"
+msgstr "Ankunft am nächtsten Unterwegshalt im Reisestatus."
+
+msgid "ui.changelog.arrival-time-at-the-destination-is-now-immediately-available-even-for-lo"
+msgstr "Die Ankunftszeit am Ziel ist jetzt auch bei langen Fahrten sofort bekannt."
+
+msgid "ui.changelog.show-frequently-used-connections-on-the-departure-board-like-connecting"
+msgstr "Anzeige von häufig genutzten Verbindungen in der Abfahrtstafel. Wie bei den Anschlusszügen kann darüber direkt (inkl. Vorauswahl des Ziels) eingecheckt werden."
+
+msgid "ui.changelog.settings-page-to-disable-the-heuristic-for-connecting-trains-and-frequen"
+msgstr "Konfigurationsseite, um die Heuristik für Anschlusszüge und häufige Verbindungen zu deaktivieren."
+
+msgid "ui.changelog.show-connecting-trains-shortly-before-reaching-the-current-destination-a"
+msgstr "Anzeige von Anschlusszügen kurz vor Erreichen der aktuellen Zielstation. Nach Ankunft kann darüber direkt (inkl. Vorauswahl des neuen Ziels) eingecheckt werden. Die Heuristik berücksichtigt derzeit alle Stationen, die in den letzten sechs Wochen mehr als zweimal vom jeweiligen Bahnhof aus angefahren wurden."
+
+msgid "ui.changelog.dark-mode-patch-by"
+msgstr "Dark Mode (Patch von"
+
+msgid "ui.changelog.share-the-current-train-journey-currently-supported-only-in-chrome-andro"
+msgstr "Teilen der aktuellen Zugfahrt. Wird derzeit nur auf Chrome (Android), Opera (Android) und Safari (iOS / macOS) unterstützt."
+
+msgid "ui.changelog.to-a-configurable-url-on-check-in-and-check-out"
+msgstr "an eine konfigurierbare URL bei Check-in und Check-out."
+
+msgid "ui.changelog.public-status-at-status"
+msgstr "Öffentlicher Status unter „/status/"
+
+msgid "ui.changelog.opt-in-must-be-enabled-under"
+msgstr "“ (opt-in, muss unter"
+
+msgid "ui.changelog.text"
+msgstr "aktiviert werden)"
+
+msgid "ui.changelog.station-selection-by-geographic-coordinates"
+msgstr "Stationswahl per Geokoordinaten"
+
+msgid "ui.changelog.manual-check-in-and-automatic-check-out"
+msgstr "Manueller Check-in und automatischer Check-out"
+
+msgid "ui.changelog.journey-history-and-statistics"
+msgstr "Fahrtenübersicht und Statistiken"
+
+msgid "ui.changelog.status-api"
+msgstr "API zur Statusabfrage"
+
+# Account email and additional status messages
+
+msgid "ui.message.local-osm-rail-data-is-not-configured-or-readable"
+msgstr "Lokale OSM-Bahnnetzdaten sind nicht konfiguriert oder nicht lesbar."
+
+msgid "ui.message.the-osm-reconstruction-job-could-not-be-created-see-the-server"
+msgstr "Der OSM-Rekonstruktionsauftrag konnte nicht angelegt werden. Details stehen im Serverprotokoll."
+
+msgid "ui.message.local-osm-rail-data-is-not-readable"
+msgstr "Lokale OSM-Bahnnetzdaten sind nicht lesbar."
+
+msgid "ui.message.please-enter-at-least-one-via-station"
+msgstr "Bitte mindestens eine Zwischenstation angeben."
+
+msgid "ui.message.a-station-name-is-too-long"
+msgstr "Ein Stationsname ist zu lang."
+
+msgid "ui.message.the-route-preview-is-being-calculated"
+msgstr "Die Routenvorschau wird berechnet."
+
+msgid "ui.message.preview-discarded-the-existing-route-is-retained"
+msgstr "Vorschau verworfen. Die bisherige Route bleibt erhalten."
+
+msgid "ui.message.journey-was-changed-or-deleted"
+msgstr "Fahrt wurde geändert oder gelöscht"
+
+msgid "ui.message.osm-router-timed-out"
+msgstr "OSM-Router Zeitlimit erreicht"
+
+msgid "ui.message.at-least-one-stop-has-no-station-id-or-coordinates"
+msgstr "Mindestens ein Halt hat keine Stations-ID oder Koordinaten."
+
+msgid "ui.message.the-scheduled-duration-of-this-journey-is-0-teleportation-and"
+msgstr "Die geplante Dauer dieser Fahrt ist ≤ 0. Teleportation und Zeitreisen werden in diesem Universum nicht unterstützt."
+
+msgid "ui.message.the-duration-of-this-journey-is-0-teleportation-and-time-trave"
+msgstr "Die Dauer dieser Fahrt ist ≤ 0. Teleportation und Zeitreisen werden in diesem Universum nicht unterstützt."
+
+msgid "ui.message.the-calculated-speed-exceeds-2-000-km-h-that-seems-unrealistic"
+msgstr "Die berechnete Geschwindigkeit beträgt über 2000 km/h. Das wirkt unrealistisch."
+
+msgid "ui.message.no-journeys-on-this-day"
+msgstr "Keine Fahrten an diesem Tag."
+
+msgid "ui.message.one-station-without-coordinates-was-omitted"
+msgstr "Eine Station ohne Geokoordinaten wurde nicht berücksichtigt."
+
+msgid "ui.message.invalid-journey-id"
+msgstr "Invalid journey ID"
+
+msgid "ui.message.unknown-via"
+msgstr "Unbekannte Zwischenstation: %s"
+
+msgid "ui.message.unknown-stop"
+msgstr "Unbekannter Unterwegshalt: %s"
+
+msgid "ui.message.unknown-stations"
+msgstr "Unbekannte Station(en): %s"
+
+msgid "ui.message.invalid-time"
+msgstr "Ungültige Zeitangabe: %s"
+
+msgid "ui.message.invalid-datetime"
+msgstr "%s: Ungültiges Datums-/Zeitformat"
+
+msgid "ui.message.invalid-stop-time"
+msgstr "Ungültiger Zeitstempel am Halt %s"
+
+msgid "ui.message.track-stop-mismatch"
+msgstr "Der Track passt nicht zur Halteliste: %s konnte in Fahrtrichtung nicht innerhalb von 1,5 km zugeordnet werden."
+
+msgid "ui.message.timeout-minutes"
+msgstr "Berechnung nach %s Minuten abgebrochen."
+
+msgid "ui.message.timeout-seconds"
+msgstr "Berechnung nach %s Sekunden abgebrochen."
+
+msgid "ui.message.skipped-stations"
+msgstr "%s Stationen ohne Geokoordinaten wurden nicht berücksichtigt."
+
+msgid "ui.message.router-timeout"
+msgstr "OSM-Router Zeitlimit erreicht: %s s"
+
+msgid "ui.api.example.reason"
+msgstr "Begründung"
+
+msgid "ui.api.example.comment"
+msgstr "Beliebiger Text"
+
+msgid "ui.api.example.comment-short"
+msgstr "Kommentar"
+
+msgid "ui.webhooks.example-reason"
+msgstr "Grund für den Webhook-Aufruf"
+
+msgid "mail.request-details"
+msgstr " * Datum: %s\n * Client: %s\n * UserAgent: %s\n\n\nImpressum: %s\n"
+
+msgid "mail.registration.subject"
+msgstr "Registrierung bei travelynx"
+
+msgid "mail.registration.body"
+msgstr "Hallo %s!\n\nMit deiner E-Mail-Adresse (%s) wurde ein Account bei travelynx angelegt.\n\nFalls die Registrierung von dir ausging, kannst du den Account unter\n%s\nfreischalten.\nBeachte dabei die Nutzungsbedingungen: %s\n\nFalls nicht, ignoriere diese Mail bitte. Nach etwa 48 Stunden wird deine Mail-Adresse erneut zur Registrierung freigeschaltet. Falls auch diese fehlschlägt, werden wir sie dauerhaft sperren und keine Mails mehr dorthin schicken.\n\nDaten zur Registrierung:\n"
+
+msgid "mail.confirm-email.subject"
+msgstr "travelynx: Mail-Adresse bestätigen"
+
+msgid "mail.confirm-email.body"
+msgstr "Hallo %s,\n\nBitte bestätige unter <%s>, dass du mit dieser Adresse E-Mail empfangen kannst.\n\nDu erhältst diese Mail, da eine Änderung der deinem travelynx-Account zugeordneten Mail-Adresse beantragt wurde.\n\nDaten zur Anfrage:\n"
+
+msgid "mail.name-changed.subject"
+msgstr "travelynx: Name geändert"
+
+msgid "mail.name-changed.body"
+msgstr "Hallo %s,\n\nDer Name deines Travelynx-Accounts wurde erfolgreich geändert. Bitte beachte, dass du dich ab sofort nur mit dem neuen Namen anmelden kannst.\n\nAlter Name: %s\n\nNeuer Name: %s\n\nDaten zur Anfrage:\n"
+
+msgid "mail.password-changed.subject"
+msgstr "travelynx: Passwort geändert"
+
+msgid "mail.password-changed.body"
+msgstr "Hallo %s,\n\nDas Passwort deines travelynx-Accounts wurde soeben geändert.\n\nDaten zur Änderung:\n"
+
+msgid "mail.reset-password.subject"
+msgstr "travelynx: Neues Passwort"
+
+msgid "mail.reset-password.body"
+msgstr "Hallo %s,\n\nUnter %s\nkannst du ein neues Passwort für deinen travelynx-Account vergeben.\n\nDu erhältst diese Mail, da mit deinem Accountnamen und deiner Mail-Adresse ein Passwort-Reset angefordert wurde. Falls diese Anfrage nicht von dir ausging, kannst du sie ignorieren.\n\nDaten zur Anfrage:\n"
+
+msgid "mail.password-reset.subject"
+msgstr "travelynx: Passwort geändert"
+
+msgid "mail.password-reset.body"
+msgstr "Hallo %s,\n\nDas Passwort deines travelynx-Accounts wurde soeben über die „Passwort vergessen“-Funktion geändert.\n\nDaten zur Änderung:\n"
+
+msgid "ui.share.live"
+msgstr "Ich bin gerade %s %s %s nach %s #travelynx"
+
+msgid "ui.share.on-train"
+msgstr "in"
+
+msgid "ui.share.on-regional"
+msgstr "in der"
+
+msgid "ui.title.journey"
+msgstr "travelynx: Fahrt %s %s %s am %s"
+
+msgid "ui.title.journey-from-to"
+msgstr "Fahrt von %s nach %s"
+
+msgid "ui.title.on-date"
+msgstr " am "
+
+msgid "ui.message.gpx-no-journeys"
+msgstr "Keine Fahrten an diesem Tag."
+
+msgid "ui.region.at"
+msgstr "Österreich"
+
+msgid "ui.region.ch"
+msgstr "Schweiz"
+
+msgid "ui.region.ch-be"
+msgstr "Kanton Bern"
+
+msgid "ui.region.ch-ge"
+msgstr "Kanton Genf"
+
+msgid "ui.region.ch-lu"
+msgstr "Kanton Luzern"
+
+msgid "ui.region.ch-zh"
+msgstr "Kanton Zürich"
+
+msgid "ui.region.de"
+msgstr "Deutschland"
+
+msgid "ui.region.de-by"
+msgstr "Bayern"
+
+msgid "ui.region.de-he"
+msgstr "Hessen"
+
+msgid "ui.region.de-mv"
+msgstr "Mecklenburg-Vorpommern"
+
+msgid "ui.region.de-ni"
+msgstr "Niedersachsen"
+
+msgid "ui.region.de-nw"
+msgstr "Nordrhein-Westfalen"
+
+msgid "ui.region.de-rp"
+msgstr "Rheinland-Pfalz"
+
+msgid "ui.region.de-st"
+msgstr "Sachsen-Anhalt"
+
+msgid "ui.region.de-th"
+msgstr "Thüringen"
+
+msgid "ui.region.dk"
+msgstr "Dänemark"
+
+msgid "ui.region.gb-nir"
+msgstr "Nordirland"
+
+msgid "ui.region.ie"
+msgstr "Irland"
+
+msgid "ui.osm-correction-via.remove-numbered"
+msgstr "Zwischenstation %s entfernen"
+
+msgid "ui.message.stop-times-order"
+msgstr "Zeitstempel der Unterwegshalte müssen monoton steigend sein (keine Zeitreisen und keine Portale)"
+
+msgid "ui.message.many-stops"
+msgstr "Die Fahrt hat %s Unterwegshalte.  Stimmt das wirklich?"
+
+msgid "ui.message.unknown-stops"
+msgstr "Unbekannte Unterwegshalte: %s"

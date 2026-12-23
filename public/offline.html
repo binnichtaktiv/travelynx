@@ -26,5 +26,16 @@
     <p>travelynx funktioniert nur mit Internetverbindung.</p>
     <button type="button" onclick="location.reload()">Erneut versuchen</button>
   </main>
+  <script>
+    try {
+      const language = localStorage.getItem('language') || navigator.language;
+      if (!/^de(?:-|$)/i.test(language)) {
+        document.documentElement.lang = 'en-US';
+        document.querySelector('h1').textContent = 'Server unavailable';
+        document.querySelector('main p').textContent = 'travelynx requires an internet connection.';
+        document.querySelector('main button').textContent = 'Try again';
+      }
+    } catch (e) { /* German static fallback. */ }
+  </script>
 </body>
 </html>

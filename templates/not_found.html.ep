@@ -2,12 +2,12 @@
 	<div class="col s12">
 		<div class="card caution-color">
 			<div class="card-content white-text">
-				<span class="card-title">404 – Nicht gefunden</span>
+				<span class="card-title"><%= L('ui.not-found.404-not-found') %></span>
 				% if (my $m = stash('message')) {
-					<p><%= $m %></p>
+					<p><%= localized_message($m) %></p>
 				% }
 				% else {
-					<p>Diese Seite gibt es hier nicht.</p>
+					<p><%= L('ui.not-found.this-page-does-not-exist') %></p>
 				% }
 			</div>
 		</div>

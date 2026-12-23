@@ -4,13 +4,13 @@
 		<strong><%= $timeline->[0]->{followee_name} %></strong>
 	% }
 	% if (@{$timeline} == 1) {
-		ist gerade <%= stash('from_checkin') ? 'auch' : q{} %> unterwegs
+		<%= L('ui.timeline-link.is-currently') %> <%= stash('from_checkin') ? 'auch' : q{} %> <%= L('ui.timeline-link.traveling') %>
 	% }
 	% elsif (@{$timeline} == 2) {
-		und <strong><%= $timeline->[1]->{followee_name} %></strong> sind gerade <%= stash('from_checkin') ? 'auch' : q{} %> unterwegs
+		<%= L('about.developed-by.and') %> <strong><%= $timeline->[1]->{followee_name} %></strong> <%= L('ui.timeline-link.are-currently') %> <%= stash('from_checkin') ? 'auch' : q{} %> <%= L('ui.timeline-link.traveling') %>
 	% }
 	% else {
-		<strong><%= scalar @{$timeline} %></strong> Nutzer sind gerade <%= stash('from_checkin') ? 'auch' : q{} %> unterwegs
+		<strong><%= scalar @{$timeline} %></strong> <%= L('ui.timeline-link.users-are-currently') %> <%= stash('from_checkin') ? 'auch' : q{} %> <%= L('ui.timeline-link.traveling') %>
 	% }
 	</a>
 </div>

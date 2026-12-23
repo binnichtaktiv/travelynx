@@ -15,8 +15,8 @@ document.addEventListener('DOMContentLoaded', function () {
 			input.id = 'via-' + index;
 			input.required = index === 0 && segment.selectedOptions[0].dataset.saved !== '1';
 			label.htmlFor = input.id;
-			label.textContent = 'Zwischenstation ' + (index + 1);
-			remove.setAttribute('aria-label', label.textContent + ' entfernen');
+			label.textContent = list.dataset.viaLabel + ' ' + (index + 1);
+			remove.setAttribute('aria-label', list.dataset.viaRemove.replace('%s', String(index + 1)));
 			// Keep at least one editable field.
 			remove.disabled = rows.length === 1;
 		});

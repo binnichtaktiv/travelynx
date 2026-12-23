@@ -7,11 +7,9 @@
 		<div class="col s12">
 			<div class="card success-color">
 				<div class="card-content white-text">
-					<span class="card-title">Änderung der E-Mail-Adresse wird durchgeführt</span>
+					<span class="card-title"><%= L('ui.change-mail.email-address-change-pending') %></span>
 					<p>
-						Ein für zwei Tage gültiger Bestätigungs-Link wurde an die
-						angegebene E-Mail-Adresse verschickt. Sobald du ihn aufgerufen
-						hast, wird die neue Adresse in deinem Benutzerkonto eingetragen.
+						<%= L('ui.change-mail.a-confirmation-link-valid-for-two-days') %>
 					</p>
 				</div>
 			</div>
@@ -19,19 +17,19 @@
 	</div>
 % }
 
-<h1>E-Mail-Adresse ändern</h1>
+<h1><%= L('ui.change-mail.change-email-address') %></h1>
 %= form_for '/account/mail' => (method => 'POST') => begin
 	%= csrf_field
 	<div class="row">
 		<div class="input-field col s12">
 			<i class="material-icons prefix">lock</i>
 			%= password_field 'password', id => 'password', class => 'validate', required => undef, autocomplete => 'current-password'
-			<label for="password">Aktuelles Passwort</label>
+			<label for="password"><%= L('ui.change-mail.current-password') %></label>
 		</div>
 		<div class="input-field col s12">
 			<i class="material-icons prefix">email</i>
 			%= email_field 'email', id => 'email', class => 'validate', required => undef, maxlength => 250
-			<label for="email">Neue E-Mail-Adresse</label>
+			<label for="email"><%= L('ui.change-mail.new-email-address') %></label>
 		</div>
 	</div>
 	<div class="row">
@@ -39,7 +37,7 @@
 		</div>
 		<div class="col s6 m6 l6 center-align">
 			<button class="btn waves-effect waves-light" type="submit" name="action" value="update_mail">
-				Ändern
+				<%= L('ui.change-mail.change') %>
 				<i class="material-icons right">send</i>
 			</button>
 		</div>

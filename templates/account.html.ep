@@ -188,44 +188,44 @@
 					</td>
 				</tr>
 				<tr>
-					<th scope="row">Dir folg<%= $num_followers == 1 ? 't' : 'en' %></th>
+					<th scope="row"><%= $num_followers == 1 ? L('ui.account.one-follower') : L('ui.account.followers-label') %></th>
 					<td>
 						% if ($num_followers == 0) {
-							<span style="color: #999999;">keine Nutzer</span>
+							<span style="color: #999999;"><%= L('ui.account.no-users') %></span>
 						% }
 						% elsif ($num_followers == 1) {
-							<a href="/account/social/followers"><strong>ein</strong> Nutzer</a>
+							<a href="/account/social/followers"><strong><%= L('ui.account.one') %></strong> <%= L('ui.account.user') %></a>
 						% }
 						% else {
-							<a href="/account/social/followers"><strong><%= $num_followers %></strong> Nutzer</a>
+							<a href="/account/social/followers"><strong><%= $num_followers %></strong> <%= L('ui.account.users') %></a>
 						% }
 					</td>
 				</tr>
 				<tr>
-					<th scope="row">Du folgst</th>
+					<th scope="row"><%= L('ui.account.following') %></th>
 					<td>
 						% if ($num_following == 0) {
-							<span style="color: #999999;">keinen Nutzern</span>
+							<span style="color: #999999;"><%= L('ui.account.no-users-2') %></span>
 						% }
 						% elsif ($num_following == 1) {
-							<a href="/account/social/follows"><strong>einem</strong> Nutzer</a>
+							<a href="/account/social/follows"><strong><%= L('ui.account.one-2') %></strong> <%= L('ui.account.user') %></a>
 						% }
 						% else {
-							<a href="/account/social/follows"><strong><%= $num_following %></strong> Nutzern</a>
+							<a href="/account/social/follows"><strong><%= $num_following %></strong> <%= L('ui.account.users-2') %></a>
 						% }
 					</td>
 				</tr>
 				<tr>
-					<th scope="row">Blockiert</th>
+					<th scope="row"><%= L('ui.account.blocked') %></th>
 					<td>
 						% if ($num_blocked == 0) {
-							<span style="color: #999999;">keine Nutzer</span>
+							<span style="color: #999999;"><%= L('ui.account.no-users') %></span>
 						% }
 						% elsif ($num_blocked == 1) {
-							<a href="/account/social/blocks"><strong>ein</strong> Nutzer</a>
+							<a href="/account/social/blocks"><strong><%= L('ui.account.one') %></strong> <%= L('ui.account.user') %></a>
 						% }
 						% else {
-							<a href="/account/social/blocks"><strong><%= $num_blocked %></strong> Nutzer</a>
+							<a href="/account/social/blocks"><strong><%= $num_blocked %></strong> <%= L('ui.account.users') %></a>
 						% }
 					</td>
 				</tr>
@@ -236,7 +236,7 @@
 % else {
 	<div class="row">
 		<div class="col s12">
-			<a href="/p/<%= $acc->{name} %>">Öffentliches Profil</a>
+			<a href="/p/<%= $acc->{name} %>"><%= L('ui.account.public-profile') %></a>
 		</div>
 	</div>
 % }
@@ -246,10 +246,7 @@
 	<div class="col s12">
 		<h2>API</h2>
 		<p>
-			Die folgenden API-Token erlauben den passwortlosen automatisierten Zugriff auf
-			API-Endpunkte.  Bitte umsichtig behandeln – sobald ein Token gesetzt
-			ist, können damit ohne Anmeldedaten alle zugehörigen API-Aktionen
-			ausgeführt werden. <a href="/api">Dokumentation</a>.
+			<%= L('ui.account.the-following-api-tokens-allow-automated-access-to-api-endpoints-without') %> <a href="/api"><%= L('ui.account.documentation') %></a>.
 		</p>
 		<table class="striped">
 			<tr>
@@ -267,10 +264,10 @@
 						%= csrf_field
 						%= hidden_field 'token' => 'status'
 						<button class="btn waves-effect waves-light" type="submit" name="action" value="generate">
-							Generieren
+							<%= L('ui.account.generate') %>
 						</button>
 						<button class="btn waves-effect waves-light caution-color" type="submit" name="action" value="delete">
-							Löschen
+							<%= L('journey.delete') %>
 						</button>
 					%= end
 				</td>
@@ -299,7 +296,7 @@
 				</td>
 			</tr>-->
 			<tr>
-				<th scope="row">Fahrten</th>
+				<th scope="row"><%= L('ui.account.journeys') %></th>
 				<td>
 					% if ($token->{travel}) {
 						%= $acc->{id} . '-' . $token->{travel}
@@ -313,16 +310,16 @@
 						%= csrf_field
 						%= hidden_field 'token' => 'travel'
 						<button class="btn waves-effect waves-light" type="submit" name="action" value="generate">
-							Generieren
+							<%= L('ui.account.generate') %>
 						</button>
 						<button class="btn waves-effect waves-light red" type="submit" name="action" value="delete">
-							Löschen
+							<%= L('journey.delete') %>
 						</button>
 					%= end
 				</td>
 			</tr>
 			<tr>
-				<th scope="row">Datenimport</th>
+				<th scope="row"><%= L('ui.account.data-import') %></th>
 				<td>
 					% if ($token->{import}) {
 						%= $acc->{id} . '-' . $token->{import}
@@ -336,10 +333,10 @@
 						%= csrf_field
 						%= hidden_field 'token' => 'import'
 						<button class="btn waves-effect waves-light" type="submit" name="action" value="generate">
-							Generieren
+							<%= L('ui.account.generate') %>
 						</button>
 						<button class="btn waves-effect waves-light red" type="submit" name="action" value="delete">
-							Löschen
+							<%= L('journey.delete') %>
 						</button>
 					%= end
 				</td>
@@ -350,16 +347,15 @@
 
 <div class="row">
 	<div class="col s12">
-		<h2>Datenexport</h2>
+		<h2><%= L('ui.account.data-export') %></h2>
 		<p>
-			Hier besteht die Möglichkeit, sämtliche Daten (Einstellungen, Profil und Fahrten) des eigenen Kontos zu exportieren.
-			Diese können beispielsweise als Sicherungskopie, DSGVO-Export oder (zusammen mit <a href="/static/stops.csv">stops.csv</a>) zur Migration auf eine andere travelynx-Instanz genutzt werden.
+			<%= L('ui.account.you-can-export-all-data-associated-with-your-account-settings-profile-an') %> <a href="/static/stops.csv">stops.csv</a><%= L('ui.account.to-migrate-to-another-travelynx-instance') %>
 		</p>
 		%= form_for 'account_export' => begin
 		%= csrf_field
 			<div class="center-align">
 				<button class="btn waves-effect waves-light" type="submit" name="action" value="export">
-					Rohdaten herunterladen
+					<%= L('ui.account.download-raw-data') %>
 				</button>
 			</div>
 		%= end
@@ -369,12 +365,9 @@
 % if (not $acc->{deletion_requested}) {
 	<div class="row">
 		<div class="col s12">
-			<h2>Löschen</h2>
+			<h2><%= L('journey.delete') %></h2>
 			<p>
-				Der Löschauftrag wird vorgemerkt und erst nach drei Tagen
-				umgesetzt, bis dahin kann er jederzeit zurückgenommen werden.  Nach
-				Ablauf der drei Tage wird das Konto mit allen zugehörigen
-				Reisedaten ohne weitere Rückfragen entfernt.
+				<%= L('ui.account.deletion-is-scheduled-for-three-days-later-and-can-be-canceled-at-any-ti') %>
 			</p>
 		</div>
 	</div>
@@ -383,12 +376,12 @@
 			<div class="input-field col s12 m12 l8">
 				<i class="material-icons prefix">lock</i>
 				%= password_field 'password', id => 'password', class => 'validate', required => undef, autocomplete => 'current-password'
-				<label for="password">Passwort</label>
+				<label for="password"><%= L('account.password') %></label>
 			</div>
 			<div class="input-field col s12 m12 l4 center-align">
 				%= csrf_field
 				<button class="btn waves-effect waves-light caution-color" type="submit" name="action" value="delete">
-					Konto löschen
+					<%= L('ui.account.delete-account') %>
 				</button>
 			</div>
 		%= end

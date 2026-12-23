@@ -3974,6 +3974,21 @@ qq{select distinct checkout_station_id from in_transit where backend_id = 0;}
 		});
 	},
 
+	# v81 -> v82: migrate account preferences to the supported locales.
+	sub {
+		my ($db) = @_;
+		$db->query(q{
+			update users set language = coalesce(
+				(select case when pref ~* '^de([-_]|$)' then 'de-DE' else 'en-US' end
+				 from unnest(string_to_array(users.language, '|')) with ordinality as p(pref, ord)
+				 where pref ~* '^(de|en)([-_]|$)' order by ord limit 1),
+				'en-US')
+			where language is not null and language <> ''
+				and language not in ('de-DE', 'en-US');
+			update schema_version set version = 82;
+		});
+	},
+
 );
 
 sub sync_dbdb {

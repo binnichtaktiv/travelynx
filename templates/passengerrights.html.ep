@@ -1,15 +1,11 @@
-<h1>Fahrgastrechte</h1>
+<h1><%= L('ui.history.passenger-rights') %></h1>
 <div class="row">
 	<div class="col s12">
 		<p>
-			Ab 60 Minuten Verspätung am Ziel besteht in einigen Fällen ein
-			Entschädigungsanspruch gegenüber dem Verkehrsunternehmen.
-			Dieser kann mit dem Fahrgastrechteformular oder online geltend
-			gemacht werden.
+			<%= L('ui.passengerrights.with-a-delay-of-at-least-60') %>
 		</p>
 		<p>
-			Die folgenden Fahrten sind wahrscheinliche Kandidaten dafür.
-			Details zur jeweiligen Fahrt sind bereits im Formular eingetragen.
+			<%= L('ui.passengerrights.the-following-journeys-are-likely-candidates-journey') %>
 		</p>
 	</div>
 </div>
@@ -19,10 +15,10 @@
 		<table class="striped">
 			<thead>
 				<tr>
-					<th>Datum</th>
-					<th>Fahrt</th>
-					<th>Grund</th>
-					<th>Formular</th>
+					<th><%= L('sorted-history.date') %></th>
+					<th><%= L('ui.add-journey.journey') %></th>
+					<th><%= L('ui.passengerrights.reason') %></th>
+					<th><%= L('ui.passengerrights.form') %></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -43,11 +39,11 @@
 						<td>
 							% if ($journey->{cancelled}) {
 								% if ($journey->{has_substitute}) {
-									Ausfall, Ersatzverbindung
+									<%= L('ui.passengerrights.cancellation-alternative-connection') %>
 									%= sprintf('%+d', $journey->{substitute_delay})
 								% }
 								% else {
-									Ausfall ohne Ersatzverbindung
+									<%= L('ui.passengerrights.cancellation-without-alternative-connection') %>
 								% }
 							% }
 							% elsif ($journey->{connection}) {
@@ -77,11 +73,7 @@
 <div class="row">
 	<div class="col s12">
 		<p>
-			Bei Abo-Tickets besteht teilweise die Möglichkeit, bereits ab 20
-			Minuten Verspätung Fahrten gesammelt zu Entschädigungszwecken
-			einzureichen. Die folgenden Fahrten sind Kandidaten dafür.
-			Fahrten mit einer Verspätung von 60 Minuten oder mehr werden hier
-			nicht aufgeführt.
+			<%= L('ui.passengerrights.some-season-tickets-allow-multiple-claims-for') %>
 		</p>
 	</div>
 </div>
@@ -91,9 +83,9 @@
 		<table class="striped">
 			<thead>
 				<tr>
-					<th>Datum</th>
-					<th>Fahrt</th>
-					<th>Verspätung</th>
+					<th><%= L('sorted-history.date') %></th>
+					<th><%= L('ui.add-journey.journey') %></th>
+					<th><%= L('sorted-history.delay') %></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -114,11 +106,11 @@
 						<td>
 							% if ($journey->{cancelled}) {
 								% if ($journey->{has_substitute}) {
-									Ausfall, Ersatzverbindung
+									<%= L('ui.passengerrights.cancellation-alternative-connection') %>
 									%= sprintf('%+d', $journey->{substitute_delay})
 								% }
 								% else {
-									Ausfall ohne Ersatzverbindung
+									<%= L('ui.passengerrights.cancellation-without-alternative-connection') %>
 								% }
 							% }
 							% elsif ($journey->{connection}) {

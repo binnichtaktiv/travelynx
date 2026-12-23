@@ -6,7 +6,7 @@
 
 <div class="row">
 	<div class="col s12">
-		Die folgenden API-Endpunkte werden aktuell unterstützt.
+		<%= L('ui.api-documentation.the-following-api-endpoints-are-currently-supported') %>
 	</div>
 </div>
 
@@ -22,55 +22,55 @@
 			% }
 		</p>
 		<p>
-		Beispiel / Layout:
+		<%= L('ui.api-documentation.example-structure') %>
 		</p>
 		<pre class="api-example">
 {
-	"deprecated" : true / false, <span class="explanation">(falls true: Diese API-Version wird irgendwann abgeschaltet, bitte auf eine neue umsteigen)</span>
-	"actionTime" : 1234567, <span class="explanation">(Unix-Zeitstempel des letzten Check-in/Check-out)</span>
+	"deprecated" : true / false, <span class="explanation"><%= L('ui.api-documentation.if-true-this-api-version-will-eventually') %></span>
+	"actionTime" : 1234567, <span class="explanation"><%= L('ui.api-documentation.unix-timestamp-of-the-last-check-in-check-out') %></span>
 	"checkedIn" : true / false,
-	"comment": "Kommentar",
+	"comment": "<%= L('ui.api.example.comment-short') %>",
 	"backend": {
 		"id": 1,
 		"name": "DB",
 		"type": "HAFAS",
 	},
-	"fromStation" : { <span class="explanation">(letzter Check-in)</span>
+	"fromStation" : { <span class="explanation"><%= L('ui.api-documentation.last-check-in') %></span>
 		"name" : "Essen Hbf",
-		"ds100" : "EE", <span class="explanation">(ggf. null)</span>
+		"ds100" : "EE", <span class="explanation"><%= L('ui.api-documentation.may-be-null') %></span>
 		"uic" : 8000098,
 		"latitude" : 51.451355,
 		"longitude" : 7.014793,
-		"platform" : "12", <span class="explanation">(ggf. null)</span>
+		"platform" : "12", <span class="explanation"><%= L('ui.api-documentation.may-be-null') %></span>
 		"scheduledTime": 1556083680,
 		"realTime": 1556083680
 	},
-	"toStation" : { <span class="explanation">(zugehöriger Check-out. Wenn noch nicht eingetragen, sind alle Felder null)</span>
+	"toStation" : { <span class="explanation"><%= L('ui.api-documentation.corresponding-check-out-all-fields-are-null-if-not-yet-recorded') %></span>
 		"name" : "Essen Stadtwald",
-		"ds100" : "EESA", <span class="explanation">(ggf. null)</span>
+		"ds100" : "EESA", <span class="explanation"><%= L('ui.api-documentation.may-be-null') %></span>
 		"uic" : 8001896,
 		"latitude" : 51.422853,
 		"longitude" : 7.023296,
-		"platform" : "2", <span class="explanation">(ggf. null)</span>
-		"scheduledTime": 1556083980, <span class="explanation">(ggf. null)</span>
-		"realTime": 1556083980 <span class="explanation">(ggf. null)</span>
+		"platform" : "2", <span class="explanation"><%= L('ui.api-documentation.may-be-null') %></span>
+		"scheduledTime": 1556083980, <span class="explanation"><%= L('ui.api-documentation.may-be-null') %></span>
+		"realTime": 1556083980 <span class="explanation"><%= L('ui.api-documentation.may-be-null') %></span>
 	},
-	"intermediateStops" : [ <span class="explanation">(Unterwegshalte zwischen fromStation und toStation) </span>
+	"intermediateStops" : [ <span class="explanation"><%= L('ui.api-documentation.intermediate-stops-between-fromstation-and-tostation') %> </span>
 		{
 			"name" : "Essen Süd",
-			"scheduledArrival" : 1556083800, <span class="explanation">(ggf. null)</span>
-			"realArrival" : 1556083800, <span class="explanation">(ggf. null, nach Ankunft identisch mit scheduledArrival)</span>
-			"scheduledDeparture" : 1556083860, <span class="explanation">(ggf. null)</span>
-			"realDeparture" : 1556083860 <span class="explanation">(ggf. null, nach Abfahrt identisch mit scheduledDeparture)</span>
+			"scheduledArrival" : 1556083800, <span class="explanation"><%= L('ui.api-documentation.may-be-null') %></span>
+			"realArrival" : 1556083800, <span class="explanation"><%= L('ui.api-documentation.may-be-null-after-arrival-matches-scheduledarrival') %></span>
+			"scheduledDeparture" : 1556083860, <span class="explanation"><%= L('ui.api-documentation.may-be-null') %></span>
+			"realDeparture" : 1556083860 <span class="explanation"><%= L('ui.api-documentation.may-be-null-after-departure-matches-scheduleddeparture') %></span>
 		},
 		<span class="explanation">…</span>
 	],
 	"train" : {
-		"type" : "S", <span class="explanation">(aktueller / letzter Fahrttyp)</span>
-		"line" : "6", <span class="explanation">(Linie als String, nicht immer numerisch, ggf. null)</span>
-		"no" : "30634", <span class="explanation">(Fahrtnummer als String, ggf. null oder leer)</span>
-		"id" : "7512500863736016593" <span class="explanation">(IRIS- oder HAFAS-spezifische Fahrt-ID)</span>
-		"hafasId" : "1|224479|0|80|30082023" <span class="explanation">(HAFAS-spezifische Fahrt-ID falls bekannt, ggf. null)</span>
+		"type" : "S", <span class="explanation"><%= L('ui.api-documentation.current-last-journey-type') %></span>
+		"line" : "6", <span class="explanation"><%= L('ui.api-documentation.line-as-a-string-not-always-numeric-may-be-null') %></span>
+		"no" : "30634", <span class="explanation"><%= L('ui.api-documentation.journey-number-as-a-string-may-be-null-or-empty') %></span>
+		"id" : "7512500863736016593" <span class="explanation"><%= L('ui.api-documentation.iris-or-hafas-specific-journey-id') %></span>
+		"hafasId" : "1|224479|0|80|30082023" <span class="explanation"><%= L('ui.api-documentation.hafas-specific-journey-id-if-known-otherwise-null') %></span>
 	},
 	"visibility" : {
 		"desc": "private" / "unlisted" / "followers" / "travelynx" / "public",
@@ -79,40 +79,27 @@
 }
 		</pre>
 		<p>
-			Im Fehlerfall: <span style="font-family: Monospace;">{ "error" : "Begründung" }</span>
+			<%= L('ui.api-documentation.on-error') %> <span style="font-family: Monospace;">{ "error" : "<%= L('ui.api.example.reason') %>" }</span>
 		</p>
 	</div>
 </div>
 
-<h2>Fahrten</h2>
+<h2><%= L('ui.account.journeys') %></h2>
 <div class="row">
 	<div class="col s12">
 		<p>
-			Check-in per API. Sobald eine Zielstation bekannt ist, erfolgt der
-			Check-out wie beim Webinterface automatisch spätestens eine halbe
-			Stunde nach Ankunft.  Bitte beachten: Es wird nicht überprüft, ob
-			die angegebene Zielstation in der vorgesehenen Route der Fahrt
-			vorkommt oder nicht.
+			<%= L('ui.api-documentation.check-in-via-the-api-once-a') %>
 		</p>
 		<p>
-			Falls du zum Check-in-Zeitpunkt bereits in eine andere Fahrt
-			eingecheckt bist, wirst du zunächst am gewählten Startbahnhof aus
-			diesem ausgecheckt.  Der Check-out erfolgt unabhängig davon, ob die
-			vorherige Fahrt an dieser Station verkehrt oder nicht. Falls nach
-			einem Check-in ohne Zielwahl innerhalb von 48 Stunden kein
-			Zielbahnhof nachgetragen wird, wird der Check-in automatisch
-			rückgängig gemacht.
+			<%= L('ui.api-documentation.if-you-are-already-checked-in-to') %>
 		</p>
 		<p>
-			Das Verhalten des Check-out-Endpunkts hängt vom Zeitpunkt ab. Wenn die
-			Fahrt den angegebenen Zielbahnhof bereits erreicht hat, wird dort
-			ausgecheckt. Andernfalls wird das Reiseziel aktualisiert und
-			spätestens eine halbe Stunde nach Ankunft automatisch ausgecheckt.
+			<%= L('ui.api-documentation.the-behavior-of-the-check-out-endpoint') %>
 		</p>
 		<p style="font-family: Monospace;">
 			curl -X POST -H "Content-Type: application/json" -d '{"token":"<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>"}' <%= $api_root %>/travel
 		</p>
-		<p>Nutzdaten zum Einchecken per IRIS-Backend (Schienenverkehr DE/DB), optional mit Zielwahl:</p>
+		<p><%= L('ui.api-documentation.request-body-for-check-in-via-the') %></p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>",
@@ -121,51 +108,51 @@
 		"type" : "ICE",
 		"no" : "1234",
 	}
-	"fromStation" : "Essen Hbf", <span class="explanation">(DS100 oder EVA-Nummer sind ebenfalls möglich)</span>
-	"toStation" : "Berlin Hbf", <span class="explanation">(optional, DS100 oder EVA-Nummer sind ebenfalls möglich)</span>
-	"comment" : "Beliebiger Text" <span class="explanation">(optional, überschreibt vorherigen Kommentar)</span>
+	"fromStation" : "Essen Hbf", <span class="explanation"><%= L('ui.api-documentation.ds100-or-eva-number-is-also-accepted') %></span>
+	"toStation" : "Berlin Hbf", <span class="explanation"><%= L('ui.api-documentation.optional-ds100-or-eva-number-is-also-accepted') %></span>
+	"comment" : "<%= L('ui.api.example.comment') %>" <span class="explanation"><%= L('ui.api-documentation.optional-replaces-the-previous-comment') %></span>
 }
 		</pre>
-		<p>Nutzdaten zum Einchecken per HAFAS-Backend (Nahverkehr und außerhalb DE/DB), optional mit Zielwahl. fromStation und toStation müssen mit den Unterwegshalten übereinstimmen, z.B. "Hauptbahnhof (U Gleis 2+4), Essen (Ruhr)" statt "Essen Hbf".</p>
+		<p><%= L('ui.api-documentation.request-body-for-check-in-via-the-2') %></p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>",
 	"action" : "checkin",
-	"dbris" : "bahn.de", <span class="explanation">(DBRIS-Instanz – Default: bahn.de)</span>
-	"hafas" : null, <span class="explanation">(HAFAS-Instanz, falls verwendet, sonste null)</span>
+	"dbris" : "bahn.de", <span class="explanation"><%= L('ui.api-documentation.dbris-instance-default-bahn-de') %></span>
+	"hafas" : null, <span class="explanation"><%= L('ui.api-documentation.hafas-instance-if-used-otherwise-null') %></span>
 	"train" : {
 		"journeyID" : "2|#VN#1#ST#1742845592#PI#0#ZI#315136#TA#0#DA#270325#1S#8000080#1T#1841#LS#8006486#LT#2024#PU#80#RT#1#CA#RE#ZE#10773#ZB#RE10773#PC#3#FR#8000080#FT#1841#TO#8006486#TT#2024#",
 	}
-	"fromStation" : 8000080, <span class="explanation">(Name oder EVA-Nummer – bei bahn.de nur EVA-Nummer)</span>
-	"toStation" : 8006486, <span class="explanation">(optional, Name oder EVA-Nummer – bei bahn.de nur EVA-Nummer)</span>
-	"comment" : "Beliebiger Text" <span class="explanation">(optional, überschreibt vorherigen Kommentar)</span>
+	"fromStation" : 8000080, <span class="explanation"><%= L('ui.api-documentation.name-or-eva-number-for-bahn-de-eva-number-only') %></span>
+	"toStation" : 8006486, <span class="explanation"><%= L('ui.api-documentation.optional-name-or-eva-number-for-bahn-de-eva-number-only') %></span>
+	"comment" : "<%= L('ui.api.example.comment') %>" <span class="explanation"><%= L('ui.api-documentation.optional-replaces-the-previous-comment') %></span>
 }
 		</pre>
-		<p>Nutzdaten zum Einchecken per MOTIS-Backend (Transitous), optional mit Zielwahl. toStation muss mit den Unterwegshalten übereinstimmen, z.B. "Hauptbahnhof (U Gleis 2+4), Essen (Ruhr)" statt "Essen Hbf".</p>
+		<p><%= L('ui.api-documentation.request-body-for-check-in-via-the-3') %></p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>",
 	"action" : "checkin",
-	"motis" : "transitous", <span class="explanation">(MOTIS-Instanz)</span>
+	"motis" : "transitous", <span class="explanation"><%= L('ui.api-documentation.motis-instance') %></span>
 	"train" : {
 		"journeyID" : "20261005_00:21_de-DELFI_3426294544", <span class="explanation">(MOTIS tripId)</span>
 	}
 	"fromStation" : "de-DELFI_de:05374:44101:7:72", <span class="explanation">(MOTIS stopId)</span>
-	"toStation" : "Gummersbach Bf", <span class="explanation">(optional, zurzeit Name, siehe <a target="_blank" href="https://codeberg.org/derf/travelynx/issues/7">Codeberg-Issue</a>)</span>
-	"comment" : "Beliebiger Text" <span class="explanation">(optional, überschreibt vorherigen Kommentar)</span>
+	"toStation" : "Gummersbach Bf", <span class="explanation"><%= L('ui.api-documentation.optional-currently-name-see') %> <a target="_blank" href="https://codeberg.org/derf/travelynx/issues/7"><%= L('ui.api-documentation.codeberg-issue') %></a>)</span>
+	"comment" : "<%= L('ui.api.example.comment') %>" <span class="explanation"><%= L('ui.api-documentation.optional-replaces-the-previous-comment') %></span>
 }
 		</pre>
-		<p>Nutzdaten zur Wahl eines neuen Ziels, wenn bereits eingecheckt:</p>
+		<p><%= L('ui.api-documentation.request-body-for-selecting-a-new-destination') %></p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>",
 	"action" : "checkout",
-	"force" : true/false, <span class="explanation">(wenn true: Check-out jetzt durchführen und auftretende Fehler ignorieren. Kann zu Logeinträgen ohne Ankunftszeit führen.)</span>
-	"toStation" : "Berlin Hbf", <span class="explanation">(DS100 oder EVA-Nummer sind ebenfalls möglich)</span>
-	"comment" : "Beliebiger Text" <span class="explanation">(optional, überschreibt vorherigen Kommentar)</span>
+	"force" : true/false, <span class="explanation"><%= L('ui.api-documentation.if-true-check-out-now-and-ignore') %></span>
+	"toStation" : "Berlin Hbf", <span class="explanation"><%= L('ui.api-documentation.ds100-or-eva-number-is-also-accepted') %></span>
+	"comment" : "<%= L('ui.api.example.comment') %>" <span class="explanation"><%= L('ui.api-documentation.optional-replaces-the-previous-comment') %></span>
 }
 		</pre>
-		<p>Nutzdaten zum Rückgängigmachen eines Check-ins (nur während der Fahrt möglich):</p>
+		<p><%= L('ui.api-documentation.request-body-for-undoing-a-check-in') %></p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>",
@@ -173,94 +160,89 @@
 }
 		</pre>
 		<p>
-			Antwort bei Erfolg:
+			<%= L('ui.api-documentation.success-response') %>
 		</p>
 		<pre class="api-example">
 {
 	"success" : true,
-	"deprecated" : true / false, <span class="explanation">(falls true: Diese API-Version wird irgendwann abgeschaltet, bitte auf eine neue umsteigen)</span>
-	"status" : { <span class="explanation">aktueller Nutzerstatus gemäß Status-API</span> }
+	"deprecated" : true / false, <span class="explanation"><%= L('ui.api-documentation.if-true-this-api-version-will-eventually') %></span>
+	"status" : { <span class="explanation"><%= L('ui.api-documentation.current-user-status-according-to-the-status-api') %></span> }
 }
 		</pre>
 		<p>
-			Antwort bei Fehler:
+			<%= L('ui.api-documentation.error-response') %>
 		</p>
 		<pre class="api-example">
 {
 	"success" : false,
-	"deprecated" : true / false, <span class="explanation">(falls true: Diese API-Version wird irgendwann abgeschaltet, bitte auf eine neue umsteigen)</span>
-	"error" : "Begründung",
-	"status" : { <span class="explanation">aktueller Nutzerstatus gemäß Status-API</span> } <span class="explanation">(nur bei gültigem Token)</span>
+	"deprecated" : true / false, <span class="explanation"><%= L('ui.api-documentation.if-true-this-api-version-will-eventually') %></span>
+	"error" : "<%= L('ui.api.example.reason') %>",
+	"status" : { <span class="explanation"><%= L('ui.api-documentation.current-user-status-according-to-the-status-api') %></span> } <span class="explanation"><%= L('ui.api-documentation.only-with-a-valid-token') %></span>
 }
 		</pre>
 	</div>
 </div>
 
-<h2>Datenimport</h2>
+<h2><%= L('ui.account.data-import') %></h2>
 <div class="row">
 	<div class="col s12">
 		<p>
-			Manueller Datenimport vergangener Fahrten (eine Fahrt pro API-Aufruf).
+			<%= L('ui.api-documentation.import-past-journeys-manually-one-journey-per-api-call') %>
 		</p>
 		<p>
-			Bitte beachten: fromStation, toStation und intermediateStops werden
-			mit unscharfem Abgleich eingelesen.  Falls ein unbekannter Stationsname
-			einer anderen, bekannten Station hinreichend ähnelt, kann dieser
-			dadurch ersetzt werden. Bei Unsicherheiten empfiehlt sich ein
-			<em>dryRun</em> und ein Vergleich der zurückgegebenen Stationsnamen
-			mit den eingegebenen. Komplett unbekannte Stationsnamen führen
-			standardmäßig zu einem Fehler (siehe <em>lax</em>)
+			<%= L('ui.api-documentation.note-fromstation-tostation-and-intermediatestops-are-matched') %>
+			<em>dryRun</em> <%= L('ui.api-documentation.and-compare-the-returned-station-names-with') %> <em>lax</em>)
 		</p>
 		<p style="font-family: Monospace;">
 			curl -X POST -H "Content-Type: application/json" -d '{"token":"<%= $uid %>-<%= $token->{import} // 'TOKEN' %>"}' <%= $api_root %>/import
 		</p>
-		<p>Nutzdaten (alle nicht als optional markierten Felder sind Pflicht):</p>
+		<p><%= L('ui.api-documentation.request-body-all-fields-not-marked-optional-are-required') %></p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{import} // 'TOKEN' %>",
-	"dryRun" : true/false, <span class="explanation">(optional: wenn true, wird die Eingabe validiert, aber keine Fahrt angelegt)</span>
-	"lax" : true/false, <span class="explanation">(optional: wenn true, werden unbekannte Unterwegshalte akzeptiert)</span>
-	"cancelled" : true/false, <span class="explanation">(Ausfall?)</span>
+	"dryRun" : true/false, <span class="explanation"><%= L('ui.api-documentation.optional-if-true-validates-the-input-without-creating-a-journey') %></span>
+	"lax" : true/false, <span class="explanation"><%= L('ui.api-documentation.optional-if-true-unknown-intermediate-stops-are-accepted') %></span>
+	"cancelled" : true/false, <span class="explanation"><%= L('ui.api-documentation.canceled') %></span>
 	"train" : {
-	"type" : "S", <span class="explanation">(Typ, z.B. ICE, RE, S, U)</span>
-	"line" : "6", <span class="explanation">(Linie als String, bei Zügen ohne Linie wie IC/ICE u.ä. null)</span>
-	"no" : "30634", <span class="explanation">(Nummer als String, ggf. null oder leer)</span>
+	"type" : "S", <span class="explanation"><%= L('ui.api-documentation.type-e-g-ice-re-s-u') %></span>
+	"line" : "6", <span class="explanation"><%= L('ui.api-documentation.line-as-a-string-null-for-trains-without-a-line-such-as-ic-ice') %></span>
+	"no" : "30634", <span class="explanation"><%= L('ui.api-documentation.number-as-a-string-may-be-null-or-empty') %></span>
 	},
-	"fromStation" : { <span class="explanation">(Start / Check-in)</span>
-		"name" : "Essen Hbf", <span class="explanation">(Name oder DS100)</span>
-		"scheduledTime": 1556083680, <span class="explanation">(Unix-Zeitstempel)</span>
-		"realTime": 1556083680, <span class="explanation">(Unix-Zeitstempel, optional, Standardwert == scheduledTime)</span>
+	"fromStation" : { <span class="explanation"><%= L('ui.api-documentation.origin-check-in') %></span>
+		"name" : "Essen Hbf", <span class="explanation"><%= L('ui.api-documentation.name-or-ds100') %></span>
+		"scheduledTime": 1556083680, <span class="explanation"><%= L('ui.api-documentation.unix-timestamp') %></span>
+		"realTime": 1556083680, <span class="explanation"><%= L('ui.api-documentation.unix-timestamp-optional-defaults-to-scheduledtime') %></span>
 	},
-	"toStation" : { <span class="explanation">(Ziel / Check-out)</span>
-		"name" : "Essen Stadtwald", <span class="explanation">(Name oder DS100)</span>
-		"scheduledTime": 1556083980, <span class="explanation">(Unix-Zeitstempel)</span>
-		"realTime": 1556083980, <span class="explanation">(Unix-Zeitstempel, optional, Standardwert == scheduledTime)</span>
+	"toStation" : { <span class="explanation"><%= L('ui.api-documentation.destination-check-out') %></span>
+		"name" : "Essen Stadtwald", <span class="explanation"><%= L('ui.api-documentation.name-or-ds100') %></span>
+		"scheduledTime": 1556083980, <span class="explanation"><%= L('ui.api-documentation.unix-timestamp') %></span>
+		"realTime": 1556083980, <span class="explanation"><%= L('ui.api-documentation.unix-timestamp-optional-defaults-to-scheduledtime') %></span>
 	},
-	"intermediateStops" : [ <span class="explanation">(optionale Liste mit Unterwegshalten als Name oder DS100, darf keine Stationen vor Check-in oder nach Check-out beinhalten)</span>
+	"intermediateStops" : [ <span class="explanation"><%= L('ui.api-documentation.optional-list-of-intermediate-stops-by-name') %></span>
 		"Essen Süd",
 	],
-	"comment" : "Beliebiger Text" <span class="explanation">(optionaler Freitext-Kommentar)</span>
+	"comment" : "<%= L('ui.api.example.comment') %>" <span class="explanation"><%= L('ui.api-documentation.optional-free-text-comment') %></span>
 }
 		</pre>
 		<p>
-			Antwort bei Erfolg (der Inhalt von "result" ist von dryRun unabhängig):
+			<%= L('ui.api-documentation.success-response-the-contents-of-result-are') %>
 		</p>
 		<pre class="api-example">
 {
 	"success" : true,
-	"deprecated" : true / false, <span class="explanation">(falls true: Diese API-Version wird irgendwann abgeschaltet, bitte auf eine neue umsteigen)</span>
-	"id" : 1234, <span class="explanation">(ID der eingetragenen Fahrt)</span>
-	"result" : { ... } <span class="explanation">(Eingetragene Daten. Das Datenformat kann sich ohne Berücksichtigung der API-Version ändern)</span>
+	"deprecated" : true / false, <span class="explanation"><%= L('ui.api-documentation.if-true-this-api-version-will-eventually') %></span>
+	"id" : 1234, <span class="explanation"><%= L('ui.api-documentation.id-of-the-recorded-journey') %></span>
+	"result" : { ... } <span class="explanation"><%= L('ui.api-documentation.recorded-data-the-format-may-change-independently') %></span>
 }
 		</pre>
 		<p>
-			Antwort bei Fehler:
+			<%= L('ui.api-documentation.error-response') %>
 		</p>
 		<pre class="api-example">
 {
 	"success" : false,
-	"deprecated" : true / false, <span class="explanation">(falls true: Diese API-Version wird irgendwann abgeschaltet, bitte auf eine neue umsteigen)</span>
-	"error" : "Begründung"
+	"deprecated" : true / false, <span class="explanation"><%= L('ui.api-documentation.if-true-this-api-version-will-eventually') %></span>
+	"error" : "<%= L('ui.api.example.reason') %>"
 }
 		</pre>
 	</div>

@@ -20,7 +20,7 @@ for (const suffix of ['', '.min']) {
     return {remove() { removed++; }};
   };
   $.post = (url, data, callback) => { posted = {url, data: {...data}, callback}; return {fail(fn) { posted.fail = fn; }}; };
-  const ctx = vm.createContext({document, $, M: {toast(options) { toast = options.html; }}});
+  const ctx = vm.createContext({document, $, tlxText: (key, fallback) => fallback, M: {toast(options) { toast = options.html; }}});
   vm.runInContext(script, ctx);
   const link = {data() {return undefined;}, hide() {}, after() {}, append() {}, show() {shown++;}};
   for (const action of ['checkin', 'checkout', 'delete', 'undo']) {

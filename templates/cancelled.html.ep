@@ -1,19 +1,19 @@
-<h1>Ausfälle</h1>
+<h1><%= L('ui.cancelled.cancellations') %></h1>
 <div class="row">
 	<div class="col s12">
-		Die folgenden Fahrten haben nicht wie geplant stattgefunden.
+		<%= L('ui.cancelled.the-following-journeys-did-not-take-place-as-planned') %>
 	</div>
 </div>
 
 <div class="row">
 	<div class="col s12 m12 l4 center-align">
-		<a href="/history" class="waves-effect waves-light btn"><i class="material-icons left">timeline</i> Reguläre Fahrten</a>
+		<a href="/history" class="waves-effect waves-light btn"><i class="material-icons left">timeline</i> <%= L('ui.cancelled.regular-journeys') %></a>
 	</div>
 	<div class="col s12 m12 l4">
 	&nbsp;
 	</div>
 	<div class="col s12 m12 l4 center-align">
-		<a href="/cancelled.json" class="waves-effect waves-light btn"><i class="material-icons left">cloud</i> JSON-Export</a>
+		<a href="/cancelled.json" class="waves-effect waves-light btn"><i class="material-icons left">cloud</i> <%= L('ui.cancelled.json-export') %></a>
 	</div>
 </div>
 

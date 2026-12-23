@@ -156,6 +156,9 @@ msgstr ""
 msgid "account.cleared-notifications"
 msgstr ""
 
+msgid "account.export-started"
+msgstr ""
+
 msgid "account.account"
 msgstr ""
 
@@ -199,6 +202,9 @@ msgid "account.webhook.active"
 msgstr ""
 
 msgid "account.traewelling.unsupported"
+msgstr ""
+
+msgid "account.uid"
 msgstr ""
 
 msgid "account.registration-date"
@@ -251,6 +257,12 @@ msgstr ""
 msgid "changelog.bugfix"
 msgstr ""
 
+msgid "changelog.improvement"
+msgstr ""
+
+msgid "changelog.announcement"
+msgstr ""
+
 msgid "changelog.2-16.1"
 msgstr ""
 
@@ -272,12 +284,37 @@ msgstr ""
 msgid "changelog.2-19.2"
 msgstr ""
 
+msgid "changelog.2-20.1"
+msgstr ""
+
+msgid "changelog.2-20.2"
+msgstr ""
+
+msgid "changelog.2-20.3"
+msgstr ""
+
+msgid "changelog.2-21.1"
+msgstr ""
+
+msgid "changelog.2-21.2"
+msgstr ""
+
+msgid "changelog.2-22.1"
+msgstr ""
+
+msgid "changelog.2-22.2"
+msgstr ""
+
+msgid "changelog.2-22.3"
+msgstr ""
+
 # history.html.ep
 
 msgid "history.high-scores"
 msgstr ""
 
 # history_by_year.html.ep
+
 msgid "history.review"
 msgstr ""
 
@@ -865,6 +902,9 @@ msgstr ""
 msgid "status.check-out"
 msgstr ""
 
+msgid "status.copy-checkin"
+msgstr ""
+
 #, noun or verb
 msgid "status.boarding-in.pre"
 msgstr ""
@@ -919,10 +959,28 @@ msgstr ""
 msgid "status.arrive-on.post"
 msgstr ""
 
+msgid "status.arrival-time-unknown"
+msgstr ""
+
 msgid "status.delayed-auto-checkout"
 msgstr ""
 
 msgid "status.realtime-unavailable"
+msgstr ""
+
+msgid "status.realtime-old.1"
+msgstr ""
+
+msgid "status.realtime-old.2"
+msgstr ""
+
+msgid "status.realtime-old.3"
+msgstr ""
+
+msgid "status.realtime-old.cause-dbris"
+msgstr ""
+
+msgid "status.realtime-old.cause-others"
 msgstr ""
 
 #, service messages related to the trip
@@ -939,6 +997,12 @@ msgid "status.carriages"
 msgstr ""
 
 msgid "status.route"
+msgstr ""
+
+msgid "status.cancelled-stop"
+msgstr ""
+
+msgid "status.additional-stop"
 msgstr ""
 
 #, shown during destination selection
@@ -1062,4 +1126,3053 @@ msgid "wagons.closed"
 msgstr ""
 
 msgid "wagons.class"
+msgstr ""
+
+# Additional interface strings
+
+msgid "ui.backend-line.currently-selected"
+msgstr ""
+
+msgid "ui.cancelled-departure.journey-canceled"
+msgstr ""
+
+msgid "ui.cancelled-departure.the-departure-of"
+msgstr ""
+
+msgid "ui.cancelled-departure.is-canceled-the-cancellation-of-the-journey-to"
+msgstr ""
+
+msgid "ui.cancelled-departure.has-already-been-recorded"
+msgstr ""
+
+msgid "ui.checked-in.the-stop-at-the-destination-station"
+msgstr ""
+
+msgid "ui.checked-in.is-canceled-the-corresponding-journey-has-already"
+msgstr ""
+
+msgid "ui.checked-in.manual-entry-without-real-time-data"
+msgstr ""
+
+msgid "ui.checked-in.select-a-connection-to-check-in-with-a-destination"
+msgstr ""
+
+msgid "ui.checked-in.manual-journey"
+msgstr ""
+
+msgid "ui.checked-in.additional-stop"
+msgstr ""
+
+msgid "ui.checked-out.checked-out"
+msgstr ""
+
+msgid "ui.checked-out.from"
+msgstr ""
+
+msgid "ui.checked-out.to"
+msgstr ""
+
+msgid "ui.checked-out.undo"
+msgstr ""
+
+msgid "ui.connections-dbris.platform"
+msgstr ""
+
+msgid "ui.connections-dbris.platform-2"
+msgstr ""
+
+msgid "ui.deletion-note.account-scheduled-for-deletion"
+msgstr ""
+
+msgid "ui.deletion-note.your-account-will-be-deleted-on"
+msgstr ""
+
+msgid "ui.deletion-note.as-deletion-was-requested-on"
+msgstr ""
+
+msgid "ui.deletion-note.text"
+msgstr ""
+
+msgid "ui.deletion-note.if-you-have-changed-your-mind-you"
+msgstr ""
+
+msgid "ui.deletion-note.keep-account"
+msgstr ""
+
+msgid "ui.departures-dbris.request-time"
+msgstr ""
+
+msgid "ui.departures-dbris.no-real-time-data-available"
+msgstr ""
+
+msgid "ui.departures-dbris.journey-to"
+msgstr ""
+
+msgid "ui.departures-dbris.someone-you-follow-is-checked-in-here"
+msgstr ""
+
+msgid "ui.history-trains.download-all-journeys-on-this-day-as-gpx"
+msgstr ""
+
+msgid "ui.history-years.journeys-by-year"
+msgstr ""
+
+msgid "ui.history-years.no-journeys-found"
+msgstr ""
+
+msgid "ui.history-years-list.no-journeys-recorded-yet"
+msgstr ""
+
+msgid "ui.invalid-input.invalid-login-credentials"
+msgstr ""
+
+msgid "ui.invalid-input.incorrect-username-or-password"
+msgstr ""
+
+msgid "ui.invalid-input.invalid-data"
+msgstr ""
+
+msgid "ui.invalid-input.incorrect-username-or-email-address"
+msgstr ""
+
+msgid "ui.invalid-input.username-missing"
+msgstr ""
+
+msgid "ui.invalid-input.please-enter-a-username"
+msgstr ""
+
+msgid "ui.invalid-input.email-address-missing"
+msgstr ""
+
+msgid "ui.invalid-input.please-enter-an-email-address"
+msgstr ""
+
+msgid "ui.invalid-input.invalid-username"
+msgstr ""
+
+msgid "ui.invalid-input.usernames-may-contain-0-9-a-z-a-z-underscores-and-hyphens"
+msgstr ""
+
+msgid "ui.invalid-input.username-already-taken"
+msgstr ""
+
+msgid "ui.invalid-input.an-account-with-this-name-already-exists"
+msgstr ""
+
+msgid "ui.invalid-input.email-address-unavailable"
+msgstr ""
+
+msgid "ui.invalid-input.this-email-address-cannot-currently-be-used"
+msgstr ""
+
+msgid "ui.invalid-input.email-delivery-failed"
+msgstr ""
+
+msgid "ui.invalid-input.the-account-was-not-created-because-the"
+msgstr ""
+
+msgid "ui.invalid-input.invalid-confirmation-token"
+msgstr ""
+
+msgid "ui.invalid-input.email-verification-may-have-failed-or-you"
+msgstr ""
+
+msgid "ui.invalid-input.account-not-activated"
+msgstr ""
+
+msgid "ui.invalid-input.please-open-the-confirmation-link-sent-by-email-first"
+msgstr ""
+
+msgid "ui.invalid-input.invalid-password"
+msgstr ""
+
+msgid "ui.invalid-input.the-current-password-was-entered-incorrectly"
+msgstr ""
+
+msgid "ui.invalid-input.invalid-password-2"
+msgstr ""
+
+msgid "ui.invalid-input.the-passwords-do-not-match"
+msgstr ""
+
+msgid "ui.invalid-input.password-too-short"
+msgstr ""
+
+msgid "ui.invalid-input.the-password-must-be-at-least-eight-characters-long"
+msgstr ""
+
+msgid "ui.invalid-input.password-reset-pending"
+msgstr ""
+
+msgid "ui.invalid-input.a-password-reset-link-has-already-been-sent"
+msgstr ""
+
+msgid "ui.invalid-input.the-confirmation-token-is-invalid-or-has-expired-request-a-new-one"
+msgstr ""
+
+msgid "ui.invalid-input.for-security-reasons-you-must-enter-your"
+msgstr ""
+
+msgid "ui.invalid-input.registration-disabled"
+msgstr ""
+
+msgid "ui.invalid-input.registration-is-currently-unavailable-through-this-link"
+msgstr ""
+
+msgid "ui.journey-fields.train-formation"
+msgstr ""
+
+msgid "ui.journey-fields.cars"
+msgstr ""
+
+msgid "ui.journey-overview.line"
+msgstr ""
+
+msgid "ui.journey-overview.check-in-by"
+msgstr ""
+
+msgid "ui.journey-overview.check-in-on"
+msgstr ""
+
+msgid "ui.journey-overview.approx"
+msgstr ""
+
+msgid "ui.journey-overview.data-entered-manually"
+msgstr ""
+
+msgid "ui.map.start"
+msgstr ""
+
+msgid "ui.map.intermediate-stop"
+msgstr ""
+
+msgid "ui.map.destination"
+msgstr ""
+
+msgid "ui.map.estimated-train-position"
+msgstr ""
+
+msgid "ui.map.track-or-straight-line"
+msgstr ""
+
+msgid "ui.map.boarding-alighting-station"
+msgstr ""
+
+msgid "ui.osm-correction-via.via-station"
+msgstr ""
+
+msgid "ui.osm-correction-via.remove-via-station"
+msgstr ""
+
+msgid "ui.osm-job-result.journeys-processed"
+msgstr ""
+
+msgid "ui.osm-job-result.calculation-progress"
+msgstr ""
+
+msgid "ui.osm-job-result.newly-reconstructed"
+msgstr ""
+
+msgid "ui.osm-job-result.already-available"
+msgstr ""
+
+msgid "ui.osm-job-result.not-reconstructed"
+msgstr ""
+
+msgid "ui.osm-job-result.error"
+msgstr ""
+
+msgid "ui.osm-job-result.journeys-not-reconstructed"
+msgstr ""
+
+msgid "ui.osm-job-result.journey"
+msgstr ""
+
+msgid "ui.osm-job-result.no-longer-available"
+msgstr ""
+
+msgid "ui.osm-job-result.section"
+msgstr ""
+
+msgid "ui.osm-job-result.open-journey"
+msgstr ""
+
+msgid "ui.osm-job-result.another"
+msgstr ""
+
+msgid "ui.osm-job-result.journeys-could-not-be-reconstructed-see-the-server-log-for-details"
+msgstr ""
+
+msgid "ui.osm-job-result.no-individual-errors-were-recorded-for-this-calculation"
+msgstr ""
+
+msgid "ui.osm-job-result.calculation-is-running-in-the-background"
+msgstr ""
+
+msgid "ui.osm-job-result.refresh-the-page-to-view-progress"
+msgstr ""
+
+msgid "ui.public-status-card.traveling-on"
+msgstr ""
+
+msgid "ui.public-status-card.departure-in"
+msgstr ""
+
+msgid "ui.public-status-card.departure-in-less-than-a-minute"
+msgstr ""
+
+msgid "ui.public-status-card.destination-reached"
+msgstr ""
+
+msgid "ui.public-status-card.on-platform"
+msgstr ""
+
+msgid "ui.public-status-card.journey-without-a-destination"
+msgstr ""
+
+msgid "ui.public-status-card.next-stop"
+msgstr ""
+
+msgid "ui.public-status-card.current-stop"
+msgstr ""
+
+msgid "ui.public-status-card.is-canceled"
+msgstr ""
+
+msgid "ui.public-status-card.not-currently-checked-in"
+msgstr ""
+
+msgid "ui.public-status-card.last-seen"
+msgstr ""
+
+msgid "ui.timeline-checked-in.no-users-with-check-ins-visible-to-you-are-currently-traveling"
+msgstr ""
+
+msgid "ui.timeline-link.is-currently"
+msgstr ""
+
+msgid "ui.timeline-link.traveling"
+msgstr ""
+
+msgid "ui.timeline-link.are-currently"
+msgstr ""
+
+msgid "ui.timeline-link.users-are-currently"
+msgstr ""
+
+msgid "ui.account.followers"
+msgstr ""
+
+msgid "ui.account.no-users"
+msgstr ""
+
+msgid "ui.account.one"
+msgstr ""
+
+msgid "ui.account.users"
+msgstr ""
+
+msgid "ui.account.following"
+msgstr ""
+
+msgid "ui.account.no-users-2"
+msgstr ""
+
+msgid "ui.account.one-2"
+msgstr ""
+
+msgid "ui.account.users-2"
+msgstr ""
+
+msgid "ui.account.blocked"
+msgstr ""
+
+msgid "ui.account.public-profile"
+msgstr ""
+
+msgid "ui.account.the-following-api-tokens-allow-automated-access-to-api-endpoints-without"
+msgstr ""
+
+msgid "ui.account.documentation"
+msgstr ""
+
+msgid "ui.account.generate"
+msgstr ""
+
+msgid "ui.account.journeys"
+msgstr ""
+
+msgid "ui.account.data-import"
+msgstr ""
+
+msgid "ui.account.data-export"
+msgstr ""
+
+msgid "ui.account.you-can-export-all-data-associated-with-your-account-settings-profile-an"
+msgstr ""
+
+msgid "ui.account.to-migrate-to-another-travelynx-instance"
+msgstr ""
+
+msgid "ui.account.download-raw-data"
+msgstr ""
+
+msgid "ui.account.deletion-is-scheduled-for-three-days-later-and-can-be-canceled-at-any-ti"
+msgstr ""
+
+msgid "ui.account.delete-account"
+msgstr ""
+
+msgid "ui.add-intransit.check-in-manually"
+msgstr ""
+
+msgid "ui.add-intransit.invalid-input"
+msgstr ""
+
+msgid "ui.add-intransit.if-the-selected-backend-does-not-provide"
+msgstr ""
+
+msgid "ui.add-intransit.enter-the-journey-as-type-line-number"
+msgstr ""
+
+msgid "ui.add-intransit.if-the-number-is-unknown-or-unavailable"
+msgstr ""
+
+msgid "ui.add-intransit.enter-times-as-yyyy-mm-ddthh-mm"
+msgstr ""
+
+msgid "ui.add-intransit.the-selected-backend-determines-the-available-stops"
+msgstr ""
+
+msgid "ui.add-intransit.journey-type-line-number"
+msgstr ""
+
+msgid "ui.add-intransit.origin-name-or-id"
+msgstr ""
+
+msgid "ui.add-intransit.scheduled-departure"
+msgstr ""
+
+msgid "ui.add-intransit.destination-name-or-id"
+msgstr ""
+
+msgid "ui.add-intransit.scheduled-arrival"
+msgstr ""
+
+msgid "ui.add-intransit.stops-optional"
+msgstr ""
+
+msgid "ui.add-intransit.one-station-per-line-either-intermediate-stops-or-the-complete-route"
+msgstr ""
+
+msgid "ui.add-intransit.or"
+msgstr ""
+
+msgid "ui.add-intransit.time"
+msgstr ""
+
+msgid "ui.add-intransit.see-format-above-an-omitted-date-will-be-filled-in"
+msgstr ""
+
+msgid "ui.add-intransit.check-in"
+msgstr ""
+
+msgid "ui.add-journey.add-journey-manually"
+msgstr ""
+
+msgid "ui.add-journey.note"
+msgstr ""
+
+msgid "ui.add-journey.manual-entry-is-intended-for-past-journeys"
+msgstr ""
+
+msgid "ui.add-journey.template-saved-dates-and-times-are-not-saved-in-templates"
+msgstr ""
+
+msgid "ui.add-journey.connecting-journey-the-destination-station-and-date"
+msgstr ""
+
+msgid "ui.add-journey.details-from-the-previous-journey-were-copied"
+msgstr ""
+
+msgid "ui.add-journey.template"
+msgstr ""
+
+msgid "ui.add-journey.no-template-selected"
+msgstr ""
+
+msgid "ui.add-journey.load-saved-route"
+msgstr ""
+
+msgid "ui.add-journey.delete-template"
+msgstr ""
+
+msgid "ui.add-journey.journey"
+msgstr ""
+
+msgid "ui.add-journey.e-g-ice-612-or-re-1-3145"
+msgstr ""
+
+msgid "ui.add-journey.train-type-line-number"
+msgstr ""
+
+msgid "ui.add-journey.e-g-db-fernverkehr"
+msgstr ""
+
+msgid "ui.add-journey.operator"
+msgstr ""
+
+msgid "ui.add-journey.origin-station"
+msgstr ""
+
+msgid "ui.add-journey.destination-station"
+msgstr ""
+
+msgid "ui.add-journey.only-scheduled-times-known"
+msgstr ""
+
+msgid "ui.add-journey.time-data-quality"
+msgstr ""
+
+msgid "ui.add-journey.journey-canceled"
+msgstr ""
+
+msgid "ui.add-journey.advanced-settings"
+msgstr ""
+
+msgid "ui.add-journey.enter-scheduled-and-actual-times-separately-add"
+msgstr ""
+
+msgid "ui.add-journey.actual-departure"
+msgstr ""
+
+msgid "ui.add-journey.actual-arrival"
+msgstr ""
+
+msgid "ui.add-journey.intermediate-stops-optional"
+msgstr ""
+
+msgid "ui.add-journey.one-station-per-line-optionally-add-a-time-station-dd-mm-yyyy-hh-mm"
+msgstr ""
+
+msgid "ui.add-journey.e-g-commute"
+msgstr ""
+
+msgid "ui.add-journey.template-name"
+msgstr ""
+
+msgid "ui.add-journey.save-current-details-as-a-template"
+msgstr ""
+
+msgid "ui.add-journey.reuse-the-saved-track-as-well"
+msgstr ""
+
+msgid "ui.add-journey.only-when-the-entire-route-stops-and"
+msgstr ""
+
+msgid "ui.add-journey.add-journey"
+msgstr ""
+
+msgid "ui.add-journey.active-data-backend"
+msgstr ""
+
+msgid "ui.add-journey.the-backend-determines-which-stations-can-be-found"
+msgstr ""
+
+msgid "ui.api-documentation.the-following-api-endpoints-are-currently-supported"
+msgstr ""
+
+msgid "ui.api-documentation.example-structure"
+msgstr ""
+
+msgid "ui.api-documentation.if-true-this-api-version-will-eventually"
+msgstr ""
+
+msgid "ui.api-documentation.unix-timestamp-of-the-last-check-in-check-out"
+msgstr ""
+
+msgid "ui.api-documentation.last-check-in"
+msgstr ""
+
+msgid "ui.api-documentation.may-be-null"
+msgstr ""
+
+msgid "ui.api-documentation.corresponding-check-out-all-fields-are-null-if-not-yet-recorded"
+msgstr ""
+
+msgid "ui.api-documentation.intermediate-stops-between-fromstation-and-tostation"
+msgstr ""
+
+msgid "ui.api-documentation.may-be-null-after-arrival-matches-scheduledarrival"
+msgstr ""
+
+msgid "ui.api-documentation.may-be-null-after-departure-matches-scheduleddeparture"
+msgstr ""
+
+msgid "ui.api-documentation.current-last-journey-type"
+msgstr ""
+
+msgid "ui.api-documentation.line-as-a-string-not-always-numeric-may-be-null"
+msgstr ""
+
+msgid "ui.api-documentation.journey-number-as-a-string-may-be-null-or-empty"
+msgstr ""
+
+msgid "ui.api-documentation.iris-or-hafas-specific-journey-id"
+msgstr ""
+
+msgid "ui.api-documentation.hafas-specific-journey-id-if-known-otherwise-null"
+msgstr ""
+
+msgid "ui.api-documentation.on-error"
+msgstr ""
+
+msgid "ui.api-documentation.check-in-via-the-api-once-a"
+msgstr ""
+
+msgid "ui.api-documentation.if-you-are-already-checked-in-to"
+msgstr ""
+
+msgid "ui.api-documentation.the-behavior-of-the-check-out-endpoint"
+msgstr ""
+
+msgid "ui.api-documentation.request-body-for-check-in-via-the"
+msgstr ""
+
+msgid "ui.api-documentation.ds100-or-eva-number-is-also-accepted"
+msgstr ""
+
+msgid "ui.api-documentation.optional-ds100-or-eva-number-is-also-accepted"
+msgstr ""
+
+msgid "ui.api-documentation.optional-replaces-the-previous-comment"
+msgstr ""
+
+msgid "ui.api-documentation.request-body-for-check-in-via-the-2"
+msgstr ""
+
+msgid "ui.api-documentation.dbris-instance-default-bahn-de"
+msgstr ""
+
+msgid "ui.api-documentation.hafas-instance-if-used-otherwise-null"
+msgstr ""
+
+msgid "ui.api-documentation.name-or-eva-number-for-bahn-de-eva-number-only"
+msgstr ""
+
+msgid "ui.api-documentation.optional-name-or-eva-number-for-bahn-de-eva-number-only"
+msgstr ""
+
+msgid "ui.api-documentation.request-body-for-check-in-via-the-3"
+msgstr ""
+
+msgid "ui.api-documentation.motis-instance"
+msgstr ""
+
+msgid "ui.api-documentation.optional-currently-name-see"
+msgstr ""
+
+msgid "ui.api-documentation.codeberg-issue"
+msgstr ""
+
+msgid "ui.api-documentation.request-body-for-selecting-a-new-destination"
+msgstr ""
+
+msgid "ui.api-documentation.if-true-check-out-now-and-ignore"
+msgstr ""
+
+msgid "ui.api-documentation.request-body-for-undoing-a-check-in"
+msgstr ""
+
+msgid "ui.api-documentation.success-response"
+msgstr ""
+
+msgid "ui.api-documentation.current-user-status-according-to-the-status-api"
+msgstr ""
+
+msgid "ui.api-documentation.error-response"
+msgstr ""
+
+msgid "ui.api-documentation.only-with-a-valid-token"
+msgstr ""
+
+msgid "ui.api-documentation.import-past-journeys-manually-one-journey-per-api-call"
+msgstr ""
+
+msgid "ui.api-documentation.note-fromstation-tostation-and-intermediatestops-are-matched"
+msgstr ""
+
+msgid "ui.api-documentation.and-compare-the-returned-station-names-with"
+msgstr ""
+
+msgid "ui.api-documentation.request-body-all-fields-not-marked-optional-are-required"
+msgstr ""
+
+msgid "ui.api-documentation.optional-if-true-validates-the-input-without-creating-a-journey"
+msgstr ""
+
+msgid "ui.api-documentation.optional-if-true-unknown-intermediate-stops-are-accepted"
+msgstr ""
+
+msgid "ui.api-documentation.canceled"
+msgstr ""
+
+msgid "ui.api-documentation.type-e-g-ice-re-s-u"
+msgstr ""
+
+msgid "ui.api-documentation.line-as-a-string-null-for-trains-without-a-line-such-as-ic-ice"
+msgstr ""
+
+msgid "ui.api-documentation.number-as-a-string-may-be-null-or-empty"
+msgstr ""
+
+msgid "ui.api-documentation.origin-check-in"
+msgstr ""
+
+msgid "ui.api-documentation.name-or-ds100"
+msgstr ""
+
+msgid "ui.api-documentation.unix-timestamp"
+msgstr ""
+
+msgid "ui.api-documentation.unix-timestamp-optional-defaults-to-scheduledtime"
+msgstr ""
+
+msgid "ui.api-documentation.destination-check-out"
+msgstr ""
+
+msgid "ui.api-documentation.optional-list-of-intermediate-stops-by-name"
+msgstr ""
+
+msgid "ui.api-documentation.optional-free-text-comment"
+msgstr ""
+
+msgid "ui.api-documentation.success-response-the-contents-of-result-are"
+msgstr ""
+
+msgid "ui.api-documentation.id-of-the-recorded-journey"
+msgstr ""
+
+msgid "ui.api-documentation.recorded-data-the-format-may-change-independently"
+msgstr ""
+
+msgid "ui.bad-gateway.502-bad-gateway"
+msgstr ""
+
+msgid "ui.bad-gateway.the-backend-used-by-travelynx-returned-an"
+msgstr ""
+
+msgid "ui.bad-gateway.try-again-in-a-few-seconds-or-minutes-or"
+msgstr ""
+
+msgid "ui.bad-gateway.select-another-backend"
+msgstr ""
+
+msgid "ui.bad-gateway.try-again-in-a-few-seconds-or-minutes"
+msgstr ""
+
+msgid "ui.bad-gateway.details"
+msgstr ""
+
+msgid "ui.bad-request.400-bad-request"
+msgstr ""
+
+msgid "ui.bad-request.invalid-csrf-token-this-token-protects-against"
+msgstr ""
+
+msgid "ui.bad-request.if-you-were-redirected-here-from-another"
+msgstr ""
+
+msgid "ui.bad-request.this-request-is-invalid-the-cause-may"
+msgstr ""
+
+msgid "ui.cancelled.cancellations"
+msgstr ""
+
+msgid "ui.cancelled.the-following-journeys-did-not-take-place-as-planned"
+msgstr ""
+
+msgid "ui.cancelled.regular-journeys"
+msgstr ""
+
+msgid "ui.cancelled.json-export"
+msgstr ""
+
+msgid "ui.change-mail.email-address-change-pending"
+msgstr ""
+
+msgid "ui.change-mail.a-confirmation-link-valid-for-two-days"
+msgstr ""
+
+msgid "ui.change-mail.change-email-address"
+msgstr ""
+
+msgid "ui.change-mail.current-password"
+msgstr ""
+
+msgid "ui.change-mail.new-email-address"
+msgstr ""
+
+msgid "ui.change-mail.change"
+msgstr ""
+
+msgid "ui.change-name.change-name"
+msgstr ""
+
+msgid "ui.change-name.you-can-change-your-account-name-here"
+msgstr ""
+
+msgid "ui.change-name.profile-page"
+msgstr ""
+
+msgid "ui.change-name.and-the-account-name-you-use-to-log-in"
+msgstr ""
+
+msgid "ui.change-name.note-that-your-old-name-becomes-immediately"
+msgstr ""
+
+msgid "ui.change-name.new-name"
+msgstr ""
+
+msgid "ui.change-password.change-password"
+msgstr ""
+
+msgid "ui.change-password.new-password"
+msgstr ""
+
+msgid "ui.commute.only-journeys-whose-origin-or-destination-matches-the-specified-criteria"
+msgstr ""
+
+msgid "ui.commute.year"
+msgstr ""
+
+msgid "ui.commute.station-name-is"
+msgstr ""
+
+msgid "ui.commute.station-name-contains"
+msgstr ""
+
+msgid "ui.commute.station-name-matches-the-regular-expression"
+msgstr ""
+
+msgid "ui.commute.destination"
+msgstr ""
+
+msgid "ui.commute.on"
+msgstr ""
+
+msgid "ui.commute.days-of-the-year-at-least-one-journey-to-or-from"
+msgstr ""
+
+msgid "ui.commute.the-selected-station"
+msgstr ""
+
+msgid "ui.commute.the-selected-stations"
+msgstr ""
+
+msgid "ui.commute.was-recorded"
+msgstr ""
+
+msgid "ui.commute.month"
+msgstr ""
+
+msgid "ui.commute.days-with-journeys"
+msgstr ""
+
+msgid "ui.departures.currently-checked-in"
+msgstr ""
+
+msgid "ui.departures.from"
+msgstr ""
+
+msgid "ui.departures.check-out-here"
+msgstr ""
+
+msgid "ui.departures.frequent-connections-select-a-journey-to-check-in-with-a-destination"
+msgstr ""
+
+msgid "ui.departures.earlier"
+msgstr ""
+
+msgid "ui.departures.now"
+msgstr ""
+
+msgid "ui.departures.later"
+msgstr ""
+
+msgid "ui.departures.all-departures"
+msgstr ""
+
+msgid "ui.departures.this-station-is-not-on-the-route-of-your"
+msgstr ""
+
+msgid "ui.departures.current-check-in"
+msgstr ""
+
+msgid "ui.departures.if-you-are-not-currently-traveling-on"
+msgstr ""
+
+msgid "ui.departures.you-can-undo-the-check-in-if"
+msgstr ""
+
+msgid "ui.departures.is-an-additional-stop-missing-from-real"
+msgstr ""
+
+msgid "ui.departures.you-are-already-checked-in-and-have"
+msgstr ""
+
+msgid "ui.departures.select-a-destination-first"
+msgstr ""
+
+msgid "ui.departures.new-check-ins-are-only-possible-after-the-current-journey-has-arrived"
+msgstr ""
+
+msgid "ui.departures.your-current-journey-is"
+msgstr ""
+
+msgid "ui.departures.still-in-progress"
+msgstr ""
+
+msgid "ui.departures.you-can-only-check-in-again-after-arriving-at-the-selected-destination"
+msgstr ""
+
+msgid "ui.departures.select-a-journey-to-check-in"
+msgstr ""
+
+msgid "ui.departures.no-departures-in-the-selected-time-window"
+msgstr ""
+
+msgid "ui.departures.30-min"
+msgstr ""
+
+msgid "ui.departures.no-departures-found-check-in-is-possible"
+msgstr ""
+
+msgid "ui.departures.check-in-manually"
+msgstr ""
+
+msgid "ui.disambiguation.ambiguous-input"
+msgstr ""
+
+msgid "ui.disambiguation.is-ambiguous-please-select-one-of-the-following-options"
+msgstr ""
+
+msgid "ui.edit-comment.comment-on-journey"
+msgstr ""
+
+msgid "ui.edit-comment.you-are-not-currently-checked-in-to"
+msgstr ""
+
+msgid "ui.edit-comment.entry-for"
+msgstr ""
+
+msgid "ui.edit-comment.on"
+msgstr ""
+
+msgid "ui.edit-comment.the-text-entered-here-is-publicly-visible-as-part-of-your-user-status"
+msgstr ""
+
+msgid "ui.edit-comment.cancel"
+msgstr ""
+
+msgid "ui.edit-comment.save"
+msgstr ""
+
+msgid "ui.edit-journey.edit-journey"
+msgstr ""
+
+msgid "ui.edit-journey.journey-not-found"
+msgstr ""
+
+msgid "ui.edit-journey.journey-from"
+msgstr ""
+
+msgid "ui.edit-journey.after-editing-the-original-data-cannot-be"
+msgstr ""
+
+msgid "ui.edit-journey.journey-is-canceled"
+msgstr ""
+
+msgid "ui.edit-journey.origin"
+msgstr ""
+
+msgid "ui.edit-journey.destination"
+msgstr ""
+
+msgid "ui.edit-journey.time-quality"
+msgstr ""
+
+msgid "ui.edit-journey.for-scheduled-or-estimated-times-copied-actual"
+msgstr ""
+
+msgid "ui.edit-journey.route"
+msgstr ""
+
+msgid "ui.edit-journey.all-stops-in-the-direction-of-travel"
+msgstr ""
+
+msgid "ui.edit-profile.edit-profile"
+msgstr ""
+
+msgid "ui.edit-profile.markdown-supported-maximum-2-000-characters-http"
+msgstr ""
+
+msgid "ui.edit-profile.metadata-http-s-links-in-markdown-format"
+msgstr ""
+
+msgid "ui.edit-profile.attribute"
+msgstr ""
+
+msgid "ui.edit-profile.content"
+msgstr ""
+
+msgid "ui.edit-visibility.change-visibility"
+msgstr ""
+
+msgid "ui.edit-visibility.journey-on"
+msgstr ""
+
+msgid "ui.edit-visibility.use-profile-setting"
+msgstr ""
+
+msgid "ui.edit-visibility.the-journey-is-publicly-visible"
+msgstr ""
+
+msgid "ui.edit-visibility.the-journey-is-visible-only-to-signed"
+msgstr ""
+
+msgid "ui.edit-visibility.the-journey-is-visible-only-to-accounts"
+msgstr ""
+
+msgid "ui.edit-visibility.the-journey-is-visible-only-via-a-link"
+msgstr ""
+
+msgid "ui.edit-visibility.the-journey-is-visible-only-to-you"
+msgstr ""
+
+msgid "ui.edit-visibility.changes-to-the-profile-setting-also-apply"
+msgstr ""
+
+msgid "ui.edit-visibility.public-linked-in-your-profile-and-accessible-to-everyone"
+msgstr ""
+
+msgid "ui.edit-visibility.internal-people-following-you-signed-in-accounts"
+msgstr ""
+
+msgid "ui.edit-visibility.people-following-you-or-anyone-you-send"
+msgstr ""
+
+msgid "ui.edit-visibility.unlisted-anyone-you-send-a-link-using-the-share-feature"
+msgstr ""
+
+msgid "ui.edit-visibility.private-visible-only-to-you"
+msgstr ""
+
+msgid "ui.exception.500-internal-server-error"
+msgstr ""
+
+msgid "ui.exception.this-should-not-have-happened"
+msgstr ""
+
+msgid "ui.exception.report-error"
+msgstr ""
+
+msgid "ui.exception.information-for-an-error-report"
+msgstr ""
+
+msgid "ui.exception.timestamp"
+msgstr ""
+
+msgid "ui.exception.error-log"
+msgstr ""
+
+msgid "ui.exception.message"
+msgstr ""
+
+msgid "ui.gateway-timeout.504-gateway-timeout"
+msgstr ""
+
+msgid "ui.gateway-timeout.the-backend-used-by-travelynx-did-not"
+msgstr ""
+
+msgid "ui.gpx-station-only.gpx-export"
+msgstr ""
+
+msgid "ui.gpx-station-only.for"
+msgstr ""
+
+msgid "ui.gpx-station-only.the-track-is-missing-in-the-gpx"
+msgstr ""
+
+msgid "ui.gpx-station-only.back"
+msgstr ""
+
+msgid "ui.gpx-station-only.download-anyway"
+msgstr ""
+
+msgid "ui.history.reconstruct-journey-tracks"
+msgstr ""
+
+msgid "ui.history.reconstruct-missing-tracks-so-that-your-journeys-follow-the-rail-network"
+msgstr ""
+
+msgid "ui.history.calculation-uses-the-current-openstreetmap-rail-network-historical-route"
+msgstr ""
+
+msgid "ui.history.calculate-missing-tracks"
+msgstr ""
+
+msgid "ui.history.track-calculation-has-started"
+msgstr ""
+
+msgid "ui.history.journey-analysis"
+msgstr ""
+
+msgid "ui.history.journeys-on-the-map"
+msgstr ""
+
+msgid "ui.history.filter-by-station"
+msgstr ""
+
+msgid "ui.history.filter-by-delay-and-journey-duration"
+msgstr ""
+
+msgid "ui.history.cancellations-and-delays"
+msgstr ""
+
+msgid "ui.history.passenger-rights"
+msgstr ""
+
+msgid "ui.history.raw-data"
+msgstr ""
+
+msgid "ui.history.csv-export"
+msgstr ""
+
+msgid "ui.history.new-journey"
+msgstr ""
+
+msgid "ui.history-by-year.search"
+msgstr ""
+
+msgid "ui.history-by-year.station-re-6-ice-123"
+msgstr ""
+
+msgid "ui.history-by-year.recording-method"
+msgstr ""
+
+msgid "ui.history-by-year.all-journeys"
+msgstr ""
+
+msgid "ui.history-by-year.added-manually"
+msgstr ""
+
+msgid "ui.history-by-year.recorded-live"
+msgstr ""
+
+msgid "ui.history-by-year.track-data"
+msgstr ""
+
+msgid "ui.history-by-year.all-tracks"
+msgstr ""
+
+msgid "ui.history-by-year.without-track"
+msgstr ""
+
+msgid "ui.history-by-year.with-track"
+msgstr ""
+
+msgid "ui.history-by-year.unusable-track-data"
+msgstr ""
+
+msgid "ui.history-by-year.more-filters"
+msgstr ""
+
+msgid "ui.history-by-year.from-date"
+msgstr ""
+
+msgid "ui.history-by-year.to-date"
+msgstr ""
+
+msgid "ui.history-by-year.train-type-backend"
+msgstr ""
+
+msgid "ui.history-by-year.e-g-ice"
+msgstr ""
+
+msgid "ui.history-by-year.time-quality-manual-entries"
+msgstr ""
+
+msgid "ui.history-by-year.all"
+msgstr ""
+
+msgid "ui.history-by-year.actual-times-known"
+msgstr ""
+
+msgid "ui.history-by-year.scheduled-times"
+msgstr ""
+
+msgid "ui.history-by-year.estimated"
+msgstr ""
+
+msgid "ui.history-by-year.not-yet-specified"
+msgstr ""
+
+msgid "ui.history-by-year.data-completeness"
+msgstr ""
+
+msgid "ui.history-by-year.complete"
+msgstr ""
+
+msgid "ui.history-by-year.incomplete"
+msgstr ""
+
+msgid "ui.history-by-year.reset"
+msgstr ""
+
+msgid "ui.history-by-year.filter"
+msgstr ""
+
+msgid "ui.history-by-year.only-routes-traveled-once"
+msgstr ""
+
+msgid "ui.history-by-year.the-daily-gpx-still-includes-all-journeys-on-that-day"
+msgstr ""
+
+msgid "ui.history-by-year.year-in-review"
+msgstr ""
+
+msgid "ui.history-map.no-journeys"
+msgstr ""
+
+msgid "ui.history-map.in"
+msgstr ""
+
+msgid "ui.history-map.between"
+msgstr ""
+
+msgid "ui.history-map.and"
+msgstr ""
+
+msgid "ui.history-map.from"
+msgstr ""
+
+msgid "ui.history-map.through"
+msgstr ""
+
+msgid "ui.history-map.in-travelynx"
+msgstr ""
+
+msgid "ui.history-map.found"
+msgstr ""
+
+msgid "ui.history-map.level-of-detail"
+msgstr ""
+
+msgid "ui.history-map.include-only-journeys-with-a-known-track"
+msgstr ""
+
+msgid "ui.history-map.use-the-track-when-available-otherwise-use"
+msgstr ""
+
+msgid "ui.history-map.always-show-straight-lines-between-stops"
+msgstr ""
+
+msgid "ui.history-map.include-manual-entries-without-intermediate-stops"
+msgstr ""
+
+msgid "ui.history-map.more-filters"
+msgstr ""
+
+msgid "ui.history-map.departure-from"
+msgstr ""
+
+msgid "ui.history-map.departure-through"
+msgstr ""
+
+msgid "ui.history-map.mode-of-transportation"
+msgstr ""
+
+msgid "ui.history-map.the-displayed-routes-come-from-the-backend"
+msgstr ""
+
+msgid "ui.history-map.the-following-journeys-were-not-plotted"
+msgstr ""
+
+msgid "ui.journey.no-track-available-a-gpx-export-will-connect-only-the-stations"
+msgstr ""
+
+msgid "ui.journey.the-saved-track-data-is-incompatible-with-this-journey-it-will-be-retain"
+msgstr ""
+
+msgid "ui.journey.correct-route"
+msgstr ""
+
+msgid "ui.landingpage.backend-error"
+msgstr ""
+
+msgid "ui.landingpage.record-cancellation"
+msgstr ""
+
+msgid "ui.landingpage.you-would-now-be-checked-in-to"
+msgstr ""
+
+msgid "ui.landingpage.but-this-journey-is-canceled"
+msgstr ""
+
+msgid "ui.landingpage.if-you-want-to-record-the-cancellation"
+msgstr ""
+
+msgid "ui.landingpage.undo-check-in-attempt"
+msgstr ""
+
+msgid "ui.landingpage.outdated-backend-selected"
+msgstr ""
+
+msgid "ui.landingpage.the-currently-selected-iris-backend-is-no"
+msgstr ""
+
+msgid "ui.landingpage.switch-backend"
+msgstr ""
+
+msgid "ui.default.travelynx-home-page"
+msgstr ""
+
+msgid "ui.default.add-past-journey"
+msgstr ""
+
+msgid "ui.default.past-journeys"
+msgstr ""
+
+msgid "ui.default.about-travelynx"
+msgstr ""
+
+msgid "ui.default.about"
+msgstr ""
+
+msgid "ui.default.development-mode"
+msgstr ""
+
+msgid "ui.legend.travelynx-uses-the-following-symbols-for-information-about-trains-and-st"
+msgstr ""
+
+msgid "ui.legend.departures-and-route"
+msgstr ""
+
+msgid "ui.legend.no-real-time-data-available-the-displayed-times-are-scheduled-times"
+msgstr ""
+
+msgid "ui.legend.boarding-departures-or-alighting-route-may-not-be-planned-at-this-statio"
+msgstr ""
+
+msgid "ui.legend.backend-deutsche-bahn-bahn-de-or-iris-tts"
+msgstr ""
+
+msgid "ui.legend.backend-hafas"
+msgstr ""
+
+msgid "ui.legend.connecting-trains"
+msgstr ""
+
+msgid "ui.legend.tight-connection-you-may-miss-the-connecting-train"
+msgstr ""
+
+msgid "ui.legend.the-train-is-overcrowded-seats-may-not-be-available"
+msgstr ""
+
+msgid "ui.legend.limited-accessibility-e-g-missing-or-defective-wheelchair-accessible-res"
+msgstr ""
+
+msgid "ui.legend.at-least-one-car-is-missing"
+msgstr ""
+
+msgid "ui.legend.changed-train-formation"
+msgstr ""
+
+msgid "ui.legend.wi-fi-entirely-or-partially-unavailable"
+msgstr ""
+
+msgid "ui.legend.occupancy"
+msgstr ""
+
+msgid "ui.legend.expected-occupancy-in-first-and-second-class-is-shown-for-suggested-conn"
+msgstr ""
+
+msgid "ui.legend.occupancy-unknown"
+msgstr ""
+
+msgid "ui.legend.low-occupancy"
+msgstr ""
+
+msgid "ui.legend.high-occupancy"
+msgstr ""
+
+msgid "ui.legend.very-high-occupancy"
+msgstr ""
+
+msgid "ui.legend.the-train-is-fully-booked"
+msgstr ""
+
+msgid "ui.legend.profile-and-timeline"
+msgstr ""
+
+msgid "ui.legend.public-check-in"
+msgstr ""
+
+msgid "ui.legend.only-signed-in-users"
+msgstr ""
+
+msgid "ui.legend.only-people-following-you"
+msgstr ""
+
+msgid "ui.legend.only-with-link-access-token"
+msgstr ""
+
+msgid "ui.legend.private-check-in"
+msgstr ""
+
+msgid "ui.login.you-are-already-signed-in-if-you-have-multiple-accounts-and-want-to-swit"
+msgstr ""
+
+msgid "ui.login.log-out"
+msgstr ""
+
+msgid "ui.login.please-wait"
+msgstr ""
+
+msgid "ui.login.a-verification-link-was-sent-to-the-email-address-you-entered-once-you-o"
+msgstr ""
+
+msgid "ui.login.account-activated"
+msgstr ""
+
+msgid "ui.login.you-can-now-log-in"
+msgstr ""
+
+msgid "ui.login.login-required"
+msgstr ""
+
+msgid "ui.login.this-page-is-only-accessible-with-a-travelynx-account"
+msgstr ""
+
+msgid "ui.login.about-travelynx"
+msgstr ""
+
+msgid "ui.login.username"
+msgstr ""
+
+msgid "ui.not-found.404-not-found"
+msgstr ""
+
+msgid "ui.not-found.this-page-does-not-exist"
+msgstr ""
+
+msgid "ui.osm-correction.saved-route"
+msgstr ""
+
+msgid "ui.osm-correction.new-route-preview"
+msgstr ""
+
+msgid "ui.osm-correction.the-existing-route-remains-unchanged-you-can-leave-this-page"
+msgstr ""
+
+msgid "ui.osm-correction.calculating-route"
+msgstr ""
+
+msgid "ui.osm-correction.refresh-status"
+msgstr ""
+
+msgid "ui.osm-correction.compare-new-route"
+msgstr ""
+
+msgid "ui.osm-correction.the-new-geometry-includes-the-waypoints-for"
+msgstr ""
+
+msgid "ui.osm-correction.preview-no-longer-current"
+msgstr ""
+
+msgid "ui.osm-correction.the-journey-has-changed-since-calculation-started"
+msgstr ""
+
+msgid "ui.osm-correction.no-new-route-found"
+msgstr ""
+
+msgid "ui.osm-correction.apply-route"
+msgstr ""
+
+msgid "ui.osm-correction.discard-preview"
+msgstr ""
+
+msgid "ui.osm-correction.route-via-intermediate-stations"
+msgstr ""
+
+msgid "ui.osm-correction.select-the-incorrect-section-and-enter-the"
+msgstr ""
+
+msgid "ui.osm-correction.saved-waypoints"
+msgstr ""
+
+msgid "ui.osm-correction.to-remove-a-section-s-waypoints-select"
+msgstr ""
+
+msgid "ui.osm-correction.route-section"
+msgstr ""
+
+msgid "ui.osm-correction.add-via-station"
+msgstr ""
+
+msgid "ui.osm-correction.calculate-route-preview"
+msgstr ""
+
+msgid "ui.osm-correction.back-to-journey"
+msgstr ""
+
+msgid "ui.passengerrights.with-a-delay-of-at-least-60"
+msgstr ""
+
+msgid "ui.passengerrights.the-following-journeys-are-likely-candidates-journey"
+msgstr ""
+
+msgid "ui.passengerrights.reason"
+msgstr ""
+
+msgid "ui.passengerrights.form"
+msgstr ""
+
+msgid "ui.passengerrights.cancellation-alternative-connection"
+msgstr ""
+
+msgid "ui.passengerrights.cancellation-without-alternative-connection"
+msgstr ""
+
+msgid "ui.passengerrights.some-season-tickets-allow-multiple-claims-for"
+msgstr ""
+
+msgid "ui.privacy.public-data"
+msgstr ""
+
+msgid "ui.privacy.choose-who-can-view-your-journeys-in-travelynx-you-can-also-limit-visibi"
+msgstr ""
+
+msgid "ui.privacy.public-embedded-in-the-profile-and-status-page-accessible-to-everyone"
+msgstr ""
+
+msgid "ui.privacy.when-not-checked-in-show-the-last-destination-if-the-corresponding-journ"
+msgstr ""
+
+msgid "ui.privacy.when-you-are-checked-in-with-suitable-visibility-the-pages-at"
+msgstr ""
+
+msgid "ui.privacy.and"
+msgstr ""
+
+msgid "ui.privacy.show-the-journey-origin-destination-departure-and-arrival-time-otherwise"
+msgstr ""
+
+msgid "ui.privacy.public-accessible-to-everyone"
+msgstr ""
+
+msgid "ui.privacy.internal-people-following-you-or-signed-in-to-this-site"
+msgstr ""
+
+msgid "ui.privacy.people-following-you"
+msgstr ""
+
+msgid "ui.privacy.this-setting-controls-the-visibility-of-past-journeys-at"
+msgstr ""
+
+msgid "ui.privacy.past-journeys-visible-to-the-visitor-through-the-default-or-individual-s"
+msgstr ""
+
+msgid "ui.privacy.last-four-weeks"
+msgstr ""
+
+msgid "ui.privacy.choose-whether-all-past-journeys-are-eligible-for-your-profile-and-detai"
+msgstr ""
+
+msgid "ui.privacy.other-settings"
+msgstr ""
+
+msgid "ui.privacy.show-comments"
+msgstr ""
+
+msgid "ui.privacy.when-enabled-your-free-text-comments-are-visible-in-your-current-status"
+msgstr ""
+
+msgid "ui.profile.unfollow"
+msgstr ""
+
+msgid "ui.profile.withdraw-follow-request"
+msgstr ""
+
+msgid "ui.profile.follow-back"
+msgstr ""
+
+msgid "ui.profile.follow"
+msgstr ""
+
+msgid "ui.profile.request"
+msgstr ""
+
+msgid "ui.recover-password.reset-password"
+msgstr ""
+
+msgid "ui.recover-password.a-password-reset-link-valid-for-two"
+msgstr ""
+
+msgid "ui.register.your-email-address-is-used-only-to-confirm-registration-reset-your-passw"
+msgstr ""
+
+msgid "ui.register.describes-other-collected-data-their-purpose-and-retention-periods-verif"
+msgstr ""
+
+msgid "ui.register.please-note-travelynx-is-a-privately-operated-project-with-no-availabili"
+msgstr ""
+
+msgid "ui.select-backend.select-backend"
+msgstr ""
+
+msgid "ui.select-backend.the-selected-backend-determines-the-data-source"
+msgstr ""
+
+msgid "ui.select-backend.details"
+msgstr ""
+
+msgid "ui.select-backend.frequently-used"
+msgstr ""
+
+msgid "ui.select-backend.the-following-backends-were-used-for-check"
+msgstr ""
+
+msgid "ui.select-backend.recommended"
+msgstr ""
+
+msgid "ui.select-backend.for-regional-and-long-distance-transportation-in-germany"
+msgstr ""
+
+msgid "ui.select-backend.for-local-regional-and-long-distance-transportation"
+msgstr ""
+
+msgid "ui.select-backend.transit-associations"
+msgstr ""
+
+msgid "ui.select-backend.where-available-see-below-for-local-transit"
+msgstr ""
+
+msgid "ui.select-backend.if-none-of-the-above-backends-is-suitable"
+msgstr ""
+
+msgid "ui.select-backend.suggestions"
+msgstr ""
+
+msgid "ui.select-backend.based-on-your-last-journey-s-destination"
+msgstr ""
+
+msgid "ui.select-backend.these-backends-are-usually-the-best-choice"
+msgstr ""
+
+msgid "ui.select-backend.experimental-problematic-or-deprecated"
+msgstr ""
+
+msgid "ui.select-backend.check-in-at-your-own-risk-bahn"
+msgstr ""
+
+msgid "ui.select-backend.is-generally-a-good-choice-for-local"
+msgstr ""
+
+msgid "ui.select-backend.provides-real-time-data-usually-only-at"
+msgstr ""
+
+msgid "ui.select-backend.provide-map-data-and-train-formations-for"
+msgstr ""
+
+msgid "ui.select-backend.is-an-aggregator-for-many-transportation-companies"
+msgstr ""
+
+msgid "ui.set-password.set-new-password"
+msgstr ""
+
+msgid "ui.set-password.submit"
+msgstr ""
+
+msgid "ui.social.choose-whether-and-how-other-users-can-follow-you-these-settings-do-not"
+msgstr ""
+
+msgid "ui.social.users-following-you-can-view-all-check-ins-not-marked-private-or-availab"
+msgstr ""
+
+msgid "ui.social.you-can-remove-followers-decline-follow-requests-or-block-users-at-any-t"
+msgstr ""
+
+msgid "ui.social.information-about-users-you-follow-or-who-follow-you-is-visible-only-to"
+msgstr ""
+
+msgid "ui.social.other-users-can-follow-you-directly-without-sending-a-request"
+msgstr ""
+
+msgid "ui.social.other-users-can-send-follow-requests-you-must-explicitly-accept-them-bef"
+msgstr ""
+
+msgid "ui.social.other-users-cannot-follow-you-existing-followers-are-unaffected"
+msgstr ""
+
+msgid "ui.social-list.received-follow-requests"
+msgstr ""
+
+msgid "ui.social-list.mark-as-read"
+msgstr ""
+
+msgid "ui.social-list.block"
+msgstr ""
+
+msgid "ui.social-list.decline"
+msgstr ""
+
+msgid "ui.social-list.accept"
+msgstr ""
+
+msgid "ui.social-list.decline-all"
+msgstr ""
+
+msgid "ui.social-list.accept-all"
+msgstr ""
+
+msgid "ui.social-list.sent-follow-requests"
+msgstr ""
+
+msgid "ui.social-list.withdraw"
+msgstr ""
+
+msgid "ui.social-list.one-user-follows-you"
+msgstr ""
+
+msgid "ui.social-list.your-followers"
+msgstr ""
+
+msgid "ui.social-list.remove"
+msgstr ""
+
+msgid "ui.social-list.follow-requested"
+msgstr ""
+
+msgid "ui.social-list.you-follow-this-user"
+msgstr ""
+
+msgid "ui.social-list.you-follow-one-user"
+msgstr ""
+
+msgid "ui.social-list.follows-you"
+msgstr ""
+
+msgid "ui.social-list.blocked-users"
+msgstr ""
+
+msgid "ui.social-list.blocked-users-cannot-follow-you-or-send"
+msgstr ""
+
+msgid "ui.social-list.unblock"
+msgstr ""
+
+msgid "ui.social-list.block-2"
+msgstr ""
+
+msgid "ui.social-list.decline-2"
+msgstr ""
+
+msgid "ui.social-list.accept-2"
+msgstr ""
+
+msgid "ui.social-list.withdraw-2"
+msgstr ""
+
+msgid "ui.social-list.remove-2"
+msgstr ""
+
+msgid "ui.social-list.you-follow-each-other"
+msgstr ""
+
+msgid "ui.social-list.follow-back-requested"
+msgstr ""
+
+msgid "ui.social-list.follow-back"
+msgstr ""
+
+msgid "ui.social-list.unfollow"
+msgstr ""
+
+msgid "ui.social-list.remove-from-block-list"
+msgstr ""
+
+msgid "ui.traewelling.tr-welling-linked"
+msgstr ""
+
+msgid "ui.traewelling.your-travelynx-account-is-now-linked-to-the-tr-welling-account"
+msgstr ""
+
+msgid "ui.traewelling.text"
+msgstr ""
+
+msgid "ui.traewelling.login-error"
+msgstr ""
+
+msgid "ui.traewelling.tr-welling-login-failed"
+msgstr ""
+
+msgid "ui.traewelling.logout-error"
+msgstr ""
+
+msgid "ui.traewelling.tr-welling-logout-failed"
+msgstr ""
+
+msgid "ui.traewelling.your-access-token-in-travelynx-was-deleted"
+msgstr ""
+
+msgid "ui.traewelling.tr-welling-settings"
+msgstr ""
+
+msgid "ui.traewelling.you-can-delete-it-completely"
+msgstr ""
+
+msgid "ui.traewelling.access-token-expired"
+msgstr ""
+
+msgid "ui.traewelling.access-token-expires-soon"
+msgstr ""
+
+msgid "ui.traewelling.unlink-your-travelynx-account-from-tr-welling"
+msgstr ""
+
+msgid "ui.traewelling.here-you-can-link-your-travelynx-account-with-an-account-on"
+msgstr ""
+
+msgid "ui.traewelling.this-allows-future-check-ins-to-synchronize"
+msgstr ""
+
+msgid "ui.traewelling.link-account"
+msgstr ""
+
+msgid "ui.traewelling.this-travelynx-account-is-linked-to-the-tr-welling-account"
+msgstr ""
+
+msgid "ui.traewelling.the-current-access-token-expires"
+msgstr ""
+
+msgid "ui.traewelling.text-2"
+msgstr ""
+
+msgid "ui.traewelling.no-synchronization"
+msgstr ""
+
+msgid "ui.traewelling.check-in-synchronization-travelynx-tr-welling"
+msgstr ""
+
+msgid "ui.traewelling.publish-check-in-to-the-fediverse"
+msgstr ""
+
+msgid "ui.traewelling.synchronization-occurs-within-three-minutes-of-choosing"
+msgstr ""
+
+msgid "ui.traewelling.text-3"
+msgstr ""
+
+msgid "ui.traewelling.check-in-synchronization-tr-welling-travelynx"
+msgstr ""
+
+msgid "ui.traewelling.your-tr-welling-status-is-checked-every"
+msgstr ""
+
+msgid "ui.use-history.preferred-connections"
+msgstr ""
+
+msgid "ui.use-history.for-dbris-efa-and-iris-backends-travelynx"
+msgstr ""
+
+msgid "ui.use-history.enable-suggestions-for"
+msgstr ""
+
+msgid "ui.use-history.departure-board"
+msgstr ""
+
+msgid "ui.use-history.show-frequent-journeys-on-the-departure-board"
+msgstr ""
+
+msgid "ui.use-history.journey-status"
+msgstr ""
+
+msgid "ui.use-history.show-possible-connections-shortly-before-arriving-at"
+msgstr ""
+
+msgid "ui.webhooks.webhooks"
+msgstr ""
+
+msgid "ui.webhooks.webhook-failed"
+msgstr ""
+
+msgid "ui.webhooks.webhook-tested-successfully"
+msgstr ""
+
+msgid "ui.webhooks.the-configured-webhook-url-is-called-when-your-current-journey-status-ch"
+msgstr ""
+
+msgid "ui.webhooks.access-token"
+msgstr ""
+
+msgid "ui.webhooks.last-executed"
+msgstr ""
+
+msgid "ui.webhooks.server-response"
+msgstr ""
+
+msgid "ui.webhooks.not-yet-executed"
+msgstr ""
+
+msgid "ui.webhooks.events-are-sent-as-json-post-requests-with-the-following-payload"
+msgstr ""
+
+msgid "ui.webhooks.current-user-status"
+msgstr ""
+
+msgid "ui.webhooks.current-valid-values-for-reason"
+msgstr ""
+
+msgid "ui.webhooks.after-every-saved-change-to-this-form"
+msgstr ""
+
+msgid "ui.webhooks.checked-in-destination-not-yet-known"
+msgstr ""
+
+msgid "ui.webhooks.checked-in-and-destination-comment-visibility-changed"
+msgstr ""
+
+msgid "ui.webhooks.checked-out"
+msgstr ""
+
+msgid "ui.webhooks.check-in-or-check-out-was-undone"
+msgstr ""
+
+msgid "ui.webhooks.if-the-journey-has-already-reached-the-destination-when-it-is-selected-a"
+msgstr ""
+
+msgid "ui.webhooks.is-sent-directly-instead-of-an"
+msgstr ""
+
+msgid "ui.webhooks.text"
+msgstr ""
+
+msgid "ui.year-in-review.distinct-boarding-and-alighting-stations"
+msgstr ""
+
+msgid "ui.year-in-review.distance-by-month"
+msgstr ""
+
+msgid "ui.year-in-review.most-frequently-visited-stations"
+msgstr ""
+
+msgid "ui.year-in-review.boardings-and-alightings"
+msgstr ""
+
+msgid "ui.year-in-review.no-station-data-available"
+msgstr ""
+
+msgid "ui.year-in-review.most-frequently-used-trains"
+msgstr ""
+
+msgid "ui.year-in-review.no-train-names-available"
+msgstr ""
+
+msgid "ui.year-in-review.most-frequent-connections"
+msgstr ""
+
+msgid "ui.year-in-review.connections-traveled-only-once"
+msgstr ""
+
+msgid "ui.year-in-review.no-connection-data-available"
+msgstr ""
+
+msgid "ui.year-in-review.average-per-journey"
+msgstr ""
+
+msgid "ui.year-in-review.notable-journeys"
+msgstr ""
+
+msgid "ui.year-in-review.punctuality-and-cancellations"
+msgstr ""
+
+msgid "ui.year-in-review.exactly-on-schedule"
+msgstr ""
+
+msgid "ui.year-in-review.journeys-with-usable-data"
+msgstr ""
+
+msgid "ui.year-in-review.at-least-60-min-arrival-delay"
+msgstr ""
+
+msgid "ui.year-in-review.known-arrival-delays"
+msgstr ""
+
+msgid "ui.year-in-review.canceled"
+msgstr ""
+
+msgid "ui.year-in-review.longest-arrival-delay"
+msgstr ""
+
+msgid "ui.year-in-review.largest-increase-in-delay"
+msgstr ""
+
+msgid "ui.year-in-review.largest-reduction-in-delay"
+msgstr ""
+
+msgid "ui.year-in-review.most-frequent-service-messages"
+msgstr ""
+
+# Dynamic interface strings
+
+msgid "ui.locale.tag"
+msgstr ""
+
+msgid "ui.meta.description"
+msgstr ""
+
+msgid "ui.language.save"
+msgstr ""
+
+msgid "ui.account.one-follower"
+msgstr ""
+
+msgid "ui.account.followers-label"
+msgstr ""
+
+msgid "ui.account.user"
+msgstr ""
+
+msgid "ui.count.journey"
+msgstr ""
+
+msgid "ui.count.journeys"
+msgstr ""
+
+msgid "ui.review.longest-journey"
+msgstr ""
+
+msgid "ui.review.longest-time"
+msgstr ""
+
+msgid "ui.review.shortest-distance"
+msgstr ""
+
+msgid "ui.review.shortest-time"
+msgstr ""
+
+msgid "ui.time.unspecified"
+msgstr ""
+
+msgid "ui.time.actual"
+msgstr ""
+
+msgid "ui.time.scheduled"
+msgstr ""
+
+msgid "ui.time.estimated"
+msgstr ""
+
+msgid "ui.osm.queued"
+msgstr ""
+
+msgid "ui.osm.running"
+msgstr ""
+
+msgid "ui.osm.done"
+msgstr ""
+
+msgid "ui.osm.failed"
+msgstr ""
+
+msgid "ui.osm.last-nightly"
+msgstr ""
+
+msgid "ui.osm.last"
+msgstr ""
+
+msgid "ui.osm.train"
+msgstr ""
+
+msgid "ui.osm.unknown-station"
+msgstr ""
+
+msgid "ui.osm.correct-running"
+msgstr ""
+
+msgid "ui.osm.preview-failed"
+msgstr ""
+
+msgid "ui.status.not-checked-in"
+msgstr ""
+
+msgid "ui.filter.one"
+msgstr ""
+
+msgid "ui.filter.many"
+msgstr ""
+
+msgid "ui.filter.none"
+msgstr ""
+
+msgid "ui.gpx.missing-one"
+msgstr ""
+
+msgid "ui.gpx.missing-many"
+msgstr ""
+
+msgid "ui.format.checkin"
+msgstr ""
+
+msgid "ui.format.deletion"
+msgstr ""
+
+msgid "ui.format.request"
+msgstr ""
+
+msgid "ui.format.arrival"
+msgstr ""
+
+msgid "ui.format.approx-arrival"
+msgstr ""
+
+msgid "ui.format.date"
+msgstr ""
+
+msgid "ui.format.date-seconds"
+msgstr ""
+
+msgid "ui.extra.join"
+msgstr ""
+
+msgid "ui.extra.follow-all"
+msgstr ""
+
+msgid "ui.extra.no-sync"
+msgstr ""
+
+msgid "ui.extra.last-sync"
+msgstr ""
+
+msgid "ui.title.history"
+msgstr ""
+
+msgid "ui.title.commute"
+msgstr ""
+
+msgid "ui.title.map"
+msgstr ""
+
+msgid "ui.title.gpx"
+msgstr ""
+
+msgid "ui.title.about"
+msgstr ""
+
+msgid "ui.title.imprint"
+msgstr ""
+
+msgid "ui.title.legend"
+msgstr ""
+
+msgid "ui.title.review"
+msgstr ""
+
+msgid "ui.month.1"
+msgstr ""
+
+msgid "ui.month.2"
+msgstr ""
+
+msgid "ui.month.3"
+msgstr ""
+
+msgid "ui.month.4"
+msgstr ""
+
+msgid "ui.month.5"
+msgstr ""
+
+msgid "ui.month.6"
+msgstr ""
+
+msgid "ui.month.7"
+msgstr ""
+
+msgid "ui.month.8"
+msgstr ""
+
+msgid "ui.month.9"
+msgstr ""
+
+msgid "ui.month.10"
+msgstr ""
+
+msgid "ui.month.11"
+msgstr ""
+
+msgid "ui.month.12"
+msgstr ""
+
+msgid "ui.message.route-calculation-failed"
+msgstr ""
+
+msgid "ui.message.no-suitable-rail-connection-found"
+msgstr ""
+
+msgid "ui.message.time-limit-reached"
+msgstr ""
+
+msgid "ui.message.existing-track-does-not-match-the-journey"
+msgstr ""
+
+msgid "ui.message.not-a-rail-journey"
+msgstr ""
+
+msgid "ui.message.journey-contains-fewer-than-two-stops"
+msgstr ""
+
+msgid "ui.message.origin-destination-not-found-on-the-route"
+msgstr ""
+
+msgid "ui.message.at-least-one-stop-has-no-coordinates"
+msgstr ""
+
+msgid "ui.message.at-least-one-stop-is-too-far-from-a-usable-osm-rail-node"
+msgstr ""
+
+msgid "ui.message.journey-was-deleted"
+msgstr ""
+
+msgid "ui.message.journey-has-changed-in-the-meantime"
+msgstr ""
+
+msgid "ui.message.invalid-router-coordinates"
+msgstr ""
+
+msgid "ui.message.invalid-stop-assignment"
+msgstr ""
+
+msgid "ui.message.the-continuous-route-could-not-be-reconstructed"
+msgstr ""
+
+msgid "ui.message.osm-router-process-error"
+msgstr ""
+
+msgid "ui.message.see-the-server-log-for-more-information"
+msgstr ""
+
+msgid "ui.message.please-select-a-valid-route-section"
+msgstr ""
+
+msgid "ui.message.a-route-calculation-is-already-running-please-wait-for-it-to"
+msgstr ""
+
+msgid "ui.message.this-preview-is-no-longer-available"
+msgstr ""
+
+msgid "ui.message.the-journey-has-changed-or-no-valid-preview-is-available"
+msgstr ""
+
+msgid "ui.message.the-new-route-is-invalid-the-existing-route-is-retained"
+msgstr ""
+
+msgid "ui.message.the-corrected-route-has-been-applied"
+msgstr ""
+
+msgid "ui.message.invalid-action"
+msgstr ""
+
+msgid "ui.message.a-route-calculation-is-already-running"
+msgstr ""
+
+msgid "ui.message.route-calculation-has-started"
+msgstr ""
+
+msgid "ui.message.schedule-service-is-currently-unavailable"
+msgstr ""
+
+msgid "ui.message.schedule-service-timed-out"
+msgstr ""
+
+msgid "ui.message.station-not-found"
+msgstr ""
+
+msgid "ui.message.invalid-date"
+msgstr ""
+
+msgid "ui.message.invalid-date-range"
+msgstr ""
+
+msgid "ui.message.the-current-year-in-review-becomes-available-on-december-31"
+msgstr ""
+
+msgid "ui.message.no-journeys-found-in-the-requested-year"
+msgstr ""
+
+msgid "ui.message.no-journeys-found-in-the-requested-month"
+msgstr ""
+
+msgid "ui.message.invalid-time-quality"
+msgstr ""
+
+msgid "ui.message.please-select-a-gpx-file-and-the-track-type"
+msgstr ""
+
+msgid "ui.message.gpx-file-exceeds-10-mib"
+msgstr ""
+
+msgid "ui.message.the-journey-or-its-route-has-changed-please-try-again"
+msgstr ""
+
+msgid "ui.message.a-template-requires-a-train-origin-and-destination"
+msgstr ""
+
+msgid "ui.message.invalid-date-or-time"
+msgstr ""
+
+msgid "ui.message.please-enter-the-date-departure-time-and-arrival-time-or-use"
+msgstr ""
+
+msgid "ui.message.the-saved-route-from-the-previous-journey-has-been-copied"
+msgstr ""
+
+msgid "ui.message.the-previous-route-no-longer-matches-or-is-unavailable-the-j"
+msgstr ""
+
+msgid "ui.message.journey-not-found"
+msgstr ""
+
+msgid "ui.message.the-journey-has-no-matchable-stop-list"
+msgstr ""
+
+msgid "ui.message.the-ridden-section-could-not-be-uniquely-identified"
+msgstr ""
+
+msgid "ui.message.please-enter-a-template-name-of-up-to-48-characters"
+msgstr ""
+
+msgid "ui.message.enter-the-journey-as-type-number-or-type-line-number"
+msgstr ""
+
+msgid "ui.message.arrival-time-must-be-after-departure-time"
+msgstr ""
+
+msgid "ui.message.security-check-failed-please-reload-the-page"
+msgstr ""
+
+msgid "ui.message.ridden-section-not-found-in-the-track"
+msgstr ""
+
+msgid "ui.message.unknown-origin-station"
+msgstr ""
+
+msgid "ui.message.unknown-destination-station"
+msgstr ""
+
+msgid "ui.message.origin-and-destination-must-appear-in-travel-order-on-the-ro"
+msgstr ""
+
+msgid "ui.message.journey-distance-could-not-be-updated"
+msgstr ""
+
+msgid "ui.message.the-scheduled-duration-of-this-journey-is-0"
+msgstr ""
+
+msgid "ui.message.the-duration-of-this-journey-is-0"
+msgstr ""
+
+msgid "ui.message.the-journey-takes-more-than-three-days"
+msgstr ""
+
+msgid "ui.message.the-calculated-speed-exceeds-2-000-km-h"
+msgstr ""
+
+msgid "ui.message.invalid-gpx-file-utf-8-required"
+msgstr ""
+
+msgid "ui.message.invalid-gpx-file-xml-declaration"
+msgstr ""
+
+msgid "ui.message.gpx-files-with-dtds-are-not-supported"
+msgstr ""
+
+msgid "ui.message.invalid-gpx-file-xml"
+msgstr ""
+
+msgid "ui.message.only-gpx-1-0-and-1-1-with-track-points-are-supported"
+msgstr ""
+
+msgid "ui.message.the-file-contains-multiple-tracks-or-track-segments-upload-o"
+msgstr ""
+
+msgid "ui.message.the-gpx-file-contains-no-track-points"
+msgstr ""
+
+msgid "ui.message.invalid-gpx-coordinates-or-more-than-200-000-track-points"
+msgstr ""
+
+msgid "ui.message.the-gpx-file-requires-at-least-two-track-points"
+msgstr ""
+
+msgid "ui.message.the-journey-requires-at-least-two-known-stops"
+msgstr ""
+
+msgid "ui.message.invalid-gpx-coordinates"
+msgstr ""
+
+msgid "ui.message.the-gpx-file-contains-no-track"
+msgstr ""
+
+msgid "ui.message.track-or-stop-list-too-large-please-simplify-the-gpx-file"
+msgstr ""
+
+msgid "ui.message.too-many-possible-stop-assignments-please-simplify-the-gpx-f"
+msgstr ""
+
+# Browser interface
+
+msgid "ui.js.departure-in"
+msgstr ""
+
+msgid "ui.js.arrival-in"
+msgstr ""
+
+msgid "ui.js.hours-and"
+msgstr ""
+
+msgid "ui.js.one-hour-and"
+msgstr ""
+
+msgid "ui.js.minutes"
+msgstr ""
+
+msgid "ui.js.destination-reached"
+msgstr ""
+
+msgid "ui.js.action-failed"
+msgstr ""
+
+msgid "ui.js.connection-failed"
+msgstr ""
+
+msgid "ui.js.canceled-stop"
+msgstr ""
+
+msgid "ui.js.checkout-without-realtime"
+msgstr ""
+
+msgid "ui.js.confirm-undo"
+msgstr ""
+
+msgid "ui.js.confirm-delete"
+msgstr ""
+
+msgid "ui.js.copied"
+msgstr ""
+
+msgid "ui.js.quote-end"
+msgstr ""
+
+msgid "ui.js.backend-error"
+msgstr ""
+
+msgid "ui.js.no-stations"
+msgstr ""
+
+msgid "ui.js.location-denied"
+msgstr ""
+
+msgid "ui.js.location-permission"
+msgstr ""
+
+msgid "ui.js.location-failed"
+msgstr ""
+
+msgid "ui.js.location-unavailable"
+msgstr ""
+
+msgid "ui.js.location-unknown"
+msgstr ""
+
+msgid "ui.js.location-unsupported"
+msgstr ""
+
+msgid "ui.js.nearby"
+msgstr ""
+
+msgid "ui.js.map-start"
+msgstr ""
+
+msgid "ui.js.map-stop"
+msgstr ""
+
+msgid "ui.js.map-end"
+msgstr ""
+
+msgid "ui.js.map-now"
+msgstr ""
+
+# Additional interface strings
+
+msgid "ui.changelog.new-feature"
+msgstr ""
+
+msgid "ui.changelog.manual-check-ins-these-work-like-manually-added-journeys-but-remain-acti"
+msgstr ""
+
+msgid "ui.changelog.record-the-operator-of-a-journey-when-available"
+msgstr ""
+
+msgid "ui.changelog.efa-backends-are-now-almost-fully-supported-and-are-no-longer-experiment"
+msgstr ""
+
+msgid "ui.changelog.bug-fix"
+msgstr ""
+
+msgid "ui.changelog.manual-journey-entry-works-again-any-backend-can-now-be-selected-the-sel"
+msgstr ""
+
+msgid "ui.changelog.experimental-support-for-check-ins-via-efa-backends-some-journeys-can-on"
+msgstr ""
+
+msgid "ui.changelog.experimental-support-for-motis-check-ins-currently-transitous-and-rnv-ma"
+msgstr ""
+
+msgid "ui.changelog.for-implementing-the-api-and-integrating-it-into-travelynx-tr-welling-sy"
+msgstr ""
+
+msgid "ui.changelog.map-visualization-of-routes-for-your-own-check-ins-and-on-the-status-pag"
+msgstr ""
+
+msgid "ui.changelog.deutsche-bahn-s-iris-tts-backend-is-no-longer-being-developed-due-to-inc"
+msgstr ""
+
+msgid "ui.changelog.synchronization-between-tr-welling-transitous-motis-and-travelynx-db-iri"
+msgstr ""
+
+msgid "ui.changelog.new-backend-bahn-de-following-the-shutdown-of-db-hafas-and-vrn-hafas-a-b"
+msgstr ""
+
+msgid "ui.changelog.new-hafas-backends-pkp-saarvv"
+msgstr ""
+
+msgid "ui.changelog.administration"
+msgstr ""
+
+msgid "ui.changelog.the-db-hafas-backend-was-discontinued-on-january-8-2025-and-has-therefor"
+msgstr ""
+
+msgid "ui.changelog.pkp-hafas-is-behind-a-geoip-filter-and-is-therefore-not-offered-by-defau"
+msgstr ""
+
+msgid "ui.changelog.new-hafas-backends-bvg-kvb-mobiliteit-rmv-rsag-stv-vmt-vos-vrn-zvv"
+msgstr ""
+
+msgid "ui.changelog.hafas-backends-improved-support-for-circular-lines"
+msgstr ""
+
+msgid "ui.changelog.improved-support-for-ambiguous-station-names-for-example-berlin-hbf-is-i"
+msgstr ""
+
+msgid "ui.changelog.journeys-logged-via-iris-in-travelynx-2-8-0-through-2-8-30-may-occasiona"
+msgstr ""
+
+msgid "ui.changelog.travelynx-now-links-to-instance-specific"
+msgstr ""
+
+msgid "ui.changelog.terms-of-service"
+msgstr ""
+
+msgid "ui.changelog.during-registration-and-login-administrators-should-create-templates-ter"
+msgstr ""
+
+msgid "ui.changelog.support-for-hafas-backends-other-than-deutsche-bahn-this-generally-provi"
+msgstr ""
+
+msgid "ui.changelog.station-search-and-connection-suggestions-now-consider-only-the-selected"
+msgstr ""
+
+msgid "ui.changelog.local-transit-hafas-check-ins-now-save-polylines-routes-for-the-journey"
+msgstr ""
+
+msgid "ui.changelog.improved-but-still-imperfect-support-for-circular-lines"
+msgstr ""
+
+msgid "ui.changelog.correct-links-to-hafas-departure-boards-at-intermediate-stops-of-the-cur"
+msgstr ""
+
+msgid "ui.changelog.clearer-display-of-past-journeys-patch-by-cass-dingenskirchen-thank-you"
+msgstr ""
+
+msgid "ui.changelog.local-transit-hafas-check-ins-for-journeys-more-than-30-minutes-before-o"
+msgstr ""
+
+msgid "ui.changelog.clearer-departure-board-identifying-the-different-modes-of-transportatio"
+msgstr ""
+
+msgid "ui.changelog.related-stations-stations-with-the-same-name-but-different-internal-ids"
+msgstr ""
+
+msgid "ui.changelog.check-in-suggestions-for-local-transit-journeys-manually-specifying-loca"
+msgstr ""
+
+msgid "ui.changelog.indication-of-missing-real-time-data-only-scheduled-data-available-for-t"
+msgstr ""
+
+msgid "ui.changelog.correct-intermediate-stops-even-when-real-time-data-is-unavailable"
+msgstr ""
+
+msgid "ui.changelog.suggest-suitable-stations-when-an-ambiguous-name-is-entered-on-the-home"
+msgstr ""
+
+msgid "ui.changelog.journeys-starting-before-midnight-now-display-correct-real-time-data-aft"
+msgstr ""
+
+msgid "ui.changelog.past-journeys-and-last-destinations-are-now-selected-by-departure-time-i"
+msgstr ""
+
+msgid "ui.changelog.check-ins-to-local-transit-bus-and-rail-and-trains-outside-the-db-networ"
+msgstr ""
+
+msgid "ui.changelog.iris-and"
+msgstr ""
+
+msgid "ui.changelog.hafas-integration-is-currently-limited-to-station-search-check-ins-and-t"
+msgstr ""
+
+msgid "ui.changelog.breaking-change"
+msgstr ""
+
+msgid "ui.changelog.station-names-e-g-on-the-home-page-during-import-or-in-the-api-must-now"
+msgstr ""
+
+msgid "ui.changelog.the-ds100-field-in-the-api-and-webhook-is-now-optional-and-null-for-hafa"
+msgstr ""
+
+msgid "ui.changelog.change"
+msgstr ""
+
+msgid "ui.changelog.linking-travelynx-and-tr-welling-now-uses-oauth2-instead-of-password-bas"
+msgstr ""
+
+msgid "ui.changelog.create-their-own-application"
+msgstr ""
+
+msgid "ui.changelog.in-tr-welling-and-configure-it-in-travelynx-note-the-new-mojolicious-plu"
+msgstr ""
+
+msgid "ui.changelog.travelynx-currently-supports-station-names-eva-ids-and-ds100-ril100-code"
+msgstr ""
+
+msgid "ui.changelog.synchronize-check-in-visibility-from-travelynx-to-tr-welling-patch-by-ne"
+msgstr ""
+
+msgid "ui.changelog.timeline"
+msgstr ""
+
+msgid "ui.changelog.with-current-check-ins-from-users-you-follow-the-timeline-is-linked-from"
+msgstr ""
+
+msgid "ui.changelog.show-matching-check-ins-from-users-you-follow-on-the-departure-board-ind"
+msgstr ""
+
+msgid "ui.changelog.include-comments-and-visibility-in-the-json-api"
+msgstr ""
+
+msgid "ui.changelog.editable-description-and-optional-links-on-the-profile-page-for-example"
+msgstr ""
+
+msgid "ui.changelog.optional-follow-other-users-visibility-of-check-ins-and-past-journeys-ca"
+msgstr ""
+
+msgid "ui.changelog.each-account-can-individually-specify-whether-others-can-follow-it-direc"
+msgstr ""
+
+msgid "ui.changelog.retain-real-time-data-for-intermediate-stops"
+msgstr ""
+
+msgid "ui.changelog.individual-visibility-for-each-journey-optionally-journeys-and-check-ins"
+msgstr ""
+
+msgid "ui.changelog.year-in-review-with-extended-statistics-available-from-december-31-each"
+msgstr ""
+
+msgid "ui.changelog.handle-stations-no-longer-listed-in-iris-for-past-journeys-previously-th"
+msgstr ""
+
+msgid "ui.changelog.indicate-no-boarding-departure-board-or-no-alighting-route-using-times-i"
+msgstr ""
+
+msgid "ui.changelog.show-expected-train-occupancy-at-intermediate-stops-and-suggested-connec"
+msgstr ""
+
+msgid "ui.changelog.internal-changes"
+msgstr ""
+
+msgid "ui.changelog.migrate-tr-welling-integration-to-tr-welling-api-v1-because-v0-is-being"
+msgstr ""
+
+msgid "ui.changelog.use-an-internal-hafas-mgate-exe-client-instead-of-transport-rest"
+msgstr ""
+
+msgid "ui.changelog.show-estimated-arrival-at-the-destination-in-check-in-suggestions"
+msgstr ""
+
+msgid "ui.changelog.show-local-transit-connections-bus-and-light-rail-below-connecting-train"
+msgstr ""
+
+msgid "ui.changelog.optional-links-to-external-services-e-g-dbf-or-bahn-expert-in-your-own-c"
+msgstr ""
+
+msgid "ui.changelog.check-in-suggestions-for-connections-look-further-ahead-and-contain-fewe"
+msgstr ""
+
+msgid "ui.changelog.optional-links-to-external-departure-boards-in-the-current-train-s-stop"
+msgstr ""
+
+msgid "ui.changelog.improved-linking-and-synchronization-with"
+msgstr ""
+
+msgid "ui.changelog.inactive-user-accounts-receive-an-email-after-one-year-warning-that-dele"
+msgstr ""
+
+msgid "ui.changelog.in-travelynx-conf-see-examples-travelynx-conf"
+msgstr ""
+
+msgid "ui.changelog.mark-departures-without-real-time-data-on-the-departure-board-real-time"
+msgstr ""
+
+msgid "ui.changelog.support-measures-to-prevent-email-spam-through-the-registration-form"
+msgstr ""
+
+msgid "ui.changelog.account-names-can-now-be-changed-in-settings"
+msgstr ""
+
+msgid "ui.changelog.warning-for-tight-connections"
+msgstr ""
+
+msgid "ui.changelog.clearer-navigation-in-the-journey-list-and-statistics-view"
+msgstr ""
+
+msgid "ui.changelog.automatic-check-in-synchronization-with"
+msgstr ""
+
+msgid "ui.changelog.check-ins-can-be-transferred-either-from-tr-welling-to-travelynx-or-from"
+msgstr ""
+
+msgid "ui.changelog.public-profile-the-current-status-and-last-ten-train-journeys-can-option"
+msgstr ""
+
+msgid "ui.changelog.analyze-train-journeys-to-and-from-specific-stations-by-year-and-month-t"
+msgstr ""
+
+msgid "ui.changelog.csv-export-of-all-journeys"
+msgstr ""
+
+msgid "ui.changelog.the-journey-status-page-available-through-share-can-now-display-details"
+msgstr ""
+
+msgid "ui.changelog.privacy-settings"
+msgstr ""
+
+msgid "ui.changelog.is-enabled"
+msgstr ""
+
+msgid "ui.changelog.handle-canceled-stops-during-a-journey-or-after-check-in"
+msgstr ""
+
+msgid "ui.changelog.api-endpoint-to-import-train-journeys-not-tracked-in-travelynx"
+msgstr ""
+
+msgid "ui.changelog.status-api-include-intermediate-stops-between-origin-and-destination"
+msgstr ""
+
+msgid "ui.changelog.api-endpoint-for-checking-in-to-trains-updating-the-destination-and-undo"
+msgstr ""
+
+msgid "ui.changelog.support-stations-added-or-changed-in-the-2020-timetable-year-the-origin"
+msgstr ""
+
+msgid "ui.changelog.optional-comments-for-train-journeys-the-comment-for-the-current-journey"
+msgstr ""
+
+msgid "ui.changelog.map-display-of-past-train-journeys-on-the-journey-history-page"
+msgstr ""
+
+msgid "ui.changelog.generate-prefilled-passenger-rights-forms-for-train-cancellations-and-de"
+msgstr ""
+
+msgid "ui.changelog.show-the-exit-side-for-individual-trains-and-destination-stations"
+msgstr ""
+
+msgid "ui.changelog.show-train-formation-before-departure-train-formations-are-currently-onl"
+msgstr ""
+
+msgid "ui.changelog.show-arrival-at-the-next-intermediate-stop-in-the-journey-status"
+msgstr ""
+
+msgid "ui.changelog.arrival-time-at-the-destination-is-now-immediately-available-even-for-lo"
+msgstr ""
+
+msgid "ui.changelog.show-frequently-used-connections-on-the-departure-board-like-connecting"
+msgstr ""
+
+msgid "ui.changelog.settings-page-to-disable-the-heuristic-for-connecting-trains-and-frequen"
+msgstr ""
+
+msgid "ui.changelog.show-connecting-trains-shortly-before-reaching-the-current-destination-a"
+msgstr ""
+
+msgid "ui.changelog.dark-mode-patch-by"
+msgstr ""
+
+msgid "ui.changelog.share-the-current-train-journey-currently-supported-only-in-chrome-andro"
+msgstr ""
+
+msgid "ui.changelog.to-a-configurable-url-on-check-in-and-check-out"
+msgstr ""
+
+msgid "ui.changelog.public-status-at-status"
+msgstr ""
+
+msgid "ui.changelog.opt-in-must-be-enabled-under"
+msgstr ""
+
+msgid "ui.changelog.text"
+msgstr ""
+
+msgid "ui.changelog.station-selection-by-geographic-coordinates"
+msgstr ""
+
+msgid "ui.changelog.manual-check-in-and-automatic-check-out"
+msgstr ""
+
+msgid "ui.changelog.journey-history-and-statistics"
+msgstr ""
+
+msgid "ui.changelog.status-api"
+msgstr ""
+
+# Account email and additional status messages
+
+msgid "ui.message.local-osm-rail-data-is-not-configured-or-readable"
+msgstr ""
+
+msgid "ui.message.the-osm-reconstruction-job-could-not-be-created-see-the-server"
+msgstr ""
+
+msgid "ui.message.local-osm-rail-data-is-not-readable"
+msgstr ""
+
+msgid "ui.message.please-enter-at-least-one-via-station"
+msgstr ""
+
+msgid "ui.message.a-station-name-is-too-long"
+msgstr ""
+
+msgid "ui.message.the-route-preview-is-being-calculated"
+msgstr ""
+
+msgid "ui.message.preview-discarded-the-existing-route-is-retained"
+msgstr ""
+
+msgid "ui.message.journey-was-changed-or-deleted"
+msgstr ""
+
+msgid "ui.message.osm-router-timed-out"
+msgstr ""
+
+msgid "ui.message.at-least-one-stop-has-no-station-id-or-coordinates"
+msgstr ""
+
+msgid "ui.message.the-scheduled-duration-of-this-journey-is-0-teleportation-and"
+msgstr ""
+
+msgid "ui.message.the-duration-of-this-journey-is-0-teleportation-and-time-trave"
+msgstr ""
+
+msgid "ui.message.the-calculated-speed-exceeds-2-000-km-h-that-seems-unrealistic"
+msgstr ""
+
+msgid "ui.message.no-journeys-on-this-day"
+msgstr ""
+
+msgid "ui.message.one-station-without-coordinates-was-omitted"
+msgstr ""
+
+msgid "ui.message.invalid-journey-id"
+msgstr ""
+
+msgid "ui.message.unknown-via"
+msgstr ""
+
+msgid "ui.message.unknown-stop"
+msgstr ""
+
+msgid "ui.message.unknown-stations"
+msgstr ""
+
+msgid "ui.message.invalid-time"
+msgstr ""
+
+msgid "ui.message.invalid-datetime"
+msgstr ""
+
+msgid "ui.message.invalid-stop-time"
+msgstr ""
+
+msgid "ui.message.track-stop-mismatch"
+msgstr ""
+
+msgid "ui.message.timeout-minutes"
+msgstr ""
+
+msgid "ui.message.timeout-seconds"
+msgstr ""
+
+msgid "ui.message.skipped-stations"
+msgstr ""
+
+msgid "ui.message.router-timeout"
+msgstr ""
+
+msgid "ui.api.example.reason"
+msgstr ""
+
+msgid "ui.api.example.comment"
+msgstr ""
+
+msgid "ui.api.example.comment-short"
+msgstr ""
+
+msgid "ui.webhooks.example-reason"
+msgstr ""
+
+msgid "mail.request-details"
+msgstr ""
+
+msgid "mail.registration.subject"
+msgstr ""
+
+msgid "mail.registration.body"
+msgstr ""
+
+msgid "mail.confirm-email.subject"
+msgstr ""
+
+msgid "mail.confirm-email.body"
+msgstr ""
+
+msgid "mail.name-changed.subject"
+msgstr ""
+
+msgid "mail.name-changed.body"
+msgstr ""
+
+msgid "mail.password-changed.subject"
+msgstr ""
+
+msgid "mail.password-changed.body"
+msgstr ""
+
+msgid "mail.reset-password.subject"
+msgstr ""
+
+msgid "mail.reset-password.body"
+msgstr ""
+
+msgid "mail.password-reset.subject"
+msgstr ""
+
+msgid "mail.password-reset.body"
+msgstr ""
+
+msgid "ui.share.live"
+msgstr ""
+
+msgid "ui.share.on-train"
+msgstr ""
+
+msgid "ui.share.on-regional"
+msgstr ""
+
+msgid "ui.title.journey"
+msgstr ""
+
+msgid "ui.title.journey-from-to"
+msgstr ""
+
+msgid "ui.title.on-date"
+msgstr ""
+
+msgid "ui.message.gpx-no-journeys"
+msgstr ""
+
+msgid "ui.region.at"
+msgstr ""
+
+msgid "ui.region.ch"
+msgstr ""
+
+msgid "ui.region.ch-be"
+msgstr ""
+
+msgid "ui.region.ch-ge"
+msgstr ""
+
+msgid "ui.region.ch-lu"
+msgstr ""
+
+msgid "ui.region.ch-zh"
+msgstr ""
+
+msgid "ui.region.de"
+msgstr ""
+
+msgid "ui.region.de-by"
+msgstr ""
+
+msgid "ui.region.de-he"
+msgstr ""
+
+msgid "ui.region.de-mv"
+msgstr ""
+
+msgid "ui.region.de-ni"
+msgstr ""
+
+msgid "ui.region.de-nw"
+msgstr ""
+
+msgid "ui.region.de-rp"
+msgstr ""
+
+msgid "ui.region.de-st"
+msgstr ""
+
+msgid "ui.region.de-th"
+msgstr ""
+
+msgid "ui.region.dk"
+msgstr ""
+
+msgid "ui.region.gb-nir"
+msgstr ""
+
+msgid "ui.region.ie"
+msgstr ""
+
+msgid "ui.osm-correction-via.remove-numbered"
+msgstr ""
+
+msgid "ui.message.stop-times-order"
+msgstr ""
+
+msgid "ui.message.many-stops"
+msgstr ""
+
+msgid "ui.message.unknown-stops"
 msgstr ""

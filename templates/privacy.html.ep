@@ -1,23 +1,18 @@
-<h1>Öffentliche Daten</h1>
+<h1><%= L('ui.privacy.public-data') %></h1>
 <div class="row">
 	<div class="col s12">
-		Hier kannst du auswählen, welche Personengruppen deine Fahrten
-		bei travelynx einsehen können. Zusätzlich kannst du die
-		Sichtbarkeit vergangener Fahrten auf die letzten vier Wochen
-		einschränken. Nach dem Einchecken hast du im Check-in-Fenster
-		die Möglichkeit, für die aktuelle Fahrt eine abweichende Sichtbarkeit
-		einzustellen.
+		<%= L('ui.privacy.choose-who-can-view-your-journeys-in-travelynx-you-can-also-limit-visibi') %>
 	</div>
 </div>
 %= form_for '/account/privacy' => (method => 'POST') => begin
 %= csrf_field
-<h2>Fahrten</h2>
+<h2><%= L('ui.account.journeys') %></h2>
 	<div class="row">
 		<div class="input-field col s12">
 			<div>
 				<label>
 					%= radio_button status_level => 'public'
-					<span><i class="material-icons left"><%= visibility_icon('public') %></i>Öffentlich: Im Profil und auf der Statusseite eingebunden und beliebig zugänglich.</span>
+					<span><i class="material-icons left"><%= visibility_icon('public') %></i><%= L('ui.privacy.public-embedded-in-the-profile-and-status-page-accessible-to-everyone') %></span>
 				</label>
 			</div>
 		</div>
@@ -27,7 +22,7 @@
 			<div>
 				<label>
 					%= radio_button status_level => 'travelynx'
-					<span><i class="material-icons left"><%= visibility_icon('travelynx') %></i>Intern: Personen, die dir folgen, die auf dieser Seite angemeldet sind oder denen du mithilfe der Teilen-Funktion einen Link schickst.</span>
+					<span><i class="material-icons left"><%= visibility_icon('travelynx') %></i><%= L('ui.edit-visibility.internal-people-following-you-signed-in-accounts') %></span>
 				</label>
 			</div>
 		</div>
@@ -37,7 +32,7 @@
 			<div>
 				<label>
 					%= radio_button status_level => 'followers'
-					<span><i class="material-icons left"><%= visibility_icon('followers') %></i>Personen, die dir folgen oder denen du mithilfe der Teilen-Funktion einen Link schickst.</span>
+					<span><i class="material-icons left"><%= visibility_icon('followers') %></i><%= L('ui.edit-visibility.people-following-you-or-anyone-you-send') %></span>
 				</label>
 			</div>
 		</div>
@@ -47,7 +42,7 @@
 			<div>
 				<label>
 					%= radio_button status_level => 'unlisted'
-					<span><i class="material-icons left"><%= visibility_icon('unlisted') %></i>Verlinkbar: Personen, denen du mithilfe der Teilen-Funktion einen Link schickst.</span>
+					<span><i class="material-icons left"><%= visibility_icon('unlisted') %></i><%= L('ui.edit-visibility.unlisted-anyone-you-send-a-link-using-the-share-feature') %></span>
 				</label>
 			</div>
 		</div>
@@ -57,7 +52,7 @@
 			<div>
 				<label>
 					%= radio_button status_level => 'private'
-					<span><i class="material-icons left"><%= visibility_icon('private') %></i>Privat: nur für dich sichtbar.</span>
+					<span><i class="material-icons left"><%= visibility_icon('private') %></i><%= L('ui.edit-visibility.private-visible-only-to-you') %></span>
 				</label>
 			</div>
 		</div>
@@ -67,27 +62,25 @@
 			<div>
 				<label>
 					%= check_box past_status => 1
-					<span>Wenn nicht eingecheckt: letztes Fahrtziel anzeigen, sofern die zugehörige Reise für die aufrufende Person sichtbar ist. Hinweis: Die derzeitige Implementierung dieser Funktion gibt preis, ob deine letzte Fahrt öffentlich / lokal sichtbar war (→ Ziel angegeben) oder nicht (→ kein Ziel angegeben).</span>
+					<span><%= L('ui.privacy.when-not-checked-in-show-the-last-destination-if-the-corresponding-journ') %></span>
 				</label>
 			</div>
 		</div>
 	</div>
 	<div class="row">
 		<div class="col s12">
-			Wenn du (mit passender Sichtbarkeit) eingecheckt bist, werden unter
-			<a href="/status/<%= $name %>">/status/<%= $name %></a> sowie <a
-			href="/p/<%= $name %>">/p/<%= $name %></a> Fahrt, Start- und
-			Zielstation sowie Abfahrts- und Ankunftszeit gezeigt. Andernfalls
-			wird angegeben, dass du gerade nicht eingecheckt seist.
+			<%= L('ui.privacy.when-you-are-checked-in-with-suitable-visibility-the-pages-at') %>
+			<a href="/status/<%= $name %>">/status/<%= $name %></a> <%= L('ui.privacy.and') %> <a
+			href="/p/<%= $name %>">/p/<%= $name %></a> <%= L('ui.privacy.show-the-journey-origin-destination-departure-and-arrival-time-otherwise') %>
 		</div>
 	</div>
-<h2>Vergangene Fahrten</h2>
+<h2><%= L('ui.default.past-journeys') %></h2>
 	<div class="row">
 		<div class="input-field col s12">
 			<div>
 				<label>
 					%= radio_button history_level => 'public'
-					<span><i class="material-icons left"><%= visibility_icon('public') %></i>Öffentlich: Beliebig zugänglich.</span>
+					<span><i class="material-icons left"><%= visibility_icon('public') %></i><%= L('ui.privacy.public-accessible-to-everyone') %></span>
 				</label>
 			</div>
 		</div>
@@ -97,7 +90,7 @@
 			<div>
 				<label>
 					%= radio_button history_level => 'travelynx'
-					<span><i class="material-icons left"><%= visibility_icon('travelynx') %></i>Intern: Personen, die dir folgen oder die auf dieser Seite angemeldet sind.</span>
+					<span><i class="material-icons left"><%= visibility_icon('travelynx') %></i><%= L('ui.privacy.internal-people-following-you-or-signed-in-to-this-site') %></span>
 				</label>
 			</div>
 		</div>
@@ -107,7 +100,7 @@
 			<div>
 				<label>
 					%= radio_button history_level => 'followers'
-					<span><i class="material-icons left"><%= visibility_icon('followers') %></i>Personen, die dir folgen.</span>
+					<span><i class="material-icons left"><%= visibility_icon('followers') %></i><%= L('ui.privacy.people-following-you') %></span>
 				</label>
 			</div>
 		</div>
@@ -117,20 +110,14 @@
 			<div>
 				<label>
 					%= radio_button history_level => 'private'
-					<span><i class="material-icons left"><%= visibility_icon('private') %></i>Privat: nur für dich sichtbar.</span>
+					<span><i class="material-icons left"><%= visibility_icon('private') %></i><%= L('ui.edit-visibility.private-visible-only-to-you') %></span>
 				</label>
 			</div>
 		</div>
 	</div>
 	<div class="row">
 		<div class="col s12">
-			Diese Einstellung bestimmt die Sichtbarkeit vergangener Fahrten
-			unter <a href="/p/<%= $name %>">/p/<%= $name %></a>. Vergangene
-			Fahrten, die über die Standardeinstellung (siehe oben) oder per
-			individueller Einstellung für die aufrufende Person sichtbar sind,
-			werden hier verlinkt. Derzeit werden nur die letzten zehn Fahrten
-			angezeigt; in Zukunft wird dies ggf. auf sämtliche Fahrten im
-			gewählten Zeitraum erweitert.
+			<%= L('ui.privacy.this-setting-controls-the-visibility-of-past-journeys-at') %> <a href="/p/<%= $name %>">/p/<%= $name %></a><%= L('ui.privacy.past-journeys-visible-to-the-visitor-through-the-default-or-individual-s') %>
 		</div>
 	</div>
 	<div class="row">
@@ -138,39 +125,33 @@
 			<div>
 			<label>
 				%= radio_button history_age => 'month'
-				<span>Letzte vier Wochen</span>
+				<span><%= L('ui.privacy.last-four-weeks') %></span>
 			</label>
 			</div><div>
 			<label>
 				%= radio_button history_age => 'infinite'
-				<span>Alle Fahrten</span>
+				<span><%= L('ui.history-by-year.all-journeys') %></span>
 			</label>
 			</div>
 		</div>
 	</div>
 	<div class="row">
 		<div class="col s12">
-			Hier kannst du auswählen, ob alle deiner vergangenen Fahrten für
-			Profil und Detailseiten in Frage kommen oder nur die letzten vier
-			Wochen zugänglich sein sollen. Sofern du sie auf die letzten vier
-			Wochen beschränkst, sind ältere Fahrten nur über einen mit
-			Hilfe des „Teilen“-Knopfs erstellten Links zugänglich.
+			<%= L('ui.privacy.choose-whether-all-past-journeys-are-eligible-for-your-profile-and-detai') %>
 		</div>
 	</div>
-<h2>Sonstiges</h2>
+<h2><%= L('ui.privacy.other-settings') %></h2>
 	<div class="row">
 		<div class="input-field col s12">
 			<label>
 				%= check_box public_comment => 1
-				<span>Kommentare anzeigen</span>
+				<span><%= L('ui.privacy.show-comments') %></span>
 			</label>
 		</div>
 	</div>
 	<div class="row">
 		<div class="col s12">
-			Wenn aktiv, sind von dir eingetragene Freitext-Kommentare in deinem
-			aktuellen Status sowie bei deinen vergangenen Fahrten sichtbar.
-			Diese Einstellung kann nicht pro Fahrt verändert werden.
+			<%= L('ui.privacy.when-enabled-your-free-text-comments-are-visible-in-your-current-status') %>
 		</div>
 	</div>
 	<div class="row">
@@ -178,7 +159,7 @@
 		</div>
 		<div class="col s6 m6 l6 center-align">
 			<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-				Speichern
+				<%= L('ui.edit-comment.save') %>
 				<i class="material-icons right">send</i>
 			</button>
 		</div>

@@ -1,9 +1,9 @@
 <div class="row">
 	<div class="col s12">
-		<h2>Backend auswählen</h2>
+		<h2><%= L('ui.select-backend.select-backend') %></h2>
 		<p style="text-align: justify;">
-			Das ausgewählte Backend bestimmt die Datenquelle für Fahrten in travelynx.
-			<a href="#help">Details</a>.
+			<%= L('ui.select-backend.the-selected-backend-determines-the-data-source') %>
+			<a href="#help"><%= L('ui.select-backend.details') %></a>.
 		</p>
 	</div>
 </div>
@@ -15,10 +15,9 @@
 	% if (@{stash('frequent') // []}) {
 		<div class="row">
 			<div class="col s12">
-				<h3>Häufig genutzt</h3>
+				<h3><%= L('ui.select-backend.frequently-used') %></h3>
 				<p style="text-align: justify;">
-					Die folgenden Backends wurden innerhalb der letzten vier
-					Monate für Check-ins verwendet.
+					<%= L('ui.select-backend.the-following-backends-were-used-for-check') %>
 				</p>
 			</div>
 		</div>
@@ -28,12 +27,12 @@
 	% }
 	<div class="row">
 		<div class="col s12">
-			<h3>Empfohlen</h3>
+			<h3><%= L('ui.select-backend.recommended') %></h3>
 				<p style="text-align: justify;">
-					<strong>IRIS</strong> für Regional- und Fernverkehr in Deutschland.
-					<strong>ÖBB</strong> für Nah-, Regional- und Fernverkehr in Österreich sowie Regional- und Fernverkehr in der EU.
-					<strong>Verbünde</strong> (sofern verfügbar, siehe unten) für Nahverkehr.
-					<strong>bahn.de</strong> für den Fall, dass keines der obigen Backends geeignet ist.
+					<strong>IRIS</strong> <%= L('ui.select-backend.for-regional-and-long-distance-transportation-in-germany') %>
+					<strong>ÖBB</strong> <%= L('ui.select-backend.for-local-regional-and-long-distance-transportation') %>
+					<strong><%= L('ui.select-backend.transit-associations') %></strong> <%= L('ui.select-backend.where-available-see-below-for-local-transit') %>
+					<strong>bahn.de</strong> <%= L('ui.select-backend.if-none-of-the-above-backends-is-suitable') %>
 				</p>
 		</div>
 	</div>
@@ -43,11 +42,9 @@
 	% if (@{stash('suggestions') // []}) {
 		<div class="row">
 			<div class="col s12">
-				<h3>Vorschläge</h3>
+				<h3><%= L('ui.select-backend.suggestions') %></h3>
 				<p style="text-align: justify;">
-					Anhand der Zielstation der letzten Fahrt und den
-					empfohlenen Nutzungsbereichen der verfügbaren Backends
-					(soweit bekannt).
+					<%= L('ui.select-backend.based-on-your-last-journey-s-destination') %>
 				</p>
 			</div>
 		</div>
@@ -57,12 +54,9 @@
 	% }
 	<div class="row">
 		<div class="col s12">
-			<h3>Verbünde</h3>
+			<h3><%= L('ui.select-backend.transit-associations') %></h3>
 				<p style="text-align: justify;">
-					Diese Backends sind meist die beste Wahl für
-					Nahverkehrsfahrten in der jeweiligen Region.
-					Backends außerhalb Deutschlands sind im Regelfall auch
-					für dortigen Regional- und Fernverkehr die beste Wahl.
+					<%= L('ui.select-backend.these-backends-are-usually-the-best-choice') %>
 				</p>
 		</div>
 	</div>
@@ -71,10 +65,9 @@
 	% }
 	<div class="row">
 		<div class="col s12">
-			<h3>Experimentell, problematisch oder abgekündigt</h3>
+			<h3><%= L('ui.select-backend.experimental-problematic-or-deprecated') %></h3>
 				<p style="text-align: justify;">
-					Einchecken auf eigene Gefahr.
-					bahn.de ist prinzipiell nutzbar, kann jedoch wegen agressiver Lastkontrolle seitens bahn.de oft erst bei Ankunft am Ziel die Echtzeitdaten aktualisieren.
+					<%= L('ui.select-backend.check-in-at-your-own-risk-bahn') %>
 				</p>
 		</div>
 	</div>
@@ -84,26 +77,18 @@
 %= end
 <div class="row">
 	<div class="col s12">
-		<h2 id="help">Details</h2>
+		<h2 id="help"><%= L('ui.select-backend.details') %></h2>
 		<p>
-			<strong>Deutsche Bahn: bahn.de</strong> ist prinzipiell eine gute Wahl für Fahrten des Nah-, Regional- und Fernverkehrs innerhalb Deutschlands.
-			Dieses Backend bietet überwiegend korrekte Echtzeit- und Kartendaten sowie Wagenreihungen.
-			Bei Nahverkehrsfahrten sind die Echtzeit- und Kartendaten meist nicht so gut wie bei den APIs des jeweiligen Verkehrsverbunds.
-			Derzeit (Februar 2026) wird travelynx von der vor bahn.de geschalteten Web Application Firewall ausgebremst, so dass Echtzeitdaten für aktuelle Check-ins zu Stoßzeiten teils nur mit ein bis zwei Stunden Verzögerung verfügbar sind.
+			<strong>Deutsche Bahn: bahn.de</strong> <%= L('ui.select-backend.is-generally-a-good-choice-for-local') %>
 		</p>
 		<p>
-			<strong>Deutsche Bahn: IRIS-TTS</strong> liefert Echtzeitdaten (meist nur am Start- und Zielbahnhof) und Verspätungsmeldungen für Regional- und Fernverkehr in Deutschland.
-			Wagenreihungen, Kartendaten und Angaben zu Unterwegshalten sind meist ebenfalls verfügbar.
-			Die zugehörige API wird seit einigen Jahren „sehr bald“ abgeschaltet.
+			<strong>Deutsche Bahn: IRIS-TTS</strong> <%= L('ui.select-backend.provides-real-time-data-usually-only-at') %>
 		</p>
 		<p>
-			<strong>ÖBB</strong> liefern Kartendaten und Wagenreihungen für Fernverkehr in Deutschland und Umgebung, jedoch keine Meldungen.
-			Echtzeitdaten sind teilweise verfügbar.
-			In Österreich und dem europäischen Ausland sind sie meist die beste Wahl.
+			<strong>ÖBB</strong> <%= L('ui.select-backend.provide-map-data-and-train-formations-for') %>
 		</p>
 		<p>
-			<strong>Transitous</strong> ist ein Aggregator für eine Vielzahl von Verkehrsunternehmen.
-			Die Datenqualität variiert.
+			<strong>Transitous</strong> <%= L('ui.select-backend.is-an-aggregator-for-many-transportation-companies') %>
 		</p>
 	</div>
 </div>

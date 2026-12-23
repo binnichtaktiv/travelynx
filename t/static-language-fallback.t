@@ -19,9 +19,9 @@ my $reg_link = $t->app->config->{registration}{link};
 
 $t->ua->on( start => sub { $_[1]->req->headers->accept_language('fr-FR') } );
 
-$t->get_ok('/')->status_is(200);
-$t->text_like( 'a[href="' . $reg_link . '"]' => qr{Inscription} );
-$t->text_like( 'a[href="/login"]'            => qr{Connexion} );
+$t->get_ok('/')->status_is(200)->element_exists('html[lang="en-US"]');
+$t->text_like( 'a[href="' . $reg_link . '"]' => qr{Register} );
+$t->text_like( 'a[href="/login"]'            => qr{Login} );
 
 $t->get_ok('/about')->status_is(200);
 $t->get_ok('/api')->status_is(200);
@@ -31,19 +31,19 @@ $t->get_ok('/offline.html')->status_is(200);
 
 $t->get_ok('/login')->status_is(200);
 $t->element_exists('input[name="csrf_token"]');
-$t->text_like( 'button' => qr{Connexion} );
+$t->text_like( 'button' => qr{Login} );
 
 $t->get_ok('/recover')->status_is(200);
 
 $t->get_ok($reg_link)->status_is(200);
 $t->element_exists('input[name="csrf_token"]');
 $t->element_exists('a[href="/impressum"]');
-$t->text_like( 'button' => qr{Inscription} );
+$t->text_like( 'button' => qr{Register} );
 
 # Protected sites should redirect to login form
 
 for my $protected (qw(/account /account/password /history /s/EE)) {
-	$t->get_ok($protected)->text_like( 'button' => qr{Connexion} );
+	$t->get_ok($protected)->text_like( 'button' => qr{Login} );
 }
 
 # Otherwise, we expect a 404

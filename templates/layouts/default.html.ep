@@ -1,11 +1,38 @@
 % my $acc = is_user_authenticated() && current_user();
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<%= L('ui.locale.tag') %>"
+  data-l10n-departure-in="<%= L('ui.js.departure-in') %>"
+  data-l10n-arrival-in="<%= L('ui.js.arrival-in') %>"
+  data-l10n-hours-and="<%= L('ui.js.hours-and') %>"
+  data-l10n-one-hour-and="<%= L('ui.js.one-hour-and') %>"
+  data-l10n-minutes="<%= L('ui.js.minutes') %>"
+  data-l10n-destination-reached="<%= L('ui.js.destination-reached') %>"
+  data-l10n-action-failed="<%= L('ui.js.action-failed') %>"
+  data-l10n-connection-failed="<%= L('ui.js.connection-failed') %>"
+  data-l10n-canceled-stop="<%= L('ui.js.canceled-stop') %>"
+  data-l10n-checkout-without-realtime="<%= L('ui.js.checkout-without-realtime') %>"
+  data-l10n-confirm-undo="<%= L('ui.js.confirm-undo') %>"
+  data-l10n-confirm-delete="<%= L('ui.js.confirm-delete') %>"
+  data-l10n-copied="<%= L('ui.js.copied') %>"
+  data-l10n-quote-end="<%= L('ui.js.quote-end') %>"
+  data-l10n-backend-error="<%= L('ui.js.backend-error') %>"
+  data-l10n-no-stations="<%= L('ui.js.no-stations') %>"
+  data-l10n-location-denied="<%= L('ui.js.location-denied') %>"
+  data-l10n-location-permission="<%= L('ui.js.location-permission') %>"
+  data-l10n-location-failed="<%= L('ui.js.location-failed') %>"
+  data-l10n-location-unavailable="<%= L('ui.js.location-unavailable') %>"
+  data-l10n-location-unknown="<%= L('ui.js.location-unknown') %>"
+  data-l10n-location-unsupported="<%= L('ui.js.location-unsupported') %>"
+  data-l10n-nearby="<%= L('ui.js.nearby') %>"
+  data-l10n-map-start="<%= L('ui.js.map-start') %>"
+  data-l10n-map-stop="<%= L('ui.js.map-stop') %>"
+  data-l10n-map-end="<%= L('ui.js.map-end') %>"
+  data-l10n-map-now="<%= L('ui.js.map-now') %>">
 <head>
 	<title><%= stash('title') // 'travelynx' %></title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Check-in-Service und Verspätungslog für Bahnfahrten">
+	<meta name="description" content="<%= L('ui.meta.description') %>">
 	<meta name="theme-color" content="#673ab7">
 	<meta name="apple-mobile-web-app-title" content="Travelynx">
 	% if ($acc) {
@@ -42,6 +69,9 @@
 				document.cookie = 'theme=' + name;
 			}
 		}
+		function tlxText(key, fallback) {
+			return document.documentElement.getAttribute('data-l10n-' + key) || fallback;
+		}
 		var otherTheme = {
 			'dark': 'light',
 			'light': 'dark',
@@ -52,6 +82,7 @@
 		}
 		addStyleSheet(currentTheme, 'theme');
 		document.documentElement.setAttribute('data-theme', currentTheme);
+		try { localStorage.setItem('language', document.documentElement.lang); } catch (e) { /* Optional offline preference. */ }
 	</script>
 	%= stylesheet "${asset_base}/css/material-icons.css"
 	%= stylesheet "${asset_base}/css/travelynx-redesign.css"
@@ -88,18 +119,18 @@
 <div class="navbar-fixed tlx-navbar-fixed">
 	<nav class="tlx-nav">
 		<div class="nav-wrapper container">
-			<a href="/" class="tlx-brand" aria-label="travelynx Startseite">
+			<a href="/" class="tlx-brand" aria-label="<%= L('ui.default.travelynx-home-page') %>">
 				<i class="material-icons" aria-hidden="true">train</i><span>travelynx</span>
 			</a>
 			<ul id="nav-mobile" class="tlx-nav-links right">
 				% if ($acc) {
 					<li class="<%= navbar_class('/') %>"><a href="/" title="Status"><i class="material-icons" aria-hidden="true">directions_transit</i><span>Status</span></a></li>
-					<li class="<%= navbar_class('/journey/add') %>"><a href="/journey/add" title="Fahrt nachtragen"><i class="material-icons" aria-hidden="true">add_circle_outline</i><span class="tlx-nav-label">Fahrt nachtragen</span></a></li>
-					<li class="<%= navbar_class('/history') %>"><a href="/history" title="Vergangene Fahrten"><i class="material-icons" aria-hidden="true">history</i><span class="tlx-nav-label">Fahrten</span></a></li>
-					<li class="<%= navbar_class('/account') %>"><a href="/account" title="Konto"><i class="material-icons" aria-label="Konto"><%= $acc->{notifications} ? 'notifications' : 'account_circle' %></i><span class="tlx-nav-label">Konto</span></a></li>
+					<li class="<%= navbar_class('/journey/add') %>"><a href="/journey/add" title="<%= L('ui.default.add-past-journey') %>"><i class="material-icons" aria-hidden="true">add_circle_outline</i><span class="tlx-nav-label"><%= L('ui.default.add-past-journey') %></span></a></li>
+					<li class="<%= navbar_class('/history') %>"><a href="/history" title="<%= L('ui.default.past-journeys') %>"><i class="material-icons" aria-hidden="true">history</i><span class="tlx-nav-label"><%= L('ui.account.journeys') %></span></a></li>
+					<li class="<%= navbar_class('/account') %>"><a href="/account" title="<%= L('account.account') %>"><i class="material-icons" aria-label="<%= L('account.account') %>"><%= $acc->{notifications} ? 'notifications' : 'account_circle' %></i><span class="tlx-nav-label"><%= L('account.account') %></span></a></li>
 				% }
 				% else {
-					<li class="<%= navbar_class('/about') %>"><a href='/about' title="Über Travelynx"><i class="material-icons" aria-label="Über Travelynx">info_outline</i><span>Über</span></a></li>
+					<li class="<%= navbar_class('/about') %>"><a href='/about' title="<%= L('ui.default.about-travelynx') %>"><i class="material-icons" aria-label="<%= L('ui.default.about-travelynx') %>">info_outline</i><span><%= L('ui.default.about') %></span></a></li>
 				% }
 			</ul>
 		</div>
@@ -110,7 +141,7 @@
 <div class="container">
 	<div class="row">
 		<div class="col s12 caution-color white-text">
-			Entwicklungsmodus – <%= app->config->{db}->{database} %>
+			<%= L('ui.default.development-mode') %> <%= app->config->{db}->{database} %>
 			@ <%= app->config->{db}->{host} %>
 		</div>
 	</div>

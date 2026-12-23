@@ -1,11 +1,11 @@
-<h1>Manuell einchecken</h1>
+<h1><%= L('ui.add-intransit.check-in-manually') %></h1>
 % if ($error) {
 	<div class="row">
 		<div class="col s12">
 			<div class="card caution-color">
 				<div class="card-content white-text">
-					<span class="card-title">Ungültige Eingabe</span>
-					<p><%= $error %></p>
+					<span class="card-title"><%= L('ui.add-intransit.invalid-input') %></span>
+					<p><%= localized_message($error) %></p>
 				</div>
 			</div>
 		</div>
@@ -14,15 +14,13 @@
 <div class="row">
 	<div class="col s12">
 		<p>
-			Falls die gesuchte Abfahrt nicht vom ausgewählten Backend verfügbar ist, z.B. da es sich um eine Sonderfahrt handelt, ist hier ein manueller Check-in möglich.
-			Nach dem Check-in werden alle Daten so beibehalten wie sie eingegeben wurden; Änderungen sind erst nach dem Auschecken möglich.
+			<%= L('ui.add-intransit.if-the-selected-backend-does-not-provide') %>
 		</p>
 		<ul>
-			<li>Eingabe der Fahrt als „Typ Linie Nummer“ oder „Typ Nummer“, z.B.
-				„ICE 100“, „S 1 31133“ oder „ABR RE11 26720“</li>
-			<li>Wenn Nummer nicht bekannt oder vorhanden: einen beliebigen Integer eintragen, z.B. „S 5X 0“ oder „U 11 0“</li>	
-			<li>Zeitangaben im Format YYYY-MM-DDTHH:MM. Bei den Zwischenhalten kann auch nur HH:MM angegeben werden</li>
-			<li>Das ausgewählte Backend bestimmt die verfügbaren Halte für Start, Ziel und Route. Siehe auch <a href="/static/stops.csv">stops.csv</a></li>
+			<li><%= L('ui.add-intransit.enter-the-journey-as-type-line-number') %></li>
+			<li><%= L('ui.add-intransit.if-the-number-is-unknown-or-unavailable') %></li>
+			<li><%= L('ui.add-intransit.enter-times-as-yyyy-mm-ddthh-mm') %></li>
+			<li><%= L('ui.add-intransit.the-selected-backend-determines-the-available-stops') %> <a href="/static/stops.csv">stops.csv</a></li>
 		</ul>
 	</div>
 </div>
@@ -41,41 +39,41 @@
 	<div class="row">
 		<div class="input-field col s12">
 			%= text_field 'train', id => 'train', class => 'validate', required => undef, pattern => '[0-9a-zA-Z]+ +[0-9a-zA-Z]* *[0-9]+'
-			<label for="train">Fahrt (Typ Linie Nummer)</label>
+			<label for="train"><%= L('ui.add-intransit.journey-type-line-number') %></label>
 		</div>
 	</div>
 	<div class="row">
 		<div class="input-field col s12">
 			%= text_field 'dep_station', id => 'dep_station', class => 'autocomplete validate', autocomplete => 'off', required => undef
-			<label for="dep_station">Start (Name oder ID)</label>
+			<label for="dep_station"><%= L('ui.add-intransit.origin-name-or-id') %></label>
 		</div>
 		<div class="input-field col s12">
 			%= datetime_field 'sched_departure', id => 'sched_departure', class => 'validate', required => undef
-			<label for="sched_departure" class="active">Geplante Abfahrt</label>
+			<label for="sched_departure" class="active"><%= L('ui.add-intransit.scheduled-departure') %></label>
 		</div>
 	</div>
 	<div class="row">
 		<div class="input-field col s12">
 			%= text_field 'arr_station', id => 'arr_station', class => 'autocomplete validate', autocomplete => 'off', required => undef
-			<label for="arr_station">Ziel (Name oder ID)</label>
+			<label for="arr_station"><%= L('ui.add-intransit.destination-name-or-id') %></label>
 		</div>
 		<div class="input-field col s12">
 			%= datetime_field 'sched_arrival', id => 'sched_arrival', class => 'validate', required => undef
-			<label for="sched_arrival" class="active">Geplante Ankunft</label>
+			<label for="sched_arrival" class="active"><%= L('ui.add-intransit.scheduled-arrival') %></label>
 		</div>
 	</div>
 	<div class="row">
 		<div class="input-field col s12">
 			%= text_area 'route', id => 'route', class => 'materialize-textarea'
-			<label for="route">Halte (optional)</label><br/>
-			Eine Station pro Zeile, wahlweise Unterwegshalte oder komplette Route<br/>
-			Format: <i>Name</i> oder <i>Name</i> @ <i>Zeitpunkt</i> (Format siehe oben, ein ggf. ausgelassenes Datum wird ergänzt)
+			<label for="route"><%= L('ui.add-intransit.stops-optional') %></label><br/>
+			<%= L('ui.add-intransit.one-station-per-line-either-intermediate-stops-or-the-complete-route') %><br/>
+			Format: <i><%= L('account.name') %></i> <%= L('ui.add-intransit.or') %> <i><%= L('account.name') %></i> @ <i><%= L('ui.add-intransit.time') %></i> <%= L('ui.add-intransit.see-format-above-an-omitted-date-will-be-filled-in') %>
 		</div>
 	</div>
 	<div class="row">
 		<div class="input-field col s12">
 			%= text_field 'comment'
-			<label for="comment">Kommentar</label>
+			<label for="comment"><%= L('journey.comment') %></label>
 		</div>
 	</div>
 	<div class="row">
@@ -83,7 +81,7 @@
 		</div>
 		<div class="col s6 m6 l6 center-align">
 			<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-				Einchecken
+				<%= L('ui.add-intransit.check-in') %>
 				<i class="material-icons right">send</i>
 			</button>
 		</div>

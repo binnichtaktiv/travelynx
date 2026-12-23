@@ -13,7 +13,9 @@ station names and test fixtures that explicitly exercise a locale or
 Unicode. Do not translate strings used as routing failure contracts or
 stored diagnostics without preserving compatibility and the UI language.
 New user-facing text should use the existing localization mechanism where
-appropriate. Keep language-only changes separate from functional changes.
+appropriate. Maintain only de-DE and en-US catalogs; use American English
+spelling. Preserve stored diagnostic strings and translate known messages at
+the presentation boundary. Run the localization catalog and Perl tests. Keep language-only changes separate from functional changes.
 
 ## Architecture
 

@@ -3,80 +3,75 @@
 		<div class="card caution-color">
 			<div class="card-content white-text">
 				% if ($invalid eq 'credentials') {
-					<span class="card-title">Ungültige Anmeldedaten</span>
-					<p>Falscher Benutzername oder falsches Passwort.</p>
+					<span class="card-title"><%= L('ui.invalid-input.invalid-login-credentials') %></span>
+					<p><%= L('ui.invalid-input.incorrect-username-or-password') %></p>
 				% }
 				% elsif ($invalid eq 'recovery credentials') {
-					<span class="card-title">Ungültige Daten</span>
-					<p>Falscher Benutzername oder falsche E-Mail-Adresse.</p>
+					<span class="card-title"><%= L('ui.invalid-input.invalid-data') %></span>
+					<p><%= L('ui.invalid-input.incorrect-username-or-email-address') %></p>
 				% }
 				% elsif ($invalid eq 'user_empty') {
-					<span class="card-title">Leerer Nutzername</span>
-					<p>Bitte gib einen Nutzernamen an.</p>
+					<span class="card-title"><%= L('ui.invalid-input.username-missing') %></span>
+					<p><%= L('ui.invalid-input.please-enter-a-username') %></p>
 				% }
 				% elsif ($invalid eq 'mail_empty') {
-					<span class="card-title">Leere E-Mail-Adresse</span>
-					<p>Bitte gib eine E-Mail-Adresse an.</p>
+					<span class="card-title"><%= L('ui.invalid-input.email-address-missing') %></span>
+					<p><%= L('ui.invalid-input.please-enter-an-email-address') %></p>
 				% }
 				% elsif ($invalid eq 'user_format') {
-					<span class="card-title">Ungültiger Nutzername</span>
-					<p>Für den Nutzernamen erlaubte Zeichen sind
-					0-9, a-z, A-Z sowie Unterstrich (_) und Bindestrich (-).</p>
+					<span class="card-title"><%= L('ui.invalid-input.invalid-username') %></span>
+					<p><%= L('ui.invalid-input.usernames-may-contain-0-9-a-z-a-z-underscores-and-hyphens') %></p>
 				% }
 				% elsif ($invalid eq 'user_collision') {
-					<span class="card-title">Name bereits vergeben</span>
-					<p>Unter diesem Namen existiert bereits ein Benutzerkonto.</p>
+					<span class="card-title"><%= L('ui.invalid-input.username-already-taken') %></span>
+					<p><%= L('ui.invalid-input.an-account-with-this-name-already-exists') %></p>
 				% }
 				% elsif ($invalid eq 'mail_blacklisted') {
-					<span class="card-title">E-Mail-Adresse nicht nutzbar</span>
-					<p>Mit der angegebenen E-Mail-Adresse können derzeit keine
-						travelynx-Konten registriert werden.</p>
+					<span class="card-title"><%= L('ui.invalid-input.email-address-unavailable') %></span>
+					<p><%= L('ui.invalid-input.this-email-address-cannot-currently-be-used') %></p>
 				% }
 				% elsif ($invalid eq 'sendmail') {
-					<span class="card-title">E-Mail-Versand fehlgeschlagen</span>
-					<p>Das Benutzerkonto wurde nicht angelegt, da die Bestätigungs-E-Mail
-						nicht verschickt werden konnte.
-						Überprüfe bitte, ob die Adresse gültig ist.</p>
+					<span class="card-title"><%= L('ui.invalid-input.email-delivery-failed') %></span>
+					<p><%= L('ui.invalid-input.the-account-was-not-created-because-the') %></p>
 				% }
 				% elsif ($invalid eq 'token') {
-					<span class="card-title">Ungültiger Bestätigungstoken</span>
-					<p>Möglicherweise ist die Verifikation deiner E-Mail-Adresse fehlgeschlagen oder du hast den Bestätigungstoken schon einmal verwendet.</p>
+					<span class="card-title"><%= L('ui.invalid-input.invalid-confirmation-token') %></span>
+					<p><%= L('ui.invalid-input.email-verification-may-have-failed-or-you') %></p>
 				% }
 				% elsif ($invalid eq 'confirmation') {
-					<span class="card-title">Benutzerkonto nicht freigeschaltet</span>
-					<p>Bitte besuche zuerst den per E-Mail verschickten Bestätigungslink.</p>
+					<span class="card-title"><%= L('ui.invalid-input.account-not-activated') %></span>
+					<p><%= L('ui.invalid-input.please-open-the-confirmation-link-sent-by-email-first') %></p>
 				% }
 				% elsif ($invalid eq 'password') {
-					<span class="card-title">Ungültiges Passwort</span>
-					<p>Das aktuelle Passwort wurde nicht korrekt eingegeben.</p>
+					<span class="card-title"><%= L('ui.invalid-input.invalid-password') %></span>
+					<p><%= L('ui.invalid-input.the-current-password-was-entered-incorrectly') %></p>
 				% }
 				% elsif ($invalid eq 'password_notequal') {
-					<span class="card-title">Passwort ungültig</span>
-					<p>Die angegebenen Passwörter sind nicht identisch.</p>
+					<span class="card-title"><%= L('ui.invalid-input.invalid-password-2') %></span>
+					<p><%= L('ui.invalid-input.the-passwords-do-not-match') %></p>
 				% }
 				% elsif ($invalid eq 'password_short') {
-					<span class="card-title">Passwort zu kurz</span>
-					<p>Das Passwort muss mindestens acht Zeichen lang sein.</p>
+					<span class="card-title"><%= L('ui.invalid-input.password-too-short') %></span>
+					<p><%= L('ui.invalid-input.the-password-must-be-at-least-eight-characters-long') %></p>
 				% }
 				% elsif ($invalid eq 'in progress') {
-					<span class="card-title">Passwort wird zurückgesetzt</span>
-					<p>Es wurde bereits ein Link zum Zurücksetzen des Passworts verschickt.</p>
+					<span class="card-title"><%= L('ui.invalid-input.password-reset-pending') %></span>
+					<p><%= L('ui.invalid-input.a-password-reset-link-has-already-been-sent') %></p>
 				% }
 				% elsif ($invalid eq 'change token') {
-					<span class="card-title">Ungültiger Bestätigungstoken</span>
-					<p>Der Bestätigungstoken ist ungültig oder abgelaufen. Einen neuen anfordern?</p>
+					<span class="card-title"><%= L('ui.invalid-input.invalid-confirmation-token') %></span>
+					<p><%= L('ui.invalid-input.the-confirmation-token-is-invalid-or-has-expired-request-a-new-one') %></p>
 				% }
 				% elsif ($invalid eq 'deletion password') {
-					<span class="card-title">Ungültiges Passwort</span>
-					<p>Aus Sicherheitsgründen kann das Benutzerkonto nur nach Passworteingabe
-					gelöscht werden.</p>
+					<span class="card-title"><%= L('ui.invalid-input.invalid-password') %></span>
+					<p><%= L('ui.invalid-input.for-security-reasons-you-must-enter-your') %></p>
 				% }
 				% elsif ($invalid eq 'denylist') {
-					<span class="card-title">Registrierung deaktiviert</span>
-					<p>Für diesen Zugang ist derzeit keine Registrierung möglich.</p>
+					<span class="card-title"><%= L('ui.invalid-input.registration-disabled') %></span>
+					<p><%= L('ui.invalid-input.registration-is-currently-unavailable-through-this-link') %></p>
 				% }
 				% else {
-					<span class="card-title">Fehler</span>
+					<span class="card-title"><%= L('header.error') %></span>
 					<p><%= $invalid %></p>
 				% }
 			</div>

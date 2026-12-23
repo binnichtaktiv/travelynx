@@ -17,7 +17,7 @@
 					<b><%= $date %></b>
 					<span class="tlx-history-day-actions">
 						% if (stash('day_gpx')) {
-							<a class="tlx-history-day-gpx" href="<%= url_for('daily_gpx', date => $departure->ymd, format => 'gpx') %>" title="Alle Fahrten dieses Tages als GPX herunterladen" aria-label="Alle Fahrten am <%= $departure->strftime('%d.%m.%Y') %> als GPX herunterladen"><i class="material-icons" aria-hidden="true">file_download</i> GPX</a>
+							<a class="tlx-history-day-gpx" href="<%= url_for('daily_gpx', date => $departure->ymd, format => 'gpx') %>" title="<%= L('ui.history-trains.download-all-journeys-on-this-day-as-gpx') %>" aria-label="<%= L('ui.history-trains.download-all-journeys-on-this-day-as-gpx') %>: <%= $departure->strftime('%d.%m.%Y') %>"><i class="material-icons" aria-hidden="true">file_download</i> GPX</a>
 						% }
 						% if (my $km = (stash('km_by_day') // {})->{$departure->strftime('%m/%d')}) {
 							<span><%= sprintf('%.f km', $km) %></span>
@@ -49,7 +49,7 @@
 				<ul class="route-history route-history-<%= stash('order') // q{} %>">
 					% if (stash('order') and stash('order') eq 'asc') {
 						<li class="order-asc">
-							<i class="material-icons tiny" aria-label="von">play_circle_filled</i>
+							<i class="material-icons tiny" aria-label="<%= L('review.high-scores.from') %>">play_circle_filled</i>
 							<a href="<%= $detail_link %>" class="unmarked">
 							% if ($departure->epoch) {
 								<%= $departure->strftime('%H:%M') %>
@@ -63,7 +63,7 @@
 							</a>
 						</li>
 						<li class="order-asc">
-							<i class="material-icons tiny" aria-label="nach">radio_button_unchecked</i>
+							<i class="material-icons tiny" aria-label="<%= L('review.high-scores.to') %>">radio_button_unchecked</i>
 							<a href="<%= $detail_link %>" class="unmarked">
 							% if ($arrival->epoch) {
 								<%= $arrival->strftime('%H:%M') %>
@@ -79,7 +79,7 @@
 					% }
 					% else {
 						<li class="order-desc">
-							<i class="material-icons tiny" aria-label="nach">radio_button_unchecked</i>
+							<i class="material-icons tiny" aria-label="<%= L('review.high-scores.to') %>">radio_button_unchecked</i>
 							<a href="<%= $detail_link %>" class="unmarked">
 							% if ($arrival->epoch) {
 								<%= $arrival->strftime('%H:%M') %>
@@ -93,7 +93,7 @@
 							</a>
 						</li>
 						<li class="order-desc">
-							<i class="material-icons tiny" aria-label="von">play_circle_filled</i>
+							<i class="material-icons tiny" aria-label="<%= L('review.high-scores.from') %>">play_circle_filled</i>
 							<a href="<%= $detail_link %>" class="unmarked">
 							% if ($departure->epoch) {
 								<%= $departure->strftime('%H:%M') %>

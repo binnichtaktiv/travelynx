@@ -2,16 +2,16 @@
 % use List::Util qw(max);
 <div class="tlx-review-header">
 	<div>
-		<h1>Jahresrückblick <%= $year %></h1>
-		<p><%= $review->{num_stops} %> verschiedene Ein- und Ausstiegsbahnhöfe</p>
+		<h1><%= L('ui.history-by-year.year-in-review') %> <%= $year %></h1>
+		<p><%= $review->{num_stops} %> <%= L('ui.year-in-review.distinct-boarding-and-alighting-stations') %></p>
 	</div>
-	<a href="/history/<%= $year %>" class="btn tlx-secondary"><i class="material-icons left" aria-hidden="true">arrow_back</i> Fahrten</a>
+	<a href="/history/<%= $year %>" class="btn tlx-secondary"><i class="material-icons left" aria-hidden="true">arrow_back</i> <%= L('ui.account.journeys') %></a>
 </div>
 
 %= include '_history_stats', stats => $stats
 
 <section class="tlx-review-panel" aria-labelledby="review-months">
-	<h2 id="review-months">Fahrleistung nach Monaten</h2>
+	<h2 id="review-months"><%= L('ui.year-in-review.distance-by-month') %></h2>
 	% my $peak = max(1, map { ($_->[2] // {})->{km_route} // 0 } @$months);
 	<div class="tlx-review-months">
 		% for my $month (@$months) {
@@ -20,13 +20,13 @@
 			% my $km = ($summary // {})->{km_route} // 0;
 			<div class="tlx-review-month">
 				% if ($count) {
-					<a href="/history/<%= $link %>"><%= $name %></a>
+					<a href="/history/<%= $link %>"><%= L('ui.month.' . (0 + substr($link, -2))) %></a>
 				% } else {
-					<span class="tlx-review-muted"><%= $name %></span>
+					<span class="tlx-review-muted"><%= L('ui.month.' . (0 + substr($link, -2))) %></span>
 				% }
 				<div class="tlx-review-bar" aria-hidden="true"><span style="width:<%= sprintf('%.2f', 100 * $km / $peak) %>%"></span></div>
 				<span class="tlx-review-month-km"><%= sprintf('%.0f', $km) %> km</span>
-				<span class="tlx-review-month-count"><%= $count %> <%= $count == 1 ? 'Fahrt' : 'Fahrten' %></span>
+				<span class="tlx-review-month-count"><%= $count %> <%= $count == 1 ? L('ui.count.journey') : L('ui.count.journeys') %></span>
 			</div>
 		% }
 	</div>
@@ -34,20 +34,20 @@
 
 <div class="tlx-review-grid">
 	<section class="tlx-review-panel" aria-labelledby="review-stations">
-		<h2 id="review-stations">Häufigste Bahnhöfe</h2>
+		<h2 id="review-stations"><%= L('ui.year-in-review.most-frequently-visited-stations') %></h2>
 		% if (@{$review->{top_stations}}) {
 			<ul class="tlx-review-ranked">
 				% for my $station (@{$review->{top_stations}}) {
 					<li><a href="<%= url_for('/history/' . $year)->query(q => $station->[0]) %>"><%= $station->[0] %></a><span><%= $station->[1] %>×</span></li>
 				% }
 			</ul>
-			<p class="tlx-review-muted">Ein- und Ausstiege</p>
+			<p class="tlx-review-muted"><%= L('ui.year-in-review.boardings-and-alightings') %></p>
 		% } else {
-			<p class="tlx-review-muted">Keine Bahnhofsdaten vorhanden.</p>
+			<p class="tlx-review-muted"><%= L('ui.year-in-review.no-station-data-available') %></p>
 		% }
 	</section>
 	<section class="tlx-review-panel" aria-labelledby="review-services">
-		<h2 id="review-services">Häufigste Züge</h2>
+		<h2 id="review-services"><%= L('ui.year-in-review.most-frequently-used-trains') %></h2>
 		% if (@{$review->{top_services}}) {
 			<ul class="tlx-review-ranked">
 				% for my $service (@{$review->{top_services}}) {
@@ -55,33 +55,33 @@
 				% }
 			</ul>
 		% } else {
-			<p class="tlx-review-muted">Keine Zugbezeichnungen vorhanden.</p>
+			<p class="tlx-review-muted"><%= L('ui.year-in-review.no-train-names-available') %></p>
 		% }
 	</section>
 </div>
 
 <section class="tlx-review-panel" aria-labelledby="review-connections">
-	<h2 id="review-connections">Häufigste Verbindungen</h2>
+	<h2 id="review-connections"><%= L('ui.year-in-review.most-frequent-connections') %></h2>
 	% if (@{$review->{top_connections}}) {
 		<ul class="tlx-review-ranked">
 			% for my $trip (@{$review->{top_connections}}) {
-				<li><span><%= $trip->[0] %> <i class="material-icons tiny" aria-label="nach">arrow_forward</i> <%= $trip->[1] %></span><span><%= $trip->[2] %>×</span></li>
+				<li><span><%= $trip->[0] %> <i class="material-icons tiny" aria-label="<%= L('review.high-scores.to') %>">arrow_forward</i> <%= $trip->[1] %></span><span><%= $trip->[2] %>×</span></li>
 			% }
 		</ul>
 		% if ($review->{single_trip_count}) {
-			<p><a href="/history/<%= $year %>?filter=single"><%= $review->{single_trip_count} %> Verbindungen nur einmal gefahren</a></p>
+			<p><a href="/history/<%= $year %>?filter=single"><%= $review->{single_trip_count} %> <%= L('ui.year-in-review.connections-traveled-only-once') %></a></p>
 		% }
 	% } else {
-		<p class="tlx-review-muted">Keine Verbindungsdaten vorhanden.</p>
+		<p class="tlx-review-muted"><%= L('ui.year-in-review.no-connection-data-available') %></p>
 	% }
 </section>
 
 <section class="tlx-review-panel" aria-labelledby="review-average">
-	<h2 id="review-average">Durchschnitt pro Fahrt</h2>
+	<h2 id="review-average"><%= L('ui.year-in-review.average-per-journey') %></h2>
 	<dl class="tlx-review-metrics">
-		<div><dt>Entfernung</dt><dd><%= defined $review->{typical_km} ? "$review->{typical_km} km" : '—' %></dd></div>
-		<div><dt>Fahrzeit</dt><dd><%= defined $review->{typical_time} ? format_stat_minutes($review->{typical_time}) : '—' %></dd></div>
-		<div><dt>Tempo</dt><dd><%= defined $review->{typical_kmh} ? "$review->{typical_kmh} km/h" : '—' %></dd></div>
+		<div><dt><%= L('stats.distance') %></dt><dd><%= defined $review->{typical_km} ? "$review->{typical_km} km" : '—' %></dd></div>
+		<div><dt><%= L('journey.duration') %></dt><dd><%= defined $review->{typical_time} ? format_stat_minutes($review->{typical_time}) : '—' %></dd></div>
+		<div><dt><%= L('journey.speed') %></dt><dd><%= defined $review->{typical_kmh} ? "$review->{typical_kmh} km/h" : '—' %></dd></div>
 	</dl>
 	% if (($stats->{num_timing_approx} // 0) || $stats->{num_duration_known} < $stats->{num_trains}) {
 		<p class="tlx-review-muted"><%= L('stats.duration-coverage') %></p>
@@ -90,9 +90,9 @@
 
 % if (grep { $review->{"${_}_id"} } qw(longest_km longest_t shortest_km shortest_t)) {
 <section class="tlx-review-panel" aria-labelledby="review-records">
-	<h2 id="review-records">Besondere Fahrten</h2>
+	<h2 id="review-records"><%= L('ui.year-in-review.notable-journeys') %></h2>
 	<div class="tlx-review-grid">
-		% for my $record (['longest_km','Weiteste Fahrt','km'], ['longest_t','Längste Fahrzeit','min'], ['shortest_km','Kürzeste Strecke','m'], ['shortest_t','Kürzeste Fahrzeit','min']) {
+		% for my $record (['longest_km',L('ui.review.longest-journey'),'km'], ['longest_t',L('ui.review.longest-time'),'min'], ['shortest_km',L('ui.review.shortest-distance'),'m'], ['shortest_t',L('ui.review.shortest-time'),'min']) {
 			% my ($key, $label, $unit) = @$record;
 			% next unless $review->{"${key}_id"};
 			% my $value = $review->{"${key}_$unit"};
@@ -109,28 +109,28 @@
 % }
 
 <section class="tlx-review-panel" aria-labelledby="review-delays">
-	<h2 id="review-delays">Pünktlichkeit und Ausfälle</h2>
+	<h2 id="review-delays"><%= L('ui.year-in-review.punctuality-and-cancellations') %></h2>
 	<dl class="tlx-review-metrics">
-		<div><dt>Genau nach Fahrplan</dt><dd><%= $review->{punctual_percent_h} // '—' %></dd>
-			<dd class="tlx-review-detail"><%= $stats->{num_delay_both} %> von <%= $stats->{num_trains} %> Fahrten auswertbar</dd></div>
-		<div><dt>Mind. 60 min Ankunftsverspätung</dt><dd><%= $stats->{num_delay_arr} ? "$stats->{num_hour_delay}" : '—' %></dd>
-			<dd class="tlx-review-detail"><%= $stats->{num_delay_arr} %> bekannte Ankunftsverspätungen</dd></div>
-		<div><dt>Ausgefallen</dt><dd><%= $review->{cancel_count} %></dd></div>
+		<div><dt><%= L('ui.year-in-review.exactly-on-schedule') %></dt><dd><%= $review->{punctual_percent_h} // '—' %></dd>
+			<dd class="tlx-review-detail"><%= $stats->{num_delay_both} %> <%= L('review.high-scores.from') %> <%= $stats->{num_trains} %> <%= L('ui.year-in-review.journeys-with-usable-data') %></dd></div>
+		<div><dt><%= L('ui.year-in-review.at-least-60-min-arrival-delay') %></dt><dd><%= $stats->{num_delay_arr} ? "$stats->{num_hour_delay}" : '—' %></dd>
+			<dd class="tlx-review-detail"><%= $stats->{num_delay_arr} %> <%= L('ui.year-in-review.known-arrival-delays') %></dd></div>
+		<div><dt><%= L('ui.year-in-review.canceled') %></dt><dd><%= $review->{cancel_count} %></dd></div>
 	</dl>
 	% if (!$stats->{num_delay_both}) {
 		<p class="tlx-review-muted"><%= L('stats.no-delay-data') %></p>
 	% }
 	% if ($review->{most_delayed_id}) {
-		<p>Größte Ankunftsverspätung: <a href="/journey/<%= $review->{most_delayed_id} %>"><%= format_stat_minutes($review->{most_delayed_delay_arr}) %> · <%= $review->{most_delayed_from} %> → <%= $review->{most_delayed_to} %></a></p>
+		<p><%= L('ui.year-in-review.longest-arrival-delay') %> <a href="/journey/<%= $review->{most_delayed_id} %>"><%= format_stat_minutes($review->{most_delayed_delay_arr}) %> · <%= $review->{most_delayed_from} %> → <%= $review->{most_delayed_to} %></a></p>
 	% }
 	% if ($review->{most_delay_id}) {
-		<p>Größter Verspätungsaufbau: <a href="/journey/<%= $review->{most_delay_id} %>"><%= format_stat_minutes($review->{most_delay_delta}) %></a></p>
+		<p><%= L('ui.year-in-review.largest-increase-in-delay') %> <a href="/journey/<%= $review->{most_delay_id} %>"><%= format_stat_minutes($review->{most_delay_delta}) %></a></p>
 	% }
 	% if ($review->{most_undelay_id}) {
-		<p>Meiste Verspätung aufgeholt: <a href="/journey/<%= $review->{most_undelay_id} %>"><%= format_stat_minutes($review->{most_undelay_delta}) %></a></p>
+		<p><%= L('ui.year-in-review.largest-reduction-in-delay') %> <a href="/journey/<%= $review->{most_undelay_id} %>"><%= format_stat_minutes($review->{most_undelay_delta}) %></a></p>
 	% }
 	% if ($review->{issue1_count}) {
-		<h3>Häufigste Fahrtmeldungen</h3>
+		<h3><%= L('ui.year-in-review.most-frequent-service-messages') %></h3>
 		<ul class="tlx-review-ranked">
 			% for my $i (1 .. 3) {
 				% next unless $review->{"issue${i}_count"};

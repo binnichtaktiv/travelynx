@@ -1,16 +1,16 @@
 % my $journey = $ctx->{journey};
-<h2>Route korrigieren</h2>
+<h2><%= L('ui.journey.correct-route') %></h2>
 <p><%= $journey->{type} %> <%= $journey->{no} %> · <%= $journey->{from_name} %> → <%= $journey->{to_name} %></p>
 % if (my $message = flash('osm_correction_message')) {
-	<div class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info</i><span><%= $message %></span></div>
+	<div class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info</i><span><%= localized_message($message) %></span></div>
 % }
 <div class="row">
 	<div class="col s12">
 		<div id="map" style="height: 50vh;"></div>
 		<p>
-			<span style="color: #673ab7;">━</span> Gespeicherte Route
+			<span style="color: #673ab7;">━</span> <%= L('ui.osm-correction.saved-route') %>
 			% if ($has_preview) {
-				&nbsp; <span style="color: #00897b;">━</span> Neue Route (Vorschau)
+				&nbsp; <span style="color: #00897b;">━</span> <%= L('ui.osm-correction.new-route-preview') %>
 			% }
 		</p>
 	</div>
@@ -19,10 +19,10 @@
 
 % if ($active) {
 	<div class="tlx-osm-result" role="status">
-		<strong><%= $job->{status} eq 'queued' ? 'Wartet auf Berechnung' : 'Route wird berechnet' %></strong>
-		<p>Die bisherige Route bleibt unverändert. Du kannst diese Seite verlassen.</p>
-		<progress aria-label="Routenberechnung läuft"></progress>
-		<a href="<%= url_for('osm_correction', id => $journey->{id}) %>">Status aktualisieren</a>
+		<strong><%= $job->{status} eq 'queued' ? L('ui.osm.queued') : L('ui.osm.correct-running') %></strong>
+		<p><%= L('ui.osm-correction.the-existing-route-remains-unchanged-you-can-leave-this-page') %></p>
+		<progress aria-label="<%= L('ui.osm-correction.calculating-route') %>"></progress>
+		<a href="<%= url_for('osm_correction', id => $journey->{id}) %>"><%= L('ui.osm-correction.refresh-status') %></a>
 	</div>
 	<script>
 		setTimeout(function () { window.location.reload(); }, 10000);
@@ -31,16 +31,16 @@
 % elsif ($job) {
 	<div class="tlx-osm-result">
 		% if ($has_preview) {
-			<strong>Neue Route vergleichen</strong>
-			<p>Die neue Geometrie berücksichtigt die Wegpunkte aller korrigierten Abschnitte. Die Reise und ihre Halte bleiben gleich; nur die Geometrie und die daraus berechnete Entfernung ändern sich.</p>
+			<strong><%= L('ui.osm-correction.compare-new-route') %></strong>
+			<p><%= L('ui.osm-correction.the-new-geometry-includes-the-waypoints-for') %></p>
 		% }
 		% elsif ($stale) {
-			<strong>Vorschau nicht mehr aktuell</strong>
-			<p>Die Fahrt wurde seit dem Start der Berechnung geändert. Die bisherige Route bleibt erhalten.</p>
+			<strong><%= L('ui.osm-correction.preview-no-longer-current') %></strong>
+			<p><%= L('ui.osm-correction.the-journey-has-changed-since-calculation-started') %></p>
 		% }
 		% else {
-			<strong>Keine neue Route gefunden</strong>
-			<p class="tlx-osm-error"><%= $job->{message} // 'Die Vorschau konnte nicht erstellt werden.' %></p>
+			<strong><%= L('ui.osm-correction.no-new-route-found') %></strong>
+			<p class="tlx-osm-error"><%= localized_message($job->{message} // L('ui.osm.preview-failed')) %></p>
 		% }
 		%= form_for url_for('osm_correction', id => $journey->{id}) => (method => 'POST') => begin
 			%= csrf_field
@@ -48,33 +48,33 @@
 			<div class="row tlx-journey-map-actions">
 				% if ($has_preview) {
 					<div class="col s12 m6">
-						<button class="btn waves-effect waves-light" type="submit" name="action" value="apply"><i class="material-icons left" aria-hidden="true">check</i> Route übernehmen</button>
+						<button class="btn waves-effect waves-light" type="submit" name="action" value="apply"><i class="material-icons left" aria-hidden="true">check</i> <%= L('ui.osm-correction.apply-route') %></button>
 					</div>
 				% }
 				<div class="col s12 m6">
-					<button class="btn waves-effect waves-light tlx-secondary" type="submit" name="action" value="discard">Vorschau verwerfen</button>
+					<button class="btn waves-effect waves-light tlx-secondary" type="submit" name="action" value="discard"><%= L('ui.osm-correction.discard-preview') %></button>
 				</div>
 			</div>
 		%= end
 	</div>
 % }
 % if (not $active) {
-	<h2>Strecke über Zwischenstationen führen</h2>
-	<p>Wähle den falschen Streckenabschnitt aus und gib die Zwischenstationen in Fahrtrichtung an. Sie dienen nur als Wegpunkte; es werden keine neuen Halte eingetragen. Übernimm eine Vorschau, bevor du den nächsten Abschnitt korrigierst. Bereits übernommene Wegpunkte anderer Abschnitte bleiben erhalten.</p>
+	<h2><%= L('ui.osm-correction.route-via-intermediate-stations') %></h2>
+	<p><%= L('ui.osm-correction.select-the-incorrect-section-and-enter-the') %></p>
 	% if (keys %{$ctx->{constraints}}) {
 		<div class="tlx-osm-result">
-			<strong>Gespeicherte Wegpunkte</strong>
+			<strong><%= L('ui.osm-correction.saved-waypoints') %></strong>
 			<ul>
 				% for my $i (sort { $a <=> $b } keys %{$ctx->{constraints}}) {
 					<li><%= $journey->{route}[$i][0] %> → <%= $journey->{route}[$i+1][0] %>: <%= join(', ', map { $_->[0] } @{$ctx->{constraints}{$i}}) %></li>
 				% }
 			</ul>
-			<p>Um die Wegpunkte eines Abschnitts zu entfernen, wähle ihn aus, leere seine Felder und berechne eine Vorschau.</p>
+			<p><%= L('ui.osm-correction.to-remove-a-section-s-waypoints-select') %></p>
 		</div>
 	% }
 	%= form_for url_for('osm_correction', id => $journey->{id}) => (method => 'POST') => begin
 		%= csrf_field
-		<label for="segment">Streckenabschnitt</label>
+		<label for="segment"><%= L('ui.osm-correction.route-section') %></label>
 		<select class="browser-default" name="segment" id="segment" required>
 			% for my $i ($ctx->{start} .. $ctx->{end} - 1) {
 				<option value="<%= $i %>" data-vias="<%= JSON::PP->new->encode([map { $_->[0] } @{$form_constraints->{$i} // []}]) %>" data-saved="<%= exists $ctx->{constraints}{$i} ? 1 : 0 %>" <%= $form_segment == $i ? 'selected' : '' %>><%= $journey->{route}[$i][0] %> → <%= $journey->{route}[$i+1][0] %><%= exists $ctx->{constraints}{$i} ? ' (korrigiert)' : '' %></option>
@@ -82,7 +82,7 @@
 		</select>
 		% my @via_names = map { $_->[0] } @{$form_constraints->{$form_segment} // []};
 		% push @via_names, '' unless @via_names;
-		<div id="osm-via-list">
+		<div id="osm-via-list" data-via-label="<%= L('ui.osm-correction-via.via-station') %>" data-via-remove="<%= L('ui.osm-correction-via.remove-numbered') %>">
 			% for my $i (0 .. $#via_names) {
 				%= include '_osm_correction_via', via_index => $i, via_name => $via_names[$i], via_required => !exists $ctx->{constraints}{$form_segment}
 			% }
@@ -91,9 +91,9 @@
 			%= include '_osm_correction_via', via_index => 0, via_name => '', via_required => 1
 		</template>
 		<div class="tlx-osm-via-actions">
-			<button id="osm-via-add" class="btn waves-effect waves-light tlx-secondary" type="button"><i class="material-icons left" aria-hidden="true">add</i> Zwischenstation hinzufügen</button>
-			<button class="btn waves-effect waves-light" type="submit" name="action" value="calculate"><i class="material-icons left" aria-hidden="true">directions_railway</i> Routenvorschau berechnen</button>
+			<button id="osm-via-add" class="btn waves-effect waves-light tlx-secondary" type="button"><i class="material-icons left" aria-hidden="true">add</i> <%= L('ui.osm-correction.add-via-station') %></button>
+			<button class="btn waves-effect waves-light" type="submit" name="action" value="calculate"><i class="material-icons left" aria-hidden="true">directions_railway</i> <%= L('ui.osm-correction.calculate-route-preview') %></button>
 		</div>
 	%= end
 % }
-<p><a href="<%= url_for('journey', id => $journey->{id}) %>">Zurück zur Fahrt</a></p>
+<p><a href="<%= url_for('journey', id => $journey->{id}) %>"><%= L('ui.osm-correction.back-to-journey') %></a></p>

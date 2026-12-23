@@ -36,10 +36,10 @@
 				% if ($dep->{platform}) {
 					<span>
 						% if (($dep->{type} // q{}) =~ m{ ast | bus | ruf }ix) {
-							Steig
+							<%= L('ui.connections-dbris.platform') %>
 						% }
 						% else {
-							Gleis
+							<%= L('ui.connections-dbris.platform-2') %>
 						% }
 						%= $dep->{platform}
 					</span>

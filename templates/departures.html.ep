@@ -35,7 +35,7 @@
 		<div class="col s12">
 			<div class="card">
 				<div class="card-content">
-					<span class="card-title">Aktuell eingecheckt</span>
+					<span class="card-title"><%= L('ui.departures.currently-checked-in') %></span>
 					<p>In
 						% if ( not $user_status->{is_motis} ) {
 							<%= $user_status->{train_type} %>
@@ -44,29 +44,29 @@
 						<%= $user_status->{train_line} // $user_status->{train_no} %>
 
 						% if ( $user_status->{arr_name}) {
-							von <%= $user_status->{dep_name} %> nach <%= $user_status->{arr_name} %>
+							<%= L('review.high-scores.from') %> <%= $user_status->{dep_name} %> <%= L('review.high-scores.to') %> <%= $user_status->{arr_name} %>
 						% }
 						% else {
-							ab <%= $user_status->{dep_name} %>
+							<%= L('ui.departures.from') %> <%= $user_status->{dep_name} %>
 						% }
 					</p>
 				</div>
 				<div class="card-action">
 					% if ($can_check_out) {
 						<a class="action-undo" data-hafas="<%= param('hafas') // q{} %>" data-id="in_transit" data-checkints="<%= $user_status->{timestamp}->epoch %>"  style="margin-right: 0;">
-							<i class="material-icons left" aria-hidden="true">undo</i> Rückgängig
+							<i class="material-icons left" aria-hidden="true">undo</i> <%= L('status.undo') %>
 						</a>
 						<a class="action-checkout right" data-hafas="<%= param('hafas') // q{} %>" data-station="<%= $eva %>" data-force="1">
-							Hier auschecken
+							<%= L('ui.departures.check-out-here') %>
 						</a>
 					% }
 					% else {
 						<a class="action-undo" data-id="in_transit" data-checkints="<%= $user_status->{timestamp}->epoch %>"  style="margin-right: 0;">
-							<i class="material-icons left" aria-hidden="true">undo</i> Rückgängig
+							<i class="material-icons left" aria-hidden="true">undo</i> <%= L('status.undo') %>
 						</a>
 						<a class="action-checkout right" data-hafas="<%= param('hafas') // q{} %>" data-station="<%= $eva %>" data-force="1">
 							<i class="material-icons left" aria-hidden="true">gps_off</i>
-							Hier auschecken
+							<%= L('ui.departures.check-out-here') %>
 						</a>
 					% }
 				</div>
@@ -85,7 +85,7 @@
 	% $have_connections = 1;
 	<div class="row">
 		<div class="col s12">
-			<p>Häufig genutzte Verbindungen – Fahrt auswählen zum Einchecken mit Zielwahl</p>
+			<p><%= L('ui.departures.frequent-connections-select-a-journey-to-check-in-with-a-destination') %></p>
 			% if ($dbris) {
 				%= include '_connections_dbris', suggestions => stash('suggestions'), checkin_from => $eva;
 			% }
@@ -109,17 +109,17 @@
 <div class="row">
 	<div class="col s4 center-align">
 		% if ($dbris or $efa or $hafas or $motis) {
-			<a class="btn-small" href="<%= url_for('sstation', station => param('station'))->query({dbris => $dbris, hafas => $hafas, motis => $motis, timestamp => $datetime->clone->subtract(hours => 1)->epoch}) %>"><i class="material-icons left" aria-hidden="true">chevron_left</i><span class="hide-on-small-only">früher</span></a>
+			<a class="btn-small" href="<%= url_for('sstation', station => param('station'))->query({dbris => $dbris, hafas => $hafas, motis => $motis, timestamp => $datetime->clone->subtract(hours => 1)->epoch}) %>"><i class="material-icons left" aria-hidden="true">chevron_left</i><span class="hide-on-small-only"><%= L('ui.departures.earlier') %></span></a>
 		% }
 	</div>
 	<div class="col s4 center-align">
 		% if ($now_in_range) {
-			<a class="btn-small" href="#now"><i class="material-icons left" aria-hidden="true">vertical_align_center</i><span class="hide-on-small-only">Jetzt</span></a>
+			<a class="btn-small" href="#now"><i class="material-icons left" aria-hidden="true">vertical_align_center</i><span class="hide-on-small-only"><%= L('ui.departures.now') %></span></a>
 		% }
 	</div>
 	<div class="col s4 center-align">
 		% if ($dbris or $efa or $hafas or $motis) {
-			<a class="btn-small" href="<%= url_for('sstation', station => param('station'))->query({dbris => $dbris, hafas => $hafas, motis => $motis, timestamp => $datetime->clone->add(hours => 1)->epoch}) %>"><span class="hide-on-small-only">später</span><i class="material-icons right" aria-hidden="true">chevron_right</i></a>
+			<a class="btn-small" href="<%= url_for('sstation', station => param('station'))->query({dbris => $dbris, hafas => $hafas, motis => $motis, timestamp => $datetime->clone->add(hours => 1)->epoch}) %>"><span class="hide-on-small-only"><%= L('ui.departures.later') %></span><i class="material-icons right" aria-hidden="true">chevron_right</i></a>
 		% }
 	</div>
 </div>
@@ -128,34 +128,26 @@
 	<div class="col s12">
 		<p>
 			% if ($have_connections) {
-				Alle Abfahrten –
+				<%= L('ui.departures.all-departures') %>
 			% }
 			% if ($user_status->{checked_in} and not $can_check_out) {
-				Diese Station liegt nicht auf der Route deines <a href="/">aktuellen Check-ins</a>.
-				Falls du aktuell nicht mit <b><%= $user_status->{train_type} %> <%= $user_status->{train_no} %></b> unterwegs bist, kannst du den Check-in rückgängig machen.
-				Falls es sich bei <b><%= $station %></b> um einen nicht in den Echtzeitdaten abgebildeten Zusatzhalt handelt, kannst du hier auchecken.
-				Da travelynx nicht weiß, welcher der beiden Fälle zutrifft, sind bis dahin keine neuen Check-ins möglich.
+				<%= L('ui.departures.this-station-is-not-on-the-route-of-your') %> <a href="/"><%= L('ui.departures.current-check-in') %></a><%= L('ui.departures.if-you-are-not-currently-traveling-on') %> <b><%= $user_status->{train_type} %> <%= $user_status->{train_no} %></b> <%= L('ui.departures.you-can-undo-the-check-in-if') %> <b><%= $station %></b> <%= L('ui.departures.is-an-additional-stop-missing-from-real') %>
 			% }
 			% elsif ($user_status->{checked_in} and not $user_status->{arr_eva}) {
-				Du bist bereits eingecheckt und hast noch kein Fahrtziel angegeben.
-				Bitte <a href="/">wähle zunächst ein Ziel</a>.
-				Neue Check-ins sind erst nach Ankunft der aktuellen Fahrt möglich.
+				<%= L('ui.departures.you-are-already-checked-in-and-have') %> <a href="/"><%= L('ui.departures.select-a-destination-first') %></a><%= L('ui.departures.new-check-ins-are-only-possible-after-the-current-journey-has-arrived') %>
 			% }
 			% elsif ($user_status->{checked_in} and $user_status->{arrival_countdown} > 0) {
-				Deine aktuelle Fahrt ist <a href="/">noch unterwegs</a>.
-				Ein neuer Check-in ist erst nach Ankunft am ausgewählten Ziel möglich.
+				<%= L('ui.departures.your-current-journey-is') %> <a href="/"><%= L('ui.departures.still-in-progress') %></a><%= L('ui.departures.you-can-only-check-in-again-after-arriving-at-the-selected-destination') %>
 			% }
 			% elsif (@{$results}) {
-				Fahrt auswählen zum Einchecken.
+				<%= L('ui.departures.select-a-journey-to-check-in') %>
 			% }
 			% else {
 				% if ($dbris or $hafas) {
-					Keine Abfahrten im ausgewählten Zeitfenster
-					(<%= $datetime->strftime('%d.%m.%Y %H:%M') %> ± 30min).
+					<%= L('ui.departures.no-departures-in-the-selected-time-window') %><%= $datetime->strftime('%d.%m.%Y %H:%M') %> <%= L('ui.departures.30-min') %>
 				% }
 				% else {
-					Keine Abfahrten gefunden. Ein Check-in ist frühestens 30 Minuten vor
-					und maximal 120 Minuten nach Abfahrt möglich.
+					<%= L('ui.departures.no-departures-found-check-in-is-possible') %>
 				% }
 			% }
 		</p>
@@ -182,14 +174,14 @@
 <div class="row">
 	<div class="col s4 center-align">
 		% if ($dbris or $efa or $hafas or $motis) {
-			<a class="btn-small" href="<%= url_for('sstation', station => param('station'))->query({dbris => $dbris, hafas => $hafas, motis => $motis, timestamp => $datetime->clone->subtract(hours => 1)->epoch}) %>"><i class="material-icons left" aria-hidden="true">chevron_left</i><span class="hide-on-small-only">früher</span></a>
+			<a class="btn-small" href="<%= url_for('sstation', station => param('station'))->query({dbris => $dbris, hafas => $hafas, motis => $motis, timestamp => $datetime->clone->subtract(hours => 1)->epoch}) %>"><i class="material-icons left" aria-hidden="true">chevron_left</i><span class="hide-on-small-only"><%= L('ui.departures.earlier') %></span></a>
 		% }
 	</div>
 	<div class="col s4 center-align">
 	</div>
 	<div class="col s4 center-align">
 		% if ($dbris or $efa or $hafas or $motis) {
-			<a class="btn-small" href="<%= url_for('sstation', station => param('station'))->query({dbris => $dbris, hafas => $hafas, motis => $motis, timestamp => $datetime->clone->add(hours => 1)->epoch}) %>"><span class="hide-on-small-only">später</span><i class="material-icons right" aria-hidden="true">chevron_right</i></a>
+			<a class="btn-small" href="<%= url_for('sstation', station => param('station'))->query({dbris => $dbris, hafas => $hafas, motis => $motis, timestamp => $datetime->clone->add(hours => 1)->epoch}) %>"><span class="hide-on-small-only"><%= L('ui.departures.later') %></span><i class="material-icons right" aria-hidden="true">chevron_right</i></a>
 		% }
 	</div>
 </div>
@@ -197,7 +189,7 @@
 % if (not $user_status->{checked_in}) {
 	<div class="row">
 		<div class="col s12 center-align">
-			<a class="btn-small" href="<%= url_for('checkinadd')->query({dbris => $dbris, efa => $efa, hafas => $hafas, motis => $motis, dep_station => $station}) %>"><i class="material-icons left" aria-hidden="true">add</i><span>manuell einchecken</span></a>
+			<a class="btn-small" href="<%= url_for('checkinadd')->query({dbris => $dbris, efa => $efa, hafas => $hafas, motis => $motis, dep_station => $station}) %>"><i class="material-icons left" aria-hidden="true">add</i><span><%= L('ui.departures.check-in-manually') %></span></a>
 		</div>
 	</div>
 % }

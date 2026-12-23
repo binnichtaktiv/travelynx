@@ -52,19 +52,11 @@
 			%= L('register.expect-confirmation-link')
 		</p>
 		<p>
-			Die E-Mail-Adresse wird ausschließlich zur Bestätigung der Anmeldung,
-			für die "Passwort vergessen"-Funktionalität und für wichtige
-			Informationen über das Benutzerkonto verwendet und nicht an Dritte
-			weitergegeben.  Die <a href="/impressum">Datenschutzerklärung</a>
-			beschreibt weitere erhobene Daten sowie deren Zweck und
-			Speicherfristen. Bestätigte Benutzerkonten werden bei Inaktivität
-			nicht automatisch gelöscht.
+			<%= L('ui.register.your-email-address-is-used-only-to-confirm-registration-reset-your-passw') %> <a href="/impressum"><%= L('register.privacy') %></a>
+			<%= L('ui.register.describes-other-collected-data-their-purpose-and-retention-periods-verif') %>
 		</p>
 		<p>
-			Bitte beachten: Travelynx ist ein privat betriebenes Projekt ohne
-			Verfügbarkeitsgarantie. Unangekündigte Downtimes oder eine
-			kurzfristige Einstellung dieser Seite sind nicht vorgesehen, aber
-			möglich.
+			<%= L('ui.register.please-note-travelynx-is-a-privately-operated-project-with-no-availabili') %>
 		</p>
 	</div>
 </div>

@@ -1,6 +1,6 @@
 % my @years = journeys->get_nav_years(uid => current_user->{id});
 % if (@years) {
-	<div class="tlx-history-year-nav" role="navigation" aria-label="Fahrten nach Jahr">
+	<div class="tlx-history-year-nav" role="navigation" aria-label="<%= L('ui.history-years.journeys-by-year') %>">
 		% for my $year (@years) {
 			% my $active = $year->[0] eq $current;
 			<a href="/history/<%= $year->[0] %>" class="tlx-history-year-link<%= $active ? ' is-active' : '' %>" aria-current="<%= $active ? 'page' : 'false' %>"><%= $year->[1] %></a>
@@ -8,5 +8,5 @@
 	</div>
 % }
 % else {
-	<p>Keine Fahrten gefunden.</p>
+	<p><%= L('ui.history-years.no-journeys-found') %></p>
 % }

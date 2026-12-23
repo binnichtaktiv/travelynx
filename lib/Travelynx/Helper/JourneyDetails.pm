@@ -105,19 +105,19 @@ sub journey_timing {
 
 # Use the same evidence for the private share button and public link preview.
 sub journey_share_text {
-	my ($journey) = @_;
+	my ($journey, $english) = @_;
 	my $timing = journey_timing($journey);
 	my $delay = '';
 	if (defined $timing->{delay_arr}) {
-		$delay = !$timing->{delay_arr} ? 'pünktlich '
-		  : int($timing->{delay_arr}) ? sprintf('mit %+d ', $timing->{delay_arr}) : '';
+		$delay = !$timing->{delay_arr} ? ($english ? 'on time ' : 'pünktlich ')
+		  : int($timing->{delay_arr}) ? sprintf($english ? '%+d min ' : 'mit %+d ', $timing->{delay_arr}) : '';
 	}
 	my $text = $journey->{km_route}
-	  ? sprintf('%.0f km', $journey->{km_route}) : 'Fahrt';
-	$text .= sprintf(' mit %s %s', $journey->{type} // '', $journey->{no} // '');
+	  ? sprintf('%.0f km', $journey->{km_route}) : ($english ? 'Journey' : 'Fahrt');
+	$text .= sprintf($english ? ' on %s %s' : ' mit %s %s', $journey->{type} // '', $journey->{no} // '');
 	my $arrival = $journey->{rt_arr_ts} ? $journey->{rt_arrival}
 	  : $journey->{sched_arr_ts} ? $journey->{sched_arrival} : undef;
-	$text .= sprintf(' – Ankunft %sum %s', $delay, $arrival->strftime('%H:%M')) if $arrival;
+	$text .= sprintf($english ? ' – Arrival %sat %s' : ' – Ankunft %sum %s', $delay, $arrival->strftime('%H:%M')) if $arrival;
 	return $text;
 }
 

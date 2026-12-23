@@ -1,9 +1,9 @@
-<h1>GPX-Export</h1>
+<h1><%= L('ui.gpx-station-only.gpx-export') %></h1>
 <div class="tlx-osm-notice">
 	<i class="material-icons" aria-hidden="true">info</i>
-	<span>Bei <%= $missing_count %> <%= $missing_count == 1 ? 'Fahrt fehlt' : 'Fahrten fehlt' %> der Streckenverlauf. Diese Fahrten werden im GPX nur durch direkte Linien zwischen den Stationen dargestellt.</span>
+	<span><%= L('ui.gpx-station-only.for') %> <%= $missing_count %> <%= $missing_count == 1 ? L('ui.gpx.missing-one') : L('ui.gpx.missing-many') %> <%= L('ui.gpx-station-only.the-track-is-missing-in-the-gpx') %></span>
 </div>
 <div class="tlx-history-actions">
-	<a class="btn tlx-secondary" href="<%= url_for('/history/' . $year) %>">Zurück</a>
-	<a class="btn" href="<%= url_for('daily_gpx', date => $date, format => 'gpx')->query(allow_station_only => 1) %>"><i class="material-icons left" aria-hidden="true">file_download</i>Trotzdem herunterladen</a>
+	<a class="btn tlx-secondary" href="<%= url_for('/history/' . $year) %>"><%= L('ui.gpx-station-only.back') %></a>
+	<a class="btn" href="<%= url_for('daily_gpx', date => $date, format => 'gpx')->query(allow_station_only => 1) %>"><i class="material-icons left" aria-hidden="true">file_download</i><%= L('ui.gpx-station-only.download-anyway') %></a>
 </div>

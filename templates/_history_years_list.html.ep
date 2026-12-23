@@ -6,7 +6,7 @@
 				<a class="tlx-history-period-link" href="/history/<%= $year->[0] %>">
 					<span class="tlx-history-period-label"><%= $year->[1] %>
 						% if (defined $year->[2]{num_trains}) {
-							<small><%= $year->[2]{num_trains} %> <%= $year->[2]{num_trains} == 1 ? 'Fahrt' : 'Fahrten' %></small>
+							<small><%= $year->[2]{num_trains} %> <%= $year->[2]{num_trains} == 1 ? L('ui.count.journey') : L('ui.count.journeys') %></small>
 						% }
 					</span>
 					% if (defined $year->[2]{km_route}) {
@@ -19,5 +19,5 @@
 	</ul>
 % }
 % else {
-	<p>Noch keine Fahrten erfasst.</p>
+	<p><%= L('ui.history-years-list.no-journeys-recorded-yet') %></p>
 % }

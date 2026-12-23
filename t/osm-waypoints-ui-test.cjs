@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const listeners = {};
 const list = {
+	dataset: {viaLabel: "Via station", viaRemove: "Remove via station %s"},
 	children: [],
 	querySelector() { return this.children[0].input; },
 	appendChild(row) { this.children.push(row); },
@@ -57,6 +58,8 @@ assert.equal(list.children[10].input.value,'Station 13');
 for (const [i,row] of list.children.entries()) {
 	assert.equal(row.input.id,'via-'+i);
 	assert.equal(row.label.htmlFor,row.input.id);
+	assert.equal(row.label.textContent, "Via station " + (i+1));
+	assert.equal(row.button["aria-label"], "Remove via station " + (i+1));
 	assert.equal(row.input.required,i===0);
 }
 while(list.children.length>1) remove(1);

@@ -109,6 +109,33 @@ $t->status_is(302)->header_is( location => '/' );
 $t->get_ok('/account')->status_is(200);
 $t->text_like( 'a[href="/p/someone"]' => qr{Öffentliches Profil} );
 $t->text_like( 'a[href="/api"]'       => qr{Dokumentation} );
+# English account preference overrides the German browser language.
+$t->get_ok('/account/language')->status_is(200)
+	->element_exists('input[name=language][value="de-DE"]')
+	->element_exists('input[name=language][value="en-US"]')
+	->element_exists('input[name=language][value="none"]');
+is($t->tx->res->dom->find('input[name=language]')->size, 3, 'only supported language choices');
+my $language_csrf = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+$t->post_ok('/account/language' => form => {
+	csrf_token => $language_csrf, action => 'save', language => 'en-US'
+})->status_is(302);
+$t->get_ok('/account')->status_is(200)
+	->element_exists('html[lang="en-US"]')
+	->text_like('a[href="/p/someone"]' => qr{Public profile})
+	->text_like('a[href="/history"]' => qr{Journeys})
+	->content_like(qr{Data export})
+	->content_unlike(qr{Öffentliches Profil|Datenexport});
+$t->get_ok('/history')->status_is(200)
+	->content_like(qr{Reconstruct journey tracks});
+$t->get_ok('/journey/add')->status_is(200)
+	->content_like(qr{Add journey manually});
+$t->get_ok('/account/language')->status_is(200);
+$language_csrf = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+$t->post_ok('/account/language' => form => {
+	csrf_token => $language_csrf, action => 'save', language => 'de-DE'
+})->status_is(302);
+$t->get_ok('/account')->status_is(200)->element_exists('html[lang="de-DE"]');
+
 my $pool = $t->app->pg;
 my $listeners = scalar @{ $pool->subscribers('connection') };
 $t->app->pg for 1 .. 5;

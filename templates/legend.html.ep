@@ -1,109 +1,109 @@
 <div class="row">
 	<div class="col s12">
-		<h2>Legende</h2>
-		<p>travelynx verwendet bei Angaben zu Zügen und Stationen die folgenden Symbole.</p>
-		<h3>Abfahrtstafel und Route</h3>
+		<h2><%= L('footer.legend') %></h2>
+		<p><%= L('ui.legend.travelynx-uses-the-following-symbols-for-information-about-trains-and-st') %></p>
+		<h3><%= L('ui.legend.departures-and-route') %></h3>
 		<table class="striped">
 			<tbody>
 				<tr>
 					<td><i class="material-icons">gps_off</i></td>
-					<td>Keine Echtzeitdaten vorhanden. Bei den angegebenen Zeiten handelt es sich um Angaben aus dem Fahrplan.</td>
+					<td><%= L('ui.legend.no-real-time-data-available-the-displayed-times-are-scheduled-times') %></td>
 				</tr>
 				<tr>
 					<td>(HH:MM)</td>
-					<td>Ein Einstieg (Abfahrtstafel) bzw. Ausstieg (Route) ist an dieser Station möglicherweise nicht vorgesehen.</td>
+					<td><%= L('ui.legend.boarding-departures-or-alighting-route-may-not-be-planned-at-this-statio') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">train</i></td>
-					<td>Backend: Deutsche Bahn (bahn.de oder IRIS-TTS).</td>
+					<td><%= L('ui.legend.backend-deutsche-bahn-bahn-de-or-iris-tts') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">directions</i></td>
-					<td>Backend: HAFAS.</td>
+					<td><%= L('ui.legend.backend-hafas') %></td>
 				</tr>
 			</tbody>
 		</table>
-		<h3>Anschlusszüge</h3>
+		<h3><%= L('ui.legend.connecting-trains') %></h3>
 		<table class="striped">
 			<tbody>
 				<tr>
 					<td><i class="material-icons">directions_run</i></td>
-					<td>Knapper Umstieg. Anschluss wird möglicherweise nicht erreicht.</td>
+					<td><%= L('ui.legend.tight-connection-you-may-miss-the-connecting-train') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">warning</i></td>
-					<td>Der Zug ist überbesetzt. Möglicherweise sind keine freien Sitzplätze vorhanden.</td>
+					<td><%= L('ui.legend.the-train-is-overcrowded-seats-may-not-be-available') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">info_outline</i></td>
-					<td>Eingeschränkte Barrierefreihet, z.B. fehlendes oder defektes rollstuhlgerechtes WC.</td>
+					<td><%= L('ui.legend.limited-accessibility-e-g-missing-or-defective-wheelchair-accessible-res') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">remove</i></td>
-					<td>Mindestens ein Wagen fehlt.</td>
+					<td><%= L('ui.legend.at-least-one-car-is-missing') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">compare_arrows</i></td>
-					<td>Abweichende Wagenreihung.</td>
+					<td><%= L('ui.legend.changed-train-formation') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">portable_wifi_off</i></td>
-					<td>WLAN ganz oder teilweise ausgefallen.</td>
+					<td><%= L('ui.legend.wi-fi-entirely-or-partially-unavailable') %></td>
 				</tr>
 			</tbody>
 		</table>
-		<h3>Auslastung</h3>
-		<p>Die erwartete Auslastung der ersten und zweiten Wagenklasse wird bei Anschlussvorschlägen sowie bei Unterwegshalten des aktuellen Zuges angegeben, sofern verfügbar.</p>
+		<h3><%= L('ui.legend.occupancy') %></h3>
+		<p><%= L('ui.legend.expected-occupancy-in-first-and-second-class-is-shown-for-suggested-conn') %></p>
 		<table class="striped">
 			<tbody>
 				<tr>
 					<td><i class="material-icons">help_outline</i></td>
-					<td>Auslastung unbekannt</td>
+					<td><%= L('ui.legend.occupancy-unknown') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">person_outline</i></td>
-					<td>Niedrige Auslastung</td>
+					<td><%= L('ui.legend.low-occupancy') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">people</i></td>
-					<td>Hohe Auslastung</td>
+					<td><%= L('ui.legend.high-occupancy') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">priority_high</i></td>
-					<td>Sehr hohe Auslastung</td>
+					<td><%= L('ui.legend.very-high-occupancy') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons">not_interested</i></td>
-					<td>Der Zug ist ausgebucht</td>
+					<td><%= L('ui.legend.the-train-is-fully-booked') %></td>
 				<tr>
 			</tbody>
 		</table>
-		<h3>Profil und Zeitstrahl</h3>
+		<h3><%= L('ui.legend.profile-and-timeline') %></h3>
 		<table class="striped">
 			<tbody>
 				<tr>
 					<td><i class="material-icons"><%= visibility_icon('public') %></i></td>
-					<td>Öffentlicher Check-in</td>
+					<td><%= L('ui.legend.public-check-in') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons"><%= visibility_icon('travelynx') %></i></td>
-					<td>Nur für Angemeldete</td>
+					<td><%= L('ui.legend.only-signed-in-users') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons"><%= visibility_icon('followers') %></i></td>
-					<td>Nur für Personen, die dir folgen</td>
+					<td><%= L('ui.legend.only-people-following-you') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons"><%= visibility_icon('unlisted') %></i></td>
-					<td>Nur mit Link / Zugriffstoken</td>
+					<td><%= L('ui.legend.only-with-link-access-token') %></td>
 				</tr>
 				<tr>
 					<td><i class="material-icons"><%= visibility_icon('private') %></i></td>
-					<td>Privater Check-in</td>
+					<td><%= L('ui.legend.private-check-in') %></td>
 				</tr>
 				<!-- <tr>
 					<td><i class="material-icons">person_add</i></td>
-					<td>Mitfahren (Check-in übernehmen)</td>
+					<td><%= L('ui.extra.join') %></td>
 				<tr> -->
 			</tbody>
 		</table>

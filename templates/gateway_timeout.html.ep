@@ -2,15 +2,14 @@
 	<div class="col s12">
 		<div class="card caution-color">
 			<div class="card-content white-text">
-				<span class="card-title">504 – Zeitüberschreitung beim Gateway</span>
+				<span class="card-title"><%= L('ui.gateway-timeout.504-gateway-timeout') %></span>
 				<p>
-					Das von travelynx genutzte Backend hat nicht rechtzeitig reagiert.
-					travelynx hat keine Möglichkeiten, diese Situation zu beheben.
+					<%= L('ui.gateway-timeout.the-backend-used-by-travelynx-did-not') %>
 					% if (stash('select_new_backend')) {
-						Versuche es in ein paar Sekunden bis Minuten noch einmal oder <a href="/account/select_backend">wähle ein anderes Backend</a>.
+						<%= L('ui.bad-gateway.try-again-in-a-few-seconds-or-minutes-or') %> <a href="/account/select_backend"><%= L('ui.bad-gateway.select-another-backend') %></a>.
 					% }
 					% else {
-						Versuche es in ein paar Sekunden bis Minuten noch einmal.
+						<%= L('ui.bad-gateway.try-again-in-a-few-seconds-or-minutes') %>
 					% }
 				</p>
 			</div>
@@ -19,9 +18,9 @@
 </div>
 <div class="row">
 	<div class="col s12">
-		<p>Einzelheiten:</p>
+		<p><%= L('ui.bad-gateway.details') %></p>
 		<p style="font-family: monospace;">
-			%= $message
+			%= localized_message($message)
 		</p>
 	</div>
 </div>

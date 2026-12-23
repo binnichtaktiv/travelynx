@@ -8,7 +8,7 @@ use Mojo::Base 'Mojolicious::Controller';
 sub about {
 	my ($self) = @_;
 
-	$self->render( 'about', title => 'Über travelynx' );
+	$self->render( 'about', title => $self->L('ui.title.about') );
 }
 
 sub changelog {
@@ -22,13 +22,13 @@ sub imprint {
 
 	return $self->render( 'not_found', status => 404 )
 	  unless $self->legal_page_available('imprint');
-	$self->render( 'imprint', title => 'travelynx: Impressum' );
+	$self->render( 'imprint', title => $self->L('ui.title.imprint') );
 }
 
 sub legend {
 	my ($self) = @_;
 
-	$self->render( 'legend', title => 'travelynx: Legende' );
+	$self->render( 'legend', title => $self->L('ui.title.legend') );
 }
 
 sub tos {

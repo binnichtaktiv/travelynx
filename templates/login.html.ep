@@ -3,15 +3,13 @@
 		<div class="col s12">
 			<div class="card">
 				<div class="card-content">
-					<span class="card-title">Hallo, <%= $user->{name} %>!</span>
+					<span class="card-title"><%= L('landingpage.greeting-prefix') %> <%= $user->{name} %>!</span>
 					<p>
-						Du bist bereits angemeldet. Falls du mehrere Benutzerkonten hast
-						und auf einen anderen wechseln möchtest, musst du dich
-						vorher
+						<%= L('ui.login.you-are-already-signed-in-if-you-have-multiple-accounts-and-want-to-swit') %>
 						%= form_for 'logout' => begin
 							%= csrf_field
 							<button class="btn waves-effect waves-light" type="submit" name="action" value="logout">
-								Abmelden
+								<%= L('ui.login.log-out') %>
 							</button>
 						%= end
 					</p>
@@ -29,27 +27,25 @@
 			% if ($from eq 'register') {
 				<div class="card">
 					<div class="card-content">
-						<span class="card-title">Bitte warten</span>
-						<p>Ein Verifizierungslink wurde an die von dir angegebene
-						E-Mail-Adresse geschickt. Sobald du diesen angeklickt hast,
-						kannst du dich hier anmelden.</p>
+						<span class="card-title"><%= L('ui.login.please-wait') %></span>
+						<p><%= L('ui.login.a-verification-link-was-sent-to-the-email-address-you-entered-once-you-o') %></p>
 					</div>
 				</div>
 			% }
 			% elsif ($from eq 'verification') {
 				<div class="card success-color">
 					<div class="card-content white-text">
-						<span class="card-title">Benutzerkonto freigeschaltet</span>
-						<p>Du kannst dich nun anmelden.</p>
+						<span class="card-title"><%= L('ui.login.account-activated') %></span>
+						<p><%= L('ui.login.you-can-now-log-in') %></p>
 					</div>
 				</div>
 			% }
 			% elsif ($from eq 'auth_required') {
 				<div class="card">
 					<div class="card-content">
-						<span class="card-title">Anmeldung erforderlich</span>
-						<p>Die aufgerufene Seite ist nur mit einem travelynx-Benutzerkonto zugänglich.</p>
-						<p><a href="/">Über travelynx</a> · <a href="/register">Registrieren</a></p>
+						<span class="card-title"><%= L('ui.login.login-required') %></span>
+						<p><%= L('ui.login.this-page-is-only-accessible-with-a-travelynx-account') %></p>
+						<p><a href="/"><%= L('ui.login.about-travelynx') %></a> · <a href="/register"><%= L('button.register') %></a></p>
 					</div>
 				</div>
 			% }
@@ -65,12 +61,12 @@
 		<div class="input-field col s12">
 			<i class="material-icons prefix">account_circle</i>
 			%= text_field 'user', id => 'user', class => 'validate', required => undef, pattern => '[0-9a-zA-Z_-]+', maxlength => 60, autocomplete => 'username'
-			<label for="user">Benutzername</label>
+			<label for="user"><%= L('ui.login.username') %></label>
 		</div>
 		<div class="input-field col s12">
 			<i class="material-icons prefix">lock</i>
 			%= password_field 'password', id => 'password', class => 'validate', required => undef, autocomplete => 'current-password'
-			<label for="password">Passwort</label>
+			<label for="password"><%= L('account.password') %></label>
 		</div>
 	</div>
 	% if (legal_page_available('terms-of-service')) {

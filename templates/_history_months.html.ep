@@ -9,7 +9,7 @@
 				<li class="disabled"><a href="#!"><i class="material-icons">chevron_left</i></a></li>
 			% }
 			% if ($current) {
-				<li class="" style="min-width: 8em;"><a href="/history/<%= $current->[0] %>"><%= $current->[1] %></a></li>
+				<li class="" style="min-width: 8em;"><a href="/history/<%= $current->[0] %>"><%= L('ui.month.' . (0 + $month)) %></a></li>
 			% }
 			% if ($next) {
 				<li class="waves-effect waves-light"><a href="/history/<%= $next->[0] %>"><i class="material-icons">chevron_right</i></a></li>

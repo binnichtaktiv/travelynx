@@ -17,7 +17,7 @@ let href = base + '/css/light.min.css', writes = 0, selected = null, theme = 'li
 const link = {getAttribute: () => href, set href(value) { href = value; writes++; }};
 const context = vm.createContext({document: {
   getElementById: () => link, documentElement: {setAttribute: (_, v) => { selected = v; }}
-}, localStorage: {getItem: () => theme, setItem: (_, v) => { theme = v; }},
+}, localStorage: {getItem: () => theme, setItem: (key, v) => { if (key === "theme") theme = v; }},
 window: {matchMedia: () => ({matches: dark}), addEventListener: (_, cb) => cb()},
 navigator: {serviceWorker: {register: url => { registration = url; }}}});
 vm.runInContext(themeScript, context);

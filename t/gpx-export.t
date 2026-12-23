@@ -328,6 +328,9 @@ SKIP: {
 		$app->defaults(version => 'test');
 		$app->types->type(gpx => 'application/gpx+xml; charset=utf-8');
 		$app->helper(current_user => sub { {id => 7} });
+		require Travelynx::Helper::Locales;
+		my $handle = Travelynx::Helper::Locales::select_handle('de-DE');
+		$app->helper(L => sub { shift; $handle->maketext(@_) });
 		$app->helper(journeys => sub { $fake_journeys });
 		$app->routes->get('/polyline/:id' => [format => ['gpx','json']])->to(
 			format => undef, polyline_export => 1, cb => sub {

@@ -23,9 +23,9 @@ $(document).ready(function() {
 
 	const processResult = function(data) {
 		if (data.error) {
-			showError('Backend-Fehler:', data.error, null);
+			showError(tlxText("backend-error","Backend error:"), data.error, null);
 		} else if (data.candidates.length == 0) {
-			showError('Keine Bahnhöfe in 70km Umkreis gefunden', '', null);
+			showError(tlxText("no-stations","No stations found within 70 km"), '', null);
 		} else {
 			const res = $(document.createElement('p'));
 			$.each(data.candidates, function(i, candidate) {
@@ -79,20 +79,20 @@ $(document).ready(function() {
 
 	const processError = function(error) {
 		if (error.code == error.PERMISSION_DENIED) {
-			showError('Standortanfrage nicht möglich.', 'Vermutlich fehlen die Rechte im Browser oder der Android Location Service ist deaktiviert.', 'geolocation.error.PERMISSION_DENIED');
+			showError(tlxText("location-denied","Location request unavailable."), tlxText("location-permission","Browser permission may be missing or Android Location Services may be disabled."), 'geolocation.error.PERMISSION_DENIED');
 		} else if (error.code == error.POSITION_UNAVAILABLE) {
-			showError('Standort konnte nicht ermittelt werden', '(Service nicht verfügbar)', 'geolocation.error.POSITION_UNAVAILABLE');
+			showError(tlxText("location-failed","Could not determine location"), tlxText("location-unavailable","(Service unavailable)"), 'geolocation.error.POSITION_UNAVAILABLE');
 		} else if (error.code == error.TIMEOUT) {
-			showError('Standort konnte nicht ermittelt werden', '(Timeout)', 'geolocation.error.TIMEOUT');
+			showError(tlxText("location-failed","Could not determine location"), '(Timeout)', 'geolocation.error.TIMEOUT');
 		} else {
-			showError('Standort konnte nicht ermittelt werden', '(unbekannter Fehler)', 'unknown geolocation.error code');
+			showError(tlxText("location-failed","Could not determine location"), tlxText("location-unknown","(Unknown error)"), 'unknown geolocation.error code');
 		}
 	};
 
 	const geoLocationButton = $('div.geolocation > .request');
 	const recentStops = geoLocationButton.data('recent');
 	const getGeoLocation = function() {
-		geoLocationButton.replaceWith($('<p class="geolocationhint">Stationen in der Umgebung:</p><div class="progress"><div class="indeterminate"></div></div>'));
+		geoLocationButton.replaceWith($('<p class="geolocationhint">' + tlxText("nearby","Nearby stations:") + '</p><div class="progress"><div class="indeterminate"></div></div>'));
 		navigator.geolocation.getCurrentPosition(processLocation, processError);
 	}
 
@@ -111,7 +111,7 @@ $(document).ready(function() {
 				geoLocationButton.on('click', getGeoLocation);
 			}
 		} else {
-			showError('Standortanfragen werden von diesem Browser nicht unterstützt', '', null);
+			showError(tlxText("location-unsupported","This browser does not support location requests"), '', null);
 		}
 	}
 });

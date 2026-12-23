@@ -30,7 +30,7 @@
 			</a>
 			<span class="connect-platform-wrapper">
 				% if ($train->{platform}) {
-					<span>Gleis <%= $train->{platform} %></span>
+					<span><%= L('ui.connections-dbris.platform-2') %> <%= $train->{platform} %></span>
 				% }
 				<span class="dep-line <%= trip_type_css_selector(($train->{line_no} // q{}) =~ s{ ^ \D+ \K \d .* $ }{}rx, ($train->{type} // q{}) =~ tr{a-zA-Z_-}{}cdr) %>">
 					%= $train->{line}

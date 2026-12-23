@@ -4,10 +4,10 @@
     'use strict';
 
     const labels = {
-        start: 'Start',
-        stop: 'Zwischenhalt',
-        end: 'Ziel',
-        now: 'Geschätzte Zugposition'
+        start: tlxText("map-start",tlxText("map-start","Start")),
+        stop: tlxText("map-stop","Intermediate stop"),
+        end: tlxText("map-end","Destination"),
+        now: tlxText("map-now","Estimated train position")
     };
 
     function valid(latlon) {

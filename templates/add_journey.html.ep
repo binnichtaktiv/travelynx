@@ -1,28 +1,28 @@
-<h1>Fahrt manuell eintragen</h1>
+<h1><%= L('ui.add-journey.add-journey-manually') %></h1>
 % if (not journeys->get_oldest_ts(uid => current_user->{id})) {
 	<div class="card info-color tlx-manual-note">
 		<div class="card-content">
-			<strong>Hinweis</strong>
-			<p>Die manuelle Eingabe ist für vergangene Fahrten gedacht. Für neue Fahrten ist die Echtzeit-Erfassung über die Startseite weiterhin der normale Weg.</p>
+			<strong><%= L('ui.add-journey.note') %></strong>
+			<p><%= L('ui.add-journey.manual-entry-is-intended-for-past-journeys') %></p>
 		</div>
 	</div>
 % }
 % if ($error) {
 	<div class="card caution-color">
 		<div class="card-content white-text">
-			<strong>Ungültige Eingabe</strong>
-			<p><%= $error %></p>
+			<strong><%= L('ui.add-intransit.invalid-input') %></strong>
+			<p><%= localized_message($error) %></p>
 		</div>
 	</div>
 % }
 % if (stash('template_saved')) {
-	<div class="card info-color"><div class="card-content">Vorlage gespeichert. Das Datum und die Uhrzeiten werden nicht in Vorlagen übernommen.</div></div>
+	<div class="card info-color"><div class="card-content"><%= L('ui.add-journey.template-saved-dates-and-times-are-not-saved-in-templates') %></div></div>
 % }
 % if (stash('connection_from')) {
-	<div class="card info-color"><div class="card-content">Anschlussfahrt: Der Zielbahnhof und das Datum der vorherigen Fahrt wurden übernommen. Zug und Uhrzeiten sind absichtlich leer.</div></div>
+	<div class="card info-color"><div class="card-content"><%= L('ui.add-journey.connecting-journey-the-destination-station-and-date') %></div></div>
 % }
 % if (stash('repeated_from')) {
-	<div class="card info-color"><div class="card-content">Die Angaben der vorherigen Fahrt wurden übernommen. Datum und Uhrzeiten bleiben leer.</div></div>
+	<div class="card info-color"><div class="card-content"><%= L('ui.add-journey.details-from-the-previous-journey-were-copied') %></div></div>
 % }
 
 <div class="tlx-manual-card">
@@ -34,11 +34,11 @@
 		% if (param('repeat_from')) {
 			<input type="hidden" name="repeat_from" value="<%= param('repeat_from') %>">
 		% }
-		<h2>Vorlage</h2>
+		<h2><%= L('ui.add-journey.template') %></h2>
 		<div class="row">
 			<div class="input-field col s12 m8">
 				<select id="journey_template" name="template_choice">
-					<option value="" selected>Keine Vorlage auswählen</option>
+					<option value="" selected><%= L('ui.add-journey.no-template-selected') %></option>
 					% for my $template (@{ stash('journey_templates') // [] }) {
 						<option value="<%= $template->{id} %>"
 							data-train="<%= $template->{train} // q{} %>"
@@ -50,130 +50,130 @@
 							data-comment="<%= $template->{comment} // q{} %>"><%= $template->{name} %></option>
 					% }
 				</select>
-				<label for="journey_template">Gespeicherte Strecke laden</label>
+				<label for="journey_template"><%= L('ui.add-journey.load-saved-route') %></label>
 			</div>
 			<div class="col s12 m4 tlx-manual-template-delete">
 				<input type="hidden" id="template_id" name="template_id" value="">
-				<button class="btn-flat" type="submit" name="action" value="delete_template" formnovalidate id="delete_journey_template" disabled>Vorlage löschen</button>
+				<button class="btn-flat" type="submit" name="action" value="delete_template" formnovalidate id="delete_journey_template" disabled><%= L('ui.add-journey.delete-template') %></button>
 			</div>
 		</div>
 
-		<h2>Fahrt</h2>
+		<h2><%= L('ui.add-journey.journey') %></h2>
 		<div class="row">
 			<div class="input-field col s12 m6">
-				<input type="text" name="train" id="train" value="<%= param('train') // q{} %>" required autocomplete="off" placeholder="z. B. ICE 612 oder RE 1 3145">
-				<label for="train" class="active">Zug (Typ Linie Nummer)</label>
+				<input type="text" name="train" id="train" value="<%= param('train') // q{} %>" required autocomplete="off" placeholder="<%= L('ui.add-journey.e-g-ice-612-or-re-1-3145') %>">
+				<label for="train" class="active"><%= L('ui.add-journey.train-type-line-number') %></label>
 			</div>
 			<div class="input-field col s12 m6">
-				<input type="text" name="operator" id="operator" value="<%= param('operator') // q{} %>" autocomplete="off" placeholder="z. B. DB Fernverkehr">
-				<label for="operator" class="active">Betreiber</label>
+				<input type="text" name="operator" id="operator" value="<%= param('operator') // q{} %>" autocomplete="off" placeholder="<%= L('ui.add-journey.e-g-db-fernverkehr') %>">
+				<label for="operator" class="active"><%= L('ui.add-journey.operator') %></label>
 			</div>
 			<div class="input-field col s12">
 				<input type="text" name="dep_station" id="dep_station" class="autocomplete validate" autocomplete="off" required value="<%= param('dep_station') // q{} %>">
-				<label for="dep_station" class="active">Startbahnhof</label>
+				<label for="dep_station" class="active"><%= L('ui.add-journey.origin-station') %></label>
 			</div>
 			<div class="input-field col s12">
 				<input type="text" name="arr_station" id="arr_station" class="autocomplete validate" autocomplete="off" required value="<%= param('arr_station') // q{} %>">
-				<label for="arr_station" class="active">Zielbahnhof</label>
+				<label for="arr_station" class="active"><%= L('ui.add-journey.destination-station') %></label>
 			</div>
 		</div>
 		<div class="row">
 			<div class="input-field col s12 m4">
 				<input type="date" name="journey_date" id="journey_date" value="<%= param('journey_date') // q{} %>">
-				<label for="journey_date" class="active">Datum</label>
+				<label for="journey_date" class="active"><%= L('sorted-history.date') %></label>
 			</div>
 			<div class="input-field col s12 m4">
 				<input type="time" name="departure_time" id="departure_time" value="<%= param('departure_time') // q{} %>">
-				<label for="departure_time" class="active">Abfahrt</label>
+				<label for="departure_time" class="active"><%= L('journey.departure') %></label>
 			</div>
 			<div class="input-field col s12 m4">
 				<input type="time" name="arrival_time" id="arrival_time" value="<%= param('arrival_time') // q{} %>">
-				<label for="arrival_time" class="active">Ankunft</label>
+				<label for="arrival_time" class="active"><%= L('journey.arrival') %></label>
 			</div>
 		</div>
 		<div class="row">
 			<div class="input-field col s12 m8">
 				<select name="time_quality" id="time_quality">
 					% my $quality = param('time_quality') // 'timetable';
-					<option value="actual" <%= $quality eq 'actual' ? 'selected' : '' %>>Tatsächliche Zeiten bekannt</option>
-					<option value="timetable" <%= $quality eq 'timetable' ? 'selected' : '' %>>Nur Fahrplanzeiten bekannt</option>
-					<option value="estimated" <%= $quality eq 'estimated' ? 'selected' : '' %>>Zeiten geschätzt</option>
+					<option value="actual" <%= $quality eq 'actual' ? 'selected' : '' %>><%= L('journey.duration.actual') %></option>
+					<option value="timetable" <%= $quality eq 'timetable' ? 'selected' : '' %>><%= L('ui.add-journey.only-scheduled-times-known') %></option>
+					<option value="estimated" <%= $quality eq 'estimated' ? 'selected' : '' %>><%= L('journey.duration.estimated') %></option>
 				</select>
-				<label for="time_quality">Datenqualität der Uhrzeiten</label>
+				<label for="time_quality"><%= L('ui.add-journey.time-data-quality') %></label>
 			</div>
 			<div class="col s12 m4 tlx-manual-cancelled">
-				<label><input type="checkbox" name="cancelled" value="1" <%= param('cancelled') ? 'checked' : '' %>><span>Fahrt ausgefallen</span></label>
+				<label><input type="checkbox" name="cancelled" value="1" <%= param('cancelled') ? 'checked' : '' %>><span><%= L('ui.add-journey.journey-canceled') %></span></label>
 			</div>
 		</div>
 
 		<details class="tlx-manual-advanced" <%= (param('route') or param('comment') or param('sched_departure') or param('rt_departure') or param('sched_arrival') or param('rt_arrival')) ? 'open' : '' %>>
-			<summary>Erweiterte Angaben</summary>
-			<p class="tlx-manual-help">Hier kannst du Fahrplan- und Ist-Zeiten getrennt eintragen, Unterwegshalte ergänzen oder einen Kommentar speichern. Ausgefüllte Zeitfelder haben Vorrang vor den einfachen Zeitangaben oben.</p>
+			<summary><%= L('ui.add-journey.advanced-settings') %></summary>
+			<p class="tlx-manual-help"><%= L('ui.add-journey.enter-scheduled-and-actual-times-separately-add') %></p>
 			<div class="row">
 				<div class="input-field col s12 m6">
 					%= datetime_field 'sched_departure', id => 'sched_departure'
-					<label for="sched_departure" class="active">Geplante Abfahrt</label>
+					<label for="sched_departure" class="active"><%= L('ui.add-intransit.scheduled-departure') %></label>
 				</div>
 				<div class="input-field col s12 m6">
 					%= datetime_field 'rt_departure', id => 'rt_departure'
-					<label for="rt_departure" class="active">Tatsächliche Abfahrt</label>
+					<label for="rt_departure" class="active"><%= L('ui.add-journey.actual-departure') %></label>
 				</div>
 				<div class="input-field col s12 m6">
 					%= datetime_field 'sched_arrival', id => 'sched_arrival'
-					<label for="sched_arrival" class="active">Geplante Ankunft</label>
+					<label for="sched_arrival" class="active"><%= L('ui.add-intransit.scheduled-arrival') %></label>
 				</div>
 				<div class="input-field col s12 m6">
 					%= datetime_field 'rt_arrival', id => 'rt_arrival'
-					<label for="rt_arrival" class="active">Tatsächliche Ankunft</label>
+					<label for="rt_arrival" class="active"><%= L('ui.add-journey.actual-arrival') %></label>
 				</div>
 			</div>
 			<div class="row">
 				<div class="input-field col s12">
 					%= text_area 'route', id => 'route', class => 'materialize-textarea'
-					<label for="route">Unterwegshalte (optional)</label>
-					<span class="tlx-manual-help">Eine Station pro Zeile. Optional mit Zeitangabe: Bahnhof @ TT.MM.JJJJ HH:MM</span>
+					<label for="route"><%= L('ui.add-journey.intermediate-stops-optional') %></label>
+					<span class="tlx-manual-help"><%= L('ui.add-journey.one-station-per-line-optionally-add-a-time-station-dd-mm-yyyy-hh-mm') %></span>
 				</div>
 				<div class="input-field col s12">
 					%= text_area 'comment', id => 'comment', class => 'materialize-textarea'
-					<label for="comment">Kommentar</label>
+					<label for="comment"><%= L('journey.comment') %></label>
 				</div>
 			</div>
 		</details>
 
 		<div class="tlx-manual-template-save">
 			<div class="input-field">
-				<input type="text" id="template_name" name="template_name" maxlength="48" placeholder="z. B. Pendelstrecke">
-				<label for="template_name">Vorlagenname</label>
+				<input type="text" id="template_name" name="template_name" maxlength="48" placeholder="<%= L('ui.add-journey.e-g-commute') %>">
+				<label for="template_name"><%= L('ui.add-journey.template-name') %></label>
 			</div>
-			<button class="btn-flat" type="submit" name="action" value="save_template" formnovalidate>Aktuelle Angaben als Vorlage speichern</button>
+			<button class="btn-flat" type="submit" name="action" value="save_template" formnovalidate><%= L('ui.add-journey.save-current-details-as-a-template') %></button>
 		</div>
 
 		% if (stash('repeat_osm')) {
 			<p>
 				<label>
 					<input type="checkbox" name="reuse_osm" value="1" <%= (param('reuse_osm') // '') eq '1' ? 'checked' : '' %>>
-					<span>Gespeicherte Fahrtroute ebenfalls übernehmen</span>
+					<span><%= L('ui.add-journey.reuse-the-saved-track-as-well') %></span>
 				</label>
 			</p>
-			<p class="tlx-manual-help">Nur wenn die gesamte Strecke, Halte und Fahrtrichtung übereinstimmen. Verwende dies nur, wenn der Zug tatsächlich dieselbe Strecke gefahren ist.</p>
+			<p class="tlx-manual-help"><%= L('ui.add-journey.only-when-the-entire-route-stops-and') %></p>
 		% }
 		<div class="tlx-manual-submit">
 			<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-				Fahrt hinzufügen <i class="material-icons right" aria-hidden="true">send</i>
+				<%= L('ui.add-journey.add-journey') %> <i class="material-icons right" aria-hidden="true">send</i>
 			</button>
 		</div>
 	%= end
 </div>
 
 <div class="tlx-manual-backend">
-	Aktives Daten-Backend:
+	<%= L('ui.add-journey.active-data-backend') %>
 	% if (current_user->{backend_id}) {
 		<a href="/account/select_backend?redirect_to=<%= url_for('add_journey') %>" class="btn-flat"><%= current_user->{backend_name} %></a>
 	% }
 	% else {
 		<a href="/account/select_backend?redirect_to=<%= url_for('add_journey') %>" class="btn-flat">IRIS</a>
 	% }
-	<span class="grey-text">Das Backend bestimmt, welche Bahnhöfe gefunden werden können.</span>
+	<span class="grey-text"><%= L('ui.add-journey.the-backend-determines-which-stations-can-be-found') %></span>
 </div>
 
 <script>

@@ -25,38 +25,8 @@
 		<div class="input-field col s12">
 			<div>
 				<label>
-					%= radio_button language => 'en-GB'
-					<span>en-GB: English (Great Britain)</span>
-				</label>
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="input-field col s12">
-			<div>
-				<label>
-					%= radio_button language => 'fr-FR'
-					<span>fr-FR: français</span>
-				</label>
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="input-field col s12">
-			<div>
-				<label>
-					%= radio_button language => 'hu-HU'
-					<span>hu-HU: magyar</span>
-				</label>
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="input-field col s12">
-			<div>
-				<label>
-					%= radio_button language => 'pl-PL'
-					<span>pl-PL: Polski</span>
+					%= radio_button language => 'en-US'
+					<span>en-US: English (United States)</span>
 				</label>
 			</div>
 		</div>
@@ -66,7 +36,7 @@
 		</div>
 		<div class="col s6 m6 l6 center-align">
 			<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-				Speichern
+				<%= L('ui.language.save') %>
 				<i class="material-icons right">send</i>
 			</button>
 		</div>

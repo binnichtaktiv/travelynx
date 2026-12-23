@@ -20,7 +20,7 @@
 				%= hidden_field id => $journey->{id}
 				<button class="btn waves-effect waves-light grey darken-3" type="submit" name="action" value="generate">
 					<i class="material-icons left">file_download</i>
-					Fahrgastrechte
+					<%= L('ui.history.passenger-rights') %>
 				</button>
 			%= end
 		</div>
@@ -33,19 +33,19 @@
 		%= include '_map', station_coordinates => stash('station_coordinates'), polyline_groups => stash('polyline_groups')
 	% }
 	% if (not stash('readonly') and (my $message = flash('osm_correction_message'))) {
-		<div class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info</i><span><%= $message %></span></div>
+		<div class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info</i><span><%= localized_message($message) %></span></div>
 	% }
 	% if (not stash('readonly') and not $journey->{cancelled}) {
 		% if ((stash('track_status') // '') eq 'missing') {
-			<div class="tlx-osm-notice"><i class="material-icons" aria-hidden="true">info</i><span>Kein Streckenverlauf vorhanden. Ein GPX-Export verbindet nur die Stationen.</span></div>
+			<div class="tlx-osm-notice"><i class="material-icons" aria-hidden="true">info</i><span><%= L('ui.journey.no-track-available-a-gpx-export-will-connect-only-the-stations') %></span></div>
 		% } elsif ((stash('track_status') // '') eq 'incompatible') {
-			<div class="tlx-osm-notice"><i class="material-icons" aria-hidden="true">info</i><span>Die gespeicherten Streckendaten passen nicht zur Fahrt. Sie bleiben erhalten und können durch eine passende GPX-Datei ersetzt werden.</span></div>
+			<div class="tlx-osm-notice"><i class="material-icons" aria-hidden="true">info</i><span><%= L('ui.journey.the-saved-track-data-is-incompatible-with-this-journey-it-will-be-retain') %></span></div>
 		% }
 	% }
 	% if (not stash('readonly') and stash('osm_correctable')) {
 		<div class="tlx-history-reconstruct">
 			<a class="btn waves-effect waves-light tlx-secondary" href="<%= url_for('osm_correction', id => $journey->{id}) %>">
-				<i class="material-icons left" aria-hidden="true">edit</i> Route korrigieren
+				<i class="material-icons left" aria-hidden="true">edit</i> <%= L('ui.journey.correct-route') %>
 			</a>
 		</div>
 	% }

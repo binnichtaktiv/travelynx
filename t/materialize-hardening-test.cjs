@@ -67,6 +67,6 @@ tip._updateTooltipContent();
 assert.equal(tip.tooltipEl.querySelector('.tooltip-content').textContent, '<b>updated</b>');
 for (const suffix of ['', '.min']) {
     const source = fs.readFileSync(path.join(root, 'travelynx-actions' + suffix + '.js'), 'utf8');
-    assert.match(source, /Text kopiert: „["']\s*\+\s*htmlText\(/);
+    assert.match(source, /tlxText\(["\']copied["\'],\s*["\'][^"\']*["\']\)\s*\+\s*htmlText\(/);
 }
 console.log('Materialize autocomplete, tooltip and share toast hardening: OK');

@@ -8,7 +8,7 @@
 		<div class="tlx-journey-heading">
 			<h1 id="tlx-journey-title"><%= $journey->{type} %> <%= $journey->{no} %>
 				% if ($journey->{line}) {
-					<span>(Linie <%= $journey->{line} %>)</span>
+					<span><%= L('ui.journey-overview.line') %> <%= $journey->{line} %>)</span>
 				% }
 			</h1>
 			<p class="tlx-journey-checkin">
@@ -16,10 +16,10 @@
 					<strong class="tlx-journey-cancelled"><%= L('journey.cancelled') %></strong>
 				% }
 				% if (my $name = stash('username')) {
-					Check-in von <b><a href="/p/<%= $name %>"><%= $name %></a></b>
+					<%= L('ui.journey-overview.check-in-by') %> <b><a href="/p/<%= $name %>"><%= $name %></a></b>
 				% }
 				% else {
-					Check-in vom <%= $journey->{checkin}->strftime('%d.%m.%Y um %H:%M Uhr') %>
+					<%= L('ui.journey-overview.check-in-on') %> <%= $journey->{checkin}->strftime(L('ui.format.checkin')) %>
 				% }
 				% if ($journey->{edited} & 0x0020) {
 					∗
@@ -54,7 +54,7 @@
 			<dt><%= L('journey.distance') %></dt>
 			<dd class="tlx-journey-value">
 				% if ($km_route > 0.1) {
-					ca. <%= sprintf_km($km_route) %>
+					<%= L('ui.journey-overview.approx') %> <%= sprintf_km($km_route) %>
 				% }
 				% elsif ($km_beeline > 0.1) {
 					%= sprintf_km($km_beeline)
@@ -103,7 +103,7 @@
 				<span><i class="material-icons" aria-hidden="true">location_off</i> <%= numify_skipped_stations($journey->{skip_route}) %></span>
 			% }
 			% if ($journey->{edited}) {
-				<span>∗ Daten wurden manuell eingetragen</span>
+				<span><%= L('ui.journey-overview.data-entered-manually') %></span>
 			% }
 		</div>
 	% }

@@ -120,29 +120,20 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Manuelle Check-ins. Diese verhalten sich analog zu manuell
-			eingetragenen Fahrten, werden jedoch bis zur planmäßigen
-			Ankunftszeit als Check-in behandelt. Manuelle Echtzeitdaten-Updates
-			werden nicht unterstützt. Manuelle Check-ins sind nur an Halten
-			möglich, die dem ausgewählten Backend bekannt sind. Ggf. wird
-			diese Funktion später um eine Möglichkeit für Echtzeitdaten-Updates
-			und/oder eine API erweitert.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.manual-check-ins-these-work-like-manually-added-journeys-but-remain-acti') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Erfassung des Betreibers einer Fahrt, sofern verfügbar.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.record-the-operator-of-a-journey-when-available') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Verbesserung">star</i>
-			EFA-Backends werden nun fast vollständig unterstützt und sind nicht
-			mehr experimentell.
+			<i class="material-icons left" aria-label="<%= L('changelog.improvement') %>">star</i>
+			<%= L('ui.changelog.efa-backends-are-now-almost-fully-supported-and-are-no-longer-experiment') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
-			Das manuelle Eintragen von Fahrten ist nun wieder möglich. Zudem
-			kann dabei nun ein beliebiges Backend ausgewählt werden; das
-			ausgewählte Backend bestimmt die verfügbaren Halte.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.bug-fix') %>">build</i>
+			<%= L('ui.changelog.manual-journey-entry-works-again-any-backend-can-now-be-selected-the-sel') %>
 		</p>
 	</div>
 </div>
@@ -153,12 +144,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Experimentelle Unterstützung für Check-ins via EFA-Backends.
-			Teilweise ist ein Check-in nur bei Fahrten mit Echtzeitdaten
-			möglich.  Hierbei handelt es sich nach aktuellem Stand um eine
-			Einschränkung der verwendeten Backends.  Unterstützung für
-			ausfallende Fahrten folgt später.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.experimental-support-for-check-ins-via-efa-backends-some-journeys-can-on') %>
 		</p>
 	</div>
 </div>
@@ -169,12 +156,9 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Experimentelle Unterstützung für Check-ins via MOTIS-Backends
-			(derzeit transitous und RNV). Vielen Dank an <a href="https://github.com/networkException">networkException</a>
-			für die Implementierung der API und Einbindung in travelynx.
-			Träwelling-Synchronisierung ist noch nicht wiederhergestellt.
-			Time zones are currently somewhat wibbly-wobbly timey-wimey.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.experimental-support-for-motis-check-ins-currently-transitous-and-rnv-ma') %> <a href="https://github.com/networkException">networkException</a>
+			<%= L('ui.changelog.for-implementing-the-api-and-integrating-it-into-travelynx-tr-welling-sy') %>
 		</p>
 	</div>
 </div>
@@ -185,31 +169,16 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Kartografische Visualisierung der Route bei eigenen Check-ins und auf
-			der Statusseite sowie Angaben zu Meldungen, Rollmaterial, Route und
-			Auslastung auf der Statusseite. Feinheiten wie die Markierung der
-			geschätzten aktuellen Zugposition oder eine regelmäßige
-			Aktualisierung ohne Zurücksetzen der Kartenansicht folgen später.
-			Die Kartenlinks zu dbf.finalrewind.org entfallen.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.map-visualization-of-routes-for-your-own-check-ins-and-on-the-status-pag') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Ankündigung">announcement</i>
-			Das IRIS-TTS-Backend der Deutschen Bahn wird wegen zunehmend
-			schlechter Datenanreicherunngsmöglichkeiten nicht mehr
-			weiterentwickelt. Bei Check-ins per IRIS-TTS stehen regelmäßig keine
-			Echtzeitdaten und insbesondere bei Nebenbahnen auch keine
-			Kartendaten zur Verfügung. In diesem Fall fehlt auch die
-			ersatzwiese Visualisierung der Luftlinie zwischen den
-			Unterwegshalten. Dies betrifft auch die Visualisierung in der
-			Fahrtenkarte.
+			<i class="material-icons left" aria-label="<%= L('changelog.announcement') %>">announcement</i>
+			<%= L('ui.changelog.deutsche-bahn-s-iris-tts-backend-is-no-longer-being-developed-due-to-inc') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Ankündigung">announcement</i>
-			Derzeit besteht wegen inkompatibler Backends keine
-			Synchronisierungsmöglichkeit zwischen Träwelling (transitous MOTIS)
-			und travelynx (DB IRIS-TTS / DB HAFAS / bahn.de).
-			MOTIS-Unterstützung in travelynx ist in Arbeit.
+			<i class="material-icons left" aria-label="<%= L('changelog.announcement') %>">announcement</i>
+			<%= L('ui.changelog.synchronization-between-tr-welling-transitous-motis-and-travelynx-db-iri') %>
 		</p>
 	</div>
 </div>
@@ -220,14 +189,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Neues Backend: bahn.de. Somit steht nach Abschaltung von DB HAFAS
-			und VRN HAFAS wieder ein Backend zur Verfügung, welches für
-			innerdeutschen Nah-, Regional- und Fernverkehr geeignet ist und
-			eine Synchronisierung mit Träwelling unterstützt. Teile der
-			Implementierung können noch unvollständig sein. Ebenso besteht die
-			Möglichkeit, dass es wegen Rate Limits auf Seiten von bahn.de nicht
-			immer zuverlässig nutzbar ist.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.new-backend-bahn-de-following-the-shutdown-of-db-hafas-and-vrn-hafas-a-b') %>
 		</p>
 	</div>
 </div>
@@ -238,27 +201,15 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Neue HAFAS-Backends: PKP, SaarVV.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.new-hafas-backends-pkp-saarvv') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Fehler">warning</i> Das DB
-			HAFAS-Backend wurde am 8. Januar 2025 abgeschaltet und wird von
-			travelynx daher seit v2.9.11 nicht mehr angeboten. Als vorläufiger
-			Ersatz bietet sich das VRN HAFAS-Backend an. Eine Wieder-Anbindung
-			der DB mittels Travel::Status::DE::DBRIS ist in Arbeit. Bis dahin
-			ist keine Synchronisierung mit Traewelling möglich.
+			<i class="material-icons left" aria-label="<%= L('header.error') %>">warning</i> <%= L('ui.changelog.the-db-hafas-backend-was-discontinued-on-january-8-2025-and-has-therefor') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Administration">announcement</i>
-			Das PKP HAFAS befindet sich hinter einem GeoIP-Filter und wird
-			daher in travelynx-Installationen außerhalb von travelynx.de
-			standardmäßig nicht angeboten. Sofern die travelynx-Instanz auf
-			einer geeigneten IP-Adresse betrieben wird oder eine solche per
-			Proxy erreichbar ist, lässt es sich über einen Eintrag in
-			travelynx.conf aktivieren. Als Nebenwirkung davon kann auch auf
-			beliebige andere HAFAS-Instanzen bei Bedarf über einen
-			Instanz-spezifischen Proxy zugegriffen werden.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.administration') %>">announcement</i>
+			<%= L('ui.changelog.pkp-hafas-is-behind-a-geoip-filter-and-is-therefore-not-offered-by-defau') %>
 		</p>
 	</div>
 </div>
@@ -269,44 +220,24 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Neue HAFAS-Backends: BVG, KVB, mobiliteit, RMV, RSAG, STV, VMT,
-			VOS, VRN, ZVV.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.new-hafas-backends-bvg-kvb-mobiliteit-rmv-rsag-stv-vmt-vos-vrn-zvv') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
-			HAFAS-Backends: verbesserte Unterstützung für Ringlinien.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.bug-fix') %>">build</i>
+			<%= L('ui.changelog.hafas-backends-improved-support-for-circular-lines') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
-			Verbesserte Unterstützung für uneindeutige Stationsnamen.  Berlin
-			Hbf ist beispielsweise intern in „Berlin Hbf“ (Gleise 1 bis 8),
-			„Berlin Hbf“ (Gleise 11 bis 14) und „Berlin Hbf (S-Bahn)“ (Gleise
-			15 und 16) getrennt. Teile von travelynx gingen in der
-			Vergangenheit fälschlich davon aus, dass es keine Stationen mit
-			identischen Namen, aber unterschiedlichen internen IDs gebe.
-			Dies hat u.a. bei Fahrten von/nach Berlin Hbf und innerhalb von
-			Karlsruhe zu interessanten Fehlern geführt.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.bug-fix') %>">build</i>
+			<%= L('ui.changelog.improved-support-for-ambiguous-station-names-for-example-berlin-hbf-is-i') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Fehler">warning</i>
-			Reisen, die in travelynx 2.8.0 bis 2.8.30 mittels IRIS-Backend
-			geloggt wurden, können in Einzelfällen fehlerhafte Stationsangaben
-			enthalten. Der Fehler betrifft alle Fahrten von/zu Stationen, die in
-			der von travelynx genutzten Stationsdatenbank zum Check-in-Zeitpunkt
-			nicht bekannt waren. Eine nachträgliche Korrektur dieser Fahrten
-			folgt ggf. in einem späteren Release.
+			<i class="material-icons left" aria-label="<%= L('header.error') %>">warning</i>
+			<%= L('ui.changelog.journeys-logged-via-iris-in-travelynx-2-8-0-through-2-8-30-may-occasiona') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Administration">announcement</i>
-			travelynx verlinkt bei Registrierung und Anmeldung nun
-			instanzspezifische <a href="/tos">Nutzungsbedingungen</a>. Admins
-			sollten beim Update auf diese Version
-			templates/terms-of-service.html.ep anlegen. Die Nutzungsbedingungen
-			können beispielsweise Richtlinien für die Freitexte in
-			Check-in-Kommentaren und auf der Profilseite vorgeben oder
-			allgemeine Hinweise und Bedingungen zur Verfügbarkeit der
-			jeweiligen Instanz beinhalten.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.administration') %>">announcement</i>
+			<%= L('ui.changelog.travelynx-now-links-to-instance-specific') %> <a href="/tos"><%= L('ui.changelog.terms-of-service') %></a><%= L('ui.changelog.during-registration-and-login-administrators-should-create-templates-ter') %>
 		</p>
 	</div>
 </div>
@@ -317,22 +248,12 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Unterstützung von HAFAS-Backends abseits der Deutschen Bahn. Somit
-			sind zumeist akkurate Echtzeit- und Routendaten für Check-ins u.a.
-			in Aachen, Berlin/Brandenburg, Hessen, Sachsen-Anhalt,
-			Schleswig-Holstein, Österreich und der Schweiz verfügbar.
-			Das Backend muss vor dem Check-in explizit ausgewählt werden.
-			Eine Synchronisierung mit Traewelling wird nur für DB (IRIS-TTS) –
-			vormals „Schienenverkehr“ – und DB (HAFAS) – vormals „Nahverkehr“ –
-			durchgeführt. Manuell eingetragene Fahrten sind vorerst ebenfalls
-			auf DB (HAFAS) beschränkt.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.support-for-hafas-backends-other-than-deutsche-bahn-this-generally-provi') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Ankündigung">announcement</i>
-			Stationssuche und Verbindungsvorschläge berücksichtigen nur noch
-			das ausgewählte Backend. Die bisherige Verknüpfung von DB (IRIS-TTS)
-			und DB (HAFAS) entfällt.
+			<i class="material-icons left" aria-label="<%= L('changelog.announcement') %>">announcement</i>
+			<%= L('ui.changelog.station-search-and-connection-suggestions-now-consider-only-the-selected') %>
 		</p>
 	</div>
 </div>
@@ -343,26 +264,16 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Verbesserung">star</i>
-			Check-ins via Nahverkehr (HAFAS) speichern nun Polylines (Routen für
-			die Fahrtenkarte) und Wagenreihungen, sofern verfügbar. Sie sind
-			damit fast identisch zu Check-ins via Schienenverkehr (IRIS); es
-			fehlen im Wesentlichen lediglich die mit Zeitstempel versehenen
-			Verspätungs- und Störungsmeldungen.
+			<i class="material-icons left" aria-label="<%= L('changelog.improvement') %>">star</i>
+			<%= L('ui.changelog.local-transit-hafas-check-ins-now-save-polylines-routes-for-the-journey') %>
 		<p/>
 		<p>
-			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
-			Verbesserte (aber weiterhin nicht perfekte) Unterstützung für
-			Ringlinien.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.bug-fix') %>">build</i>
+			<%= L('ui.changelog.improved-but-still-imperfect-support-for-circular-lines') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
-			Korrekte Verlinkung von HAFAS-basierten Abfahrtstafeln bei den
-			Unterwegshalten des aktuellen Check-ins im Nahverkehrsmodus. Die
-			Konfigurationsmöglichkeit zur Auswahl zwischen bahn.expert und DBF
-			unter Konto → Externe Dienste besteht wegen der Abhängigkeit des
-			Diensts vom genutzten Backend und zwecks besserer Wartbarkeit von
-			travelynx nun nicht mehr.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.bug-fix') %>">build</i>
+			<%= L('ui.changelog.correct-links-to-hafas-departure-boards-at-intermediate-stops-of-the-cur') %>
 		</p>
 	</div>
 </div>
@@ -373,14 +284,12 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Verbesserung">star</i>
-			Übersichtlichere Darstellung vergangener Fahrten.
-			Patch von Cass Dingenskirchen, vielen Dank!
+			<i class="material-icons left" aria-label="<%= L('changelog.improvement') %>">star</i>
+			<%= L('ui.changelog.clearer-display-of-past-journeys-patch-by-cass-dingenskirchen-thank-you') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Nahverkehr (HAFAS-Backend): Check-ins in Fahrten, die mehr als 30
-			Minuten vor/nach dem Anfragezeitpunkt liegen.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.local-transit-hafas-check-ins-for-journeys-more-than-30-minutes-before-o') %>
 		</p>
 	</div>
 </div>
@@ -391,10 +300,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Verbesserung">star</i>
-			Übersichtlichere Abfahrstafel mit Kennzeichnung der verschiedenen
-			Arten von Verkehrsmitteln. Patch von Cass Dingenskirchen, vielen
-			Dank!
+			<i class="material-icons left" aria-label="<%= L('changelog.improvement') %>">star</i>
+			<%= L('ui.changelog.clearer-departure-board-identifying-the-different-modes-of-transportatio') %>
 		</p>
 	</div>
 </div>
@@ -405,13 +312,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Verbesserung">star</i>
-			Berücksichtigung verwandter Stationen (d.h. Stationen, die zwar
-			gleich heißen, aber intern unterschiedliche IDs haben) bei
-			Check-in-Vorschlägen für Nahverkehrsfahrten. Vorschläge für
-			Zugverbindungen gibt es aus dem Nahverkehrsmenü in vielen Fällen
-			ebenfalls, andersherum meist noch nicht. Die restlichen Feinheiten
-			dieses Themenkomplexes werden im Laufe der Zeit ausgebügelt.
+			<i class="material-icons left" aria-label="<%= L('changelog.improvement') %>">star</i>
+			<%= L('ui.changelog.related-stations-stations-with-the-same-name-but-different-internal-ids') %>
 		</p>
 	</div>
 </div>
@@ -422,15 +324,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Check-in-Vorschläge für Nahverkehrsfahrten. Die manuelle Angabe von
-			Nahverkehrszielen für Anschlusshinweise entfällt damit.  Bei
-			größeren oder aus anderen Gründen im Backend komplexen Stationen
-			werden derzeit teilweise nicht alle möglichen Verbindungen
-			angegeben – dieser Aspekt wird in einem späteren Release
-			verbessert. Eine von der Auswahl von Nah- vs. Fernverkehr
-			unabhängige Liste mit Verbindungsvorschlägen folgt ebenfalls
-			später.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.check-in-suggestions-for-local-transit-journeys-manually-specifying-loca') %>
 		</p>
 	</div>
 </div>
@@ -441,13 +336,12 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Hinweis für fehlende Echtzeitdaten (→ nur Fahrplandaten verfügbar)
-			bei der aktuellen Reise.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.indication-of-missing-real-time-data-only-scheduled-data-available-for-t') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
-			Korrekte Angabe der Unterwegshalte auch bei fehlenden Echtzeitdaten.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.bug-fix') %>">build</i>
+			<%= L('ui.changelog.correct-intermediate-stops-even-when-real-time-data-is-unavailable') %>
 		</p>
 	</div>
 </div>
@@ -458,22 +352,16 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Vorschlag geeigneter Stationen bei Eingabe eines uneindeutigen
-			Namens auf der Startseite.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.suggest-suitable-stations-when-an-ambiguous-name-is-entered-on-the-home') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
-			Fahrten, die vor Mitternacht begannen, zeigen nun auch nach
-			Mitternacht korrekte Echtzeitdaten an und gehen nicht fälschlich
-			von 24 Stunden Verspätung aus.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.bug-fix') %>">build</i>
+			<%= L('ui.changelog.journeys-starting-before-midnight-now-display-correct-real-time-data-aft') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
-			Vergangene Fahrten und letzte Fahrtziele werden nun anhand der
-			Abfahrtszeit und nicht anhand der Nummer des Eintrags ausgewählt.
-			Somit können manuelle Einträge für weit in der Vergangenheit
-			liegende Fahrten keine vor kurzem geloggten Fahrten mehr verdecken.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.bug-fix') %>">build</i>
+			<%= L('ui.changelog.past-journeys-and-last-destinations-are-now-selected-by-departure-time-i') %>
 		</p>
 	</div>
 </div>
@@ -484,33 +372,20 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Check-ins in Nahverkehrsmittel (Bus und Bahn) und Züge außerhalb
-			des DB-Netzes per HAFAS-Backend. Die verfügbaren Backends werden
-			per Icon Identifiziert: <i class="material-icons">train</i> IRIS
-			und <i class="material-icons">directions</i> HAFAS.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.check-ins-to-local-transit-bus-and-rail-and-trains-outside-the-db-networ') %> <i class="material-icons">train</i> <%= L('ui.changelog.iris-and') %> <i class="material-icons">directions</i> HAFAS.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Ankündigung">announcement</i>
-			Aktuell beschränkt die HAFAS-Anbindung auf Stationssuche, Check-ins
-			und Träwelling-Synchronisierung.
-			Eine Einbindung in die Verbindungssuche und das manuelle Nachtragen
-			von HAFAS-Fahrten folgen zu einem späteren Zeitpunkt.
+			<i class="material-icons left" aria-label="<%= L('changelog.announcement') %>">announcement</i>
+			<%= L('ui.changelog.hafas-integration-is-currently-limited-to-station-search-check-ins-and-t') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Nicht Rückwärtskompatibel">warning</i>
-			Stationsangaben (z.B. auf der Hauptseite, beim Import oder in der
-			API) müssen nun genau mit der gewünschten Station übereinstimmen.
-			Unbekannte Stationen werden an das HAFAS weitergereicht, welches
-			meist weniger Details bereitstellt als das IRIS.
-			Der unscharfe Abgleich wird nicht mehr in der bisherigen Form unterstützt.
-			Sofern eine Station sowohl via IRIS als auch via HAFAS bekannt ist,
-			wird die IRIS-Version bevorzugt.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.breaking-change') %>">warning</i>
+			<%= L('ui.changelog.station-names-e-g-on-the-home-page-during-import-or-in-the-api-must-now') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Ankündigung">warning</i>
-			Das ds100-Feld in API und Web Hook ist nun optional und bei
-			HAFAS-Check-ins null.
+			<i class="material-icons left" aria-label="<%= L('changelog.announcement') %>">warning</i>
+			<%= L('ui.changelog.the-ds100-field-in-the-api-and-webhook-is-now-optional-and-null-for-hafa') %>
 		</p>
 	</div>
 </div>
@@ -521,25 +396,13 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Änderung">build</i>
-			Die Verknüpfung von travelynx zu Träwelling nutzt nun OAuth2
-			anstelle eines passwortbasierten Anmeldungen. Einerseits ist OAuth2 eine
-			bedeutend elegantere Lösung; andererseits wird die Träwelling-API
-			für Passwortlogin bald abgeschaltet.  Für bestehende
-			Träwelling-Verknüpfungen ergeben sich keine Veränderungen.
-			Neue Verknüpfungen sind weiterhin möglich und benötigen nun keine
-			Angabe von E-Mail und Passwort mehr. Selbst
-			gehostete travelynx-Instanzen, die die Träwelling-Verknüpfung
-			anbieten möchten, müssen ab soforn bei Träwelling eine eigene <a
-			href="https://traewelling.de/settings/applications">Anwendung
-			anlegen</a> und in travelynx konfigurieren. Bitte auch die neue
-			Dependency Mojolicious::Plugin::OAuth2 im cpanfile beachten.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.change') %>">build</i>
+			<%= L('ui.changelog.linking-travelynx-and-tr-welling-now-uses-oauth2-instead-of-password-bas') %> <a
+			href="https://traewelling.de/settings/applications"><%= L('ui.changelog.create-their-own-application') %></a> <%= L('ui.changelog.in-tr-welling-and-configure-it-in-travelynx-note-the-new-mojolicious-plu') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Ankündigung">announcement</i>
-			Derzeit unterstützt travelynx neben Bahnhofsnamen auch EVA-IDs und
-			DS100/Ril100-Codes. In Zukunft werden in einzelnen Fällen nur noch
-			Bahnhofsnamen und EVA-IDs unterstützt.
+			<i class="material-icons left" aria-label="<%= L('changelog.announcement') %>">announcement</i>
+			<%= L('ui.changelog.travelynx-currently-supports-station-names-eva-ids-and-ds100-ril100-code') %>
 		</p>
 	</div>
 </div>
@@ -550,21 +413,16 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Synchronisierung der Check-in-Sichtbarkeit von travelynx zu
-			Träwelling (Patch von networkException).
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.synchronize-check-in-visibility-from-travelynx-to-tr-welling-patch-by-ne') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			<a href="/timeline/in-transit">Verlaufsansicht</a> mit aktuellen
-			Check-ins von Nutzern, denen du folgst. Die Verlaufsansicht wird von der Startseite
-			verlinkt, wenn passende Check-ins vorliegen.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<a href="/timeline/in-transit"><%= L('ui.changelog.timeline') %></a> <%= L('ui.changelog.with-current-check-ins-from-users-you-follow-the-timeline-is-linked-from') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Angabe von passenden Check-ins von Nutzern, denen du folgst in der
-			Abfahrtstafel (im Sinne von: „der folgende Nutzer ist auch mit
-			diesem Zug unterwegs“).
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.show-matching-check-ins-from-users-you-follow-on-the-departure-board-ind') %>
 		</p>
 	</div>
 </div>
@@ -575,28 +433,17 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Angabe von Kommentaren und Sichtbarkeit in der JSON-API
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.include-comments-and-visibility-in-the-json-api') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Editierbare Beschreibung und optionale Links auf der Profilseite.
-			Hier können beispielsweise Träwelling oder andere Social
-			Media-Konten eingetragen werden.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.editable-description-and-optional-links-on-the-profile-page-for-example') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Optional: anderen Nutzern folgen. Die Sichtbarkeit von Check-ins und vergangenen
-			Fahrten kann somit auf Personen, die dir folgen eingeschränkt werden. Eine
-			Übersichtsseite mit aktuellen Check-ins von Nutzern, denen du folgst (ähnlich
-			zum Zeitstrahl im Fediverse) folgt in einem späteren Release.<br/>
-			Für jedes Konto kann individuell eingestellt werden, ob Konten
-			ihm folgen können, ob Folge-Anfragen zunächst angenommen werden
-			müssen oder ob Folgen grundsätzlich nicht möglich ist.
-			Standardmäßig ist diese Funktion inaktiv: Folge(anfrage)n müssen
-			zunächst in den Einstellungen aktiviert werden.  Falls notwendig,
-			können einzelne Nutzer blockiert und dadurch am Folgen
-			und am Stellen von Folge-Anfragen gehindert werden.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.optional-follow-other-users-visibility-of-check-ins-and-past-journeys-ca') %><br/>
+			<%= L('ui.changelog.each-account-can-individually-specify-whether-others-can-follow-it-direc') %>
 		</p>
 	</div>
 </div>
@@ -607,8 +454,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Vorhalten der Echtzeitdaten von Unterwegshalten.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.retain-real-time-data-for-intermediate-stops') %>
 		</p>
 	</div>
 </div>
@@ -619,10 +466,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Individuelle Sichtbarkeit für jede Fahrt. Optional können Fahrten
-			und Check-Ins nur mit einem explizit geteilten Link für andere
-			Personen sichtbar sein.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.individual-visibility-for-each-journey-optionally-journeys-and-check-ins') %>
 		</p>
 	</div>
 </div>
@@ -633,9 +478,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Jahresrückblick mit erweiterten Statistiken.
-			Der Rückblick ist jeweils ab dem 31.12. verfügbar.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.year-in-review-with-extended-statistics-available-from-december-31-each') %>
 		</p>
 	</div>
 </div>
@@ -646,9 +490,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
-			Behandlung von nicht mehr im IRIS eingepflegten Stationen bei vergangenen Reisen.
-			Bislang hatten diese zu unvollständigen Reisestatistiken geführt.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.bug-fix') %>">build</i>
+			<%= L('ui.changelog.handle-stations-no-longer-listed-in-iris-for-past-journeys-previously-th') %>
 		</p>
 	</div>
 </div>
@@ -659,8 +502,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Angabe von „Kein Zustieg“ (Abfahrtstafel) bzw. „Kein Ausstieg“ (Route) durch eingeklammerte Uhrzeiten „(HH:MM)“.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.indicate-no-boarding-departure-board-or-no-alighting-route-using-times-i') %>
 		</p>
 	</div>
 </div>
@@ -671,8 +514,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Angabe der erwarteten Zugauslastung bei Unterwegshalten und Anschlussvorschlägen, sofern verfügbar.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.show-expected-train-occupancy-at-intermediate-stops-and-suggested-connec') %>
 		</p>
 	</div>
 </div>
@@ -683,13 +526,12 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Interne Änderungen">star</i>
-			Umstellung der Träwelling-Anbindung auf Träwelling-API v1, da v0
-			sukzessive abgeschaltet wird.  API v1 ist noch nicht stabil.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.internal-changes') %>">star</i>
+			<%= L('ui.changelog.migrate-tr-welling-integration-to-tr-welling-api-v1-because-v0-is-being') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Interne Änderungen">star</i>
-			Nutzung eines internen HAFAS-mgate.exe-Clients anstelle von transport.rest.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.internal-changes') %>">star</i>
+			<%= L('ui.changelog.use-an-internal-hafas-mgate-exe-client-instead-of-transport-rest') %>
 		</p>
 	</div>
 </div>
@@ -700,32 +542,20 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Angabe der geschätzten Ankunft am Ziel bei Check-in-Vorschlägen.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.show-estimated-arrival-at-the-destination-in-check-in-suggestions') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Anzeige von Anschlussmöglichkeiten an den Nahverkehr (Bus und
-			Stadtbahn) unterhalb der Anschlusszüge. Da travelynx derzeit keine
-			Check-ins in Nahverkehrsmittel unterstützt, muss die Liste relevanter
-			Ziele händisch unter Konto → Verbindungen gepflegt werden. Sofern
-			eine zukünftige travelynx-Version Nahverkehrs-Check-ins unterstützt,
-			entfällt diese Liste.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.show-local-transit-connections-bus-and-light-rail-below-connecting-train') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Optionale Verlinkung externer Dienste (z.B. DBF oder bahn.expert)
-			in der eigenen Check-in-Ansicht. Somit können von dort aus alle
-			Abfahrten an einer Ziel- oder Unterwegsstation eingesehen werden.
-			Diese Funktion ist standardmäßig deaktiviert und kann über
-			Konto → Externe Dienste konfiguriert werden.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.optional-links-to-external-services-e-g-dbf-or-bahn-expert-in-your-own-c') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Verbesserung">star</i>
-			Check-in-Vorschläge für Anschlussverbindungen schauen weiter in die
-			Zukunft und enthalten weniger nutzlose Vorschläge (z.B. Rückfahrt zur
-			Ursprungsstation oder Weiterfahrt zu einem späteren Ziel mit dem
-			Folgetakt).
+			<i class="material-icons left" aria-label="<%= L('changelog.improvement') %>">star</i>
+			<%= L('ui.changelog.check-in-suggestions-for-connections-look-further-ahead-and-contain-fewe') %>
 		</p>
 	</div>
 </div>
@@ -736,10 +566,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Optionale Links zu externen Abfahrtsmonitoren in der Halteliste des
-			aktuell ausgewählten Zugs. Die Abfahrtstafelseite kann bei den
-			Konto-Einstellungen konfiguriert werden.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.optional-links-to-external-departure-boards-in-the-current-train-s-stop') %>
 		</p>
 	</div>
 </div>
@@ -750,16 +578,14 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Verbesserung">star</i>
-			Verbesserte Verknüpfung und Synchronisierung mit
+			<i class="material-icons left" aria-label="<%= L('changelog.improvement') %>">star</i>
+			<%= L('ui.changelog.improved-linking-and-synchronization-with') %>
 			<a href="https://traewelling.de">Träwelling</a>.
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Inaktive Nutzerkonten erhalten nach einem Jahr eine E-Mail, die auf die
-			in vier Wochen folgende Löschung hinweist. Betreiber:innen einer
-			selbstgehosteten travelynx-Instanz müssen hierzu <i>base_url</i>
-			in travelynx.conf setzen (siehe examples/travelynx.conf).
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.inactive-user-accounts-receive-an-email-after-one-year-warning-that-dele') %> <i>base_url</i>
+			<%= L('ui.changelog.in-travelynx-conf-see-examples-travelynx-conf') %>
 		</p>
 	</div>
 </div>
@@ -770,15 +596,12 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Annotation von Fahrten mit fehlenden Echtzeitdaten in der
-			Abfahrtstafel. Derzeit wird das Vorhandensein von Echtzeitdaten
-			noch nicht im Fahrtenbuch gespeichert.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.mark-departures-without-real-time-data-on-the-departure-board-real-time') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Unterstützung von Maßnahmen zum Schutz vor E-Mail-Spam über das
-			Registrierungsformular.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.support-measures-to-prevent-email-spam-through-the-registration-form') %>
 		</p>
 	</div>
 </div>
@@ -789,8 +612,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Kontonamen können jetzt in den Einstellungen geändert werden.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.account-names-can-now-be-changed-in-settings') %>
 		</p>
 	</div>
 </div>
@@ -801,12 +624,12 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Hinweis bei knapper Umstiegszeit zu Anschlussverbindungen.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.warning-for-tight-connections') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Verbesserung">star</i>
-			Übersichtlichere Navigation in der Fahrtenliste / Statistikansicht.
+			<i class="material-icons left" aria-label="<%= L('changelog.improvement') %>">star</i>
+			<%= L('ui.changelog.clearer-navigation-in-the-journey-list-and-statistics-view') %>
 		</p>
 	</div>
 </div>
@@ -817,11 +640,9 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Automatische Check-in-Synchronisierung mit
-			<a href="https://traewelling.de">Träwelling</a>. Check-ins können
-			entweder von Träwelling zu travelynx oder von travelynx zu Träwelling
-			übernommen werden. Die Funktion läuft vorerst als öffentliche Betaversion.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.automatic-check-in-synchronization-with') %>
+			<a href="https://traewelling.de">Träwelling</a><%= L('ui.changelog.check-ins-can-be-transferred-either-from-tr-welling-to-travelynx-or-from') %>
 		</p>
 	</div>
 </div>
@@ -832,12 +653,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Öffentliches Profil. Hier können auf Wunsch der aktuelle Status
-			sowie die letzten zehn Zugfahrten angezeigt werden. Diese sind
-			wahlweise gar nicht, nur mit Anmeldung oder öffentlich sichtbar.
-			Zugfahrten, die älter als vier Wochen sind, können komplett verborgen
-			werden.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.public-profile-the-current-status-and-last-ten-train-journeys-can-option') %>
 		</p>
 	</div>
 </div>
@@ -848,14 +665,12 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			Auswertung von Zugfahrten von/nach bestimmten Stationen
-			aufgeschlüsselt nach Jahr und Monat. Diese Daten können für die
-			Angaben zur Pendlerpauschale bei der Steuererklärung nützlich sein.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.analyze-train-journeys-to-and-from-specific-stations-by-year-and-month-t') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i>
-			CSV-Export aller Fahrten.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i>
+			<%= L('ui.changelog.csv-export-of-all-journeys') %>
 		</p>
 	</div>
 </div>
@@ -866,14 +681,12 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left" aria-label="Neue Funktion">add</i> Die
-			über „Teilen“ verfügbare Reisestatus-Seite kann nun auch Details
-			beendeter Zugfahrten anzeigen, wenn die entsprechende Option in den <a
-			href="/account/privacy">Privatsphäre-Einstellungen</a> aktiv ist.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.new-feature') %>">add</i> <%= L('ui.changelog.the-journey-status-page-available-through-share-can-now-display-details') %> <a
+			href="/account/privacy"><%= L('ui.changelog.privacy-settings') %></a> <%= L('ui.changelog.is-enabled') %>
 		</p>
 		<p>
-			<i class="material-icons left" aria-label="Fehlerbehebung">build</i>
-			Behandlung von Haltausfällen während der Reise bzw. nach dem Check-in.
+			<i class="material-icons left" aria-label="<%= L('ui.changelog.bug-fix') %>">build</i>
+			<%= L('ui.changelog.handle-canceled-stops-during-a-journey-or-after-check-in') %>
 		</p>
 	</div>
 </div>
@@ -884,12 +697,10 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> API-Endpunkt zum Import
-			nicht in travelynx getrackter Zugfahrten.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.api-endpoint-to-import-train-journeys-not-tracked-in-travelynx') %>
 		</p>
 		<p>
-			<i class="material-icons left">add</i> Status-API: Angabe der
-			Unterwegshalte zwischen Start und Ziel.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.status-api-include-intermediate-stops-between-origin-and-destination') %>
 		</p>
 	</div>
 </div>
@@ -900,9 +711,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> API-Endpunkt zum Einchecken in
-			Züge, aktualisieren der Zielwahl und Zurücknehmen des letzten
-			Check-ins.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.api-endpoint-for-checking-in-to-trains-updating-the-destination-and-undo') %>
 		</p>
 	</div>
 </div>
@@ -913,11 +722,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Unterstützung der im
-			Fahrplanjahr 2020 hinzugekommenen und geänderten Stationen. Start
-			und Ziel von mit travelynx geloggten Fahrten sind nun vom
-			Stationsnamen unabhängig (d.h. Namensänderungen werden automatisch
-			übernommen).
+			<i class="material-icons left">add</i> <%= L('ui.changelog.support-stations-added-or-changed-in-the-2020-timetable-year-the-origin') %>
 		</p>
 	</div>
 </div>
@@ -928,11 +733,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Optionale Kommentare für
-			Zugfahrten. Der Eintrag zur aktuellen Zugfahrt kann im öffentlichen
-			Nutzerstatus angezeigt werden, wenn die entsprechende Option in
-			den <a href="/account/privacy">Privatsphäre-Einstellungen</a>
-			aktiv ist.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.optional-comments-for-train-journeys-the-comment-for-the-current-journey') %> <a href="/account/privacy"><%= L('ui.changelog.privacy-settings') %></a>
+			<%= L('ui.changelog.is-enabled') %>
 		</p>
 	</div>
 </div>
@@ -943,8 +745,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Kartographische Darstellung
-			vergangener Zugfahrten auf der Fahrtenübersichtsseite.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.map-display-of-past-train-journeys-on-the-journey-history-page') %>
 		</p>
 	</div>
 </div>
@@ -955,9 +756,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Generierung vorausgefüllter
-			Fahrgastrechteformulare bei Zugausfällen und Verspätungen ab 60
-			Minuten.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.generate-prefilled-passenger-rights-forms-for-train-cancellations-and-de') %>
 		</p>
 	</div>
 </div>
@@ -968,13 +767,10 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Angabe der Ausstiegsseite für
-			einzelne Züge und Zielbahnhöfe.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.show-the-exit-side-for-individual-trains-and-destination-stations') %>
 		</p>
 		<p>
-			<i class="material-icons left">add</i> Angabe der Wagenreihung vor der
-			Abfahrt. Derzeit sind Wagenreihungen nur für Fernverkehrszüge
-			verfügbar.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.show-train-formation-before-departure-train-formations-are-currently-onl') %>
 		</p>
 	</div>
 </div>
@@ -985,12 +781,10 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Ankunft am nächtsten
-			Unterwegshalt im Reisestatus.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.show-arrival-at-the-next-intermediate-stop-in-the-journey-status') %>
 		</p>
 		<p>
-			<i class="material-icons left">star</i> Die Ankunftszeit am Ziel ist
-			jetzt auch bei langen Fahrten sofort bekannt.
+			<i class="material-icons left">star</i> <%= L('ui.changelog.arrival-time-at-the-destination-is-now-immediately-available-even-for-lo') %>
 		</p>
 	</div>
 </div>
@@ -1001,13 +795,10 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Anzeige von häufig genutzten
-			Verbindungen in der Abfahrtstafel. Wie bei den Anschlusszügen kann
-			darüber direkt (inkl. Vorauswahl des Ziels) eingecheckt werden.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.show-frequently-used-connections-on-the-departure-board-like-connecting') %>
 		</p>
 		<p>
-			<i class="material-icons left">add</i> Konfigurationsseite, um die
-			Heuristik für Anschlusszüge und häufige Verbindungen zu deaktivieren.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.settings-page-to-disable-the-heuristic-for-connecting-trains-and-frequen') %>
 		</p>
 	</div>
 </div>
@@ -1018,12 +809,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Anzeige von Anschlusszügen kurz
-			vor Erreichen der aktuellen Zielstation. Nach Ankunft kann darüber
-			direkt (inkl. Vorauswahl des neuen Ziels) eingecheckt werden. Die
-			Heuristik berücksichtigt derzeit alle Stationen, die in den letzten
-			sechs Wochen mehr als zweimal vom jeweiligen Bahnhof aus angefahren
-			wurden.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.show-connecting-trains-shortly-before-reaching-the-current-destination-a') %>
 		</p>
 	</div>
 </div>
@@ -1034,7 +820,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Dark Mode (Patch von
+			<i class="material-icons left">add</i> <%= L('ui.changelog.dark-mode-patch-by') %>
 			<a href="https://twitter.com/marudor">@marudor</a>).
 		</p>
 	</div>
@@ -1046,9 +832,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Teilen der aktuellen Zugfahrt.
-				Wird derzeit nur auf Chrome (Android), Opera (Android) und
-				Safari (iOS / macOS) unterstützt.
+			<i class="material-icons left">add</i> <%= L('ui.changelog.share-the-current-train-journey-currently-supported-only-in-chrome-andro') %>
 		</p>
 	</div>
 </div>
@@ -1059,8 +843,8 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> <a href="/account/hooks">Web Hooks</a>
-				an eine konfigurierbare URL bei Check-in und Check-out.
+			<i class="material-icons left">add</i> <a href="/account/hooks"><%= L('ui.webhooks.webhooks') %></a>
+				<%= L('ui.changelog.to-a-configurable-url-on-check-in-and-check-out') %>
 		</p>
 	</div>
 </div>
@@ -1071,7 +855,7 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<p>
-			<i class="material-icons left">add</i> Öffentlicher Status unter „/status/<i>name</i>“ (opt-in, muss unter <a href="/account/privacy">account/privacy</a> aktiviert werden)
+			<i class="material-icons left">add</i> <%= L('ui.changelog.public-status-at-status') %><i>name</i><%= L('ui.changelog.opt-in-must-be-enabled-under') %> <a href="/account/privacy">account/privacy</a> <%= L('ui.changelog.text') %>
 		</p>
 	</div>
 </div>
@@ -1082,10 +866,10 @@
 	</div>
 	<div class="col s12 m11 l11">
 		<ul>
-			<li>Stationswahl per Geokoordinaten</li>
-			<li>Manueller Check-in und automatischer Check-out</li>
-			<li>Fahrtenübersicht und Statistiken</li>
-			<li>API zur Statusabfrage</li>
+			<li><%= L('ui.changelog.station-selection-by-geographic-coordinates') %></li>
+			<li><%= L('ui.changelog.manual-check-in-and-automatic-check-out') %></li>
+			<li><%= L('ui.changelog.journey-history-and-statistics') %></li>
+			<li><%= L('ui.changelog.status-api') %></li>
 		</ul>
 	</div>
 </div>

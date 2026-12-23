@@ -525,52 +525,27 @@ sub startup {
 			{
 				@languages = @{ $self->current_user->{languages} };
 			}
-			elsif ( my $languages = $self->req->headers->accept_language ) {
-				for my $lang ( split( qr{ \s* , \s* }x, $languages ) ) {
-					if ( $lang =~ m{ ^ de }x ) {
-						push( @languages, 'de-DE' );
-					}
-					elsif ( $lang =~ m{ ^ en }x ) {
-						push( @languages, 'en-GB' );
-					}
-					elsif ( $lang =~ m{ ^ fr }x ) {
-						push( @languages, 'fr-FR' );
-					}
-					elsif ( $lang =~ m{ ^ hu }x ) {
-						push( @languages, 'hu-HU' );
-					}
-					elsif ( $lang =~ m{ ^ pl }x ) {
-						push( @languages, 'pl-PL' );
-					}
-				}
+			else {
+				@languages = Travelynx::Helper::Locales::browser_languages(
+					$self->req->headers->accept_language
+				);
 			}
-
-			# en-GB and de-DE serve as fall-back languages, both in case
-			# we do not have the handle we need (here) and in case a string
-			# has only been translated to some languages (below).
-
-			my $handle
-			  = Travelynx::Helper::Locales->get_handle( @languages, 'en-GB',
-				'de-DE' );
-			my $first_fallback
-			  = Travelynx::Helper::Locales->get_handle('en-GB');
-			my $second_fallback
-			  = Travelynx::Helper::Locales->get_handle('de-DE');
-
-			$handle->fail_with(
-				sub { $first_fallback->maketext( @_[ 1 .. $#_ ] ) } );
-			$first_fallback->fail_with(
-				sub { $second_fallback->maketext( @_[ 1 .. $#_ ] ) } );
-			return $handle;
+			return Travelynx::Helper::Locales::select_handle(@languages);
 		}
 	);
 
 	$self->helper(
 		'L' => sub {
 			my ( $self, @args ) = @_;
-			$self->stash('loc_handle')->maketext(@args);
+			($self->stash('loc_handle') // $self->loc_handle)->maketext(@args);
 		}
 	);
+
+	$self->helper(localized_message => sub {
+		my ($self, $message) = @_;
+		return Travelynx::Helper::Locales::localize_message(
+			$self->stash('loc_handle') // $self->loc_handle, $message);
+	});
 
 	$self->helper(journey_duration => sub {
 		my ($self, $journey) = @_;
@@ -653,11 +628,9 @@ sub startup {
 				return 'INTERNAL ERROR';
 			}
 			if ( $count == 1 ) {
-				return
-'Eine Station ohne Geokoordinaten wurde nicht berücksichtigt.';
+				return $self->localized_message('Eine Station ohne Geokoordinaten wurde nicht berücksichtigt.');
 			}
-			return
-"${count} Stationen ohne Geookordinaten wurden nicht berücksichtigt.";
+			return $self->localized_message("${count} Stationen ohne Geookordinaten wurden nicht berücksichtigt.");
 		}
 	);
 

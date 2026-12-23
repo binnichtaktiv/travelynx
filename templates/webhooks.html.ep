@@ -2,7 +2,7 @@
 	%= include '_invalid_input', invalid => $invalid
 % }
 
-<h1>Web Hooks</h1>
+<h1><%= L('ui.webhooks.webhooks') %></h1>
 
 % if (stash('new_hook') and $hook->{enabled}) {
 	<div class="row">
@@ -10,7 +10,7 @@
 			% if ($hook->{errored}) {
 				<div class="card caution-color">
 					<div class="card-content white-text">
-						<span class="card-title">Web-Hook fehlerhaft</span>
+						<span class="card-title"><%= L('ui.webhooks.webhook-failed') %></span>
 						<p><%= $hook->{output} %></p>
 					</div>
 				</div>
@@ -18,7 +18,7 @@
 			% else {
 				<div class="card success-color">
 					<div class="card-content white-text">
-						<span class="card-title">Web-Hook erfolgreich getestet</span>
+						<span class="card-title"><%= L('ui.webhooks.webhook-tested-successfully') %></span>
 						<p><%= $hook->{output} %></p>
 					</div>
 				</div>
@@ -30,9 +30,7 @@
 <div class="row">
 	<div class="col s12">
 		<p>
-			Die im Web Hook konfigurierte URL wird bei Änderungen des aktuellen
-			Reisestatus (z. B. Check-in oder Ankunft am Ziel) aufgerufen.  Falls ein
-			Token eingetragen ist, wird er als Bearer Token verwendet.
+			<%= L('ui.webhooks.the-configured-webhook-url-is-called-when-your-current-journey-status-ch') %>
 		</p>
 	</div>
 	%= form_for '/account/hooks' => (method => 'POST') => begin
@@ -40,7 +38,7 @@
 		<div class="col s12 center-align">
 			<label>
 				%= check_box enabled => 1
-				<span>Aktiv</span>
+				<span><%= L('account.webhook.active') %></span>
 			</label>
 		</div>
 		<div class="input-field col s12">
@@ -51,50 +49,50 @@
 		<div class="input-field col s12">
 			<i class="material-icons prefix">lock</i>
 			%= text_field 'token', id => 'token', class => 'validate', maxlength => 250
-			<label for="token">Zugriffstoken</label>
+			<label for="token"><%= L('ui.webhooks.access-token') %></label>
 		</div>
 		<div class="col s12 center-align">
 			<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-				Speichern
+				<%= L('ui.edit-comment.save') %>
 				<i class="material-icons right">send</i>
 			</button>
 		</div>
 	%= end
 	<div class="col s12" style="margin-top: 1em; margin-bottom: 2em;">
 		% if ($hook->{latest_run}->epoch) {
-			Zuletzt ausgeführt <%= $hook->{latest_run}->strftime('am %d.%m.%Y um %H:%M:%S') %><br/>
+			<%= L('ui.webhooks.last-executed') %> <%= $hook->{latest_run}->strftime(L('ui.format.date-seconds')) %><br/>
 			% if ($hook->{errored}) {
 				<i class="material-icons left">error</i>
 				Status: <%= $hook->{output} %>
 			% }
 			% else {
 				<i class="material-icons left">check</i>
-				Server-Antwort: <%= $hook->{output} %>
+				<%= L('ui.webhooks.server-response') %> <%= $hook->{output} %>
 			% }
 		% }
 		% else {
-			Noch nicht ausgeführt.
+			<%= L('ui.webhooks.not-yet-executed') %>
 		% }
 	</div>
 	<div class="col s12">
-		<p>Ereignisse werden als JSON-POST mit folgenden Nutzdaten übertragen.</p>
+		<p><%= L('ui.webhooks.events-are-sent-as-json-post-requests-with-the-following-payload') %></p>
 		<p style="font-family: Monospace;">
 			{<br/>
-			"reason" : "Grund für den Webhook-Aufruf",<br/>
-			"status" : { <a href="/api">Aktueller Nutzerstatus</a> }<br/>
+			"reason" : "<%= L('ui.webhooks.example-reason') %>",<br/>
+			"status" : { <a href="/api"><%= L('ui.webhooks.current-user-status') %></a> }<br/>
 			}<br/>
 		</p>
 		<p>
-			Gültige Werte für reason sind derzeit:
+			<%= L('ui.webhooks.current-valid-values-for-reason') %>
 			<ul>
-				<li><b>ping</b> (nach jeder gespeicherten Änderung in diesem Formular)</li>
-				<li><b>checkin</b> (eingecheckt – Zielstation ist noch nicht bekannt)</li>
-				<li><b>update</b> (eingecheckt und Ziel/Kommentar/Sichtbarkeit geändert)</li>
-				<li><b>checkout</b> (ausgecheckt)</li>
-				<li><b>undo</b> (checkin oder checkout wurde rückgängig gemacht)</li>
+				<li><b>ping</b> <%= L('ui.webhooks.after-every-saved-change-to-this-form') %></li>
+				<li><b>checkin</b> <%= L('ui.webhooks.checked-in-destination-not-yet-known') %></li>
+				<li><b>update</b> <%= L('ui.webhooks.checked-in-and-destination-comment-visibility-changed') %></li>
+				<li><b>checkout</b> <%= L('ui.webhooks.checked-out') %></li>
+				<li><b>undo</b> <%= L('ui.webhooks.check-in-or-check-out-was-undone') %></li>
 			</ul>
-			Falls die Fahrt das Ziel bei der Zielwahl schon erreicht hat, wird ohne
-			<b>update</b> direkt ein <b>checkout</b> abgeschickt.
+			<%= L('ui.webhooks.if-the-journey-has-already-reached-the-destination-when-it-is-selected-a') %>
+			<b>update</b> <%= L('ui.webhooks.is-sent-directly-instead-of-an') %> <b>checkout</b> <%= L('ui.webhooks.text') %>
 		</p>
 	</div>
 </div>

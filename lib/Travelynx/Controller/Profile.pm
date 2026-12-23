@@ -269,9 +269,9 @@ sub journey_details {
 
 	my $arrival = $journey->{rt_arr_ts} ? $journey->{rt_arrival}
 	  : $journey->{sched_arr_ts} ? $journey->{sched_arrival} : undef;
-	my $title = sprintf('Fahrt von %s nach %s', $journey->{from_name}, $journey->{to_name});
-	$title .= ' am ' . $arrival->strftime('%d.%m.%Y') if $arrival;
-	my $description = journey_share_text($journey);
+	my $title = sprintf($self->L('ui.title.journey-from-to'), $journey->{from_name}, $journey->{to_name});
+	$title .= $self->L('ui.title.on-date') . $arrival->strftime('%d.%m.%Y') if $arrival;
+	my $description = journey_share_text($journey, $self->L('ui.locale.tag') eq 'en-US');
 	my %tw_data = (
 		card  => 'summary',
 		site  => '@derfnull',

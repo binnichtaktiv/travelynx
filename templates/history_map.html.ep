@@ -1,31 +1,31 @@
 <div class="row">
 	<div class="col s12">
 		% if (@{$station_coordinates}) {
-			Fahrten
+			<%= L('ui.account.journeys') %>
 		% }
 		% else {
-			Keine Fahrten
+			<%= L('ui.history-map.no-journeys') %>
 		% }
 		% if (param('filter_type')) {
-			mit <strong><%= param('filter_type') %></strong>
+			<%= L('review.high-scores.with') %> <strong><%= param('filter_type') %></strong>
 		% }
 		% if (stash('year')) {
-			im Jahr <strong><%= stash('year') %></strong>
+			<%= L('ui.history-map.in') %> <strong><%= stash('year') %></strong>
 		% }
 		% elsif (param('filter_from') and param('filter_to')) {
-			zwischen dem <strong><%= param('filter_from') %></strong> und dem <strong><%= param('filter_to') %></strong>
+			<%= L('ui.history-map.between') %> <strong><%= param('filter_from') %></strong> <%= L('ui.history-map.and') %> <strong><%= param('filter_to') %></strong>
 		% }
 		% elsif (param('filter_from')) {
-			ab dem <strong><%= param('filter_from') %></strong>
+			<%= L('ui.history-map.from') %> <strong><%= param('filter_from') %></strong>
 		% }
 		% elsif (param('filter_to')) {
-			bis einschließlich <strong><%= param('filter_to') %></strong>
+			<%= L('ui.history-map.through') %> <strong><%= param('filter_to') %></strong>
 		% }
 		% elsif (@{$station_coordinates}) {
-			in travelynx
+			<%= L('ui.history-map.in-travelynx') %>
 		% }
 		% if (not @{$station_coordinates}) {
-			gefunden
+			<%= L('ui.history-map.found') %>
 		% }
 	</div>
 </div>
@@ -34,14 +34,14 @@
 
 %= form_for '/history/map' => begin
 	<p>
-		Detailgrad:
+		<%= L('ui.history-map.level-of-detail') %>
 	</p>
 	<div class="row">
 		<div class="input-field col s12">
 			<div>
 				<label>
 					%= radio_button route_type => 'polyline'
-					<span>Nur Fahrten mit bekanntem Streckenverlauf eintragen</span>
+					<span><%= L('ui.history-map.include-only-journeys-with-a-known-track') %></span>
 				</label>
 			</div>
 		</div>
@@ -51,7 +51,7 @@
 			<div>
 				<label>
 					%= radio_button route_type => 'polybee'
-					<span>Streckenverlauf wenn bekannt, sonst Luftlinie zwischen Unterweghalten</span>
+					<span><%= L('ui.history-map.use-the-track-when-available-otherwise-use') %></span>
 				</label>
 			</div>
 		</div>
@@ -61,7 +61,7 @@
 			<div>
 				<label>
 					%= radio_button route_type => 'beeline'
-					<span>Immer Luftlinie zwischen Unterwegshalten zeigen</span>
+					<span><%= L('ui.history-map.always-show-straight-lines-between-stops') %></span>
 				</label>
 			</div>
 		</div>
@@ -71,7 +71,7 @@
 			<div>
 				<label>
 					%= check_box include_manual => 1
-					<span>Manuelle Einträge ohne Unterwegshalte mitberücksichtigen</span>
+					<span><%= L('ui.history-map.include-manual-entries-without-intermediate-stops') %></span>
 				</label>
 			</div>
 		</div>
@@ -79,35 +79,35 @@
 	<div class="row">
 		<div class="col s12 center-align">
 			<button class="btn wave-effect waves-light" type="submit">
-				Anzeigen
+				<%= L('sorted-history.submit') %>
 			</button>
 		</div>
 	</div>
 	<p>
-		Weitere Filter:
+		<%= L('ui.history-map.more-filters') %>
 	</p>
 	<div class="row">
 		<div class="input-field col s12">
 			%= date_field 'filter_from', id => 'filter_from', class => 'validate'
-			<label for="filter_from" class="active">Abfahrt ab</label>
+			<label for="filter_from" class="active"><%= L('ui.history-map.departure-from') %></label>
 		</div>
 	</div>
 	<div class="row">
 		<div class="input-field col s12">
 			%= date_field 'filter_to', id => 'filter_to', class => 'validate'
-			<label for="filter_to" class="active">Abfahrt bis</label>
+			<label for="filter_to" class="active"><%= L('ui.history-map.departure-through') %></label>
 		</div>
 	</div>
 	<div class="row">
 		<div class="input-field col s12">
 			%= text_field 'filter_type', id => 'filter_type'
-			<label for="filter_tpye">Verkehrsmittel</label>
+			<label for="filter_tpye"><%= L('ui.history-map.mode-of-transportation') %></label>
 		</div>
 	</div>
 	<div class="row">
 		<div class="col s12 center-align">
 			<button class="btn wave-effect waves-light" type="submit">
-				Anzeigen
+				<%= L('sorted-history.submit') %>
 			</button>
 		</div>
 	</div>
@@ -116,8 +116,7 @@
 <div class="row">
 	<div class="col s12">
 		<p>
-			Die eingezeichneten Routen stammen aus dem Backend, mit dem die Fahrt aufgezeichnet wurde.
-			Die Datenqualität variiert.
+			<%= L('ui.history-map.the-displayed-routes-come-from-the-backend') %>
 		</p>
 	</div>
 </div>
@@ -126,13 +125,13 @@
 	<div class="row">
 		<div class="col s12">
 			<p>
-				Die folgenden Fahrten wurden nicht eingezeichnet:
+				<%= L('ui.history-map.the-following-journeys-were-not-plotted') %>
 			</p>
 			<p>
 				<ul>
 					% for my $pair (@{$skipped_journeys}) {
 						% my ($journey, $reason) = @{$pair};
-						<li><a href="/journey/<%= $journey->{id} %>"><%= $journey->{type} %> <%= $journey->{no} %> <%= $journey->{from_name} %> → <%= $journey->{to_name} %></a>: <%= $reason %></li>
+						<li><a href="/journey/<%= $journey->{id} %>"><%= $journey->{type} %> <%= $journey->{no} %> <%= $journey->{from_name} %> → <%= $journey->{to_name} %></a>: <%= localized_message($reason) %></li>
 					% }
 				</ul>
 			</p>

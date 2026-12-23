@@ -2,16 +2,16 @@
 	<div class="col s12">
 		<div class="card caution-color">
 			<div class="card-content white-text">
-				<span class="card-title">400 – Ungültige Anfrage</span>
+				<span class="card-title"><%= L('ui.bad-request.400-bad-request') %></span>
 				% if (stash('csrf')) {
-					<p>Ungültiger CSRF-Token. Dieser dient zum Schutz vor Cross-Site Request Forgery.</p>
-					<p>Falls du von einer externen Seite hierhin geleitet wurdest, wurde möglicherweise (erfolglos) versucht, dein Benutzerkonto anzugreifen. Falls du von travelynx selbst aus hier angekommen bist, kann es sich um eine fehlerhafte Cookie-Konfiguration im Browser, eine abgelaufene Sitzung (→ bitte nochmal versuchen) oder um einen Fehler in travelynx handeln (→ bitte melden).</p>
+					<p><%= L('ui.bad-request.invalid-csrf-token-this-token-protects-against') %></p>
+					<p><%= L('ui.bad-request.if-you-were-redirected-here-from-another') %></p>
 				% }
 				% elsif (my $m = stash('message')) {
-					<p><%= $m %></p>
+					<p><%= localized_message($m) %></p>
 				% }
 				% else {
-					<p>Diese Anfrage ist ungültig. Ursache kann z.B. eine abgelaufene Sitzung oder ein Fehler in travelynx sein.</p>
+					<p><%= L('ui.bad-request.this-request-is-invalid-the-cause-may') %></p>
 				% }
 			</div>
 		</div>

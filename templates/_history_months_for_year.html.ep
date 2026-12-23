@@ -3,7 +3,7 @@
 		<li>
 			% if (defined $month->[2]) {
 				<a class="tlx-history-period-link" href="/history/<%= $month->[0] %>">
-					<span class="tlx-history-period-label"><%= $month->[1] %></span>
+					<span class="tlx-history-period-label"><%= L('ui.month.' . (0 + substr($month->[0], -2))) %></span>
 					% if (defined $month->[2]{km_route}) {
 						<span class="tlx-history-period-distance"><%= sprintf('%.f', $month->[2]{km_route}) %> km</span>
 					% }
@@ -11,7 +11,7 @@
 				</a>
 			% }
 			% else {
-				<div class="tlx-history-period-link is-disabled"><span class="tlx-history-period-label"><%= $month->[1] %></span></div>
+				<div class="tlx-history-period-link is-disabled"><span class="tlx-history-period-label"><%= L('ui.month.' . (0 + substr($month->[0], -2))) %></span></div>
 			% }
 		</li>
 	% }

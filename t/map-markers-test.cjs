@@ -22,7 +22,7 @@ function layer(latlon, options) {
 }
 const L = {marker: layer, circle: layer, divIcon: options => options};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/static/js/map-markers.js'), 'utf8'),
-    {window, L, document});
+    {window, L, document, tlxText: (key, fallback) => fallback});
 const {add, addLegacyStations} = window.tlxMapMarkers;
 const evil = '<img src=x onerror=alert(1)>';
 add({}, [

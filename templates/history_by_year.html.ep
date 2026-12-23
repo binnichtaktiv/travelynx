@@ -12,67 +12,67 @@
 		% }
 		<div class="tlx-history-filter-fields">
 			<label class="tlx-history-filter-field">
-				<span>Suche</span>
-				<input class="browser-default" type="search" name="q" id="history_query" value="<%= stash('query') // q{} %>" placeholder="Bahnhof, RE 6, ICE 123 …">
+				<span><%= L('ui.history-by-year.search') %></span>
+				<input class="browser-default" type="search" name="q" id="history_query" value="<%= stash('query') // q{} %>" placeholder="<%= L('ui.history-by-year.station-re-6-ice-123') %>">
 			</label>
 			<label class="tlx-history-filter-field">
-				<span>Erfassung</span>
+				<span><%= L('ui.history-by-year.recording-method') %></span>
 				<select class="browser-default" name="manual" id="history_manual">
-					<option value="all" <%= $manual eq 'all' ? 'selected' : '' %>>Alle Fahrten</option>
-					<option value="manual" <%= $manual eq 'manual' ? 'selected' : '' %>>Nachgetragen</option>
-					<option value="tracked" <%= $manual eq 'tracked' ? 'selected' : '' %>>Live erfasst</option>
+					<option value="all" <%= $manual eq 'all' ? 'selected' : '' %>><%= L('ui.history-by-year.all-journeys') %></option>
+					<option value="manual" <%= $manual eq 'manual' ? 'selected' : '' %>><%= L('ui.history-by-year.added-manually') %></option>
+					<option value="tracked" <%= $manual eq 'tracked' ? 'selected' : '' %>><%= L('ui.history-by-year.recorded-live') %></option>
 				</select>
 			</label>
 			<label class="tlx-history-filter-field">
-				<span>Streckendaten</span>
+				<span><%= L('ui.history-by-year.track-data') %></span>
 				<select class="browser-default" name="track" id="history_track">
-					<option value="all" <%= $track eq 'all' ? 'selected' : '' %>>Alle Strecken</option>
-					<option value="missing" <%= $track eq 'missing' ? 'selected' : '' %>>Ohne Streckenverlauf</option>
-					<option value="present" <%= $track eq 'present' ? 'selected' : '' %>>Mit Streckenverlauf</option>
-					<option value="incompatible" <%= $track eq 'incompatible' ? 'selected' : '' %>>Unbrauchbare Streckendaten</option>
+					<option value="all" <%= $track eq 'all' ? 'selected' : '' %>><%= L('ui.history-by-year.all-tracks') %></option>
+					<option value="missing" <%= $track eq 'missing' ? 'selected' : '' %>><%= L('ui.history-by-year.without-track') %></option>
+					<option value="present" <%= $track eq 'present' ? 'selected' : '' %>><%= L('ui.history-by-year.with-track') %></option>
+					<option value="incompatible" <%= $track eq 'incompatible' ? 'selected' : '' %>><%= L('ui.history-by-year.unusable-track-data') %></option>
 				</select>
 			</label>
 		</div>
 		<details class="tlx-history-filter-advanced" <%= $advanced ? 'open' : '' %>>
-			<summary>Weitere Filter</summary>
+			<summary><%= L('ui.history-by-year.more-filters') %></summary>
 			<div class="tlx-history-filter-fields tlx-history-filter-fields-advanced">
 				<label class="tlx-history-filter-field">
-					<span>Von Datum</span>
+					<span><%= L('ui.history-by-year.from-date') %></span>
 					<input class="browser-default" type="date" name="from_date" id="history_from_date" value="<%= stash('from_date') // q{} %>">
 				</label>
 				<label class="tlx-history-filter-field">
-					<span>Bis Datum</span>
+					<span><%= L('ui.history-by-year.to-date') %></span>
 					<input class="browser-default" type="date" name="to_date" id="history_to_date" value="<%= stash('to_date') // q{} %>">
 				</label>
 				<label class="tlx-history-filter-field">
-					<span>Zugtyp (Backend)</span>
-					<input class="browser-default" type="text" name="train_type" id="history_train_type" value="<%= stash('train_type_filter') // q{} %>" placeholder="z. B. ICE">
+					<span><%= L('ui.history-by-year.train-type-backend') %></span>
+					<input class="browser-default" type="text" name="train_type" id="history_train_type" value="<%= stash('train_type_filter') // q{} %>" placeholder="<%= L('ui.history-by-year.e-g-ice') %>">
 				</label>
 				<label class="tlx-history-filter-field">
-					<span>Zeitqualität (Nachträge)</span>
+					<span><%= L('ui.history-by-year.time-quality-manual-entries') %></span>
 					<select class="browser-default" name="quality" id="history_quality">
-						<option value="all" <%= $quality eq 'all' ? 'selected' : '' %>>Alle</option>
-						<option value="actual" <%= $quality eq 'actual' ? 'selected' : '' %>>Tatsächlich bekannt</option>
-						<option value="timetable" <%= $quality eq 'timetable' ? 'selected' : '' %>>Fahrplanzeit</option>
-						<option value="estimated" <%= $quality eq 'estimated' ? 'selected' : '' %>>Geschätzt</option>
-						<option value="unset" <%= $quality eq 'unset' ? 'selected' : '' %>>Noch nicht markiert</option>
+						<option value="all" <%= $quality eq 'all' ? 'selected' : '' %>><%= L('ui.history-by-year.all') %></option>
+						<option value="actual" <%= $quality eq 'actual' ? 'selected' : '' %>><%= L('ui.history-by-year.actual-times-known') %></option>
+						<option value="timetable" <%= $quality eq 'timetable' ? 'selected' : '' %>><%= L('ui.history-by-year.scheduled-times') %></option>
+						<option value="estimated" <%= $quality eq 'estimated' ? 'selected' : '' %>><%= L('ui.history-by-year.estimated') %></option>
+						<option value="unset" <%= $quality eq 'unset' ? 'selected' : '' %>><%= L('ui.history-by-year.not-yet-specified') %></option>
 					</select>
 				</label>
 				<label class="tlx-history-filter-field">
-					<span>Datenstand</span>
+					<span><%= L('ui.history-by-year.data-completeness') %></span>
 					<select class="browser-default" name="completeness" id="history_completeness">
-						<option value="all" <%= $completeness eq 'all' ? 'selected' : '' %>>Alle</option>
-						<option value="complete" <%= $completeness eq 'complete' ? 'selected' : '' %>>Vollständig</option>
-						<option value="incomplete" <%= $completeness eq 'incomplete' ? 'selected' : '' %>>Unvollständig</option>
+						<option value="all" <%= $completeness eq 'all' ? 'selected' : '' %>><%= L('ui.history-by-year.all') %></option>
+						<option value="complete" <%= $completeness eq 'complete' ? 'selected' : '' %>><%= L('ui.history-by-year.complete') %></option>
+						<option value="incomplete" <%= $completeness eq 'incomplete' ? 'selected' : '' %>><%= L('ui.history-by-year.incomplete') %></option>
 					</select>
 				</label>
 			</div>
 		</details>
 		<div class="tlx-history-filter-actions">
 			% if (stash('filter_active')) {
-				<a class="btn tlx-secondary" href="/history/<%= $year %>">Zurücksetzen</a>
+				<a class="btn tlx-secondary" href="/history/<%= $year %>"><%= L('ui.history-by-year.reset') %></a>
 			% }
-			<button type="submit" class="btn"><i class="material-icons" aria-hidden="true">search</i>Filtern</button>
+			<button type="submit" class="btn"><i class="material-icons" aria-hidden="true">search</i><%= L('ui.history-by-year.filter') %></button>
 		</div>
 	</form>
 </div>
@@ -80,12 +80,12 @@
 % if (stash('filter_active')) {
 	% my $count = scalar @{stash('journeys') // []};
 	<div class="tlx-history-filter-note">
-		<strong><%= $count ? $count . ($count == 1 ? ' passende Fahrt' : ' passende Fahrten') : 'Keine passenden Fahrten' %></strong>
+		<strong><%= $count ? $count . ($count == 1 ? L('ui.filter.one') : L('ui.filter.many')) : L('ui.filter.none') %></strong>
 		% if (stash('single_filter')) {
-			<span>Nur einmalige Verbindungen.</span>
+			<span><%= L('ui.history-by-year.only-routes-traveled-once') %></span>
 		% }
 		% if ($count) {
-			<span>Der Tages-GPX enthält weiterhin alle Fahrten des jeweiligen Tages.</span>
+			<span><%= L('ui.history-by-year.the-daily-gpx-still-includes-all-journeys-on-that-day') %></span>
 		% }
 	</div>
 % }
@@ -95,9 +95,9 @@
 
 % if (not stash('filter_active')) {
 	<div class="tlx-history-actions tlx-review-year-actions">
-		<a href="/history/map?filter_from=<%= $year %>-01-01&amp;filter_to=<%= $year %>-12-31" class="btn tlx-secondary"><i class="material-icons" aria-hidden="true">map</i><span>Karte</span></a>
+		<a href="/history/map?filter_from=<%= $year %>-01-01&amp;filter_to=<%= $year %>-12-31" class="btn tlx-secondary"><i class="material-icons" aria-hidden="true">map</i><span><%= L('status.map') %></span></a>
 		% if (stash('have_review')) {
-			<a href="/history/<%= $year %>/review" class="btn tlx-secondary"><i class="material-icons" aria-hidden="true">bar_chart</i><span>Jahresrückblick</span></a>
+			<a href="/history/<%= $year %>/review" class="btn tlx-secondary"><i class="material-icons" aria-hidden="true">bar_chart</i><span><%= L('ui.history-by-year.year-in-review') %></span></a>
 		% }
 	</div>
 % }

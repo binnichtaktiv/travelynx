@@ -2,19 +2,15 @@
 	%= include '_invalid_input', invalid => $invalid
 % }
 
-<h1>Name ändern</h1>
+<h1><%= L('ui.change-name.change-name') %></h1>
 <div class="row">
 	<div class="col s12">
 		<p>
-			Hier kannst du den Namen deines Kontos ändern. Dieser bestimmt die
-			URL deiner <a href="/status/<%= $name %>">Status</a>- und <a
-			href="/p/<%= $name %>">Profilseite</a> und den Kontonamen beim
-			Anmelden.
+			<%= L('ui.change-name.you-can-change-your-account-name-here') %> <a href="/status/<%= $name %>">Status</a>- und <a
+			href="/p/<%= $name %>"><%= L('ui.change-name.profile-page') %></a> <%= L('ui.change-name.and-the-account-name-you-use-to-log-in') %>
 		</p>
 		<p>
-			Beachte, dass der alte Name direkt nach der Umbenennung freigegeben
-			wird und von anderen Konten belegt werden kann. Für die alten
-			Status- und Profilseiten werden keine Weiterleitungen eingerichtet.
+			<%= L('ui.change-name.note-that-your-old-name-becomes-immediately') %>
 		</p>
 	</div>
 </div>
@@ -24,12 +20,12 @@
 		<div class="input-field col s12">
 			<i class="material-icons prefix">lock</i>
 			%= password_field 'password', id => 'password', class => 'validate', required => undef, autocomplete => 'current-password'
-			<label for="password">Aktuelles Passwort</label>
+			<label for="password"><%= L('ui.change-mail.current-password') %></label>
 		</div>
 		<div class="input-field col s12">
 			<i class="material-icons prefix">account_circle</i>
 			%= text_field 'name', id => 'account', class => 'validate', required => undef, pattern => '[0-9a-zA-Z_-]+', maxlength => 60
-			<label for="email">Neuer Name</label>
+			<label for="email"><%= L('ui.change-name.new-name') %></label>
 		</div>
 	</div>
 	<div class="row">
@@ -37,7 +33,7 @@
 		</div>
 		<div class="col s6 m6 l6 center-align">
 			<button class="btn waves-effect waves-light" type="submit" name="action" value="update_name">
-				Ändern
+				<%= L('ui.change-mail.change') %>
 				<i class="material-icons right">send</i>
 			</button>
 		</div>

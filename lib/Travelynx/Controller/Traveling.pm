@@ -1197,7 +1197,7 @@ sub history {
 
 	$self->render(
 		template => 'history',
-		title    => 'travelynx: Fahrten',
+		title    => $self->L('ui.title.history'),
 		osm_job  => $osm_job,
 		with_osm_job_status => 1,
 	);
@@ -1322,9 +1322,9 @@ sub commute {
 		journeys_by_month => \%journeys_by_month,
 		count_by_month    => \%count_by_month,
 		total_journeys    => $total,
-		title             => 'travelynx: Reisen nach Station',
+		title             => $self->L('ui.title.commute'),
 		months            => [
-			qw(Januar Februar März April Mai Juni Juli August September Oktober November Dezember)
+			map { $self->L('ui.month.' . $_) } 1 .. 12
 		],
 	);
 }
@@ -1414,7 +1414,7 @@ sub map_history {
 		template => 'history_map',
 		year     => $year,
 		with_map => 1,
-		title    => 'travelynx: Karte',
+		title    => $self->L('ui.title.map'),
 		%{$res}
 	);
 }
@@ -1561,7 +1561,7 @@ sub year_in_review {
 
 	$self->render(
 		'year_in_review',
-		title  => "travelynx: Jahresrückblick $year",
+		title  => ($self->L('ui.title.review') . " $year"),
 		year   => $year,
 		stats  => $stats,
 		review => $review,
@@ -1761,7 +1761,7 @@ sub _monthly_history {
 	my @journeys;
 	my @months
 	  = (
-		qw(Januar Februar März April Mai Juni Juli August September Oktober November Dezember)
+		map { $self->L('ui.month.' . $_) } 1 .. 12
 	  );
 
 	if (
@@ -1863,7 +1863,7 @@ sub daily_gpx {
 		with_datetime => 1,
 		with_polyline => 1,
 	);
-	return $self->render(text => 'Keine Fahrten an diesem Tag.', format => 'txt', status => 404)
+	return $self->render(text => $self->L('ui.message.gpx-no-journeys'), format => 'txt', status => 404)
 		unless @journeys;
 
 	my ($gpx, $error) = prepare_daily_gpx(\@journeys, $start);
@@ -1873,7 +1873,7 @@ sub daily_gpx {
 		&& track_state($_, $self->journeys->get_route_indexes($_)) eq 'missing' } @journeys;
 	if ($missing && ($self->param('allow_station_only') // '') ne '1') {
 		return $self->render(template => 'gpx_station_only', format => 'html',
-			title => 'GPX-Export', missing_count => $missing, date => $date, year => $year);
+			title => $self->L('ui.title.gpx'), missing_count => $missing, date => $date, year => $year);
 	}
 
 	delete $self->stash->{layout};
@@ -1965,7 +1965,7 @@ sub journey_details {
 			or $visibility eq 'unlisted' )
 		{
 			$with_share = 1;
-			$share_text = journey_share_text($journey);
+			$share_text = journey_share_text($journey, $self->L('ui.locale.tag') eq 'en-US');
 		}
 
 		$self->respond_to(
@@ -1973,11 +1973,11 @@ sub journey_details {
 			any  => {
 				template => 'journey',
 				title    => sprintf(
-					'travelynx: Fahrt %s %s %s am %s',
+					$self->L('ui.title.journey'),
 					$journey->{type},
 					$journey->{line} // '',
 					$journey->{no},
-					$journey->{sched_departure}->strftime('%d.%m.%Y um %H:%M')
+					$journey->{sched_departure}->strftime($self->L('ui.format.request'))
 				),
 				error              => undef,
 				journey            => $journey,

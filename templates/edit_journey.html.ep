@@ -1,11 +1,11 @@
-<h1>Fahrt bearbeiten</h1>
+<h1><%= L('ui.edit-journey.edit-journey') %></h1>
 % if ($error and $error eq 'notfound') {
 	<div class="row">
 		<div class="col s12">
 			<div class="card caution-color">
 				<div class="card-content white-text">
-					<span class="card-title">Fehler</span>
-					<p>Fahrt nicht gefunden.</p>
+					<span class="card-title"><%= L('header.error') %></span>
+					<p><%= L('ui.edit-journey.journey-not-found') %></p>
 				</div>
 			</div>
 		</div>
@@ -17,8 +17,8 @@
 			<div class="col s12">
 				<div class="card caution-color">
 					<div class="card-content white-text">
-						<span class="card-title">Ungültige Eingabe</span>
-						<p><%= $error %></p>
+						<span class="card-title"><%= L('ui.add-intransit.invalid-input') %></span>
+						<p><%= localized_message($error) %></p>
 					</div>
 				</div>
 			</div>
@@ -30,25 +30,23 @@
 		<div class="row">
 			<div class="col s12">
 				<p>
-					Fahrt von
+					<%= L('ui.edit-journey.journey-from') %>
 					<b><%= $journey->{from_name} %></b>
-					nach
+					<%= L('review.high-scores.to') %>
 					<b><%= $journey->{to_name} %></b>
-					am
+					<%= L('ui.edit-comment.on') %>
 					<b><%= $journey->{sched_departure}->strftime('%d.%m.%Y') %></b>
 				</p>
 				<p>
-					Nach einer Änderung können die ursprünglich eingetragenen
-					Daten nicht wiederhergestellt werden.
-					Passt eine berechnete OSM-Strecke nicht mehr zum geänderten Fahrweg, muss sie erneut ergänzt werden.
+					<%= L('ui.edit-journey.after-editing-the-original-data-cannot-be') %>
 				</p>
 				<table class="striped">
 					<tr>
-						<th scope="row">Fahrt</th>
+						<th scope="row"><%= L('ui.add-journey.journey') %></th>
 						<td>
 							<%= $journey->{type} %> <%= $journey->{no} %>
 							% if ($journey->{line}) {
-								(Linie <%= $journey->{line} %>)
+								<%= L('ui.journey-overview.line') %> <%= $journey->{line} %>)
 							% }
 						</td>
 					</tr>
@@ -57,69 +55,69 @@
 						<td>
 							<label>
 								%= check_box cancelled => 1
-								<span>Fahrt ist ausgefallen</span>
+								<span><%= L('ui.edit-journey.journey-is-canceled') %></span>
 							</label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row">Start:</th>
+						<th scope="row"><%= L('ui.edit-journey.origin') %></th>
 						<td class="input-field">
 							%= text_field 'from_name', id => 'from_name', class => 'autocomplete validate', autocomplete => 'off', required => undef
 						</td>
 					</tr>
 					<tr>
-						<th scope="row">Geplante Abfahrt</th>
+						<th scope="row"><%= L('ui.add-intransit.scheduled-departure') %></th>
 						<td class="input-field">
 							%= text_field 'sched_departure', id => 'sched_departure', class => 'validate', required => undef, pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
 						</td>
 					</tr>
 					<tr>
-						<th scope="row">Tatsächliche Abfahrt</th>
+						<th scope="row"><%= L('ui.add-journey.actual-departure') %></th>
 						<td class="input-field">
 							%= text_field 'rt_departure', id => 'real_departure', class => 'validate', pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
 						</td>
 					</tr>
 					<tr>
-						<th scope="row">Ziel:</th>
+						<th scope="row"><%= L('ui.edit-journey.destination') %></th>
 						<td class="input-field">
 							%= text_field 'to_name', id => 'to_name', class => 'autocomplete validate', autocomplete => 'off', required => undef
 						</td>
 					</tr>
 					<tr>
-						<th scope="row">Geplante Ankunft</th>
+						<th scope="row"><%= L('ui.add-intransit.scheduled-arrival') %></th>
 						<td class="input-field">
 							%= text_field 'sched_arrival', id => 'sched_arrival', class => 'validate', required => undef, pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
 						</td>
 					</tr>
 					<tr>
-						<th scope="row">Tatsächliche Ankunft</th>
+						<th scope="row"><%= L('ui.add-journey.actual-arrival') %></th>
 						<td class="input-field">
 							%= text_field 'rt_arrival', id => 'real_arrival', class => 'validate', pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
 						</td>
 					</tr>
 					% if ($journey->{is_manual}) {
 					<tr>
-						<th scope="row">Zeitqualität</th>
+						<th scope="row"><%= L('ui.edit-journey.time-quality') %></th>
 						<td>
 							<select id="edit_time_quality" name="time_quality" class="browser-default">
 								% my $quality = param('time_quality') // '';
-								% for my $item (['', 'Nicht festgelegt'], ['actual', 'Tatsächliche Zeiten bekannt'], ['timetable', 'Nur Fahrplanzeiten bekannt'], ['estimated', 'Zeiten geschätzt']) {
+								% for my $item (['', L('ui.time.unspecified')], ['actual', L('ui.time.actual')], ['timetable', L('ui.time.scheduled')], ['estimated', L('ui.time.estimated')]) {
 									<option value="<%= $item->[0] %>" <%= $quality eq $item->[0] ? 'selected' : '' %>><%= $item->[1] %></option>
 								% }
 							</select>
-							<span class="grey-text">Bei Fahrplan- oder Schätzzeiten werden kopierte Ist-Zeiten mitgeändert. Abweichende Ist-Zeiten bleiben erhalten.</span>
+							<span class="grey-text"><%= L('ui.edit-journey.for-scheduled-or-estimated-times-copied-actual') %></span>
 						</td>
 					</tr>
 					% }
 					<tr>
-						<th scope="row">Fahrweg</th>
+						<th scope="row"><%= L('ui.edit-journey.route') %></th>
 						<td class="input-field">
 							%= text_area 'route', id => 'route', class => 'materialize-textarea'
-							<span class="grey-text">Alle Halte in Fahrtrichtung, jeweils eine Zeile. Start und Ziel müssen enthalten sein.</span>
+							<span class="grey-text"><%= L('ui.edit-journey.all-stops-in-the-direction-of-travel') %></span>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row">Kommentar</th>
+						<th scope="row"><%= L('journey.comment') %></th>
 						<td class="input-field">
 							%= text_field 'comment'
 						</td>
@@ -130,12 +128,12 @@
 		<div class="row">
 			<div class="col s6 m6 l6 center-align">
 				<a href="/journey/<%= param('journey_id') %>" class="waves-effect waves-light btn">
-					Abbrechen
+					<%= L('ui.edit-comment.cancel') %>
 				</a>
 			</div>
 			<div class="col s6 m6 l6 center-align">
 				<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-					Speichern
+					<%= L('ui.edit-comment.save') %>
 					<i class="material-icons right" aria-hidden="true">send</i>
 				</button>
 			</div>

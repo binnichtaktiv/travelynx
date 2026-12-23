@@ -14,7 +14,7 @@
 			<strong class="dep-time">
 				%= now->strftime('%H:%M')
 			</strong>
-			<strong>— Anfragezeitpunkt —</strong>
+			<strong><%= L('ui.departures-dbris.request-time') %></strong>
 		</li>
 	% }
 	<li class="collection-item <%= $link_class %> <%= $row_class %>"
@@ -30,7 +30,7 @@
 				(<%= sprintf('%+d', $result->delay) %>)
 			% }
 			% elsif (not defined $result->delay and not $result->is_cancelled) {
-				<i class="material-icons" aria-label="Keine Echtzeitdaten vorhanden" style="font-size: 16px;">gps_off</i>
+				<i class="material-icons" aria-label="<%= L('ui.departures-dbris.no-real-time-data-available') %>" style="font-size: 16px;">gps_off</i>
 			% }
 		</a>
 		<span class="dep-line <%= trip_type_css_selector(($result->type // q{}) =~ tr{a-zA-Z_-}{}cdr, ($result->line // q{}) =~ s{ ^ \D+ \K \d .* $ }{}rx) %>">
@@ -38,13 +38,13 @@
 		</span>
 		<span class="dep-dest">
 			% if ($result->is_cancelled) {
-				Fahrt nach <%= $result->destination // $result->via_last %> entfällt
+				<%= L('ui.departures-dbris.journey-to') %> <%= $result->destination // $result->via_last %> <%= L('status.cancelled-stop') %>
 			% }
 			% else {
 				%= $result->destination // $result->via_last
 				% for my $checkin (@{$checkin_by_train->{$result->id} // []}) {
 					<span class="followee-checkin">
-						<i class="material-icons tiny" aria-label="Eine Person, der du folgst, ist hier eingecheckt">people</i>
+						<i class="material-icons tiny" aria-label="<%= L('ui.departures-dbris.someone-you-follow-is-checked-in-here') %>">people</i>
 						<%= $checkin->{followee_name} %> → <%= $checkin->{arr_name} // '???' %>
 					</span>
 				% }

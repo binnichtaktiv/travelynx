@@ -14,7 +14,7 @@ has usage => sub { shift->extract_usage };
 sub run {
 	my ( $self, $command ) = @_;
 
-	my @locales = (qw(de-DE en-GB fr-FR hu-HU pl-PL));
+	my @locales = (qw(de-DE en-US));
 
 	my %count;
 	my %handle;
@@ -33,34 +33,25 @@ sub run {
 		my @buf;
 
 		open( my $fh, '<:encoding(utf-8)', 'share/locales/de_DE.po' );
-		my $comment;
 		for my $line (<$fh>) {
 			chomp $line;
-			if ( $line =~ m{ ^ [#] \s+ (.*) $ }x ) {
-				push( @buf, "## $1\n" );
-			}
-			elsif ( $line =~ m{ ^ [#] , \s+ (.*) $ }x ) {
-				$comment = $1;
-			}
-			elsif ( $line =~ m{ ^ msgid \s+ " (.*) " $ }x ) {
-				my $id = $1;
-				push( @buf, "### ${id}\n" );
-				if ($comment) {
-					push( @buf, '*' . $comment . "*\n" );
-					$comment = undef;
+			next unless $line =~ m{ ^ msgid \s+ " (.+) " $ }x;
+			my $id = $1;
+			push( @buf, "### $id", q{} );
+			for my $locale (@locales) {
+				my $translation = $handle{$locale}->maketext($id);
+				if ( $translation ne $id ) {
+					$translation =~ s/
+/\n/g;
+					$translation =~ s/[ 	]+$//;
+					push( @buf, "* ${locale}: ${translation}" =~ s/ +$//r );
+					$count{$locale} += 1;
 				}
-				for my $locale (@locales) {
-					my $translation = $handle{$locale}->maketext($id);
-					if ( $translation ne $id ) {
-						push( @buf, "* ${locale}: ${translation}" );
-						$count{$locale} += 1;
-					}
-					else {
-						push( @buf, "* ${locale} *missing*" );
-					}
+				else {
+					push( @buf, "* ${locale} *missing*" );
 				}
-				push( @buf, q{} );
 			}
+			push( @buf, q{} );
 		}
 		close($fh);
 
@@ -76,6 +67,7 @@ sub run {
 			);
 		}
 		say $fh q{};
+		pop @buf if @buf && $buf[-1] eq q{};
 		for my $line (@buf) {
 			say $fh $line;
 		}

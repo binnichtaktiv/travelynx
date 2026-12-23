@@ -17,16 +17,16 @@ my $t = Test::Mojo->new('Travelynx');
 
 my $reg_link = $t->app->config->{registration}{link};
 
-$t->ua->on( start => sub { $_[1]->req->headers->accept_language('en-GB') } );
+$t->ua->on( start => sub { $_[1]->req->headers->accept_language('en-US') } );
 
-$t->get_ok('/')->status_is(200);
+$t->get_ok('/')->status_is(200)->element_exists('html[lang="en-US"]');
 $t->text_like( 'a[href="' . $reg_link . '"]' => qr{Register} );
 $t->text_like( 'a[href="/login"]'            => qr{Login} );
 
 $t->get_ok('/about')->status_is(200);
 $t->get_ok('/api')->status_is(200);
 $t->get_ok('/changelog')->status_is(200);
-$t->get_ok('/legend')->status_is(200);
+$t->get_ok('/legend')->status_is(200)->content_like(qr{Departures and route})->content_unlike(qr{Abfahrtstafel});
 $t->get_ok('/offline.html')->status_is(200);
 
 $t->get_ok('/login')->status_is(200);
