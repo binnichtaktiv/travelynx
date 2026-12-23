@@ -4470,10 +4470,26 @@ sub run {
 	#}
 
 	if ( $command eq 'migrate' ) {
-		if ( not defined get_schema_version($db) ) {
-			setup_db($db);
+		$db->query('select pg_advisory_lock(782213)');
+		my $ok = eval {
+			if ( not defined get_schema_version($db) ) {
+				setup_db($db);
+			}
+			$self->migrate_db($db);
+			1;
+		};
+		my $error = $@;
+		my $released = eval {
+			die 'Migration lock lost' unless
+				$db->query('select pg_advisory_unlock(782213) as unlocked')->hash->{unlocked};
+			1;
+		};
+		if (!$released) {
+			my $release_error = $@;
+			eval { $db->dbh->disconnect };
+			die $release_error;
 		}
-		$self->migrate_db($db);
+		die $error unless $ok;
 	}
 	elsif ( $command eq 'has-current-schema' ) {
 		if (    get_schema_version($db) == @migrations
