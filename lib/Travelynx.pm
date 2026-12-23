@@ -414,16 +414,18 @@ sub startup {
 			my $user   = $config->{db}->{user};
 			my $pw     = $config->{db}->{password};
 
-			state $pg
-			  = Mojo::Pg->new("postgresql://${user}\@${host}:${port}/${dbname}")
-			  ->password($pw);
-
-			$pg->on(
-				connection => sub {
-					my ( $pg, $dbh ) = @_;
-					$dbh->do("set time zone 'Europe/Berlin'");
-				}
-			);
+			# Register the connection callback once, not on every helper call.
+			state $pg = do {
+				my $pool = Mojo::Pg->new("postgresql://${user}\@${host}:${port}/${dbname}")
+				  ->password($pw);
+				$pool->on(
+					connection => sub {
+						my ( $pg, $dbh ) = @_;
+						$dbh->do("set time zone 'Europe/Berlin'");
+					}
+				);
+				$pool;
+			};
 
 			return $pg;
 		}
