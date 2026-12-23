@@ -2046,7 +2046,15 @@ sub edit_journey {
 		return;
 	}
 
+	my $saving = ($self->param('action') // '') eq 'save';
+	my $db = $self->pg->db;
+	my $tx = $saving ? $db->begin : undef;
+	if ($saving) {
+		$db->query('select id from journeys where user_id = ? and id = ? for update',
+			$uid, $journey_id);
+	}
 	my $journey = $self->journeys->get_single(
+		db                  => $db,
 		uid                 => $uid,
 		journey_id          => $journey_id,
 		verbose             => 1,
@@ -2066,7 +2074,7 @@ sub edit_journey {
 
 	my $error = undef;
 
-	if ( $self->param('action') and $self->param('action') eq 'save' ) {
+	if ($saving) {
 		my $parser_sec = DateTime::Format::Strptime->new(
 			pattern   => '%d.%m.%Y %H:%M:%S',
 			locale    => 'de_DE',
@@ -2078,86 +2086,48 @@ sub edit_journey {
 			time_zone => 'Europe/Berlin'
 		);
 
-		my $db = $self->pg->db;
-		my $tx = $db->begin;
-
-		for my $key (qw(sched_departure rt_departure sched_arrival rt_arrival))
-		{
-			my $datetime = $parser_sec->parse_datetime( $self->param($key) )
-			  // $parser_min->parse_datetime( $self->param($key) );
-			if ( $datetime and $datetime->epoch ne $journey->{$key}->epoch ) {
-				$error = $self->journeys->update(
-					uid  => $uid,
-					db   => $db,
-					id   => $journey->{id},
-					$key => $datetime
-				);
-				if ($error) {
-					last;
-				}
+		my %changes;
+		for my $key (qw(sched_departure rt_departure sched_arrival rt_arrival)) {
+			my $value = $self->param($key);
+			next unless defined $value && length $value;
+			my $datetime = $parser_sec->parse_datetime($value)
+			  // $parser_min->parse_datetime($value);
+			if (!$datetime) {
+				$error = "Ungültige Zeitangabe: $key";
+				last;
 			}
+			$changes{$key} = $datetime if $datetime->epoch != $journey->{$key}->epoch;
 		}
 		for my $key (qw(from_name to_name)) {
-			if ( defined $self->param($key)
-				and $self->param($key) ne $journey->{$key} )
-			{
-				$error = $self->journeys->update(
-					uid  => $uid,
-					db   => $db,
-					id   => $journey->{id},
-					$key => $self->param($key),
-				);
-				if ($error) {
-					last;
-				}
+			$changes{$key} = $self->param($key) if defined $self->param($key)
+			  && $self->param($key) ne $journey->{$key};
+		}
+		if (defined $self->param('time_quality')) {
+			my $quality = $self->param('time_quality');
+			if (!$journey->{is_manual} || $quality !~ /\A(?:actual|timetable|estimated|)\z/) {
+				$error //= 'Ungültige Zeitqualität.';
+			}
+			elsif ($quality ne (($journey->{user_data} // {})->{time_quality} // '')) {
+				$changes{time_quality} = $quality;
 			}
 		}
-		for my $key (qw(comment)) {
-			if (
-				defined $self->param($key)
-				and ( not $journey->{user_data}
-					or $journey->{user_data}{$key} ne $self->param($key) )
-			  )
-			{
-				$error = $self->journeys->update(
-					uid  => $uid,
-					db   => $db,
-					id   => $journey->{id},
-					$key => $self->param($key)
-				);
-				if ($error) {
-					last;
-				}
-			}
+		my $comment = $self->param('comment');
+		$changes{comment} = $comment if defined $comment
+		  && $comment ne (($journey->{user_data} // {})->{comment} // '');
+		if (defined $self->param('route')) {
+			my @old = map { $_->[0] } @{$journey->{route}};
+			my @new = grep { length } map { s/^\s+|\s+$//gr } split /\r?\n/, $self->param('route');
+			$changes{route} = \@new if join("\n", @old) ne join("\n", @new);
 		}
-		if ( defined $self->param('route') ) {
-			my @route_old = map { $_->[0] } @{ $journey->{route} };
-			my @route_new = split( qr{\r?\n\r?}, $self->param('route') );
-			@route_new = grep { $_ ne '' } @route_new;
-			if ( join( '|', @route_old ) ne join( '|', @route_new ) ) {
-				$error = $self->journeys->update(
-					uid   => $uid,
-					db    => $db,
-					id    => $journey->{id},
-					route => [@route_new]
-				);
-			}
-		}
-		{
-			my $cancelled_old = $journey->{cancelled}     // 0;
-			my $cancelled_new = $self->param('cancelled') // 0;
-			if ( $cancelled_old != $cancelled_new ) {
-				$error = $self->journeys->update(
-					uid       => $uid,
-					db        => $db,
-					id        => $journey->{id},
-					cancelled => $cancelled_new
-				);
-			}
+		my $cancelled = $self->param('cancelled') ? 1 : 0;
+		$changes{cancelled} = $cancelled if $cancelled != ($journey->{cancelled} // 0);
+		if (!$error && %changes) {
+			$error = $self->journeys->update(uid => $uid, db => $db,
+				id => $journey->{id}, %changes);
 		}
 
 		if ( not $error ) {
-			$journey = $self->journeys->get_single(
+			my $updated = $self->journeys->get_single(
 				uid                 => $uid,
 				db                  => $db,
 				journey_id          => $journey_id,
@@ -2165,43 +2135,45 @@ sub edit_journey {
 				with_datetime       => 1,
 				with_route_datetime => 1,
 			);
-			$error = $self->journeys->sanity_check($journey);
+			$error = $updated ? $self->journeys->sanity_check($updated) : 'Fahrt nicht gefunden.';
 		}
 		if ( not $error ) {
 			$tx->commit;
 			$self->redirect_to("/journey/${journey_id}");
 			return;
 		}
+		undef $tx; # Roll back before rendering the unchanged journey.
+		# Keep the submitted values on validation errors. The header still
+		# describes the unchanged stored journey, not the rolled-back draft.
 	}
-
-	for my $key (qw(sched_departure rt_departure sched_arrival rt_arrival)) {
-		if ( $journey->{$key} and $journey->{$key}->epoch ) {
-			if ( $journey->{$key}->second ) {
-				$self->param(
-					$key => $journey->{$key}->strftime('%d.%m.%Y %H:%M:%S') );
-			}
-			else {
-				$self->param(
-					$key => $journey->{$key}->strftime('%d.%m.%Y %H:%M') );
+	else {
+		for my $key (qw(sched_departure rt_departure sched_arrival rt_arrival)) {
+			if ( $journey->{$key} and $journey->{$key}->epoch ) {
+				if ( $journey->{$key}->second ) {
+					$self->param(
+						$key => $journey->{$key}->strftime('%d.%m.%Y %H:%M:%S') );
+				}
+				else {
+					$self->param(
+						$key => $journey->{$key}->strftime('%d.%m.%Y %H:%M') );
+				}
 			}
 		}
-	}
 
-	$self->param(
-		route => join( "\n", map { $_->[0] } @{ $journey->{route} } ) );
+		$self->param(
+			route => join( "\n", map { $_->[0] } @{ $journey->{route} } ) );
 
-	$self->param( cancelled => $journey->{cancelled} ? 1 : 0 );
-	$self->param( from_name => $journey->{from_name} );
-	$self->param( to_name   => $journey->{to_name} );
+		$self->param( cancelled => $journey->{cancelled} ? 1 : 0 );
+		$self->param( from_name => $journey->{from_name} );
+		$self->param( to_name   => $journey->{to_name} );
 
-	for my $key (qw(comment)) {
-		if ( $journey->{user_data} and $journey->{user_data}{$key} ) {
-			$self->param( $key => $journey->{user_data}{$key} );
-		}
+		$self->param(comment => ($journey->{user_data} // {})->{comment} // '');
+		$self->param(time_quality => ($journey->{user_data} // {})->{time_quality} // '');
 	}
 
 	$self->render(
 		'edit_journey',
+		status => $error ? 400 : 200,
 		with_autocomplete => 1,
 		backend_id        => $journey->{backend_id},
 		error             => $error,

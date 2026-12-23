@@ -40,6 +40,7 @@
 				<p>
 					Nach einer Änderung können die ursprünglich eingetragenen
 					Daten nicht wiederhergestellt werden.
+					Passt eine berechnete OSM-Strecke nicht mehr zum geänderten Fahrweg, muss sie erneut ergänzt werden.
 				</p>
 				<table class="striped">
 					<tr>
@@ -96,10 +97,25 @@
 							%= text_field 'rt_arrival', id => 'real_arrival', class => 'validate', pattern => '[0-9][0-9]?[.][0-9][0-9]?[.][0-9][0-9][0-9][0-9] +[0-9][0-9]:[0-9][0-9](:[0-9][0-9])?'
 						</td>
 					</tr>
+					% if ($journey->{is_manual}) {
 					<tr>
-						<th scope="row">Route</th>
+						<th scope="row">Zeitqualität</th>
+						<td>
+							<select id="edit_time_quality" name="time_quality" class="browser-default">
+								% my $quality = param('time_quality') // '';
+								% for my $item (['', 'Nicht festgelegt'], ['actual', 'Tatsächliche Zeiten bekannt'], ['timetable', 'Nur Fahrplanzeiten bekannt'], ['estimated', 'Zeiten geschätzt']) {
+									<option value="<%= $item->[0] %>" <%= $quality eq $item->[0] ? 'selected' : '' %>><%= $item->[1] %></option>
+								% }
+							</select>
+							<span class="grey-text">Bei Fahrplan- oder Schätzzeiten werden kopierte Ist-Zeiten mitgeändert. Abweichende Ist-Zeiten bleiben erhalten.</span>
+						</td>
+					</tr>
+					% }
+					<tr>
+						<th scope="row">Fahrweg</th>
 						<td class="input-field">
 							%= text_area 'route', id => 'route', class => 'materialize-textarea'
+							<span class="grey-text">Alle Halte in Fahrtrichtung, jeweils eine Zeile. Start und Ziel müssen enthalten sein.</span>
 						</td>
 					</tr>
 					<tr>
