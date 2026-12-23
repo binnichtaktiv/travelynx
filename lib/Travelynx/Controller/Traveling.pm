@@ -2252,19 +2252,144 @@ sub set_polyline {
 
 sub add_journey_form {
 	my ($self) = @_;
+	my $action = $self->param('action') // '';
+	return if $action =~ /\A(?:save|save_template|delete_template)\z/
+	  && !$self->require_form_write;
 
-	$self->stash( backend_id => $self->current_user->{backend_id} );
+	my $user = $self->current_user;
+	my $uid  = $user->{id};
+	my $repeat_from = $self->param('repeat_from') // '';
+	$repeat_from = undef if $repeat_from !~ /\A[1-9][0-9]{0,9}\z/
+	  or $repeat_from > 2147483647;
+	if ($repeat_from) {
+		$self->stash(repeat_osm => !!$self->osm_jobs->correction_track(
+			undef, $uid, $repeat_from, 0));
+	}
 
-	if ( $self->param('action') and $self->param('action') eq 'save' ) {
+	$self->stash( backend_id => $user->{backend_id} );
+
+	my $profile = $self->users->get_profile( uid => $uid ) // {
+		bio      => { markdown => q{}, html => q{} },
+		metadata => [],
+	};
+	$profile->{journey_templates} //= [];
+	$self->stash( journey_templates => $profile->{journey_templates} );
+
+	# A connection journey reuses only the previous destination and date.
+	# Train details and times deliberately remain empty.
+	if ( not $self->param('action') and $self->param('connect_from') ) {
+		my $previous = $self->journeys->get_single(
+			uid           => $uid,
+			journey_id    => $self->param('connect_from'),
+			with_datetime => 1,
+		);
+		if ($previous) {
+			$self->param( dep_station  => $previous->{to_name} );
+			$self->param( journey_date => $previous->{rt_departure}->ymd );
+			$self->stash( connection_from => $previous->{id} );
+		}
+	}
+	elsif ( not $self->param('action') and $repeat_from ) {
+		my $previous = $self->journeys->get_single(
+			uid           => $uid,
+			journey_id    => $repeat_from,
+			with_datetime => 1,
+			verbose       => 1,
+		);
+		if ($previous) {
+			my $previous_user_data = $previous->{user_data} // {};
+			my $train = $previous->{type};
+			$train .= ' ' . $previous->{line} if $previous->{line};
+			$train .= ' ' . $previous->{no};
+			$self->param( train       => $train );
+			$self->param( dep_station => $previous->{from_name} );
+			$self->param( arr_station => $previous->{to_name} );
+			$self->param( operator => $previous_user_data->{operator} // q{} );
+			$self->param( time_quality => $previous_user_data->{time_quality} // 'timetable' );
+			$self->param( comment => $previous_user_data->{comment} // q{} );
+			my @route = map { $_->[0] } @{ $previous->{route} // [] };
+			$self->param( route => join "\n", @route );
+			$self->stash( repeated_from => $previous->{id} );
+		}
+	}
+
+	if ( ( $self->param('action') // q{} ) eq 'save_template' ) {
+		my $name = $self->param('template_name') // q{};
+		$name =~ s{^\s+|\s+$}{}g;
+		if ( not length($name) or length($name) > 48 ) {
+			$self->render(
+				'add_journey',
+				with_autocomplete => 1,
+				error => 'Bitte einen Vorlagennamen mit maximal 48 Zeichen eingeben.',
+			);
+			return;
+		}
+		if ( not( $self->param('train') and $self->param('dep_station') and $self->param('arr_station') ) ) {
+			$self->render(
+				'add_journey',
+				with_autocomplete => 1,
+				error => 'Für eine Vorlage müssen Zug, Start und Ziel ausgefüllt sein.',
+			);
+			return;
+		}
+
+		my $next_id = 1;
+		for my $template ( @{ $profile->{journey_templates} } ) {
+			$next_id = $template->{id} + 1
+			  if ( ( $template->{id} // 0 ) >= $next_id );
+		}
+		my $template = {
+			id           => $next_id,
+			name         => $name,
+			train        => substr( $self->param('train'), 0, 64 ),
+			dep_station  => substr( $self->param('dep_station'), 0, 100 ),
+			arr_station  => substr( $self->param('arr_station'), 0, 100 ),
+			operator     => substr( $self->param('operator') // q{}, 0, 100 ),
+			time_quality => $self->param('time_quality') // 'timetable',
+			route        => substr( $self->param('route') // q{}, 0, 4000 ),
+			comment      => substr( $self->param('comment') // q{}, 0, 500 ),
+		};
+		push( @{ $profile->{journey_templates} }, $template );
+		if ( @{ $profile->{journey_templates} } > 20 ) {
+			shift( @{ $profile->{journey_templates} } );
+		}
+		$self->users->update_profile(
+			uid     => $uid,
+			profile => { journey_templates => $profile->{journey_templates} },
+		);
+		$self->stash(
+			journey_templates => $profile->{journey_templates},
+			template_saved   => 1,
+		);
+		$self->render( 'add_journey', with_autocomplete => 1, error => undef );
+		return;
+	}
+	elsif ( ( $self->param('action') // q{} ) eq 'delete_template' ) {
+		my $template_id = $self->param('template_id');
+		if ( defined $template_id and $template_id =~ m{^\d+$} ) {
+			@{ $profile->{journey_templates} } = grep {
+				( $_->{id} // -1 ) != $template_id
+			} @{ $profile->{journey_templates} };
+			$self->users->update_profile(
+				uid     => $uid,
+				profile => { journey_templates => $profile->{journey_templates} },
+			);
+		}
+		$self->stash( journey_templates => $profile->{journey_templates} );
+		$self->render( 'add_journey', with_autocomplete => 1, error => undef );
+		return;
+	}
+
+	if ( ( $self->param('action') // q{} ) eq 'save' ) {
 		my $parser = DateTime::Format::Strptime->new(
 			pattern   => '%FT%H:%M',
 			locale    => 'de_DE',
 			time_zone => 'Europe/Berlin'
 		);
 		my %opt;
+		my $error;
 
-		my @parts = split( qr{\s+}, $self->param('train') );
-
+		my @parts = split( qr{\s+}, $self->param('train') // q{} );
 		if ( @parts == 2 ) {
 			@opt{ 'train_type', 'train_no' } = @parts;
 		}
@@ -2272,87 +2397,163 @@ sub add_journey_form {
 			@opt{ 'train_type', 'train_line', 'train_no' } = @parts;
 		}
 		else {
-			$self->render(
-				'add_journey',
-				with_autocomplete => 1,
-				status            => 400,
-				error             =>
-'Fahrt muss als „Typ Nummer“ oder „Typ Linie Nummer“ eingegeben werden.'
-			);
-			return;
+			$error = 'Fahrt muss als „Typ Nummer“ oder „Typ Linie Nummer“ eingegeben werden.';
 		}
 
-		for my $key (qw(sched_departure rt_departure sched_arrival rt_arrival))
-		{
-			if ( $self->param($key) ) {
-				my $datetime = $parser->parse_datetime( $self->param($key) );
-				if ( not $datetime ) {
-					$self->render(
-						'add_journey',
-						with_autocomplete => 1,
-						status            => 400,
-						error => "${key}: Ungültiges Datums-/Zeitformat"
-					);
-					return;
+		my $quality = $self->param('time_quality') // 'timetable';
+		if ( not $error and $quality !~ m{^(?:actual|timetable|estimated)$} ) {
+			$error = 'Ungültige Zeitqualität.';
+		}
+
+		# Quick mode: one date and two times. The entered values are stored as
+		# both scheduled and real times; the quality field records their source.
+		my $quick_times = 0;
+		if ( not $error ) {
+			my $date = $self->param('journey_date') // q{};
+			my $dep  = $self->param('departure_time') // q{};
+			my $arr  = $self->param('arrival_time') // q{};
+			if ( $date =~ m{^\d{4}-\d{2}-\d{2}$}
+				and $dep =~ m{^\d{2}:\d{2}$}
+				and $arr =~ m{^\d{2}:\d{2}$} )
+			{
+				$quick_times = 1;
+				my $arrival_date = $date;
+				# In quick mode, an arrival clock time earlier than departure means
+				# the journey crossed midnight. Extended mode allows explicit dates.
+				if ( $arr lt $dep ) {
+					my $next_day = DateTime::Format::Strptime->new(
+						pattern   => '%Y-%m-%d',
+						time_zone => 'Europe/Berlin',
+					)->parse_datetime($date);
+					if ($next_day) {
+						$next_day->add( days => 1 );
+						$arrival_date = $next_day->ymd;
+					}
 				}
-				$opt{$key} = $datetime;
+				for my $pair (
+					[ sched_departure => "${date}T${dep}" ],
+					[ rt_departure    => "${date}T${dep}" ],
+					[ sched_arrival   => "${arrival_date}T${arr}" ],
+					[ rt_arrival      => "${arrival_date}T${arr}" ],
+				  )
+				{
+					$opt{ $pair->[0] } = $parser->parse_datetime( $pair->[1] );
+					if ( not $opt{ $pair->[0] } ) {
+						$error = 'Datum oder Uhrzeit ist ungültig.';
+						last;
+					}
+				}
+			}
+			elsif ( not( $self->param('sched_departure') and $self->param('sched_arrival') ) ) {
+				$error = 'Bitte Datum, Abfahrtszeit und Ankunftszeit ausfüllen oder die erweiterten Zeitfelder verwenden.';
 			}
 		}
 
-		$opt{rt_departure} //= $opt{sched_departure};
-		$opt{rt_arrival}   //= $opt{sched_arrival};
-
-		for my $key (qw(dep_station arr_station route cancelled comment)) {
-			$opt{$key} = $self->param($key);
+		# Extended mode may override any quick-mode timestamp with a separate
+		# timetable or actual value.
+		if ( not $error ) {
+			for my $key (qw(sched_departure rt_departure sched_arrival rt_arrival)) {
+				my $value = $self->param($key);
+				if ($value) {
+					my $datetime = $parser->parse_datetime($value);
+					if ( not $datetime ) {
+						$error = "${key}: Ungültiges Datums-/Zeitformat";
+						last;
+					}
+					$opt{$key} = $datetime;
+				}
+			}
 		}
-
-		if ( $opt{route} ) {
-			$opt{route} = [ split( qr{\r?\n\r?}, $opt{route} ) ];
-		}
-
-		my $db = $self->pg->db;
-		my $tx = $db->begin;
-
-		$opt{db}         = $db;
-		$opt{uid}        = $self->current_user->{id};
-		$opt{backend_id} = $self->current_user->{backend_id};
-
-		my ( $journey_id, $error ) = $self->journeys->add(%opt);
 
 		if ( not $error ) {
-			my $journey = $self->journeys->get_single(
-				uid        => $self->current_user->{id},
-				db         => $db,
-				journey_id => $journey_id,
-				verbose    => 1
-			);
-			$error = $self->journeys->sanity_check($journey);
+			$opt{rt_departure} //= $opt{sched_departure};
+			$opt{rt_arrival}   //= $opt{sched_arrival};
+			for my $key (qw(dep_station arr_station route cancelled)) {
+				$opt{$key} = $self->param($key);
+			}
+			if ( $opt{route} ) {
+				$opt{route} = [ split( qr{\r?\n\r?}, $opt{route} ) ];
+			}
+			my %user_data;
+			$user_data{operator} = $self->param('operator')
+			  if $self->param('operator');
+			$user_data{comment} = $self->param('comment')
+			  if $self->param('comment');
+			$user_data{time_quality} = $quality;
+			if ($quality eq 'actual') {
+				for my $pair ([dep => 'departure'], [arr => 'arrival']) {
+					my ($which, $field) = @$pair;
+					$user_data{time_comparison}{$which} = 1
+					  if $self->param("sched_$field")
+					  && ($quick_times || $self->param("rt_$field"));
+				}
+			}
+			$opt{user_data} = \%user_data;
+
+			my $db = $self->pg->db;
+			my $tx = $db->begin;
+			my $reuse_requested = $repeat_from && ($self->param('reuse_osm') // '') eq '1';
+			# Match correction adoption's journey-before-statistics lock order.
+			my $reuse_source = $reuse_requested
+			  && $self->osm_jobs->correction_track($db, $uid, $repeat_from, 1);
+
+			$opt{db}         = $db;
+			$opt{uid}        = $uid;
+			$opt{backend_id} = $user->{backend_id};
+
+			my ( $journey_id, $add_error ) = $self->journeys->add(%opt);
+			$error = $add_error;
+
+			if ( not $error ) {
+				my $journey = $self->journeys->get_single(
+					uid        => $uid,
+					db         => $db,
+					journey_id => $journey_id,
+					verbose    => 1
+				);
+				$error = $self->journeys->sanity_check($journey);
+			}
+
+			if ($error) {
+				undef $tx; # Discard the uncommitted journey and distance/cache changes.
+			}
+			else {
+				my $reuse_message;
+				if ($reuse_requested) {
+					my $reused = $reuse_source && $self->journeys->reuse_osm_polyline(
+						db => $db, uid => $uid, source_id => $repeat_from,
+						journey_id => $journey_id);
+					$reuse_message = $reused
+					  ? 'Die gespeicherte Route der vorherigen Fahrt wurde übernommen.'
+					  : 'Die vorherige Route passt nicht mehr oder ist nicht verfügbar. Die Fahrt wurde ohne Route gespeichert.';
+				}
+				$tx->commit;
+				$self->flash(osm_correction_message => $reuse_message) if $reuse_message;
+				$self->redirect_to("/journey/${journey_id}");
+				return;
+			}
 		}
 
-		if ($error) {
-			$self->render(
-				'add_journey',
-				with_autocomplete => 1,
-				status            => 400,
-				error             => $error,
-			);
-		}
-		else {
-			$tx->commit;
-			$self->redirect_to("/journey/${journey_id}");
-		}
-	}
-	else {
 		$self->render(
 			'add_journey',
 			with_autocomplete => 1,
-			error             => undef
+			status            => 400,
+			error             => $error,
 		);
+		return;
 	}
+
+	$self->render(
+		'add_journey',
+		with_autocomplete => 1,
+		error             => undef,
+	);
 }
 
 sub add_intransit_form {
 	my ($self) = @_;
+	return if ($self->param('action') // '') eq 'save'
+	  && !$self->require_form_write;
 
 	$self->stash( backend_id => $self->current_user->{backend_id} );
 
