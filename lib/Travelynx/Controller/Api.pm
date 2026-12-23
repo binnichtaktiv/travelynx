@@ -623,11 +623,7 @@ sub import_v1 {
 		);
 	}
 	else {
-		$self->journey_stats_cache->invalidate(
-			ts  => $opt{rt_departure},
-			db  => $db,
-			uid => $uid
-		);
+
 		$tx->commit;
 		$self->render(
 			json => {

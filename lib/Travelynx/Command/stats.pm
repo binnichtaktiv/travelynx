@@ -12,7 +12,9 @@ has description => 'Deal with monthly and yearly statistics';
 has usage => sub { shift->extract_usage };
 
 sub compute_distances {
-	my ($self) = @_;
+	my ($self, @arg) = @_;
+	my $all = @arg == 1 && $arg[0] eq '--all';
+	die "Usage: stats compute-distances [--all]\n" if @arg && !$all;
 
 	my $db      = $self->app->pg->db;
 	my $total   = $db->select( 'journeys', 'count(*) as count' )->hash->{count};
@@ -26,20 +28,19 @@ sub compute_distances {
 	  my $journey ( $db->select( 'journeys', [qw[id user_id distance_beeline]] )
 		->hashes->each )
 	{
-		if ( not defined $journey->{distance_beeline} ) {
-			$self->app->journeys->update_distances(
+		if ( $all || not defined $journey->{distance_beeline} ) {
+			$updated++ if $self->app->journeys->update_distances(
 				db         => $db,
 				uid        => $journey->{user_id},
 				journey_id => $journey->{id}
 			);
-			$updated++;
 		}
 		if ( $i == $total or ( $i % 100 ) == 0 ) {
 			printf( "%6.2f%% complete\n", $i * 100 / $total );
 		}
 		$i++;
 	}
-	say "Added travel distances to $updated of $i journeys";
+	say "Updated travel distances for $updated of $total journeys";
 }
 
 sub purge_cache {
@@ -69,4 +70,5 @@ __END__
 
 =head1 SYNOPSIS
 
-  Usage: index.pl stats compute-distances|purge-cache
+  Usage: index.pl stats compute-distances [--all]
+  Usage: index.pl stats purge-cache

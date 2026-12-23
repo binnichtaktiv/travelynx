@@ -876,6 +876,8 @@ sub set_polyline {
 			origin_eva      => $from_eva,
 			destination_eva => $to_eva,
 			polyline        => $polyline_str,
+			source          => 'backend',
+			source_metadata => undef,
 		},
 		{ limit => 1 }
 	);

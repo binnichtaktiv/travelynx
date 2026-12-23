@@ -151,7 +151,13 @@ sub delete_journeys {
 
 	my $db = $self->app->pg->db;
 	my $rows;
-	eval { $rows = $db->delete( 'journeys', { user_id => $uid } )->rows; };
+	eval {
+		my $tx = $db->begin;
+		$rows = $db->delete( 'journeys', { user_id => $uid } )->rows;
+		$self->app->journey_stats_cache->lock_user($db, $uid);
+		$db->delete('journey_stats', {user_id => $uid});
+		$tx->commit;
+	};
 	if ($@) {
 		$self->app->log->error("DELETE-JOURNEYS($uid): $@");
 		return;

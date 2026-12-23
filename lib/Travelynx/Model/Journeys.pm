@@ -13,7 +13,13 @@ use DateTime;
 use DateTime::Format::Strptime;
 use GIS::Distance;
 use JSON;
-use List::MoreUtils qw(after_incl before_incl first_index last_index);
+use Travelynx::Helper::JourneyDetails qw(journey_duration journey_timing);
+use Travelynx::Helper::JourneyEdit qw(route_indexes reconcile_route manual_time_edit shift_route_times);
+use Travelynx::Helper::JourneyStats qw(summarize_journeys);
+use Travelynx::Helper::HistoryView qw(rank_history);
+use Travelynx::Helper::TrainLabel qw(train_label);
+use Travelynx::Helper::MapGeometry qw(ride_polyline_indices);
+use Travelynx::Helper::OSMRoute qw(route_signature ridden_coordinates);
 
 my %visibility_itoa = (
 	100 => 'public',
@@ -71,9 +77,9 @@ sub add {
 	my $uid         = $opt{uid};
 	my $now         = DateTime->now( time_zone => 'Europe/Berlin' );
 	my $dep_station = $self->{stations}
-	  ->search( $opt{dep_station}, backend_id => $opt{backend_id} );
+	  ->search( $opt{dep_station}, backend_id => $opt{backend_id}, db => $db );
 	my $arr_station = $self->{stations}
-	  ->search( $opt{arr_station}, backend_id => $opt{backend_id} );
+	  ->search( $opt{arr_station}, backend_id => $opt{backend_id}, db => $db );
 
 	if ( not $dep_station ) {
 		return ( undef, 'Unbekannter Startbahnhof' );
@@ -102,37 +108,7 @@ sub add {
 		);
 	}
 
-	my $route_has_start = 0;
-	my $route_has_stop  = 0;
-
-	for my $station ( @{ $opt{route} || [] } ) {
-		if (   $station eq $dep_station->{name}
-			or $station eq $dep_station->{ds100} )
-		{
-			$route_has_start = 1;
-		}
-		if (   $station eq $arr_station->{name}
-			or $station eq $arr_station->{ds100} )
-		{
-			$route_has_stop = 1;
-		}
-	}
-
 	my @route;
-
-	if ( not $route_has_start ) {
-		push(
-			@route,
-			[
-				$dep_station->{name},
-				$dep_station->{eva},
-				{
-					lat => $dep_station->{lat},
-					lon => $dep_station->{lon},
-				}
-			]
-		);
-	}
 
 	if ( $opt{route} ) {
 		my $parser = DateTime::Format::Strptime->new(
@@ -151,6 +127,9 @@ sub add {
 			{
 				$station = $+{stop};
 				$ts      = $parser->parse_datetime( $+{timestamp} );
+				if (!$ts && !$opt{lax}) {
+					return (undef, "Ungültiger Zeitstempel am Halt $station");
+				}
 				if ($ts) {
 					my $epoch = $ts->epoch;
 					if ( $epoch < $prev_epoch ) {
@@ -164,7 +143,7 @@ sub add {
 				}
 			}
 			my $station_info = $self->{stations}
-			  ->search( $station, backend_id => $opt{backend_id} );
+			  ->search( $station, backend_id => $opt{backend_id}, db => $db );
 			if ($station_info) {
 				$station_data{lat} = $station_info->{lat};
 				$station_data{lon} = $station_info->{lon};
@@ -195,22 +174,39 @@ sub add {
 		}
 	}
 
-	if ( not $route_has_stop ) {
-		push(
-			@route,
-			[
-				$arr_station->{name},
-				$arr_station->{eva},
-				{
-					lat => $arr_station->{lat},
-					lon => $arr_station->{lon},
-				}
-			]
-		);
+	# Compare resolved station IDs, not the unparsed input (which may
+	# contain a DS100, EVA or an explicit stop timestamp).
+	my $has_start = grep { defined $_->[1] && $_->[1] == $dep_station->{eva} } @route;
+	my $has_end = grep { defined $_->[1] && $_->[1] == $arr_station->{eva} } @route;
+	unless ($has_start) {
+		unshift @route, [$dep_station->{name}, $dep_station->{eva},
+			{lat => $dep_station->{lat}, lon => $dep_station->{lon}}];
+	}
+	unless ($has_end) {
+		push @route, [$arr_station->{name}, $arr_station->{eva},
+			{lat => $arr_station->{lat}, lon => $arr_station->{lon}}];
+	}
+	# A same-station ride needs two separate occurrences, as before when
+	# no explicit stop list was supplied.
+	if (@route == 1 && $dep_station->{eva} == $arr_station->{eva}) {
+		push @route, [$arr_station->{name}, $arr_station->{eva},
+			{lat => $arr_station->{lat}, lon => $arr_station->{lon}}];
 	}
 
 	if ( $opt{json_route} ) {
 		@route = @{ $opt{json_route} };
+	}
+
+	if (!$opt{lax} && !$opt{json_route}) {
+		my ($start, $end) = route_indexes({
+			route => \@route,
+			from_name => $dep_station->{name}, from_eva => $dep_station->{eva},
+			to_name => $arr_station->{name}, to_eva => $arr_station->{eva},
+			sched_dep_ts => ($opt{sched_departure} ? $opt{sched_departure}->epoch : undef), rt_dep_ts => ($opt{rt_departure} ? $opt{rt_departure}->epoch : undef),
+			sched_arr_ts => ($opt{sched_arrival} ? $opt{sched_arrival}->epoch : undef), rt_arr_ts => ($opt{rt_arrival} ? $opt{rt_arrival}->epoch : undef),
+		});
+		return (undef, 'Start und Ziel müssen in Fahrtrichtung im Fahrweg vorkommen.')
+		  if $start < 0 || $end <= $start;
 	}
 
 	my $entry = {
@@ -253,11 +249,6 @@ sub add {
 		$journey_id
 		  = $db->insert( 'journeys', $entry, { returning => 'id' } )
 		  ->hash->{id};
-		$self->stats_cache->invalidate(
-			ts  => $opt{rt_departure},
-			db  => $db,
-			uid => $uid
-		);
 	};
 
 	if ($@) {
@@ -268,7 +259,7 @@ sub add {
 	# We need lat/lon data in order to determine distances -- we could query
 	# the stations table before inserting into journey, or we could just re-use
 	# existing code paths. The latter is easier and only slightly slower.
-	$self->update_distances(
+	return (undef, 'Fahrtdistanz konnte nicht aktualisiert werden') unless $self->update_distances(
 		db         => $db,
 		uid        => $uid,
 		journey_id => $journey_id
@@ -277,11 +268,57 @@ sub add {
 	return ( $journey_id, undef );
 }
 
+sub set_manual_time_quality {
+	my ( $self, %opt ) = @_;
+	my $db      = $opt{db} // $self->{pg}->db;
+	my $uid     = $opt{uid};
+	my $quality = $opt{quality};
+	my @ids     = @{ $opt{ids} // [] };
+
+	return 0 if not @ids;
+	return 0 if !defined $quality || $quality !~ m{^(?:actual|timetable|estimated)$};
+	my $tx = $db->begin if $db->dbh->{AutoCommit};
+
+	my $placeholders = join q{, }, ('?') x @ids;
+	my $sql = qq{
+		update journeys
+		set user_data = (case
+			when ? = 'actual' and user_data->>'time_quality' = 'actual'
+				then coalesce(user_data, '{}'::jsonb)
+			else coalesce(user_data, '{}'::jsonb) - 'time_comparison'
+			end) || ?::jsonb
+		where user_id = ?
+			and train_id = 'manual'
+			and id in (${placeholders})
+		returning extract(epoch from real_departure)::bigint as departure_epoch
+	};
+	my @rows = $db->query(
+		$sql,
+		$quality,
+		JSON->new->encode( { time_quality => $quality } ),
+		$uid,
+		@ids
+	)->hashes->each;
+	my %periods;
+	for my $row (@rows) {
+		my $ts = epoch_to_dt($row->{departure_epoch});
+		next if $periods{$ts->strftime('%Y-%m')}++;
+		$self->stats_cache->invalidate(ts => $ts, db => $db, uid => $uid);
+	}
+	$tx->commit if $tx;
+	return scalar @rows;
+}
+
 sub update_distances {
 	my ( $self, %opt ) = @_;
-	my $db         = $opt{db};
+	my $db         = $opt{db} // $self->{pg}->db;
+	my $tx = $db->begin if $db->dbh->{AutoCommit};
 	my $uid        = $opt{uid};
 	my $journey_id = $opt{journey_id};
+
+	my $locked = $db->query('select id from journeys where id = ? and user_id = ? for update',
+		$journey_id, $uid)->hash;
+	return 0 unless $locked;
 
 	my $journey = $self->get_single(
 		db            => $db,
@@ -290,7 +327,7 @@ sub update_distances {
 		with_polyline => 1
 	);
 	if ($journey) {
-		eval {
+		my $ok = eval {
 			my ( $km_polyline, $km_route, $km_beeline, $skip )
 			  = $self->get_travel_distance($journey);
 
@@ -318,11 +355,20 @@ sub update_distances {
 					user_id => $uid,
 				}
 			)->rows;
+			die 'Journey disappeared while updating distances' unless $rows == 1;
+			1;
 		};
-		if ($@) {
+		if (!$ok) {
 			$self->{log}->error("update_distances($journey_id): $@");
+			return 0;
 		}
+		$self->stats_cache->invalidate(
+			ts => epoch_to_dt($journey->{rt_dep_ts}), db => $db, uid => $uid
+		);
+		$tx->commit if $tx;
+		return 1;
 	}
+	return 0;
 }
 
 sub add_from_in_transit {
@@ -343,7 +389,7 @@ sub add_from_in_transit {
 	my $journey_id
 	  = $db->insert( 'journeys', $journey, { returning => 'id' } )->hash->{id};
 
-	$self->update_distances(
+	die 'Could not update journey distances' unless $self->update_distances(
 		db         => $db,
 		uid        => $journey->{user_id},
 		journey_id => $journey_id
@@ -353,206 +399,184 @@ sub add_from_in_transit {
 }
 
 sub update {
-	my ( $self, %opt ) = @_;
-
-	my $db         = $opt{db} // $self->{pg}->db;
-	my $uid        = $opt{uid};
-	my $journey_id = $opt{id};
-
-	my $rows;
-
-	my $journey = $self->get_single(
-		uid           => $uid,
-		db            => $db,
-		journey_id    => $journey_id,
-		with_datetime => 1,
-	);
-
-	eval {
-		if ( exists $opt{from_name} ) {
-			my $from_station = $self->{stations}
-			  ->search( $opt{from_name}, backend_id => $journey->{backend_id} );
-			if ( not $from_station ) {
-				die("Unbekannter Startbahnhof\n");
+	my ($self, %opt) = @_;
+	my $db = $opt{db} // $self->{pg}->db;
+	my ($uid, $id) = @opt{qw(uid id)};
+	my $tx = $db->begin if $db->dbh->{AutoCommit};
+	return 'Journey not found' unless $db->query(
+		'select id from journeys where user_id = ? and id = ? for update', $uid, $id
+	)->hash;
+	my $journey = $self->get_single(db => $db, uid => $uid, journey_id => $id,
+		with_datetime => 1);
+	return 'Journey not found' unless $journey;
+	my %changes;
+	my $edited = $journey->{edited} // 0;
+	my $ok = eval {
+		# Normalize manual copied timestamps and their quality before writing.
+		if ($journey->{is_manual}) {
+			my %fields = (sched_dep_ts => 'sched_departure', rt_dep_ts => 'rt_departure',
+				sched_arr_ts => 'sched_arrival', rt_arr_ts => 'rt_arrival');
+			my %epochs = map { $_ => $opt{$fields{$_}}->epoch }
+				grep { exists $opt{$fields{$_}} } keys %fields;
+			my $old_quality = ($journey->{user_data} // {})->{time_quality} // '';
+			my $quality = $opt{time_quality} // $old_quality;
+			die "Ungültige Zeitqualität.\n" if exists $opt{time_quality}
+				&& $quality !~ /\A(?:actual|timetable|estimated|)\z/;
+			if (%epochs || exists $opt{time_quality}) {
+				my ($times, $data) = manual_time_edit($journey, \%epochs,
+					$quality, $quality ne $old_quality);
+				for my $key (keys %$times) {
+					$opt{$fields{$key}} //= epoch_to_dt($times->{$key});
+				}
+				$journey->{user_data} = $data;
+				$changes{user_data} = JSON->new->encode($data);
 			}
-			$rows = $db->update(
-				'journeys',
-				{
-					checkin_station_id => $from_station->{eva},
-					edited             => $journey->{edited} | 0x0004,
-				},
-				{
-					id => $journey_id,
-				}
-			)->rows;
 		}
-		if ( exists $opt{to_name} ) {
-			my $to_station = $self->{stations}
-			  ->search( $opt{to_name}, backend_id => $journey->{backend_id} );
-			if ( not $to_station ) {
-				die("Unbekannter Zielbahnhof\n");
+		elsif (exists $opt{time_quality}) {
+			die "Zeitqualität kann nur bei manuellen Fahrten geändert werden.\n";
+		}
+		my %fresh = %$journey;
+		my %stations;
+		for my $field (
+			['from_name', 'checkin_station_id', 0x0004, 'Startbahnhof'],
+			['to_name', 'checkout_station_id', 0x0400, 'Zielbahnhof']
+		) {
+			my ($key, $column, $flag, $label) = @$field;
+			next unless exists $opt{$key};
+			my $station = $self->{stations}->search($opt{$key},
+				backend_id => $journey->{backend_id}, db => $db);
+			die "Unbekannter $label\n" unless $station;
+			my $end = $key eq 'from_name' ? 'from' : 'to';
+			$fresh{"${end}_eva"} = $station->{eva};
+			$fresh{$key} = $station->{name};
+			$stations{$end} = $station;
+			$changes{$column} = $station->{eva};
+			$edited |= $flag;
+		}
+		for my $field (
+			['sched_departure', 'sched_departure', 0x0001],
+			['rt_departure', 'real_departure', 0x0002],
+			['sched_arrival', 'sched_arrival', 0x0100],
+			['rt_arrival', 'real_arrival', 0x0200],
+			['cancelled', 'cancelled', 0x0020]
+		) {
+			my ($key, $column, $flag) = @$field;
+			next unless exists $opt{$key};
+			$changes{$column} = $opt{$key};
+			$edited |= $flag;
+		}
+		my $geometry_edit = exists $opt{route} || %stations;
+		my $time_edit = 0;
+		for my $pair ([sched_dep_ts => 'sched_departure'], [rt_dep_ts => 'rt_departure'],
+			[sched_arr_ts => 'sched_arrival'], [rt_arr_ts => 'rt_arrival']) {
+			if (exists $opt{$pair->[1]}) {
+				$fresh{$pair->[0]} = $opt{$pair->[1]}->epoch;
+				$time_edit = 1;
 			}
-			$rows = $db->update(
-				'journeys',
-				{
-					checkout_station_id => $to_station->{eva},
-					edited              => $journey->{edited} | 0x0400,
-				},
-				{
-					id => $journey_id,
-				}
-			)->rows;
 		}
-		if ( exists $opt{sched_departure} ) {
-			$rows = $db->update(
-				'journeys',
-				{
-					sched_departure => $opt{sched_departure},
-					edited          => $journey->{edited} | 0x0001,
-				},
-				{
-					id => $journey_id,
-				}
-			)->rows;
-		}
-		if ( exists $opt{rt_departure} ) {
-			$rows = $db->update(
-				'journeys',
-				{
-					real_departure => $opt{rt_departure},
-					edited         => $journey->{edited} | 0x0002,
-				},
-				{
-					id => $journey_id,
-				}
-			)->rows;
-
-			# stats are partitioned by rt_departure -> both the cache for
-			# the old value (see bottom of this function) and the new value
-			# (here) must be invalidated.
-			$self->stats_cache->invalidate(
-				ts  => $opt{rt_departure},
-				db  => $db,
-				uid => $uid,
-			);
-		}
-		if ( exists $opt{sched_arrival} ) {
-			$rows = $db->update(
-				'journeys',
-				{
-					sched_arrival => $opt{sched_arrival},
-					edited        => $journey->{edited} | 0x0100,
-				},
-				{
-					id => $journey_id,
-				}
-			)->rows;
-		}
-		if ( exists $opt{rt_arrival} ) {
-			$rows = $db->update(
-				'journeys',
-				{
-					real_arrival => $opt{rt_arrival},
-					edited       => $journey->{edited} | 0x0200,
-				},
-				{
-					id => $journey_id,
-				}
-			)->rows;
-		}
-		if ( exists $opt{route} ) {
-
-			# If $opt{route} is a subset of $journey->{route}, we can recycle all data
-			my @new_route;
-			my $new_route_i = 0;
-			for my $old_route_i ( 0 .. $#{ $journey->{route} } ) {
-				if ( $journey->{route}[$old_route_i][0] eq
-					$opt{route}[$new_route_i] )
-				{
-					$new_route_i += 1;
-					push( @new_route, $journey->{route}[$old_route_i] );
+		if ($geometry_edit) {
+			my @names = exists $opt{route} ? @{$opt{route}} : map { $_->[0] } @{$journey->{route}};
+			# A manually entered two-stop route has no other passenger stops
+			# to preserve. When only an endpoint is edited, update that stop
+			# automatically. For longer routes require an explicit valid list.
+			if (!exists $opt{route} && $journey->{is_manual} && @names == 2) {
+				my ($start, $end) = $self->get_route_indexes($journey);
+				if ($start == 0 && $end == 1) {
+					$names[0] = $stations{from}{name} if $stations{from};
+					$names[1] = $stations{to}{name} if $stations{to};
 				}
 			}
-
-			# Otherwise, fetch stop IDs so that polylines remain usable
-			if ( @new_route != @{ $opt{route} } ) {
-				my %stop
-				  = map { $_->{name} => $_ } $self->{stations}->get_by_names(
-					backend_id => $journey->{backend_id},
-					names      => [ $opt{route} ]
-				  );
-				@new_route = map {
-					[
-						$_,
-						$stop{$_}{eva},
-						defined $stop{$_}{eva}
-						? {
-							lat => $stop{$_}{lat},
-							lon => $stop{$_}{lon}
-						  }
-						: {}
-					]
-				} @{ $opt{route} };
+			die "Die Fahrt benötigt mindestens zwei Halte.\n" if @names < 2;
+			die "Die Fahrt hat mehr als 199 Halte.\n" if @names > 199;
+			if (exists $opt{route} || join("\n", @names) ne
+				join("\n", map { $_->[0] } @{$journey->{route}})) {
+				my %by_name = map { $_->{name} => $_ } $self->{stations}->get_by_names(
+					backend_id => $journey->{backend_id}, names => \@names, db => $db);
+				for my $station (values %stations) { $by_name{$station->{name}} = $station; }
+				$fresh{route} = reconcile_route($journey->{route}, \@names, sub {
+					my ($name) = @_;
+					my $stop = $by_name{$name};
+					die "Unbekannter Unterwegshalt: $name\n" unless $stop;
+					return [$stop->{name}, $stop->{eva}, {lat => $stop->{lat}, lon => $stop->{lon}}];
+				});
+				$changes{route} = JSON->new->encode($fresh{route});
+				$edited |= 0x0010;
 			}
-
-			$rows = $db->update(
-				'journeys',
-				{
-					route  => JSON->new->encode( \@new_route ),
-					edited => $journey->{edited} | 0x0010,
-				},
-				{
-					id => $journey_id,
-				}
-			)->rows;
 		}
-		if ( exists $opt{cancelled} ) {
-			$rows = $db->update(
-				'journeys',
-				{
-					cancelled => $opt{cancelled},
-					edited    => $journey->{edited} | 0x0020,
-				},
-				{
-					id => $journey_id,
-				}
-			)->rows;
+		if ($time_edit && !$geometry_edit && $journey->{is_manual}) {
+			my ($old_start, $old_end) = $self->get_route_indexes($journey);
+			my ($new_start, $new_end) = $self->get_route_indexes(\%fresh);
+			# A different already identifiable occurrence is a real change
+			# of the ridden section, not a pure timetable shift.
+			my $shifted = ($old_start >= 0 && $old_end > $old_start
+				&& ($new_start < 0 || $new_end <= $new_start
+					|| ($old_start == $new_start && $old_end == $new_end)))
+			  ? shift_route_times($journey, \%fresh) : undef;
+			if ($shifted) {
+				$fresh{route} = $shifted;
+				$changes{route} = JSON->new->encode($shifted);
+			}
 		}
-		if ( exists $opt{comment} ) {
+		if ($geometry_edit || $time_edit) {
+			my ($start, $end) = $self->get_route_indexes(\%fresh);
+			# Reject a newly inconsistent list instead of saving a journey
+			# which cannot be reconstructed or exported. An old invalid
+			# route must not prevent ordinary time/comment repairs.
+			my ($old_start, $old_end) = $self->get_route_indexes($journey);
+			if (($geometry_edit || ($old_start >= 0 && $old_end > $old_start))
+				&& ($start < 0 || $end <= $start)) {
+				die "Start und Ziel müssen in Fahrtrichtung eindeutig im Fahrweg vorkommen. Bitte prüfe die Halteliste.\n";
+			}
+		}
+		if (exists $opt{comment}) {
 			$journey->{user_data}{comment} = $opt{comment};
-			$rows = $db->update(
-				'journeys',
-				{
-					user_data => JSON->new->encode( $journey->{user_data} ),
-				},
-				{
-					id => $journey_id,
-				}
-			)->rows;
+			$changes{user_data} = JSON->new->encode($journey->{user_data});
 		}
-		if ( not defined $rows ) {
-			die("Invalid update key\n");
-		}
-	};
+		die "Invalid update key\n" unless %changes;
+		$changes{edited} = $edited;
+		my $rows = $db->update('journeys', \%changes, {id => $id, user_id => $uid})->rows;
+		die "Journey not found\n" unless $rows == 1;
 
-	if ($@) {
-		$self->{log}->error("update($journey_id): $@");
-		return "update($journey_id): $@";
+		# An OSM track and its saved corrections describe a specific route and
+		# ridden section. Do not retain it after a change to that signature.
+		# Backend tracks and user-uploaded GPX data are not reconstructed
+		# guesses and must not be discarded here. Keep the shared polyline row.
+		if ($geometry_edit || $time_edit) {
+			my $osm_track = $db->query(q{
+				select p.id from journeys j join polylines p on p.id = j.polyline_id
+				where j.user_id = ? and j.id = ? and p.source = 'osm'
+			}, $uid, $id)->hash;
+			if ($osm_track) {
+				my $fresh = $self->get_single(db => $db, uid => $uid, journey_id => $id);
+				die "Journey not found\n" unless $fresh;
+				my $old_signature = route_signature($journey, $self->get_route_indexes($journey));
+				my $new_signature = route_signature($fresh, $self->get_route_indexes($fresh));
+				if (!defined $old_signature or !defined $new_signature
+					or $old_signature ne $new_signature) {
+					$self->set_polyline_id(db => $db, uid => $uid, journey_id => $id,
+						polyline_id => undef, edited => $edited & ~0x0040);
+				}
+			}
+		}
+
+		# Recompute distances only once, after all changes. The current
+		# period is invalidated by update_distances; moving the real
+		# departure requires invalidating the old period as well.
+		die "Could not update journey distances\n" unless
+		  $self->update_distances(db => $db, uid => $uid, journey_id => $id);
+		if (exists $opt{rt_departure}
+			&& ($journey->{rt_departure}->year != $opt{rt_departure}->year
+			    || $journey->{rt_departure}->month != $opt{rt_departure}->month)) {
+			$self->stats_cache->invalidate(ts => $journey->{rt_departure}, db => $db, uid => $uid);
+		}
+		1;
+	};
+	if (!$ok) {
+		$self->{log}->error("update($id): $@");
+		return "update($id): $@";
 	}
-	if ( $rows == 1 ) {
-		$self->stats_cache->invalidate(
-			ts  => $journey->{rt_departure},
-			db  => $db,
-			uid => $uid,
-		);
-		$self->update_distances(
-			db         => $db,
-			uid        => $uid,
-			journey_id => $journey_id
-		);
-		return undef;
-	}
-	return "update($journey_id): did not match any journey part";
+	$tx->commit if $tx;
+	return undef;
 }
 
 sub delete {
@@ -563,9 +587,14 @@ sub delete {
 	my $journey_id     = $opt{id};
 	my $checkin_epoch  = $opt{checkin};
 	my $checkout_epoch = $opt{checkout};
+	my $tx = $db->begin if $db->dbh->{AutoCommit};
+	return 'Journey not found' unless $db->query(
+		'select id from journeys where user_id = ? and id = ? for update', $uid, $journey_id
+	)->hash;
 
 	my @journeys = $self->get(
 		uid        => $uid,
+		db         => $db,
 		journey_id => $journey_id
 	);
 	if ( @journeys == 0 ) {
@@ -602,8 +631,10 @@ sub delete {
 	if ( $rows == 1 ) {
 		$self->stats_cache->invalidate(
 			ts  => epoch_to_dt( $journey->{rt_dep_ts} ),
+			db  => $db,
 			uid => $uid
 		);
+		$tx->commit if $tx;
 		return undef;
 	}
 	return sprintf( 'Deleted %d rows, expected 1', $rows );
@@ -617,23 +648,15 @@ sub pop {
 	my $db         = $opt{db};
 	my $journey_id = $opt{journey_id};
 
-	my $journey = $db->select(
-		'journeys',
-		'*',
-		{
-			user_id => $uid,
-			id      => $journey_id
-		}
-	)->hash;
-
-	$db->delete(
-		'journeys',
-		{
-			user_id => $uid,
-			id      => $journey_id
-		}
-	);
-
+	# Undo runs inside a transaction. Return the deleted version, rather
+	# than reading a row that a concurrent correction could still change.
+	my $journey = $db->query(q{
+		delete from journeys where user_id = ? and id = ?
+		returning *, extract(epoch from real_departure)::bigint as departure_epoch
+	}, $uid, $journey_id)->hash;
+	die 'Journey not found' unless $journey;
+	$self->stats_cache->invalidate(
+		ts => epoch_to_dt(delete $journey->{departure_epoch}), db => $db, uid => $uid);
 	return $journey;
 }
 
@@ -643,9 +666,18 @@ sub set_polyline {
 	my $uid      = $opt{uid};
 	my $db       = $opt{db} // $self->{pg}->db;
 	my $polyline = $opt{polyline};
+	my $tx = $db->begin if $db->dbh->{AutoCommit};
+	die 'Journey not found' unless $db->query(
+		'select id from journeys where user_id = ? and id = ? for update',
+		$uid, $opt{journey_id}
+	)->hash;
 
 	my $from_eva = $opt{from_eva};
 	my $to_eva   = $opt{to_eva};
+	my $source   = $opt{source} // 'backend';
+	my $source_metadata = $opt{source_metadata}
+	  ? JSON->new->encode( $opt{source_metadata} )
+	  : undef;
 
 	my $polyline_str = JSON->new->encode($polyline);
 
@@ -656,6 +688,10 @@ sub set_polyline {
 			origin_eva      => $from_eva,
 			destination_eva => $to_eva,
 			polyline        => $polyline_str,
+			source          => $source,
+			# Equal geometry must not silently acquire or lose another
+			# journey's correction waypoints. JSONB compares semantically.
+			source_metadata => $source_metadata,
 		},
 		{ limit => 1 }
 	);
@@ -670,7 +706,9 @@ sub set_polyline {
 			{
 				origin_eva      => $from_eva,
 				destination_eva => $to_eva,
-				polyline        => $polyline_str
+				polyline        => $polyline_str,
+				source          => $source,
+				source_metadata => $source_metadata
 			},
 			{ returning => 'id' }
 		)->hash->{id};
@@ -683,18 +721,54 @@ sub set_polyline {
 			journey_id  => $opt{journey_id},
 			edited      => $opt{edited},
 		);
-		$self->stats_cache->invalidate(
-			ts  => epoch_to_dt( $opt{stats_ts} ),
-			db  => $db,
-			uid => $uid
-		);
 	}
 
-	$self->update_distances(
+	die 'Could not update polyline distances' unless $self->update_distances(
 		db         => $db,
 		uid        => $uid,
 		journey_id => $opt{journey_id}
 	);
+	$tx->commit if $tx;
+}
+
+# Reuse only an explicitly selected owned OSM journey, not a guessed
+# historical route. The caller must be in the transaction creating the target.
+sub reuse_osm_polyline {
+	my ($self, %opt) = @_;
+	my ($db, $uid, $from, $to) = @opt{qw(db uid source_id journey_id)};
+	return 0 if not defined $from or $from !~ /\A[1-9][0-9]{0,9}\z/
+	  or $from > 2147483647 or $from == $to;
+
+	my $rows = $db->query(q{
+		select j.id, j.polyline_id, p.source, p.source_metadata
+		from journeys j left join polylines p on p.id = j.polyline_id
+		where j.user_id = ? and j.id in (?, ?) and not j.cancelled
+			and j.train_id = 'manual'
+		order by j.id for update of j
+	}, $uid, $from, $to)->expand->hashes->to_array;
+	my %rows = map { $_->{id} => $_ } @$rows;
+	return 0 if not $rows{$from} or not $rows{$to}
+	  or ($rows{$from}{source} // '') ne 'osm' or $rows{$to}{polyline_id};
+
+	my $previous = $self->get_single(db => $db, uid => $uid,
+		journey_id => $from, with_polyline => 1);
+	my $journey = $self->get_single(db => $db, uid => $uid,
+		journey_id => $to, with_polyline => 1);
+	return 0 if not $previous or not $journey;
+	my ($old_start, $old_end) = $self->get_route_indexes($previous);
+	my ($new_start, $new_end) = $self->get_route_indexes($journey);
+	my $old_signature = route_signature($previous, $old_start, $old_end);
+	my $new_signature = route_signature($journey, $new_start, $new_end);
+	return 0 if not defined $old_signature or not defined $new_signature
+	  or $old_signature ne $new_signature
+	  or not ridden_coordinates($previous, $old_start, $old_end, ($rows{$from}{source_metadata} // {})->{route_scope});
+
+	$self->set_polyline_id(db => $db, uid => $uid, journey_id => $to,
+		polyline_id => $rows{$from}{polyline_id},
+		edited => ($journey->{edited} // 0) | 0x0040);
+	die 'Could not update reused polyline distances' unless
+	  $self->update_distances(db => $db, uid => $uid, journey_id => $to);
+	return 1;
 }
 
 sub set_polyline_id {
@@ -1282,7 +1356,7 @@ sub sanity_check {
 	{
 		return 'Die Fahrt ist länger als drei Tage.';
 	}
-	if ( $journey->{kmh_route} > 2000 or $journey->{kmh_beeline} > 2000 ) {
+	if ( ($journey->{kmh_route} // 0) > 2000 or ($journey->{kmh_beeline} // 0) > 2000 ) {
 		return 'Die berechnete Geschwindigkeit beträgt über 2000 km/h.'
 		  . ' Das wirkt unrealistisch.';
 	}
@@ -1306,193 +1380,45 @@ sub sanity_check {
 
 sub get_route_indexes {
 	my ( $self, $journey ) = @_;
-	my $route_ref = $journey->{route};
-	my $from_ts   = $journey->{sched_dep_ts} // $journey->{rt_dep_ts};
-	my $to_ts     = $journey->{sched_arr_ts} // $journey->{rt_arr_ts};
-
-	# A trip may pass the same stop multiple times.
-	# Thus, two criteria must be met to select the start/end of the actual route:
-	# * stop name or ID matches, and
-	# * one of:
-	#   - arrival/departure time at the stop matches, or
-	#   - the stop does not have arrival/departure time
-	# In the latter case, we still face the risk of selecting the wrong
-	# start/end stop. However, we have no way of finding the right one. As the
-	# majority of trips do not pass the same stop multiple times, it's better
-	# to risk having a few inaccurate distances than not calculating the
-	# distance for any journey that lacks sched_dep/rt_dep or
-	# sched_from/rt_from.
-
-	my $route_start = first_index {
-		(
-			(
-				     $_->[1] and $_->[1] == $journey->{from_eva}
-				  or $_->[0] eq $journey->{from_name}
-			)
-			  and ( not( defined $_->[2]{sched_dep} or defined $_->[2]{rt_dep} )
-				or ( $_->[2]{sched_dep} // $_->[2]{rt_dep} ) == $from_ts )
-		)
-	}
-	@{$route_ref};
-
-	# Here, we need to use last_index. In case of ring lines, the first index
-	# will not have sched_arr/rt_arr set, but we should not select it as route
-	# end...
-	my $route_end = last_index {
-		(
-			(
-				     $_->[1] and $_->[1] == $journey->{to_eva}
-				  or $_->[0] eq $journey->{to_name}
-			)
-			  and ( not( defined $_->[2]{sched_arr} or defined $_->[2]{rt_arr} )
-				or ( $_->[2]{sched_arr} // $_->[2]{rt_arr} )
-				== ( $to_ts // 0 ) )
-		)
-	}
-	@{$route_ref};
-
-	return ( $route_start, $route_end );
+	return route_indexes($journey);
 }
 
 sub get_travel_distance {
 	my ( $self, $journey ) = @_;
 
-	my $from         = $journey->{from_name};
-	my $from_eva     = $journey->{from_eva};
-	my $from_latlon  = $journey->{from_latlon};
-	my $from_ts      = $journey->{sched_dep_ts} // $journey->{rt_dep_ts};
-	my $to           = $journey->{to_name};
-	my $to_eva       = $journey->{to_eva};
-	my $to_latlon    = $journey->{to_latlon};
-	my $to_ts        = $journey->{sched_arr_ts} // $journey->{rt_arr_ts};
-	my $route_ref    = $journey->{route};
-	my $polyline_ref = $journey->{polyline};
+	my $geo = GIS::Distance->new();
+	my $distance_beeline = $geo->distance_metal(
+		@{$journey->{from_latlon}}, @{$journey->{to_latlon}} );
+	my ($start, $end) = $self->get_route_indexes($journey);
+	@{$journey}{qw(route_dep_index route_arr_index)} = ($start, $end);
+	delete @{$journey}{qw(poly_dep_index poly_arr_index)};
+	return (0, 0, $distance_beeline) if $start < 0 || $end <= $start;
 
-	if ( not $to ) {
-		$self->{log}
-		  ->warn("Journey $journey->{id} has no to_name for EVA $to_eva");
-	}
-
-	if ( not $from ) {
-		$self->{log}
-		  ->warn("Journey $journey->{id} has no from_name for EVA $from_eva");
-	}
-
-	# Work around inconsistencies caused by a multiple EVA IDs mapping to the same station name
-	if (
-		@{ $polyline_ref // [] }
-		and not List::MoreUtils::any { $_->[2] and $_->[2] == $from_eva }
-		@{ $polyline_ref // [] }
-	  )
-	{
-		$self->{log}->debug(
-"Journey $journey->{id} from_eva ($from_eva) is not part of polyline"
-		);
-		for my $entry ( @{$route_ref} ) {
-			if ( $entry->[0] eq $from and $entry->[1] ) {
-				$from_eva = $entry->[1];
-				$self->{log}->debug("... setting to $from_eva");
-				last;
-			}
-		}
-	}
-	if (
-		@{ $polyline_ref // [] }
-		and not List::MoreUtils::any { $_->[2] and $_->[2] == $to_eva }
-		@{ $polyline_ref // [] }
-	  )
-	{
-		$self->{log}->debug(
-			"Journey $journey->{id} to_eva ($to_eva) is not part of polyline");
-		for my $entry ( @{$route_ref} ) {
-			if ( $entry->[0] eq $to and $entry->[1] ) {
-				$to_eva = $entry->[1];
-				$self->{log}->debug("... setting to $to_eva");
-				last;
-			}
-		}
-	}
-
-	my $distance_polyline     = 0;
-	my $distance_intermediate = 0;
-	my $geo                   = GIS::Distance->new();
-	my $distance_beeline
-	  = $geo->distance_metal( @{$from_latlon}, @{$to_latlon} );
-
-	my ( $route_start, $route_end ) = $self->get_route_indexes($journey);
-
-	if ( not( defined $route_start and defined $route_end ) ) {
-		return ( 0, 0, $distance_beeline );
-	}
-
-	my %seen;
-	for my $stop ( @{$route_ref} ) {
-		if ( not defined $stop->[1] ) {
-			return ( 0, 0, $distance_beeline );
-		}
-		$seen{ $stop->[1] } //= 1;
-		$stop->[2]{n} = $seen{ $stop->[1] };
-		$seen{ $stop->[1] } += 1;
-	}
-
-	# Assumption: polyline entries are always [lat, lon] or [lat, lon, stop ID]
-	%seen = ();
-	for my $entry ( @{ $polyline_ref // [] } ) {
-		if ( $entry->[2] ) {
-			$seen{ $entry->[2] } //= 1;
-			$entry->[3] = $seen{ $entry->[2] };
-			$seen{ $entry->[2] } += 1;
-		}
-	}
-
-	$journey->{route_dep_index} = $route_start;
-	$journey->{route_arr_index} = $route_end;
-
-	my @route = @{$route_ref}[ $route_start .. $route_end ];
-
-	if ( not @route ) {
-		return ( 0, 0, $distance_beeline );
-	}
-
-	# Just like the route, the polyline may contain the same stop more than
-	# once. So we need to select based on the seen counter.
-	my $poly_start = first_index {
-		$_->[2] and $_->[2] == $from_eva and $_->[3] == $route[0][2]{n}
-	}
-	@{ $polyline_ref // [] };
-	my $poly_end = first_index {
-		$_->[2] and $_->[2] == $to_eva and $_->[3] == $route[-1][2]{n}
-	}
-	@{ $polyline_ref // [] };
-
-	if ( defined $poly_start and defined $poly_end ) {
-		$journey->{poly_dep_index} = $poly_start;
-		$journey->{poly_arr_index} = $poly_end;
-		my @polyline     = @{$polyline_ref}[ $poly_start .. $poly_end ];
-		my $prev_station = shift @polyline;
-		for my $station (@polyline) {
+	my $distance_polyline = 0;
+	if (my $indices = ride_polyline_indices($journey, $start, $end)) {
+		@{$journey}{qw(poly_dep_index poly_arr_index)} = @$indices;
+		my $polyline = $journey->{polyline};
+		for my $i ($indices->[0] + 1 .. $indices->[1]) {
 			$distance_polyline += $geo->distance_metal(
-				$prev_station->[1], $prev_station->[0],
-				$station->[1],      $station->[0]
+				$polyline->[$i-1][1], $polyline->[$i-1][0],
+				$polyline->[$i][1], $polyline->[$i][0]
 			);
-			$prev_station = $station;
 		}
 	}
 
-	if ( defined $route[0][2]{lat} and defined $route[0][2]{lon} ) {
-		my $prev_station = shift @route;
-		for my $station (@route) {
-			if ( defined $station->[2]{lat} and defined $station->[2]{lon} ) {
-				$distance_intermediate += $geo->distance_metal(
-					$prev_station->[2]{lat}, $prev_station->[2]{lon},
-					$station->[2]{lat},      $station->[2]{lon}
-				);
-				$prev_station = $station;
-			}
+	my @ride = @{$journey->{route}}[$start .. $end];
+	my $distance_route = 0;
+	# Missing coordinates outside the ridden section are irrelevant;
+	# inside it, do not count a partial chain as the complete distance.
+	if (!grep { !defined $_->[2]{lat} || !defined $_->[2]{lon} } @ride) {
+		for my $i (1 .. $#ride) {
+			$distance_route += $geo->distance_metal(
+				$ride[$i-1][2]{lat}, $ride[$i-1][2]{lon},
+				$ride[$i][2]{lat}, $ride[$i][2]{lon}
+			);
 		}
 	}
-
-	return ( $distance_polyline, $distance_intermediate, $distance_beeline );
+	return ($distance_polyline, $distance_route, $distance_beeline);
 }
 
 sub grep_single {
@@ -1859,203 +1785,123 @@ sub compute_review {
 }
 
 sub compute_stats {
-	my ( $self, @journeys ) = @_;
-	my $km_route         = 0;
-	my $km_beeline       = 0;
-	my $min_travel_sched = 0;
-	my $min_travel_real  = 0;
-	my $delay_dep        = 0;
-	my $delay_arr        = 0;
-	my $interchange_real = 0;
-	my $num_trains       = 0;
-	my $num_journeys     = 0;
-	my @inconsistencies;
+	my ($self, @journeys) = @_;
+	return summarize_journeys(
+		sub { epoch_to_dt($_[0])->strftime('%d.%m.%Y %H:%M') }, @journeys
+	);
+}
 
-	my $next_departure = 0;
-	my $next_id;
-	my $next_train;
-
-	for my $journey (@journeys) {
-		$num_trains++;
-		$km_route   += $journey->{km_route}   // 0;
-		$km_beeline += $journey->{km_beeline} // 0;
-		if (    $journey->{sched_duration}
-			and $journey->{sched_duration} > 0 )
-		{
-			$min_travel_sched += $journey->{sched_duration} / 60;
-		}
-		if ( $journey->{rt_duration} and $journey->{rt_duration} > 0 ) {
-			$min_travel_real += $journey->{rt_duration} / 60;
-		}
-		if ( $journey->{sched_dep_ts} and $journey->{rt_dep_ts} ) {
-			$delay_dep
-			  += ( $journey->{rt_dep_ts} - $journey->{sched_dep_ts} ) / 60;
-		}
-		if ( $journey->{sched_arr_ts} and $journey->{rt_arr_ts} ) {
-			$delay_arr
-			  += ( $journey->{rt_arr_ts} - $journey->{sched_arr_ts} ) / 60;
-		}
-
-		# Note that journeys are sorted from recent to older entries
-		if (    $journey->{rt_arr_ts}
-			and $next_departure
-			and $next_departure - $journey->{rt_arr_ts} < ( 60 * 60 ) )
-		{
-			if ( $next_departure - $journey->{rt_arr_ts} < 0 ) {
-				push(
-					@inconsistencies,
-					{
-						conflict => {
-							train => (
-								$journey->{is_motis} ? '' : $journey->{type}
-							  )
-							  . ' '
-							  . ( $journey->{line} // $journey->{no} ),
-							arr => epoch_to_dt( $journey->{rt_arr_ts} )
-							  ->strftime('%d.%m.%Y %H:%M'),
-							id => $journey->{id},
-						},
-						ignored => {
-							train => $next_train,
-							dep   => epoch_to_dt($next_departure)
-							  ->strftime('%d.%m.%Y %H:%M'),
-							id => $next_id,
-						},
-					}
-				);
-			}
-			else {
-				$interchange_real
-				  += ( $next_departure - $journey->{rt_arr_ts} ) / 60;
-			}
-		}
-		else {
-			$num_journeys++;
-		}
-		$next_departure = $journey->{rt_dep_ts};
-		$next_id        = $journey->{id};
-		$next_train
-		  = ( $journey->{is_motis} ? '' : $journey->{type} ) . ' '
-		  . ( $journey->{line} // $journey->{no} ),;
-	}
-	my $ret = {
-		km_route             => $km_route,
-		km_beeline           => $km_beeline,
-		num_trains           => $num_trains,
-		num_journeys         => $num_journeys,
-		min_travel_sched     => $min_travel_sched,
-		min_travel_real      => $min_travel_real,
-		min_interchange_real => $interchange_real,
-		delay_dep            => $delay_dep,
-		delay_arr            => $delay_arr,
-		inconsistencies      => \@inconsistencies,
+# Monthly/yearly totals need no route JSON, geometry, station joins or
+# DateTime objects per journey. Use the existing (user_id, real_departure)
+# index directly, and keep the full model only for the year-in-review.
+sub get_stat_entries {
+	my ($self, $db, $uid, $start, $end) = @_;
+	my $sql = q{
+		select j.id, j.train_type as type, j.train_line as line, j.train_no as "no",
+			b.motis as is_motis, j.cancelled, j.train_id = 'manual' as is_manual,
+			extract(epoch from j.sched_departure)::bigint as sched_dep_ts,
+			extract(epoch from j.sched_arrival)::bigint as sched_arr_ts,
+			extract(epoch from j.real_departure)::bigint as rt_dep_ts,
+			extract(epoch from j.real_arrival)::bigint as rt_arr_ts,
+			coalesce(j.distance_polyline, j.distance_route, j.distance_beeline) / 1000.0 as km_route,
+			j.distance_beeline / 1000.0 as km_beeline,
+			j.user_data->>'time_quality' as time_quality,
+			j.user_data->'time_comparison'->>'dep' as comparison_dep,
+			j.user_data->'time_comparison'->>'arr' as comparison_arr
+		from journeys j left join backends b on b.id = j.backend_id
+		where j.user_id = ? and not j.cancelled
 	};
-	for my $key (
-		qw(min_travel_sched min_travel_real min_interchange_real delay_dep delay_arr)
-	  )
-	{
-		my $strf_key = $key . '_strf';
-		my $value    = $ret->{$key};
-		$ret->{$strf_key} = q{};
-		if ( $ret->{$key} < 0 ) {
-			$ret->{$strf_key} .= '-';
-			$value *= -1;
-		}
-		$ret->{$strf_key} .= sprintf( '%02d:%02d', $value / 60, $value % 60 );
+	my @bind = ($uid);
+	if ($start && $end) {
+		$sql .= ' and j.real_departure >= to_timestamp(?) and j.real_departure < to_timestamp(?)';
+		push @bind, $start->epoch, $end->epoch;
 	}
-	return $ret;
+	$sql .= ' order by j.real_departure desc, j.id desc';
+	my @entries = $db->query($sql, @bind)->hashes->each;
+	for my $entry (@entries) {
+		$entry->{type} =~ s/\s+$//;
+		$entry->{user_data} = {
+			time_quality => delete $entry->{time_quality},
+			time_comparison => {
+				dep => delete $entry->{comparison_dep},
+				arr => delete $entry->{comparison_arr},
+			},
+		};
+	}
+	return @entries;
+}
+
+# Rank the same slim timestamp records used by statistics. Only resolve
+# station names and build DateTime objects for the displayed top 100 rides.
+sub get_ranked {
+	my ($self, %opt) = @_;
+	my $db = $opt{db} // $self->{pg}->db;
+	my @ranked = rank_history($opt{sort_by}, $opt{sort},
+		$self->get_stat_entries($db, $opt{uid}));
+	return unless @ranked;
+
+	my %destinations = map { $_->{journey_id} => $_->{arr_name} }
+		$db->select('journeys_str', [qw(journey_id arr_name)], {
+			user_id => $opt{uid}, cancelled => 0,
+			journey_id => {-in => [map { $_->{id} } @ranked]},
+		})->hashes->each;
+	for my $journey (@ranked) {
+		$journey->{to_name} = $destinations{$journey->{id}};
+		$journey->{sched_departure} = epoch_to_dt(
+			$journey->{sched_dep_ts} || $journey->{rt_dep_ts});
+	}
+	return grep { exists $destinations{$_->{id}} } @ranked;
 }
 
 sub get_stats {
 	my ( $self, %opt ) = @_;
-
-	$self->{log}->debug("get_stats");
-
 	if ( $opt{cancelled} ) {
-		$self->{log}
-		  ->warn('get_journey_stats called with illegal option cancelled => 1');
+		$self->{log}->warn('get_journey_stats called with illegal option cancelled => 1');
 		return {};
 	}
-
 	my $uid   = $opt{uid};
-	my $db    = $opt{db}    // $self->{pg}->db;
-	my $year  = $opt{year}  // 0;
+	my $db    = $opt{db} // $self->{pg}->db;
+	my $year  = $opt{year} // 0;
 	my $month = $opt{month} // 0;
+	my %cache_key = (uid => $uid, db => $db, year => $year, month => $month);
 
-	# Assumption: If the stats cache contains an entry it is up-to-date.
-	# -> Cache entries must be explicitly invalidated whenever the user
-	# checks out of a train or manually edits/adds a journey.
-
-	if (
-		not $opt{review}
-		and my $stats = $self->stats_cache->get(
-			uid   => $uid,
-			db    => $db,
-			year  => $year,
-			month => $month
-		)
-	  )
-	{
-		$self->{log}->debug("got cached journey stats for $year/$month");
-		return $stats;
+	if (!$opt{review}) {
+		my $cached = $self->stats_cache->get(%cache_key);
+		return $cached if $cached;
+	}
+	# On a cache miss, wait for an in-progress mutation and recheck. Normal
+	# reads are MVCC snapshots, so holding this lock never waits on a
+	# locked journey row. The writer invalidates after modifying the row.
+	my $tx = $db->begin if $db->dbh->{AutoCommit};
+	$self->stats_cache->lock_user($db, $uid);
+	if (!$opt{review}) {
+		my $cached = $self->stats_cache->get(%cache_key);
+		if ($cached) {
+			$tx->commit if $tx;
+			return $cached;
+		}
 	}
 
-	$self->{log}->debug("computing journey stats for $year/$month");
-
-	my $interval_start = DateTime->new(
-		time_zone => 'Europe/Berlin',
-		year      => 2000,
-		month     => 1,
-		day       => 1,
-		hour      => 0,
-		minute    => 0,
-		second    => 0,
-	);
-
-	# I wonder if people will still be traveling by train in the year 3000
-	my $interval_end = $interval_start->clone->add( years => 1000 );
-
-	if ( $opt{year} and $opt{month} ) {
-		$interval_start->set(
-			year  => $opt{year},
-			month => $opt{month}
-		);
-		$interval_end = $interval_start->clone->add( months => 1 );
+	my ($start, $end);
+	if ($year) {
+		$start = DateTime->new(time_zone => 'Europe/Berlin',
+			year => $year, month => $month || 1, day => 1);
+		$end = $start->clone;
+		$month ? $end->add(months => 1) : $end->add(years => 1);
 	}
-	elsif ( $opt{year} ) {
-		$interval_start->set( year => $opt{year} );
-		$interval_end = $interval_start->clone->add( years => 1 );
-	}
-
-	my @journeys = $self->get(
-		uid       => $uid,
-		cancelled => 0,
-		verbose   => 1,
-		after     => $interval_start,
-		before    => $interval_end
-	);
+	my @journeys = $opt{review}
+	  ? $self->get(db => $db, uid => $uid, cancelled => 0, summary => 'review',
+		after => $start, until => $end)
+	  : $self->get_stat_entries($db, $uid, $start, $end);
 	my $stats = $self->compute_stats(@journeys);
-
-	$self->stats_cache->add(
-		uid   => $uid,
-		db    => $db,
-		year  => $year,
-		month => $month,
-		stats => $stats
-	);
-
-	if ( $opt{review} ) {
-		my @cancelled_journeys = $self->get(
-			uid       => $uid,
-			cancelled => 1,
-			verbose   => 1,
-			after     => $interval_start,
-			before    => $interval_end
-		);
-		return ( $stats,
-			$self->compute_review( $stats, @journeys, @cancelled_journeys ) );
+	$self->stats_cache->add(%cache_key, stats => $stats);
+	if ($opt{review}) {
+		my @cancelled = $self->get(db => $db, uid => $uid, cancelled => 1,
+			summary => 'history', after => $start, until => $end);
+		$tx->commit if $tx;
+		return ($stats, $self->compute_review($stats, $year, @journeys, @cancelled));
 	}
-
+	$tx->commit if $tx;
 	return $stats;
 }
 

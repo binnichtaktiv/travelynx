@@ -534,7 +534,8 @@ sub get_by_name {
 sub get_by_names {
 	my ( $self, %opt ) = @_;
 
-	my @ret = $self->{pg}->db->select(
+	my $db = $opt{db} // $self->{pg}->db;
+	my @ret = $db->select(
 		'stations',
 		'*',
 		{
