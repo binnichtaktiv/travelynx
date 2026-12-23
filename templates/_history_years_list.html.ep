@@ -1,13 +1,23 @@
-<div class="row">
-	<div class="col s12">
-		<div class="collection">
-			% for my $year (journeys->get_years(uid => current_user->{id})) {
-				<a class="collection-item" href="/history/<%= $year->[0] %>"><%= $year->[1] %>
+% my @years = journeys->get_years(uid => current_user->{id});
+% if (@years) {
+	<ul class="tlx-history-period-list">
+		% for my $year (@years) {
+			<li>
+				<a class="tlx-history-period-link" href="/history/<%= $year->[0] %>">
+					<span class="tlx-history-period-label"><%= $year->[1] %>
+						% if (defined $year->[2]{num_trains}) {
+							<small><%= $year->[2]{num_trains} %> <%= $year->[2]{num_trains} == 1 ? 'Fahrt' : 'Fahrten' %></small>
+						% }
+					</span>
 					% if (defined $year->[2]{km_route}) {
-						<span class="secondary-content"><%= sprintf('%.f', $year->[2]{km_route}) %> km</span>
+						<span class="tlx-history-period-distance"><%= sprintf('%.f', $year->[2]{km_route}) %> km</span>
 					% }
+					<i class="material-icons" aria-hidden="true">chevron_right</i>
 				</a>
-			% }
-		</div>
-	</div>
-</div>
+			</li>
+		% }
+	</ul>
+% }
+% else {
+	<p>Noch keine Fahrten erfasst.</p>
+% }

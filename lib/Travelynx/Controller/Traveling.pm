@@ -1196,7 +1196,7 @@ sub commute {
 	my @journeys = $self->journeys->get(
 		uid           => $self->current_user->{id},
 		after         => $interval_start,
-		before        => $interval_end,
+		until         => $interval_end,
 		with_datetime => 1,
 	);
 
@@ -1295,22 +1295,22 @@ sub map_history {
 		time_zone => 'Europe/Berlin'
 	);
 
-	if ($filter_from) {
-		$filter_from = $parser->parse_datetime($filter_from);
+	# A malformed date must not become an unbounded history query or a 500.
+	for my $date ($filter_from, $filter_until) {
+		if (defined $date and length $date) {
+			my $parsed = $date =~ /\A\d{4}-\d{2}-\d{2}\z/
+			  && substr($date, 0, 4) < 2100
+			  && eval { $parser->parse_datetime($date) };
+			return $self->render('bad_request', message => 'Ungültiges Datum', status => 400)
+			  unless $parsed;
+			$date = $parsed;
+		}
+		else {
+			$date = undef;
+		}
 	}
-	else {
-		$filter_from = undef;
-	}
-
-	if ($filter_until) {
-		$filter_until = $parser->parse_datetime($filter_until)->set(
-			hour   => 23,
-			minute => 59,
-			second => 58
-		);
-	}
-	else {
-		$filter_until = undef;
+	if ($filter_from && $filter_until && $filter_from > $filter_until) {
+		return $self->render('bad_request', message => 'Ungültiger Zeitraum', status => 400);
 	}
 
 	my $year;
@@ -1329,7 +1329,7 @@ sub map_history {
 		uid           => $self->current_user->{id},
 		with_polyline => $with_polyline,
 		after         => $filter_from,
-		before        => $filter_until,
+		until         => $filter_until ? $filter_until->clone->add(days => 1) : undef,
 	);
 
 	if ($filter_type) {
@@ -1369,30 +1369,18 @@ sub map_history {
 sub sorted_history {
 	my ($self) = @_;
 
-	if ( not $self->param('sort_by') ) {
-		$self->param( sort_by => 'delay-arr' );
-	}
-	if ( not $self->param('sort_order') ) {
-		$self->param( sort_order => 'desc' );
-	}
+	my $sort_by = $self->param('sort_by') // 'delay-arr';
+	$sort_by = 'delay-arr'
+		unless $sort_by =~ /\A(?:delay-arr|delay-dep|sched-duration|rt-duration)\z/;
+	my $sort_order = ($self->param('sort_order') // '') eq 'asc' ? 'asc' : 'desc';
+	$self->param(sort_by => $sort_by);
+	$self->param(sort_order => $sort_order);
+	my $key = $sort_by =~ tr{-}{_}r;
 
-	my $sort_by    = $self->param('sort_by');
-	my $sort_order = $self->param('sort_order');
-
-	my $key = 'delay_arr';
-	if ( $sort_by
-		=~ m{ ^ (?: delay-arr | delay-dep | sched-duration | rt-duration ) $ }x
-	  )
-	{
-		$key = $sort_by =~ tr{-}{_}r;
-	}
-
-	my @journeys = $self->journeys->get(
-		uid           => $self->current_user->{id},
-		with_datetime => 1,
-		limit         => 100,
-		sort          => $sort_order eq 'desc' ? 'desc' : 'asc',
-		sort_by       => $key,
+	my @journeys = $self->journeys->get_ranked(
+		uid     => $self->current_user->{id},
+		sort    => $sort_order,
+		sort_by => $key,
 	);
 
 	$self->render(
@@ -1560,7 +1548,7 @@ sub yearly_history {
 	# -> Limit time range to avoid accidental DoS.
 	if ( not( $year =~ m{ ^ [0-9]{4} $ }x and $year > 1990 and $year < 2100 ) )
 	{
-		$self->render( 'not_found', status => 404 );
+		$self->render( 'not_found', format => 'html', status => 404 );
 		return;
 	}
 	my $interval_start = DateTime->new(
@@ -1573,21 +1561,103 @@ sub yearly_history {
 		second    => 0,
 	);
 	my $interval_end = $interval_start->clone->add( years => 1 );
+	my $track_filter = $self->param('track') // 'all';
+	$track_filter = 'all' unless $track_filter =~ /\A(?:missing|present|incompatible)\z/;
 	@journeys = $self->journeys->get(
 		uid           => $self->current_user->{id},
 		after         => $interval_start,
-		before        => $interval_end,
+		until         => $interval_end,
 		sort          => 'asc',
-		with_datetime => 1
+		summary       => $json ? undef : 'history',
+		with_datetime => 1,
+		with_track_presence => $track_filter ne 'all',
 	);
 
-	if ( $filter and $filter eq 'single' ) {
+	my $query         = $self->param('q') // q{};
+	my $manual_filter = $self->param('manual') // 'all';
+	my $quality_filter = $self->param('quality') // 'all';
+	my $from_date = $self->param('from_date') // q{};
+	my $to_date = $self->param('to_date') // q{};
+	my $train_type_filter = lc( $self->param('train_type') // q{} );
+	my $completeness = $self->param('completeness') // 'all';
+	$query =~ s{^\s+|\s+$}{}g;
+	$manual_filter = 'all' unless $manual_filter =~ /\A(?:manual|tracked)\z/;
+	$quality_filter = 'all' unless $quality_filter =~ /\A(?:actual|timetable|estimated|unset)\z/;
+	$completeness = 'all' unless $completeness =~ /\A(?:complete|incomplete)\z/;
+	$from_date = '' unless $from_date =~ /\A[0-9]{4}-[0-9]{2}-[0-9]{2}\z/;
+	$to_date = '' unless $to_date =~ /\A[0-9]{4}-[0-9]{2}-[0-9]{2}\z/;
+	$train_type_filter =~ s{^\s+|\s+$}{}g;
+
+	if ($track_filter ne 'all') {
+		@journeys = grep {
+			my $state = $_->{has_track} ? 'usable' : 'missing';
+			# Distance is cached when the track is attached or edited.
+			# Only read geometry for a stored track with no usable distance.
+			if ($_->{has_track} && ($_->{distance_polyline} // 0) <= 0) {
+				my $full = $self->journeys->get_single(
+					uid => $self->current_user->{id}, journey_id => $_->{id},
+					with_polyline => 1,
+				);
+				$state = $full ? track_state($full, $self->journeys->get_route_indexes($full))
+					: 'incompatible';
+			}
+			$state eq ($track_filter eq 'present' ? 'usable' : $track_filter);
+		} @journeys;
+		delete $_->{has_track} for @journeys;
+	}
+	if ( $manual_filter =~ m{^(?:manual|tracked)$} ) {
+		@journeys = grep {
+			$manual_filter eq 'manual' ? $_->{is_manual} : not $_->{is_manual}
+		} @journeys;
+	}
+	if ( $quality_filter =~ m{^(?:actual|timetable|estimated|unset)$} ) {
+		@journeys = grep {
+			# Data-quality labels describe manually entered historical journeys.
+			my $quality = ( $_->{user_data} // {} )->{time_quality} // q{};
+			$_->{is_manual}
+				and ( $quality_filter eq 'unset' ? not $quality : $quality eq $quality_filter )
+		} @journeys;
+	}
+	if (length $query) {
+		@journeys = grep { history_matches_query($_, $query) } @journeys;
+	}
+	if ( $from_date =~ m{^\d{4}-\d{2}-\d{2}$} ) {
+		@journeys = grep { $_->{rt_departure}->ymd ge $from_date } @journeys;
+	}
+	if ( $to_date =~ m{^\d{4}-\d{2}-\d{2}$} ) {
+		@journeys = grep { $_->{rt_departure}->ymd le $to_date } @journeys;
+	}
+	if (length $train_type_filter) {
+		@journeys = grep { lc( $_->{type} // q{} ) eq $train_type_filter } @journeys;
+	}
+	if ( $completeness eq 'incomplete' ) {
+		@journeys = grep {
+			not $_->{from_name} or not $_->{to_name}
+				or not $_->{sched_departure}->epoch
+				or not $_->{sched_arrival}->epoch
+		} @journeys;
+	}
+	elsif ( $completeness eq 'complete' ) {
+		@journeys = grep {
+			$_->{from_name} and $_->{to_name}
+				and $_->{sched_departure}->epoch and $_->{sched_arrival}->epoch
+		} @journeys;
+	}
+
+	my $single_filter = ($filter // '') eq 'single';
+	if ($single_filter) {
 		@journeys = $self->journeys->grep_single(@journeys);
 	}
 
-	if ( not @journeys ) {
+	my $filter_active = length($query) || $manual_filter ne 'all'
+		|| $track_filter ne 'all' || $quality_filter ne 'all'
+		|| length($from_date) || length($to_date)
+		|| length($train_type_filter) || $completeness ne 'all' || $single_filter;
+
+	if (!@journeys && !$filter_active) {
 		$self->render(
 			'not_found',
+			format  => 'html',
 			status  => 404,
 			message => 'Keine Fahrten im angefragten Jahr gefunden.'
 		);
@@ -1597,7 +1667,7 @@ sub yearly_history {
 	my $stats = $self->journeys->get_stats(
 		uid  => $self->current_user->{id},
 		year => $year
-	);
+	) if $json || !$filter_active;
 
 	my $with_review;
 	my $now = $self->now;
@@ -1607,32 +1677,45 @@ sub yearly_history {
 
 	my %km_by_day;
 	for my $journey (@journeys) {
-		my $mmdd = $journey->{sched_departure}->strftime('%m/%d');
-		$km_by_day{$mmdd} += $journey->{distance} / 1e3;
+		my $mmdd = $journey->{rt_departure}->strftime('%m/%d');
+		$km_by_day{$mmdd} += ($journey->{distance} // 0) / 1e3;
 	}
 
-	$self->respond_to(
-		json => {
-			json => {
-				journeys   => [@journeys],
-				statistics => $stats
-			}
-		},
-		any => {
-			template    => 'history_by_year',
-			title       => "travelynx: $year",
-			journeys    => [@journeys],
-			km_by_day   => \%km_by_day,
-			year        => $year,
-			have_review => $with_review,
-			statistics  => $stats
-		}
+	if ($json) {
+		return $self->render(json => { journeys => [@journeys], statistics => $stats });
+	}
+	$self->render(
+		template    => 'history_by_year',
+		title       => "travelynx: $year",
+		journeys       => [@journeys],
+		km_by_day      => \%km_by_day,
+		year           => $year,
+		query           => $query,
+		manual_filter   => $manual_filter,
+		quality_filter   => $quality_filter,
+		from_date        => $from_date,
+		to_date          => $to_date,
+		train_type_filter => $train_type_filter,
+		completeness     => $completeness,
+		track_filter    => $track_filter,
+		single_filter   => $single_filter,
+		filter_active   => $filter_active ? 1 : 0,
+		have_review => $with_review,
+		statistics  => $stats
 	);
 
 }
 
 sub monthly_history {
 	my ($self) = @_;
+	$self->respond_to(
+		json => sub { $self->_monthly_history(1) },
+		any  => sub { $self->_monthly_history(0) },
+	);
+}
+
+sub _monthly_history {
+	my ($self, $json) = @_;
 	my $year   = $self->stash('year');
 	my $month  = $self->stash('month');
 	my @journeys;
@@ -1650,7 +1733,7 @@ sub monthly_history {
 			and $month < 13 )
 	  )
 	{
-		$self->render( 'not_found', status => 404 );
+		$self->render( 'not_found', format => 'html', status => 404 );
 		return;
 	}
 	my $interval_start = DateTime->new(
@@ -1666,14 +1749,16 @@ sub monthly_history {
 	@journeys = $self->journeys->get(
 		uid           => $self->current_user->{id},
 		after         => $interval_start,
-		before        => $interval_end,
+		until         => $interval_end,
 		sort          => 'asc',
+		summary       => $json ? undef : 'history',
 		with_datetime => 1
 	);
 
 	if ( not @journeys ) {
 		$self->render(
 			'not_found',
+			format  => 'html',
 			message => 'Keine Fahrten im angefragten Monat gefunden.',
 			status  => 404
 		);
@@ -1690,29 +1775,24 @@ sub monthly_history {
 
 	my %km_by_day;
 	for my $journey (@journeys) {
-		my $mmdd = $journey->{sched_departure}->strftime('%m/%d');
-		$km_by_day{$mmdd} += $journey->{distance} / 1e3;
+		my $mmdd = $journey->{rt_departure}->strftime('%m/%d');
+		$km_by_day{$mmdd} += ($journey->{distance} // 0) / 1e3;
 	}
 
-	$self->respond_to(
-		json => {
-			json => {
-				journeys   => [@journeys],
-				statistics => $stats
-			}
-		},
-		any => {
-			template    => 'history_by_month',
-			title       => "travelynx: $month_name $year",
-			journeys    => [@journeys],
-			km_by_day   => \%km_by_day,
-			year        => $year,
-			month       => $month,
-			month_name  => $month_name,
-			filter_from => $interval_start,
-			filter_to   => $interval_end->clone->subtract( days => 1 ),
-			statistics  => $stats
-		}
+	if ($json) {
+		return $self->render(json => { journeys => [@journeys], statistics => $stats });
+	}
+	$self->render(
+		template    => 'history_by_month',
+		title       => "travelynx: $month_name $year",
+		journeys    => [@journeys],
+		km_by_day   => \%km_by_day,
+		year        => $year,
+		month       => $month,
+		month_name  => $month_name,
+		filter_from => $interval_start,
+		filter_to   => $interval_end->clone->subtract( days => 1 ),
+		statistics  => $stats
 	);
 
 }

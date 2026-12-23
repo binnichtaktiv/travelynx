@@ -49,6 +49,9 @@
 				</tr>
 			</thead>
 			<tbody>
+				% if (!@{$journeys}) {
+					<tr><td colspan="3"><%= L('sorted-history.empty') %></td></tr>
+				% }
 				% for my $journey (@{$journeys}) {
 					% my $detail_link = '/journey/' . $journey->{id};
 					<tr>
@@ -59,10 +62,10 @@
 						</a></td>
 						<td>
 							% if ($sort_key =~ m{delay_}) {
-								%= sprintf('%+d',  $journey->{$sort_key} / 60)
+								%= sprintf('%+d',  $journey->{rank_value})
 							% }
 							% elsif ($sort_key =~ m{_duration}) {
-								%= sprintf('%02d:%02d',  $journey->{$sort_key} / 3600, ($journey->{$sort_key} % 3600) / 60)
+								%= sprintf('%02d:%02d',  $journey->{rank_value} / 3600, ($journey->{rank_value} % 3600) / 60)
 							% }
 						</td>
 					</tr>

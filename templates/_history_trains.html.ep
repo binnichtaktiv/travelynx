@@ -1,3 +1,4 @@
+% use Travelynx::Helper::JourneyDetails qw(journey_timing);
 <div class="row">
 	<div class="col s12">
 		<ul class="collection history">
@@ -7,13 +8,21 @@
 			% if (my $prefix = stash('link_prefix')) {
 				% $detail_link = $prefix . $travel->{id};
 			% }
-			% my $date = $travel->{sched_departure}->strftime($date_format);
+			% my $departure = param('cancelled') || !$travel->{rt_departure}->epoch ? $travel->{sched_departure} : $travel->{rt_departure};
+			% my $date = $departure->strftime($date_format);
+			% my $timing = journey_timing($travel);
+			% my $arrival = ((param('cancelled') && $travel->{sched_arrival}->epoch) || !$travel->{rt_arrival}->epoch) ? $travel->{sched_arrival} : $travel->{rt_arrival};
 			% if ($olddate ne $date) {
 				<li class="collection-item history-date-change">
 					<b><%= $date %></b>
-					% if (my $km = (stash('km_by_day') // {})->{$travel->{sched_departure}->strftime('%m/%d')}) {
-						<span style="float: right; font-weight: normal;"><%= sprintf('%.f km', $km) %></span>
-					% }
+					<span class="tlx-history-day-actions">
+						% if (stash('day_gpx')) {
+							<a class="tlx-history-day-gpx" href="<%= url_for('daily_gpx', date => $departure->ymd, format => 'gpx') %>" title="Alle Fahrten dieses Tages als GPX herunterladen" aria-label="Alle Fahrten am <%= $departure->strftime('%d.%m.%Y') %> als GPX herunterladen"><i class="material-icons" aria-hidden="true">file_download</i> GPX</a>
+						% }
+						% if (my $km = (stash('km_by_day') // {})->{$departure->strftime('%m/%d')}) {
+							<span><%= sprintf('%.f km', $km) %></span>
+						% }
+					</span>
 				</li>
 				% $olddate = $date
 			% }
@@ -42,14 +51,13 @@
 						<li class="order-asc">
 							<i class="material-icons tiny" aria-label="von">play_circle_filled</i>
 							<a href="<%= $detail_link %>" class="unmarked">
-							% if (param('cancelled')) {
-								%= $travel->{sched_departure}->strftime('%H:%M')
-							% }
-							% else {
-								<%= $travel->{rt_departure}->strftime('%H:%M') %>
-								% if ($travel->{delay_dep} and int($travel->{delay_dep} / 60)) {
-									(<%= sprintf('%+d', $travel->{delay_dep} / 60) %>)
+							% if ($departure->epoch) {
+								<%= $departure->strftime('%H:%M') %>
+								% if (!param('cancelled') && int($timing->{delay_dep} // 0)) {
+									(<%= sprintf('%+d', $timing->{delay_dep}) %>)
 								% }
+							% } else {
+								<i class="material-icons">timer_off</i>
 							% }
 							<strong><%= $travel->{from_name} %></strong>
 							</a>
@@ -57,18 +65,13 @@
 						<li class="order-asc">
 							<i class="material-icons tiny" aria-label="nach">radio_button_unchecked</i>
 							<a href="<%= $detail_link %>" class="unmarked">
-							% if (param('cancelled') and $travel->{sched_arrival}->epoch != 0) {
-								%= $travel->{sched_arrival}->strftime('%H:%M')
-							% }
-							% else {
-								% if ($travel->{rt_arrival}->epoch == 0 and $travel->{sched_arrival}->epoch == 0) {
-									<i class="material-icons">timer_off</i>
-								% } else {
-									%= $travel->{rt_arrival}->strftime('%H:%M');
-									% if ($travel->{delay_arr} and int($travel->{delay_arr} / 60)) {
-										(<%= sprintf('%+d', $travel->{delay_arr} / 60) %>)
-									% }
+							% if ($arrival->epoch) {
+								<%= $arrival->strftime('%H:%M') %>
+								% if (!param('cancelled') && int($timing->{delay_arr} // 0)) {
+									(<%= sprintf('%+d', $timing->{delay_arr}) %>)
 								% }
+							% } else {
+								<i class="material-icons">timer_off</i>
 							% }
 							<strong><%= $travel->{to_name} %></strong>
 							</a>
@@ -78,18 +81,13 @@
 						<li class="order-desc">
 							<i class="material-icons tiny" aria-label="nach">radio_button_unchecked</i>
 							<a href="<%= $detail_link %>" class="unmarked">
-							% if (param('cancelled') and $travel->{sched_arrival}->epoch != 0) {
-								%= $travel->{sched_arrival}->strftime('%H:%M')
-							% }
-							% else {
-								% if ($travel->{rt_arrival}->epoch == 0 and $travel->{sched_arrival}->epoch == 0) {
-									<i class="material-icons">timer_off</i>
-								% } else {
-									%= $travel->{rt_arrival}->strftime('%H:%M');
-									% if ($travel->{delay_arr} and int($travel->{delay_arr} / 60)) {
-										(<%= sprintf('%+d', $travel->{delay_arr} / 60) %>)
-									% }
+							% if ($arrival->epoch) {
+								<%= $arrival->strftime('%H:%M') %>
+								% if (!param('cancelled') && int($timing->{delay_arr} // 0)) {
+									(<%= sprintf('%+d', $timing->{delay_arr}) %>)
 								% }
+							% } else {
+								<i class="material-icons">timer_off</i>
 							% }
 							<strong><%= $travel->{to_name} %></strong>
 							</a>
@@ -97,14 +95,13 @@
 						<li class="order-desc">
 							<i class="material-icons tiny" aria-label="von">play_circle_filled</i>
 							<a href="<%= $detail_link %>" class="unmarked">
-							% if (param('cancelled')) {
-								%= $travel->{sched_departure}->strftime('%H:%M')
-							% }
-							% else {
-								<%= $travel->{rt_departure}->strftime('%H:%M') %>
-								% if ($travel->{delay_dep} and int($travel->{delay_dep} / 60)) {
-									(<%= sprintf('%+d', $travel->{delay_dep} / 60) %>)
+							% if ($departure->epoch) {
+								<%= $departure->strftime('%H:%M') %>
+								% if (!param('cancelled') && int($timing->{delay_dep} // 0)) {
+									(<%= sprintf('%+d', $timing->{delay_dep}) %>)
 								% }
+							% } else {
+								<i class="material-icons">timer_off</i>
 							% }
 							<strong><%= $travel->{from_name} %></strong>
 							</a>
