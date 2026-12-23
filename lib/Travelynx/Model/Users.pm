@@ -629,6 +629,7 @@ sub delete {
 		$tx = $db->begin;
 	}
 
+	die 'Account unavailable' unless $db->query('select id from users where id = ? for update', $uid)->hash;
 	my %res;
 
 	$res{tokens}    = $db->delete( 'tokens',            { user_id => $uid } );
@@ -638,6 +639,8 @@ sub delete {
 	$res{hooks}     = $db->delete( 'webhooks',          { user_id => $uid } );
 	$res{trwl}      = $db->delete( 'traewelling',       { user_id => $uid } );
 	$res{password}  = $db->delete( 'pending_passwords', { user_id => $uid } );
+	$res{mail}      = $db->delete( 'pending_mails', { user_id => $uid } );
+	$res{registration} = $db->delete( 'pending_registrations', { user_id => $uid } );
 	$res{relations} = $db->delete( 'relations',
 		[ { subject_id => $uid }, { object_id => $uid } ] );
 	$res{users} = $db->delete( 'users', { id => $uid } );
