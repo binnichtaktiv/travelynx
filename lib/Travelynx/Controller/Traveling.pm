@@ -1719,6 +1719,50 @@ sub monthly_history {
 
 }
 
+# Calendar day as displayed in the history (local departure, not arrival).
+# Use the same half-open range as monthly/yearly history, including DST days.
+sub daily_gpx {
+	my ($self) = @_;
+	$self->res->headers->cache_control('private, no-store');
+	my $date = $self->stash('date') // '';
+	my ($year, $month, $day) = $date =~ /\A([0-9]{4})-([0-9]{2})-([0-9]{2})\z/;
+	my $start;
+	if (defined $year && $year > 1990 && $year < 2100) {
+		$start = eval {
+			DateTime->new(year => $year, month => $month, day => $day,
+				time_zone => 'Europe/Berlin');
+		};
+	}
+	return $self->render(text => 'Datum ist nicht korrekt.', format => 'txt', status => 404)
+		unless $start;
+
+	my @journeys = $self->journeys->get(
+		uid           => $self->current_user->{id},
+		after         => $start,
+		until         => $start->clone->add(days => 1),
+		sort          => 'asc',
+		verbose       => 1,
+		with_datetime => 1,
+		with_polyline => 1,
+	);
+	return $self->render(text => 'Keine Fahrten an diesem Tag.', format => 'txt', status => 404)
+		unless @journeys;
+
+	my ($gpx, $error) = prepare_daily_gpx(\@journeys, $start);
+	return $self->render(text => $error, format => 'txt', status => 422) unless $gpx;
+
+	my $missing = grep { !$_->{cancelled}
+		&& track_state($_, $self->journeys->get_route_indexes($_)) eq 'missing' } @journeys;
+	if ($missing && ($self->param('allow_station_only') // '') ne '1') {
+		return $self->render(template => 'gpx_station_only', format => 'html',
+			title => 'GPX-Export', missing_count => $missing, date => $date, year => $year);
+	}
+
+	delete $self->stash->{layout};
+	$self->res->headers->content_disposition($gpx->{disposition});
+	return $self->render(template => 'polyline', format => 'gpx', tracks => $gpx->{tracks});
+}
+
 sub journey_details {
 	my ($self) = @_;
 	my $journey_id = $self->stash('id');

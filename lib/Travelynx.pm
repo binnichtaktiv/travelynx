@@ -3439,6 +3439,8 @@ sub startup {
 	$authed_r->get('/history/commute')->to('traveling#commute');
 	$authed_r->get('/history/map')->to('traveling#map_history');
 	$authed_r->get('/history/sorted')->to('traveling#sorted_history');
+	$authed_r->get( '/history/day/:date' => [ format => ['gpx'] ] )
+	  ->to('traveling#daily_gpx', format => undef)->name('daily_gpx');
 	$authed_r->get('/history/:year')->to('traveling#yearly_history');
 	$authed_r->get('/history/:year/review')->to('traveling#year_in_review');
 	$authed_r->get('/history/:year/:month')->to('traveling#monthly_history');

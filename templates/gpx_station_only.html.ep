@@ -1,0 +1,9 @@
+<h1>GPX-Export</h1>
+<div class="tlx-osm-notice">
+	<i class="material-icons" aria-hidden="true">info</i>
+	<span>Bei <%= $missing_count %> <%= $missing_count == 1 ? 'Fahrt fehlt' : 'Fahrten fehlt' %> der Streckenverlauf. Diese Fahrten werden im GPX nur durch direkte Linien zwischen den Stationen dargestellt.</span>
+</div>
+<div class="tlx-history-actions">
+	<a class="btn tlx-secondary" href="<%= url_for('/history/' . $year) %>">Zurück</a>
+	<a class="btn" href="<%= url_for('daily_gpx', date => $date, format => 'gpx')->query(allow_station_only => 1) %>"><i class="material-icons left" aria-hidden="true">file_download</i>Trotzdem herunterladen</a>
+</div>
