@@ -99,8 +99,9 @@ sub startup {
 		$self->secrets( $self->config->{secrets} );
 	}
 
+	$self->config->{version} ||= 'UNKNOWN';
 	chomp $self->config->{version};
-	$self->defaults( version => $self->config->{version} // 'UNKNOWN' );
+	$self->defaults( version => $self->config->{version} );
 
 	$self->config->{registration}{link}
 	  = '/register/' . ( 10 + int( rand(70) ) );
