@@ -28,11 +28,9 @@
 <div class="tlx-manual-card">
 	%= form_for '/journey/add' => (method => 'POST') => begin
 		%= csrf_field
-		% if (param('connect_from') or stash('connection_from')) {
-			<input type="hidden" name="connect_from" value="<%= param('connect_from') // stash('connection_from') %>">
-		% }
-		% if (param('repeat_from')) {
-			<input type="hidden" name="repeat_from" value="<%= param('repeat_from') %>">
+		% my $source = stash('journey_add_source') // {};
+		% for my $name (keys %$source) {
+			<input type="hidden" name="<%= $name %>" value="<%= $source->{$name} %>">
 		% }
 		<h2><%= L('ui.add-journey.template') %></h2>
 		<div class="row">
@@ -167,12 +165,10 @@
 
 <div class="tlx-manual-backend">
 	<%= L('ui.add-journey.active-data-backend') %>
-	% if (current_user->{backend_id}) {
-		<a href="/account/select_backend?redirect_to=<%= url_for('add_journey') %>" class="btn-flat"><%= current_user->{backend_name} %></a>
-	% }
-	% else {
-		<a href="/account/select_backend?redirect_to=<%= url_for('add_journey') %>" class="btn-flat">IRIS</a>
-	% }
+	% my $source = stash('journey_add_source') // {};
+	% my $return_url = url_for('add_journey');
+	% $return_url->query(%$source) if keys %$source;
+	<a href="<%= url_for('/account/select_backend')->query(redirect_to => $return_url->to_string) %>" class="btn-flat"><%= current_user->{backend_id} ? current_user->{backend_name} : 'IRIS' %></a>
 	<span class="grey-text"><%= L('ui.add-journey.the-backend-determines-which-stations-can-be-found') %></span>
 </div>
 

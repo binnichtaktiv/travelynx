@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../public/static/js/navigation.js'), 'utf8');
 const data = new Map();
 const origin = 'https://example.invalid';
-function page(pathname, {get = true, storage = true, type = 'navigate', state = null} = {}) {
+function page(pathname, {get = true, storage = true, type = 'navigate', state = null, backHref = '/history'} = {}) {
     const location = new URL(pathname, origin);
     const handlers = {};
     let backCalls = 0;
@@ -19,7 +19,7 @@ function page(pathname, {get = true, storage = true, type = 'navigate', state = 
         href: new URL(href, origin).href, target: attrs.target || '',
         hasAttribute: key => key in attrs
     });
-    const back = anchor('/history');
+    const back = anchor(backHref);
     vm.runInNewContext(source, {
         URL, location, history,
         document: {
@@ -83,6 +83,18 @@ p.click(p.anchor('/journey/42'));
 p.leave();
 p = page('/journey/42', {type: 'reload'});
 assert.equal(p.history.state, null, 'reload does not gain history state');
+for (const source of ['connect_from', 'repeat_from']) {
+    p = page('/journey/42');
+    p.click(p.anchor('/journey/add?' + source + '=42'));
+    p.leave();
+    assert.equal(data.size, 0, 'query form uses the explicit server return link');
+    p = page('/journey/add?' + source + '=42', {backHref: '/journey/42'});
+    assert.equal(p.click(p.back), false, 'source journey remains the normal link target');
+    assert.equal(p.back.href, origin + '/journey/42');
+    p = page('/journey/add', {get: false, backHref: '/journey/42'});
+    assert.equal(p.click(p.back), false, 'template POST response uses source journey link');
+    assert.equal(p.calls(), 0);
+}
 p = page('/account?token=secret');
 p.click(p.anchor('/history'));
 p.leave();

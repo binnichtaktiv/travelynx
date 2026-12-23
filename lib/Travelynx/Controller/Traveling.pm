@@ -21,6 +21,7 @@ use JSON::PP ();
 use Scalar::Util qw(blessed);
 use Travelynx::Helper::BackendError qw(backend_error_status);
 use Travelynx::Helper::GPXImport qw(parse_gpx match_gpx_stops resolve_gpx_scope);
+use Travelynx::Helper::Navigation qw(journey_add_source);
 use Travelynx::Helper::OSMConfig qw(rail_db_path);
 use Travelynx::Helper::GPXExport qw(prepare_gpx prepare_daily_gpx);
 use Travelynx::Helper::MapGeometry qw(track_state);
@@ -2381,9 +2382,10 @@ sub add_journey_form {
 
 	my $user = $self->current_user;
 	my $uid  = $user->{id};
-	my $repeat_from = $self->param('repeat_from') // '';
-	$repeat_from = undef if $repeat_from !~ /\A[1-9][0-9]{0,9}\z/
-	  or $repeat_from > 2147483647;
+	my %source = journey_add_source($self->param('connect_from'), $self->param('repeat_from'));
+	my $connect_from = $source{connect_from};
+	my $repeat_from = $source{repeat_from};
+	$self->stash(journey_add_source => \%source);
 	if ($repeat_from) {
 		$self->stash(repeat_osm => !!$self->osm_jobs->correction_track(
 			undef, $uid, $repeat_from, 0));
@@ -2400,10 +2402,10 @@ sub add_journey_form {
 
 	# A connection journey reuses only the previous destination and date.
 	# Train details and times deliberately remain empty.
-	if ( not $self->param('action') and $self->param('connect_from') ) {
+	if ( not $self->param('action') and $connect_from ) {
 		my $previous = $self->journeys->get_single(
 			uid           => $uid,
-			journey_id    => $self->param('connect_from'),
+			journey_id    => $connect_from,
 			with_datetime => 1,
 		);
 		if ($previous) {

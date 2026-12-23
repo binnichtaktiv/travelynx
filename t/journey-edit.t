@@ -157,7 +157,7 @@ $t->get_ok('/journey/1')
   ->content_like(qr{M.nster\(Westf\)Hbf})
   ->content_like(qr{Gelsenkirchen Hbf})
   ->content_like(qr{RE 11238})
-  ->content_like(qr{Linie 42})
+  ->text_like('#tlx-journey-title span', qr{\A\s*\(Linie 42\)\s*\z})
   ->content_like(qr{..:36})
   ->content_like(qr{..:34})
   ->content_like(qr{ca[.] 62 km})
@@ -177,7 +177,8 @@ $t->status_is(200)
   ->content_like(qr{M.nster\(Westf\)Hbf})
   ->content_like(qr{Gelsenkirchen Hbf})
   ->content_like(qr{RE 11238})
-  ->content_like(qr{Linie 42})
+  ->text_like('.tlx-edit-train strong', qr{RE\s+11238\s+\(Linie\s+42\)})
+  ->element_exists('a[data-navigation-back][href="/journey/1"]')
   ->content_like(qr{16.10.2018 ..:36})
   ->content_like(qr{16.10.2018 ..:34})
   ->content_like(qr{Original comment});
@@ -334,6 +335,36 @@ is_deeply($t->app->pg->db->select('journeys', '*',
 	{id => 1, user_id => $uid})->hash, $before_invalid_edit, 'invalid edit rolled back');
 $t->get_ok('/journey/1')->status_is(200)->content_like(qr{Original comment})
 	->content_unlike(qr{Do not save});
+
+# Keep the source journey across GET, POST and the backend selector.
+for my $source (qw(connect_from repeat_from)) {
+	my $entry = "/journey/add?$source=1";
+	$t->get_ok($entry)->status_is(200)
+		->element_exists('a[data-navigation-back][href="/journey/1"]')
+		->element_exists("input[type=hidden][name=$source][value='1']");
+	my $form_csrf = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+	my $backend_url = $t->tx->res->dom->at('.tlx-manual-backend a')->attr('href');
+	$t->get_ok($backend_url)->status_is(200)
+		->element_exists("a[data-navigation-back][href='$entry']");
+	$t->post_ok('/journey/add' => form => {
+		csrf_token => $form_csrf, $source => 1,
+		action => 'save_template', template_name => '',
+	})->status_is(200)
+		->element_exists('a[data-navigation-back][href="/journey/1"]')
+		->element_exists("input[type=hidden][name=$source][value='1']");
+	$t->post_ok('/journey/add' => form => {
+		csrf_token => $form_csrf, $source => 1, action => 'save_template',
+		template_name => "Navigation test $source", train => 'RE 42 11238',
+		dep_station => 'EMSTP', arr_station => 'EG',
+	})->status_is(200)
+		->element_exists('a[data-navigation-back][href="/journey/1"]')
+		->element_exists("input[type=hidden][name=$source][value='1']");
+}
+$t->get_ok('/journey/add?connect_from=invalid')->status_is(200)
+	->element_exists('a[data-navigation-back][href="/"]')
+	->element_exists_not('input[name=connect_from]');
+$t->get_ok('/journey/add')->status_is(200)
+	->element_exists('a[data-navigation-back][href="/"]');
 
 # The add form also inserts and calculates distances before sanity checking.
 # A rejected multi-day input must never leave a new journey behind.

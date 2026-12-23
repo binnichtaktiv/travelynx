@@ -2115,8 +2115,8 @@
 
 ### ui.journey-overview.line
 
-* de-DE: (Linie
-* en-US: (Line
+* de-DE: Linie
+* en-US: Line
 
 ### ui.journey-overview.check-in-by
 

@@ -3305,6 +3305,8 @@ sub startup {
 				authenticated => $self->is_user_authenticated,
 				redirect_to => $self->param('redirect_to'),
 				id => $self->param('journey_id') // $self->param('id'),
+				connect_from => $self->param('connect_from'),
+				repeat_from => $self->param('repeat_from'),
 				registration_path => ($self->app->config->{registration} // {})->{link},
 			);
 		}

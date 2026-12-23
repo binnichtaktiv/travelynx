@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 use Test::More;
-use Travelynx::Helper::Navigation qw(back_target);
+use Travelynx::Helper::Navigation qw(back_target journey_add_source);
 
 sub target { return back_target(shift, authenticated => 1, @_); }
 is(target('/'), undef, 'home has no parent');
@@ -27,6 +27,20 @@ for my $path (qw(/history/map /history/commute /history/sorted /cancelled /fgr /
 	is(target($path), '/history', "$path returns to history");
 }
 is(target('/journey/42/route-correction'), '/journey/42', 'route correction returns to journey');
+is(target('/journey/add'), '/', 'standalone entry returns to status');
+for my $source (qw(connect_from repeat_from)) {
+	is(target('/journey/add', $source => 42), '/journey/42', "$source returns to source journey");
+	is(target('/account/select_backend', redirect_to => "/journey/add?$source=42"),
+		"/journey/add?$source=42", "$source survives backend selection");
+	is(back_target('/journey/add', $source => 42), '/', "$source requires authentication");
+	for my $invalid ('', 0, '042', -1, '1.2', '2147483648', '999999999999', '//example.invalid', '42?token=secret') {
+		is(target('/journey/add', $source => $invalid), '/', "$source rejects invalid source ID");
+	}
+}
+is_deeply([journey_add_source(42, 43)], [connect_from => 42], 'connection has precedence');
+is_deeply([journey_add_source(undef, 43)], [repeat_from => 43], 'repetition is preserved');
+is_deeply([journey_add_source('invalid', '2147483648')], [], 'no invalid context is propagated');
+is(target('/journey/add', connect_from => 42, repeat_from => 43), '/journey/42', 'return target uses canonical source');
 is(target('/journey/edit', id => 42), '/journey/42', 'POST edit returns to journey');
 is(target('/journey/visibility', id => 42), '/journey/42', 'archived visibility returns to journey');
 is(target('/journey/visibility'), '/', 'live visibility returns to status');

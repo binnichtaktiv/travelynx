@@ -1344,7 +1344,7 @@ msgid "ui.journey-fields.cars"
 msgstr "– Wagen"
 
 msgid "ui.journey-overview.line"
-msgstr "(Linie"
+msgstr "Linie"
 
 msgid "ui.journey-overview.check-in-by"
 msgstr "Check-in von"

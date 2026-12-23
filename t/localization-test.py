@@ -36,6 +36,10 @@ class LocalizationTest(unittest.TestCase):
         self.assertTrue(all(self.de.values()))
         self.assertTrue(all(self.en.values()))
 
+    def test_train_line_label_has_no_parentheses(self):
+        self.assertEqual(self.de["ui.journey-overview.line"], "Linie")
+        self.assertEqual(self.en["ui.journey-overview.line"], "Line")
+
     def test_placeholder_parity(self):
         for key in self.de:
             if key.startswith(("ui.", "mail.")):

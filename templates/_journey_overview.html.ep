@@ -8,7 +8,7 @@
 		<div class="tlx-journey-heading">
 			<h1 id="tlx-journey-title"><%= $journey->{type} %> <%= $journey->{no} %>
 				% if ($journey->{line}) {
-					<span><%= L('ui.journey-overview.line') %> <%= $journey->{line} %>)</span>
+					<span>(<%= L('ui.journey-overview.line') %> <%= $journey->{line} %>)</span>
 				% }
 			</h1>
 			<p class="tlx-journey-checkin">

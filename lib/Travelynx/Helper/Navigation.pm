@@ -5,7 +5,19 @@ use warnings;
 use Exporter 'import';
 use Travelynx::Helper::Security qw(internal_redirect);
 
-our @EXPORT_OK = qw(back_target);
+our @EXPORT_OK = qw(back_target journey_add_source);
+
+# Only a valid journey ID can establish a return context. The connection
+# form takes precedence over repetition, matching the journey entry workflow.
+sub journey_add_source {
+	my ($connect_from, $repeat_from) = @_;
+	for my $source ([connect_from => $connect_from], [repeat_from => $repeat_from]) {
+		my $id = $source->[1];
+		return @$source if defined $id && !ref $id
+			&& $id =~ /\A[1-9][0-9]{0,9}\z/ && $id <= 2147483647;
+	}
+	return ();
+}
 
 sub back_target {
 	my ($path, %opt) = @_;
@@ -25,6 +37,10 @@ sub back_target {
 	return "/history/$1" if $path =~ m{\A/history/day/(\d{4})-\d{2}-\d{2}(?:\.gpx)?\z};
 	return '/history' if $path =~ m{\A/(?:history/|cancelled\z|fgr\z)};
 	return "/journey/$1" if $path =~ m{\A/journey/(\d+)/route-correction\z};
+	if ($path eq '/journey/add') {
+		my ($source, $id) = journey_add_source($opt{connect_from}, $opt{repeat_from});
+		return defined $id ? "/journey/$id" : '/';
+	}
 	if ($path eq '/journey/edit' || $path eq '/journey/visibility') {
 		return "/journey/$opt{id}" if defined $opt{id} && $opt{id} =~ /\A[0-9]+\z/;
 		return '/' if $path eq '/journey/visibility';
