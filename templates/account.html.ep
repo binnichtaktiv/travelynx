@@ -47,7 +47,6 @@
 % }
 
 % my $acc = current_user();
-% my $hook = users->get_webhook(uid => $acc->{id});
 % my $traewelling = traewelling->get(uid => $acc->{id});
 % my $use_history = users->use_history(uid => $acc->{id});
 <div class="row">
@@ -111,6 +110,8 @@
 					% }
 				</td>
 			</tr>
+			% unless (config->{disable_webhooks}) {
+			% my $hook = users->get_webhook(uid => $acc->{id});
 			<tr>
 				<th scope="row"><%= L('account.webhook') %></th>
 				<td>
@@ -129,6 +130,7 @@
 					% }
 				</td>
 			</tr>
+			% }
 			% if (config->{traewelling}{oauth}) {
 				<tr>
 					<th scope="row">Träwelling</th>

@@ -95,6 +95,9 @@ sub startup {
 
 	$self->plugin('Config');
 
+	# User-defined outbound requests are opt-in for this private fork.
+	$self->config->{disable_webhooks} //= 1;
+
 	if ( $self->config->{secrets} ) {
 		$self->secrets( $self->config->{secrets} );
 	}
@@ -1954,9 +1957,15 @@ sub startup {
 		'run_hook' => sub {
 			my ( $self, $uid, $reason, $callback ) = @_;
 
+			if ( $self->app->config->{disable_webhooks} ) {
+				$callback->() if $callback;
+				return;
+			}
 			my $hook = $self->users->get_webhook( uid => $uid );
 
-			if ( not $hook->{enabled} or not $hook->{url} =~ m{^ https?:// }x )
+			if ( not $hook->{enabled} or ($hook->{url} // '') !~ m{^ https?:// }x
+				or (ref $self->app->config->{allowed_webhook_urls} eq 'ARRAY'
+					&& !grep { $_ eq $hook->{url} } @{$self->app->config->{allowed_webhook_urls}}) )
 			{
 				if ($callback) {
 					&$callback();
@@ -1977,7 +1986,7 @@ sub startup {
 				  = 'travelynx/' . $self->app->config->{version};
 			}
 
-			my $ua = $self->ua;
+			my $ua = Mojo::UserAgent->new(max_redirects => 0);
 			if ($callback) {
 				$ua->request_timeout(4);
 			}

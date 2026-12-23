@@ -877,6 +877,8 @@ sub insight {
 
 sub webhook {
 	my ($self) = @_;
+	return $self->render('not_found', format => 'html', status => 404)
+		if $self->app->config->{disable_webhooks};
 
 	my $uid = $self->current_user->{id};
 
