@@ -774,17 +774,15 @@ sub update_webhook_status {
 	);
 }
 
-sub set_profile {
+# Update only the caller's top-level profile keys. In particular, changing
+# public profile information must not overwrite private journey templates.
+sub update_profile {
 	my ( $self, %opt ) = @_;
 
-	my $db      = $opt{db} // $self->{pg}->db;
-	my $uid     = $opt{uid};
-	my $profile = $opt{profile};
-
-	$db->update(
-		'users',
-		{ profile => JSON->new->encode($profile) },
-		{ id      => $uid }
+	my $db = $opt{db} // $self->{pg}->db;
+	$db->query(
+		"update users set profile = coalesce(profile, '{}'::jsonb) || ?::jsonb where id = ?",
+		JSON->new->encode( $opt{profile} ), $opt{uid}
 	);
 }
 

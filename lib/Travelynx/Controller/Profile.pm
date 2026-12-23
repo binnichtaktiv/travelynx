@@ -62,7 +62,8 @@ sub profile {
 		return;
 	}
 
-	my $profile = $self->users->get_profile( uid => $user->{id} );
+	my $profile = render_profile_content(
+		$self->users->get_profile( uid => $user->{id} ) );
 
 	my $my_user;
 	my $relation;

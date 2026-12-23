@@ -9,8 +9,7 @@ use Mojo::Base 'Mojolicious::Controller';
 use JSON;
 use Mojo::URL;
 use Math::Polygon;
-use Mojo::Util qw(xml_escape);
-use Text::Markdown;
+use Travelynx::Helper::ProfileContent qw(render_profile_content);
 use Travelynx::Helper::Security qw(secure_token session_stamp token_matches internal_redirect);
 
 my %visibility_itoa = (
@@ -790,16 +789,8 @@ sub profile {
 	my $user = $self->current_user;
 
 	if ( $self->param('action') and $self->param('action') eq 'save' ) {
-		if ( $self->validation->csrf_protect->has_error('csrf_token') ) {
-			$self->render(
-				'bad_request',
-				csrf   => 1,
-				status => 400
-			);
-			return;
-		}
-		my $md  = Text::Markdown->new;
-		my $bio = $self->param('bio');
+		return unless $self->require_form_write;
+		my $bio = $self->param('bio') // q{};
 
 		if ( length($bio) > 2000 ) {
 			$bio = substr( $bio, 0, 2000 ) . '…';
@@ -808,26 +799,20 @@ sub profile {
 		my $profile = {
 			bio => {
 				markdown => $bio,
-				html     => $md->markdown( xml_escape($bio) ),
 			},
 			metadata => [],
 		};
 		for my $i ( 0 .. 20 ) {
 			my $key   = $self->param("key_$i");
-			my $value = $self->param("value_$i");
+			my $value = $self->param("value_$i") // q{};
 			if ($key) {
 				if ( length($value) > 500 ) {
 					$value = substr( $value, 0, 500 ) . '…';
 				}
-				my $html_value
-				  = ( $value
-					  =~ s{ \[ ([^]]+) \]\( ([^)]+) \) }{'<a href="' . xml_escape($2) . '" rel="me">' . xml_escape($1) .'</a>' }egrx
-				  );
 				$profile->{metadata}[$i] = {
 					key   => $key,
 					value => {
 						markdown => $value,
-						html     => $html_value,
 					},
 				};
 			}
@@ -835,14 +820,15 @@ sub profile {
 				last;
 			}
 		}
-		$self->users->set_profile(
+		$self->users->update_profile(
 			uid     => $user->{id},
-			profile => $profile
+			profile => render_profile_content($profile)
 		);
-		$self->redirect_to( '/p/' . $user->{name} );
+		return $self->redirect_to( '/p/' . $user->{name} );
 	}
 
-	my $profile = $self->users->get_profile( uid => $user->{id} );
+	my $profile = render_profile_content(
+		$self->users->get_profile( uid => $user->{id} ) );
 	$self->param( bio => $profile->{bio}{markdown} );
 	for my $i ( 0 .. $#{ $profile->{metadata} } ) {
 		$self->param( "key_$i"   => $profile->{metadata}[$i]{key} );
