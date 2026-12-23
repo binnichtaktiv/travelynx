@@ -3374,6 +3374,10 @@ sub startup {
 	$authed_r->get('/journey/add')
 	  ->to('traveling#add_journey_form')
 	  ->name('add_journey');
+	$authed_r->get('/journey/:id/route-correction')
+	  ->to('osm_correction#show')->name('osm_correction');
+	$authed_r->post('/journey/:id/route-correction')
+	  ->to('osm_correction#change');
 	$authed_r->get('/journey/comment')->to('traveling#comment_form');
 	$authed_r->get('/journey/visibility')->to('traveling#visibility_form');
 	$authed_r->get( '/journey/:id' => [ format => [ 'html', 'json' ] ] )

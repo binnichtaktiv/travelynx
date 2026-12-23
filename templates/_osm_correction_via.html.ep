@@ -1,0 +1,11 @@
+<div class="tlx-osm-via-row">
+	<div>
+		<label for="via-<%= $via_index %>">Zwischenstation <%= $via_index + 1 %></label>
+		<div class="input-field">
+			<input type="text" name="via" id="via-<%= $via_index %>" class="autocomplete" autocomplete="off" maxlength="160" value="<%= $via_name %>" <%= $via_index || !$via_required ? '' : 'required' %>>
+		</div>
+	</div>
+	<button class="btn-flat tlx-osm-via-remove" type="button" aria-label="Zwischenstation <%= $via_index + 1 %> entfernen" title="Zwischenstation entfernen" disabled>
+		<i class="material-icons" aria-hidden="true">close</i>
+	</button>
+</div>
