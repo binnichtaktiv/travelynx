@@ -866,7 +866,7 @@ sub insight {
 			set => $use_history
 		);
 		$self->flash( success => 'use_history' );
-		$self->redirect_to('account');
+		return $self->redirect_to('account');
 	}
 
 	$self->param( on_departure => $use_history & 0x01 ? 1 : 0 );
