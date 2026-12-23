@@ -1,71 +1,78 @@
-travelynx - Railway Travel Logger
----
+# travelynx – Railway Travel Logger
 
-[travelynx](https://finalrewind.org/projects/travelynx/) allows checking into
-individual public transit vehicles (e.g. buses, ferries, trams, trains) across
-most of Germany, Switzerland, Austria, Luxembourg, Ireland, Denmark, and parts
-of the USA. Thus, it provides a log of your railway journeys annotated with
-real-time delays and service messages, if available. It supports German
-long-distance, regional and local transit exposed by the Deutsche Bahn [bahn.de
-interface](https://finalrewind.org/projects/Travel-Status-DE-DBRIS/), a variety
-of [EFA](https://finalrewind.org/projects/Travel-Status-DE-VRR/) and
-[HAFAS](https://finalrewind.org/projects/Travel-Status-DE-HAFAS/) interfaces,
-andt [MOTIS](https://finalrewind.org/projects/Travel-Status-MOTIS/) APIs
-including the [transitous](https://transitous.org/) aggregator.
+This fork of [travelynx](https://finalrewind.org/projects/travelynx/) focuses on
+building a detailed, self-hosted railway travel archive, including journeys
+added long after they took place. Its priorities are historical journey entry,
+accurate route geometry, meaningful travel statistics, and reliable operation
+on modest hardware.
 
-You can use the public instance on [travelynx.de](https://travelynx.de) or
-host your own. Further reading:
+The original live check-in functionality, real-time transit data and support
+for other public transport remain available. This fork is primarily tailored
+to railway journeys and personal, long-term travel tracking.
 
-* [Contributing](doc/contributing.md) to travelynx development
-* [Setup](doc/setup.md) for hosting your own instance
-* [Usage](doc/usage.md) primer (what is this whole “checking in” about?)
+## Key improvements
 
-## Testing
+- **Historical journeys:** Improved manual entry and editing, reusable journey
+  templates, and support for actual, scheduled and estimated travel times.
+- **Rail route reconstruction:** Missing tracks can be reconstructed from a
+  local OpenStreetMap railway graph. A dedicated background worker supports
+  parallel routing, progress updates and nightly processing of missing routes.
+  Routes can be corrected using intermediate waypoints and a preview before
+  applying changes. Reconstructed routes represent the current rail network,
+  not verified historical GPS tracks.
+- **Maps and journey history:** A refreshed responsive interface, clearer
+  station and route markers, journey duration, distance and speed summaries,
+  improved statistics, and searchable, filterable history.
+- **GPX import and export:** Simplified, timestamped GPX tracks for individual
+  journeys or an entire day, suitable for applications such as Dawarich.
+  Exports use 10-metre geometry simplification and interpolate timestamps
+  using available station times; these are estimates, not GPS measurements.
+- **Self-hosting:** A hardened non-root Docker setup, automatic asset
+  versioning, optional automated IRIS station-data and OSM graph updates,
+  and resource-conscious background processing.
+- **Privacy and reliability:** Stronger session security, protected account
+  exports, improved data integrity and backend error handling, and optional
+  integrations such as webhooks and Träwelling disabled by default.
 
-The test scripts assume that travelynx.conf contains a valid database
-connection. They will create a test-specific schema, perform all operations in
-it, and then drop the schema. As such, the database specified in the config is
-not affected.
+## Getting started
 
-Nevertheless, bugs may happen. Do NOT run tests on your production database.
-Please use a separate development database instead.
+- [Installation and Docker setup](doc/setup.md)
+- [Usage guide](doc/usage.md)
+- [Rail route reconstruction and correction](doc/osm-correction.md)
+- [Security audit and runtime checks](doc/security-audit.md)
+- [Contributing](doc/contributing.md)
 
-Run the tests by executing `prove`. Use `prove -v` for debug output and
-`DBI_TRACE=SQL prove -v` to monitor SQL queries.
+For the original project and its live public instance, see
+[travelynx.de](https://travelynx.de).
 
-## Frontend assets
+## Development and testing
 
-Asset URLs are versioned automatically by a content hash. Docker builds prepare
-the versioned asset directory; application startup also prepares it if needed
-when running from a source checkout. No release counter or generated assets
-are checked into Git. Rebuild the Docker image as usual after updating.
-Source JS/Sass compilation (`scripts/asset-rebuild`) is unchanged. For asset
-verification, run `prove -l t/assets.t`, `node t/service-worker-test.cjs` and
-`node t/asset-theme-test.cjs`.
+After building the local Docker image, run the integration tests with an
+isolated test database:
+
+```sh
+bash scripts/run-integration-tests.sh
+```
+
+Never run the tests against a production database. Asset versions are
+generated automatically from their content; no manual version increment
+is required. Rebuild the Docker image after updating the source.
 
 ## Licensing
 
-The copyright of individual files is documented in the file's header or in
-.reuse/dep5. The referenced licenses are stored in the LICENSES directory.
+The original travelynx program code is licensed under the GNU AGPL v3.
+HTML templates and Sass/CSS layout are licensed under the MIT License.
+Individual file copyrights and license information are documented in the
+file headers and [.reuse/dep5](.reuse/dep5). License texts are available
+in [LICENSES](LICENSES/).
 
-The program code of travelynx is licensed under the terms of the GNU AGPL v3.
-HTML Templates and SASS/CSS layout are licensed under the terms of the MIT
-License. This means that you are free to host your own travelynx instance,
-both for personal/internal and public use, under the following conditions.
+Preserve copyright notices, make modified program source available as
+required by the AGPL, and set the `source` reference in `travelynx.conf`
+to your fork when hosting a modified instance.
 
-* You are free to change HTML/SASS/CSS templates as you see fit (though you
-  must not remove the copyright headers).
-* If you make changes to the program code, that is, a file below lib/ or a
-  travelynx javascript file below public/static/js/, you must make those
-  changes available to the public.
+## Upstream
 
-The easiest way of making changes available is by maintaining a public fork of
-the Git repository. A tarball is also acceptable. Please change the `source`
-ref in travelynx.conf if you are using a fork with custom changes.
+This project is a fork of travelynx. The original source is maintained at:
 
-## References
-
-Mirrors of the travelynx repository are maintained at the following locations:
-
-* [Codeberg](https://codeberg.org/derf/travelynx)
-* [Finalrewind](https://git.finalrewind.org/derf/travelynx)
+- [Codeberg](https://codeberg.org/derf/travelynx)
+- [Finalrewind](https://git.finalrewind.org/derf/travelynx)
