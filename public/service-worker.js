@@ -1,52 +1,43 @@
-const CACHE_NAME = 'static-cache-v108';
-const FILES_TO_CACHE = [
-  '/favicon.ico',
-  '/offline.html',
-  '/static/v108/css/light.min.css',
-  '/static/v108/css/dark.min.css',
-  '/static/v108/css/material-icons.css',
-  '/static/v108/fonts/MaterialIcons-Regular.woff2',
-  '/static/v108/fonts/MaterialIcons-Regular.woff',
-  '/static/v108/fonts/MaterialIcons-Regular.ttf',
-  '/static/v108/js/jquery-3.4.1.min.js',
-  '/static/v108/js/materialize.min.js',
-  '/static/v108/js/travelynx-actions.min.js',
-  '/static/v108/js/geolocation.min.js',
-];
+// SPDX-License-Identifier: MIT
+// The page registers the worker with its automatically calculated asset hash.
+// A legacy registration without a hash can still update and show the offline page.
+const rawVersion = new URL(self.location.href).searchParams.get('v') || '';
+const version = /^[a-f0-9]{20}$/.test(rawVersion) ? rawVersion : 'legacy';
+const CACHE_NAME = 'travelynx-offline-' + version;
+const OFFLINE_URL = self.location.origin + '/offline.html?v=' + version;
 
 self.addEventListener('install', (evt) => {
-  evt.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(FILES_TO_CACHE);
-    })
-  );
-  self.skipWaiting();
+  evt.waitUntil((async () => {
+    // Only the standalone, public offline page is needed. Normal assets are
+    // served by the browser's HTTP cache, not this service worker.
+    const cache = await caches.open(CACHE_NAME);
+    await cache.add(new Request(OFFLINE_URL, {
+      cache: 'reload', credentials: 'omit'
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (evt) => {
-  evt.waitUntil(
-    caches.keys().then((keyList) => {
-      return Promise.all(keyList.map((key) => {
-        if (key !== CACHE_NAME) {
-          return caches.delete(key);
-        }
-      }));
-    })
-  );
-  self.clients.claim();
+  evt.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter(name => name !== CACHE_NAME && (
+      name.startsWith('travelynx-offline-') || /^static-cache-v\d+$/.test(name)
+    )).map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (evt) => {
-  if (evt.request.mode !== 'navigate') {
-    return;
-  }
-  evt.respondWith(
-    fetch(evt.request)
-        .catch(() => {
-          return caches.open(CACHE_NAME)
-              .then((cache) => {
-                return cache.match('offline.html');
-              });
-        })
-  );
+  // Never cache normal pages, exports, API responses or form submissions.
+  if (evt.request.mode !== 'navigate' || evt.request.method !== 'GET') return;
+  evt.respondWith(fetch(evt.request).catch(async () => {
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      const offline = await cache.match(OFFLINE_URL);
+      if (offline) return offline;
+    } catch (e) { /* Cache Storage may have been cleared or become unavailable. */ }
+    return new Response('Server nicht erreichbar. Travelynx benötigt eine Internetverbindung.',
+      {status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}});
+  }));
 });

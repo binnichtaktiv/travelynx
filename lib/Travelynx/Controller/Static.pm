@@ -31,12 +31,6 @@ sub legend {
 	$self->render( 'legend', title => 'travelynx: Legende' );
 }
 
-sub offline {
-	my ($self) = @_;
-
-	$self->render('offline');
-}
-
 sub tos {
 	my ($self) = @_;
 

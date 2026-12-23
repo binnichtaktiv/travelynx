@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>travelynx – Offline</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1rem/1.5 system-ui, sans-serif; margin: 0; }
+    main { max-width: 32rem; margin: 12vh auto 0; padding: 1.5rem; text-align: center; }
+    h1 { font-size: 1.5rem; }
+    button { font: inherit; padding: .6rem 1rem; border: 0; border-radius: .4rem; background: #219e95; color: #10191a; cursor: pointer; }
+  </style>
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.style.colorScheme = theme;
+    } catch (e) { /* System theme still works. */ }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Server nicht erreichbar</h1>
+    <p>travelynx funktioniert nur mit Internetverbindung.</p>
+    <button type="button" onclick="location.reload()">Erneut versuchen</button>
+  </main>
+</body>
+</html>
