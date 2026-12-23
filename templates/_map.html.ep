@@ -1,3 +1,4 @@
+% use Travelynx::Helper::MapGeometry qw(map_script_json valid_latlon);
 % if (stash('with_map_header') // 1) {
 	<div class="row">
 		<div class="col s12">
@@ -6,6 +7,18 @@
 		</div>
 	</div>
 
+% }
+% if (stash('journey_markers')) {
+	<div class="tlx-map-legend">
+		<span><span class="tlx-map-symbol is-start" aria-hidden="true"><i class="material-icons">navigation</i></span> Start</span>
+		<span><span class="tlx-map-symbol is-stop" aria-hidden="true"></span> Zwischenhalt</span>
+		<span><span class="tlx-map-symbol is-end" aria-hidden="true"><span class="tlx-map-flag"></span></span> Ziel</span>
+		% if (grep { valid_latlon($_->[0]) } @{stash('markers') // []}) {
+			<span><span class="tlx-map-symbol is-now" aria-hidden="true"><i class="material-icons">directions_railway</i></span> Geschätzte Zugposition</span>
+		% }
+		<span><span class="tlx-map-legend-line" aria-hidden="true"></span> Streckenverlauf oder Luftlinie</span>
+	</div>
+% } elsif (stash('with_map_header') // 1) {
 	<div class="row">
 		<div class="col s12">
 			<span style="color: #f03;">●</span> Ein-/Ausstiegsstation<br/>
@@ -21,11 +34,9 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 
-var stations = [
-% for my $station ( @{stash('station_coordinates') // [] } ) {
-[[<%= $station->[0][0] %>,<%= $station->[0][1] %>],'<%= $station->[1] %>'],
-% }
-];
+var stations = <%== map_script_json(stash('station_coordinates') // []) %>;
+var journeyStops = <%== map_script_json(stash('journey_markers')) %>;
+var currentPositions = <%== map_script_json(stash('markers') // []) %>;
 
 var routes = [];
 var pl;
@@ -39,27 +50,15 @@ var pl;
 	% }
 % }
 
-% for my $marker (@{stash('markers') // []}) {
-	% if ($marker->[0] and $marker->[0][0] and $marker->[1]) {
-		{
-			const marker = L.marker([<%= $marker->[0][0] %>, <%= $marker->[0][1] %>]).addTo(map);
-			marker.bindPopup('<%= $marker->[1] %>');
-		}
-	% }
-% }
-
 % if (my $b = stash('bounds')) {
-	map.fitBounds([[<%= $b->[0][0] %>,<%= $b->[0][1] %>],[<%= $b->[1][0] %>,<%= $b->[1][1] %>]]);
+	map.fitBounds([[<%= $b->[0][0] %>,<%= $b->[0][1] %>],[<%= $b->[1][0] %>,<%= $b->[1][1] %>]], journeyStops ? {padding: [28, 28], maxZoom: 17} : {});
 % }
 
-for (var station_id in stations) {
-	L.circle(stations[station_id][0], {
-		color: '#f03',
-		opacity: 0.7,
-		fillColor: '#f03',
-		fillOpacity: 0.2,
-		radius: 200
-	}).bindPopup(stations[station_id][1]).addTo(map);
+if (journeyStops) {
+	tlxMapMarkers.add(map, journeyStops, currentPositions);
+} else {
+	tlxMapMarkers.addLegacyStations(map, stations);
+	tlxMapMarkers.add(map, [], currentPositions);
 }
 
 </script>

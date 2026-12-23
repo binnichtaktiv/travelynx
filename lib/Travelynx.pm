@@ -2932,8 +2932,29 @@ sub startup {
 			my @journeys       = @{ $opt{journeys} // [] };
 			my $route_type     = $opt{route_type} // 'polybee';
 			my $include_manual = $opt{include_manual} ? 1 : 0;
-
 			my $with_polyline = $route_type eq 'beeline' ? 0 : 1;
+			my $with_stops = @journeys == 1
+				&& ($opt{with_journey_stops} || $opt{with_now_markers});
+			my ($route_start, $route_end, $journey_markers);
+			if ($with_stops) {
+				my $j = $journeys[0];
+				# Use the same time-aware stop selection as the distance calculation,
+				# also for live journeys, whose fields have different names.
+				if ($j->{route} && defined($j->{from_name} // $j->{dep_name})
+					&& defined($j->{to_name} // $j->{arr_name})
+					&& defined($j->{from_eva} // $j->{dep_eva})
+					&& defined($j->{to_eva} // $j->{arr_eva})) {
+					($route_start, $route_end) = $self->journeys->get_route_indexes({
+						%$j,
+						from_name => $j->{from_name} // $j->{dep_name},
+						to_name => $j->{to_name} // $j->{arr_name},
+						from_eva => $j->{from_eva} // $j->{dep_eva},
+						to_eva => $j->{to_eva} // $j->{arr_eva},
+						rt_dep_ts => $j->{rt_dep_ts} // $j->{real_dep_ts} // 0,
+						rt_arr_ts => $j->{rt_arr_ts} // $j->{real_arr_ts} // 0,
+					});
+				}
+			}
 
 			if ( not @journeys ) {
 				return {
@@ -2945,10 +2966,8 @@ sub startup {
 
 			my $json = JSON->new->utf8;
 
-			my $first_departure = $journeys[-1]->{rt_departure};
-			my $last_departure  = $journeys[0]->{rt_departure};
-
-			my @stations = uniq_by { $_->{name} } map {
+			my @stations = uniq_by { $_->{name} }
+			  grep { defined $_->{name} && valid_latlon($_->{latlon}) } map {
 				{
 					name   => $_->{to_name}   // $_->{arr_name},
 					latlon => $_->{to_latlon} // $_->{arr_latlon},
@@ -2959,6 +2978,7 @@ sub startup {
 				  }
 			} @journeys;
 			my @extra_stations;
+			my %extra_seen;
 
 			if ( $opt{show_all_stops} ) {
 				for my $journey (@journeys) {
@@ -2969,8 +2989,7 @@ sub startup {
 						}
 					} grep { defined $_->[2] }
 					  @{ $journey->{polyline} // [] };
-					@extra_stations
-					  = uniq_by { $_->{name} } ( @extra_stations, @j_stops );
+					push @extra_stations, grep { !$extra_seen{$_->{name}}++ } @j_stops;
 				}
 			}
 
@@ -2984,10 +3003,10 @@ sub startup {
 				@now_coordinates = map {
 					[
 						$_->{now_latlon},
-						$_->{train_type} . ' '
-						  . ( $_->{train_line} // $_->{train_no} )
+						train_label({ type => $_->{train_type},
+							line => $_->{train_line}, no => $_->{train_no} }) || 'Zug'
 					]
-				} @journeys;
+				} grep { valid_latlon($_->{now_latlon}) } @journeys;
 			}
 
 			my @station_pairs;
@@ -3023,6 +3042,25 @@ sub startup {
 				  // first_index { $_->[2] and $_->[2] == $from_eva } @polyline;
 				my $to_index = $journey->{poly_arr_index}
 				  // first_index { $_->[2] and $_->[2] == $to_eva } @polyline;
+
+				my $archived = defined $journey->{from_eva}
+					&& defined $journey->{to_eva} && exists $journey->{rt_dep_ts};
+				if ($archived) {
+					my ($start, $end) = $self->journeys->get_route_indexes($journey);
+					my $indices = ride_polyline_indices($journey, $start, $end);
+					if (!$indices) {
+						push @beeline_journeys, $journey if $route_type ne 'polyline';
+						push @skipped_journeys, [$journey, 'Gefahrener Streckenabschnitt nicht im Track gefunden']
+						  if $route_type eq 'polyline';
+						next;
+					}
+					($from_index, $to_index) = @$indices;
+				}
+				elsif ($with_stops) {
+					if (my $indices = ride_polyline_indices($journey, $route_start, $route_end)) {
+						($from_index, $to_index) = @$indices;
+					}
+				}
 
 				# Work around inconsistencies caused by a multiple EVA IDs mapping to the same station name
 				if ( $from_index == -1 ) {
@@ -3064,26 +3102,23 @@ sub startup {
 					next;
 				}
 
-				my $key
-				  = $from_eva . '!'
-				  . $to_eva . '!'
-				  . ( $to_index - $from_index );
 
-				if ( $seen{$key} ) {
-					next;
+				if ($with_stops) {
+					my @track = $from_index <= $to_index
+						? @polyline[$from_index .. $to_index]
+						: reverse @polyline[$to_index .. $from_index];
+					$journey_markers = journey_map_stops($journey, $route_start, $route_end, \@track);
 				}
-				$seen{$key} = 1;
-
-				# direction does not matter at the moment
-				$key
-				  = $to_eva . '!'
-				  . $from_eva . '!'
-				  . ( $to_index - $from_index );
-				$seen{$key} = 1;
 
 				if ( $from_index > $to_index ) {
 					( $to_index, $from_index ) = ( $from_index, $to_index );
 				}
+				my @polyline_coords = map { [$_->[1], $_->[0]] } @polyline[$from_index .. $to_index];
+				if (!$opt{show_full_route} && @polyline_journeys > 1) {
+					my $key = 'polyline:' . geometry_key(\@polyline_coords);
+					next if $seen{$key}++;
+				}
+
 				if ( $opt{show_full_route} ) {
 					my @pre_polyline  = @polyline[ 0 .. $from_index ];
 					my @post_polyline = @polyline[ $to_index .. $#polyline ];
@@ -3099,11 +3134,6 @@ sub startup {
 					}
 					push( @extra_polylines,
 						( \@pre_polyline_coords, \@post_polyline_coords ) );
-				}
-				@polyline = @polyline[ $from_index .. $to_index ];
-				my @polyline_coords;
-				for my $coord (@polyline) {
-					push( @polyline_coords, [ $coord->[1], $coord->[0] ] );
 				}
 				push( @polylines, \@polyline_coords );
 			}
@@ -3146,8 +3176,18 @@ sub startup {
 					@route;
 				}
 
+				if (defined $journey->{from_eva} && defined $journey->{to_eva}
+					&& exists $journey->{rt_dep_ts}) {
+					($from_index, $to_index) = $self->journeys->get_route_indexes($journey);
+				}
+				elsif ($with_stops && defined $route_start && defined $route_end
+					&& $route_start >= 0 && $route_end > $route_start
+					&& $route_end <= $#route) {
+					($from_index, $to_index) = ($route_start, $route_end);
+				}
+
 				if (   $from_index == -1
-					or $to_index == -1 )
+					or $to_index <= $from_index )
 				{
 					push( @skipped_journeys,
 						[ $journey, 'Start/Ziel nicht in Route gefunden' ] );
@@ -3174,6 +3214,9 @@ sub startup {
 					next;
 				}
 
+				if ($with_stops) {
+					$journey_markers = journey_map_stops($journey, $from_index, $to_index);
+				}
 				@route = @route[ $from_index .. $to_index ];
 
 				my $key = join( '|', map { $_->[0] } @route );
@@ -3195,9 +3238,8 @@ sub startup {
 			}
 
 			@station_pairs
-			  = uniq_by { $_->[0][0] . '|' . $_->[1][0] } @station_pairs;
-			@station_pairs
-			  = grep { defined $_->[0][2]{lat} and defined $_->[1][2]{lat} }
+			  = grep { defined $_->[0][2]{lat} and defined $_->[0][2]{lon}
+					and defined $_->[1][2]{lat} and defined $_->[1][2]{lon} }
 			  @station_pairs;
 			@station_pairs = map {
 				[
@@ -3205,6 +3247,8 @@ sub startup {
 					[ $_->[1][2]{lat}, $_->[1][2]{lon} ]
 				]
 			} @station_pairs;
+
+			@station_pairs = uniq_by { geometry_key($_) } @station_pairs;
 
 			my $ret = {
 				skipped_journeys    => \@skipped_journeys,
@@ -3233,9 +3277,22 @@ sub startup {
 				markers => \@now_coordinates,
 			};
 
-			if (@station_coordinates) {
-				my @lats    = map { $_->[0][0] } @station_coordinates;
-				my @lons    = map { $_->[0][1] } @station_coordinates;
+			if ($with_stops) {
+				$ret->{journey_markers} = $journey_markers
+					// journey_map_stops($journeys[0], undef, undef);
+			}
+
+			my @bound_points = map { $_->[0] } @station_coordinates;
+			if ($with_stops) {
+				push @bound_points, grep { valid_latlon($_) } (
+					(map { @$_ } @polylines, @station_pairs),
+					(map { $_->{latlon} } @{$ret->{journey_markers}}),
+					(map { $_->[0] } @now_coordinates),
+				);
+			}
+			if (@bound_points) {
+				my @lats    = map { $_->[0] } @bound_points;
+				my @lons    = map { $_->[1] } @bound_points;
 				my $min_lat = List::Util::min @lats;
 				my $max_lat = List::Util::max @lats;
 				my $min_lon = List::Util::min @lons;

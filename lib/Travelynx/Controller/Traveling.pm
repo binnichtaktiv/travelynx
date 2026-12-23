@@ -1792,7 +1792,9 @@ sub journey_details {
 		my $map_data = $self->journeys_to_map_data(
 			journeys       => [$journey],
 			include_manual => 1,
+			with_journey_stops => 1,
 		);
+		my $track_status = track_state($journey, $self->journeys->get_route_indexes($journey));
 		my $with_share;
 		my $share_text;
 

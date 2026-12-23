@@ -308,6 +308,7 @@ sub journey_details {
 	my $map_data = $self->journeys_to_map_data(
 		journeys       => [$journey],
 		include_manual => 1,
+		with_journey_stops => 1,
 	);
 	if ( $journey->{user_data}{comment}
 		and not $user->{comments_visible} )
