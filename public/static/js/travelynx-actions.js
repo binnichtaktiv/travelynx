@@ -16,6 +16,7 @@ function setTheme(theme) {
 		theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 	}
 	addStyleSheet(theme, 'theme');
+	document.documentElement.setAttribute('data-theme', theme);
 }
 
 function upd_journey_data() {
@@ -87,29 +88,42 @@ function odelay(sched, rt) {
 	return ' (' + Math.round((rt - sched) / 60) + ')';
 }
 
+// Escape data inserted into fixed HTML fragments (Materialize toast expects HTML).
+function htmlText(value) {
+	return String(value == null ? '' : value).replace(/[&<>"']/g, function(c) {
+		return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c];
+	});
+}
 function tvly_run(link, req, err_callback) {
 	var error_icon = '<i class="material-icons">error</i>';
 	var progressbar;
 	if (link.data('tr')) {
-		progressbar = $('<tr><td colspan="' + link.data('tr') + '"><div class="progress"><div class="indeterminate"></div></div></td></tr>');
+		progressbar = $('<tr><td colspan="' + htmlText(link.data('tr')) + '"><div class="progress"><div class="indeterminate"></div></div></td></tr>');
 	}
 	else {
 		progressbar = $('<div class="progress"><div class="indeterminate"></div></div>');
 	}
 	link.hide();
 	link.after(progressbar);
+	req.csrf_token = $('meta[name=csrf-token]').attr('content');
+	function failed(message, allowForce) {
+		M.toast({html: error_icon + ' ' + htmlText(message)});
+		progressbar.remove();
+		if (allowForce && err_callback) {
+			err_callback();
+		}
+		link.show();
+	}
 	$.post('/action', req, function(data) {
-		if (data.success) {
+		if (data && data.success) {
 			$(location).attr('href', data.redirect_to);
 		} else {
-			M.toast({html: error_icon + ' ' + data.error});
-			progressbar.remove();
-			if (err_callback) {
-				err_callback();
-			}
-			link.append(' ' + error_icon);
-			link.show();
+			failed(data && data.error || 'Aktion fehlgeschlagen.', true);
 		}
+	}, 'json').fail(function() {
+		// The server may already have processed the action. Never retry or
+		// offer a forced checkout automatically on transport failure.
+		failed('Verbindung fehlgeschlagen. Prüfe den aktuellen Status.', false);
 	});
 }
 function tvly_update() {
@@ -176,19 +190,19 @@ function tvly_journey_progress() {
 			}
 			if ((rt_arr != 0) && (rt_arr - now > 0)) {
 				if (is_cancelled) {
-					$('.next-stop').html(stop_name + '<br/>entfällt');
+					$('.next-stop').html(htmlText(stop_name) + '<br/>entfällt');
 				} else {
-					$('.next-stop').html(stop_name + '<br/>' + hhmm(rt_arr) + odelay(sched_arr, rt_arr));
+					$('.next-stop').html(htmlText(stop_name) + '<br/>' + hhmm(rt_arr) + odelay(sched_arr, rt_arr));
 				}
 				break;
 			}
 			if ((rt_dep != 0) && (rt_dep - now > 0)) {
 				if (is_cancelled) {
-					$('.next-stop').html(stop_name + '<br/>entfällt');
+					$('.next-stop').html(htmlText(stop_name) + '<br/>entfällt');
 				} else if (rt_arr != 0) {
-					$('.next-stop').html(stop_name + '<br/>' + hhmm(rt_arr) + ' → ' + hhmm(rt_dep) + odelay(sched_dep, rt_dep));
+					$('.next-stop').html(htmlText(stop_name) + '<br/>' + hhmm(rt_arr) + ' → ' + hhmm(rt_dep) + odelay(sched_dep, rt_dep));
 				} else {
-					$('.next-stop').html(stop_name + '<br/>' + hhmm(rt_dep) + odelay(sched_dep, rt_dep));
+					$('.next-stop').html(htmlText(stop_name) + '<br/>' + hhmm(rt_dep) + odelay(sched_dep, rt_dep));
 				}
 				break;
 			}
@@ -241,7 +255,7 @@ function tvly_reg_handlers() {
 		};
 		var do_checkout = true;
 		if (now - checkints > 900) {
-			do_checkout = confirm("Checkin wirklich rückgängig machen? Er kann ggf. nicht wiederholt werden.");
+			do_checkout = confirm("Check-in wirklich rückgängig machen? Er kann ggf. nicht wiederholt werden.");
 		}
 		if (do_checkout) {
 			tvly_run(link, req);
@@ -312,7 +326,7 @@ function tvly_reg_handlers() {
 			el.setSelectionRange(0, 99999);
 			document.execCommand('copy');
 			document.body.removeChild(el);
-			M.toast({html: 'Text kopiert: „' + text + '“'});
+			M.toast({html: 'Text kopiert: „' + htmlText(text) + '“'});
 		}
 	});
 }

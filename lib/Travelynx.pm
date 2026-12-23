@@ -262,6 +262,24 @@ sub startup {
 		);
 	}
 
+	# A form display route may accept GET, but writes require POST and the
+	# session CSRF token. Return false after rendering the error response.
+	$self->helper(
+		require_form_write => sub {
+			my ($self) = @_;
+			if ($self->req->method ne 'POST') {
+				$self->res->headers->header(Allow => 'POST');
+				$self->render(text => 'Method not allowed', status => 405);
+				return 0;
+			}
+			if ($self->validation->csrf_protect->has_error('csrf_token')) {
+				$self->render('bad_request', csrf => 1, status => 400);
+				return 0;
+			}
+			return 1;
+		}
+	);
+
 	$self->helper(
 		base_url_for => sub {
 			my ( $self, $path ) = @_;

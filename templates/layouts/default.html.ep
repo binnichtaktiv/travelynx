@@ -1,3 +1,4 @@
+% my $acc = is_user_authenticated() && current_user();
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -7,6 +8,9 @@
 	<meta name="description" content="Checkin-Service und Verspätungslog für Bahnfahrten">
 	<meta name="theme-color" content="#673ab7">
 	<meta name="apple-mobile-web-app-title" content="Travelynx">
+	% if ($acc) {
+		<meta name="csrf-token" content="<%= csrf_token %>">
+	% }
 	% while (my ($key, $value) = each %{stash('twitter') // {}}) {
 		<meta name="twitter:<%= $key %>" content="<%= $value %>">
 	% }
@@ -68,7 +72,6 @@
 		%= javascript "/static/${av}/leaflet/leaflet.js"
 	% }
 </head>
-% my $acc = is_user_authenticated() && current_user();
 <body>
 
 <div class="navbar-fixed">

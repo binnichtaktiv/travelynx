@@ -407,7 +407,7 @@ sub travel_action {
 	my ($self) = @_;
 	my $params = $self->req->json;
 
-	if ( not exists $params->{action} ) {
+	if ( ref $params ne 'HASH' or not exists $params->{action} ) {
 		$params = $self->req->params->to_hash;
 	}
 
@@ -422,6 +422,15 @@ sub travel_action {
 			},
 		);
 		return;
+	}
+
+	# Keep the existing JSON response contract used by the browser's
+	# check-in, checkout, undo and delete actions.
+	if ($self->validation->input($params)->csrf_protect->has_error('csrf_token')) {
+		return $self->render(json => {
+			success => 0,
+			error => 'Sicherheitscheck fehlgeschlagen. Bitte die Seite neu laden.',
+		});
 	}
 
 	if ( not $params->{action} ) {
@@ -2063,10 +2072,12 @@ sub comment_form {
 
 sub edit_journey {
 	my ($self)     = @_;
-	my $journey_id = $self->param('journey_id');
+	my $journey_id = $self->param('journey_id') // '';
+	return if ($self->param('action') // '') eq 'save'
+	  && !$self->require_form_write;
 	my $uid        = $self->current_user->{id};
 
-	if ( not( $journey_id =~ m{ ^ \d+ $ }x ) ) {
+	if ($journey_id !~ /\A[1-9][0-9]{0,9}\z/ or $journey_id > 2147483647) {
 		$self->render(
 			'edit_journey',
 			status  => 404,

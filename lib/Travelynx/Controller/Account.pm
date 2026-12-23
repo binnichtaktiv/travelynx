@@ -257,7 +257,7 @@ sub do_login {
 	}
 	else {
 		if ( $self->authenticate( $user, $password ) ) {
-			$self->redirect_to( $self->req->param('redirect_to') // '/' );
+			$self->redirect_to(internal_redirect($self->req->param('redirect_to')));
 			$self->users->mark_seen( uid => $self->current_user->{id} );
 		}
 		else {
@@ -466,6 +466,7 @@ sub privacy {
 	my $user = $self->current_user;
 
 	if ( $self->param('action') and $self->param('action') eq 'save' ) {
+		return unless $self->require_form_write;
 		my %opt;
 		my $default_visibility
 		  = $visibility_atoi{ $self->param('status_level') };
@@ -735,7 +736,7 @@ sub social_action {
 		}
 	}
 
-	$self->redirect_to($redirect_to);
+	$self->redirect_to(internal_redirect($redirect_to));
 }
 
 sub download_export {
@@ -845,6 +846,7 @@ sub insight {
 	my $use_history = $self->users->use_history( uid => $user->{id} );
 
 	if ( $self->param('action') and $self->param('action') eq 'save' ) {
+		return unless $self->require_form_write;
 		if ( $self->param('on_departure') ) {
 			$use_history |= 0x01;
 		}
@@ -881,6 +883,7 @@ sub webhook {
 	my $hook = $self->users->get_webhook( uid => $uid );
 
 	if ( $self->param('action') and $self->param('action') eq 'save' ) {
+		return unless $self->require_form_write;
 		$hook->{url}     = $self->param('url');
 		$hook->{token}   = $self->param('token');
 		$hook->{enabled} = $self->param('enabled') // 0;
@@ -1339,12 +1342,14 @@ sub backend_form {
 
 sub change_backend {
 	my ($self) = @_;
+	return unless $self->require_form_write;
 
-	my $backend_id = $self->req->param('backend');
+	my $backend_id = $self->req->param('backend') // '';
 	my $redir      = $self->req->param('redirect_to') // '/';
 
-	if ( $backend_id !~ m{ ^ \d+ $ }x ) {
-		$self->redirect_to($redir);
+	if ($backend_id !~ /\A[0-9]{1,5}\z/ or $backend_id > 32767
+		or not $self->stations->get_backend(backend_id => $backend_id)) {
+		return $self->render('bad_request', status => 400, message => 'Invalid backend');
 	}
 
 	$self->users->set_backend(

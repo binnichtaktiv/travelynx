@@ -8,6 +8,7 @@
 	</div>
 </div>
 %= form_for '/account/select_backend' => (method => 'POST') => begin
+	%= csrf_field
 	% if (stash('redirect_to')) {
 		%= hidden_field 'redirect_to' => stash('redirect_to')
 	% }

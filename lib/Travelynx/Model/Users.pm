@@ -699,7 +699,7 @@ sub use_history {
 	my $uid   = $opt{uid};
 	my $value = $opt{set};
 
-	if ($value) {
+	if (defined $value) {
 		$db->update( 'users', { use_history => $value }, { id => $uid } );
 	}
 	else {
