@@ -3,3 +3,21 @@ Dockerfile
 .gitignore
 README.md
 travelynx.conf
+
+# Generated content-addressed frontend assets
+public/static/_assets/
+
+
+# Local deployment data, repository metadata and patch files
+.git/
+local/
+travelynx-conf/
+db-data/
+db.env
+*.patch
+*.zip
+**/__pycache__/
+**/*.pyc
+
+# Never send old account exports to the Docker builder
+public/tmp/

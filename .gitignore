@@ -70,3 +70,13 @@ tags
 
 ### theme stuff ###
 sass/node_modules
+
+# Python router artifacts
+__pycache__/
+*.pyc
+
+# Generated content-addressed frontend assets
+/public/static/_assets/
+
+# Local patch artifacts
+/*.patch
