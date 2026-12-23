@@ -1,3 +1,5 @@
+requires 'perl', '5.040';
+
 requires 'Cache';
 requires 'CAM::PDF';
 requires 'Crypt::Eksblowfish';
@@ -11,12 +13,13 @@ requires 'IO::Socket::Socks', '>= 0.64';
 requires 'IO::Socket::SSL',   '>= 2.009';
 requires 'JSON';
 requires 'JSON::XS';
+requires 'List::MoreUtils';
 requires 'List::UtilsBy';
 requires 'Locale::Maketext';
 requires 'Locale::Maketext::Lexicon';
 requires 'Math::Polygon';
 requires 'MIME::Entity';
-requires 'Mojolicious';
+requires 'Mojolicious', '>= 9.46';
 requires 'Mojolicious::Plugin::Authentication';
 requires 'Mojolicious::Plugin::OAuth2';
 requires 'Mojo::Pg';
@@ -32,3 +35,8 @@ requires 'XML::LibXML';
 
 requires 'MIME::Base64';
 requires 'Authen::SASL';
+
+# Security minima for modules already shipped with Perl.
+requires 'CPAN::Meta::YAML', '>= 0.021'; # CVE-2026-148636
+requires 'Net::FTP', '>= 3.17';         # CVE-2026-40558 (libnet)
+requires 'Pod::Text', '>= 6.1.1';       # CVE-2026-82560 (podlators)
