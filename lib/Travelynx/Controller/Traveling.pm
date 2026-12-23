@@ -12,13 +12,11 @@ use DateTime::Format::Strptime;
 use GIS::Distance;
 use List::Util      qw(uniq min max);
 use List::UtilsBy   qw(max_by uniq_by);
-use List::MoreUtils qw(first_index last_index);
 use Mojo::UserAgent;
 use Mojo::Promise;
 use Mojo::JSON qw(encode_json decode_json);
 use Text::CSV;
 use Travel::Status::DE::IRIS::Stations;
-use XML::LibXML;
 use JSON::PP ();
 use Scalar::Util qw(blessed);
 use Travelynx::Helper::BackendError qw(backend_error_status);
@@ -2181,221 +2179,75 @@ sub edit_journey {
 	);
 }
 
-# Taken from Travel::Status::DE::EFA::Trip#polyline
-sub polyline_add_stops {
-	my ( $self, %opt ) = @_;
-
-	my $polyline = $opt{polyline};
-	my $route    = $opt{route};
-
-	my $distance = GIS::Distance->new;
-
-	my %min_dist;
-	my $route_i = 0;
-	for my $stop ( @{$route} ) {
-		for my $polyline_index ( 0 .. $#{$polyline} ) {
-			my $pl = $polyline->[$polyline_index];
-			if ( not( defined $stop->[2]{lat} and defined $stop->[2]{lon} ) ) {
-				my $err
-				  = sprintf(
-"Cannot match uploaded polyline with the  journey's route: route stop %s (ID %s) has no lat/lon\n",
-					$stop->[0], $stop->[1] // 'unknown' );
-				die($err);
-			}
-			my $dist
-			  = $distance->distance_metal( $stop->[2]{lat}, $stop->[2]{lon},
-				$pl->[1], $pl->[0] );
-			my $key = $route_i . ';' . $stop->[1];
-			if ( not $min_dist{$key}
-				or $min_dist{$key}{dist} > $dist )
-			{
-				$min_dist{$key} = {
-					dist  => $dist,
-					index => $polyline_index,
-				};
-			}
-		}
-		$route_i += 1;
-	}
-	$route_i = -1;
-	for my $stop ( @{$route} ) {
-		$route_i += 1;
-		if ( $opt{partial} ) {
-			if ( $route_i == 0 ) {
-				$polyline->[0][2] = $stop->[1];
-				next;
-			}
-			if ( $route_i == $#{$route} ) {
-				$polyline->[-1][2] = $stop->[1];
-				next;
-			}
-		}
-		my $key = $route_i . ';' . $stop->[1];
-		if ( $min_dist{$key} ) {
-			if ( defined $polyline->[ $min_dist{$key}{index} ][2] ) {
-				return sprintf(
-'Error: Route stops %d and %d both map to polyline lon/lat %f/%f. '
-					  . 'The uploaded polyline must cover the following route stops: %s',
-					$polyline->[ $min_dist{$key}{index} ][2],
-					$stop->[1],
-					$polyline->[ $min_dist{$key}{index} ][0],
-					$polyline->[ $min_dist{$key}{index} ][1],
-					join(
-						q{ · },
-						map {
-							sprintf(
-								'%s (ID %s) @ %f/%f',
-								$_->[0],      $_->[1] // 'unknown',
-								$_->[2]{lon}, $_->[2]{lat}
-							)
-						} @{$route}
-					),
-				);
-			}
-			$polyline->[ $min_dist{$key}{index} ][2]
-			  = $stop->[1];
-		}
-	}
-	return;
-}
-
 sub set_polyline {
 	my ($self) = @_;
+	return unless $self->require_form_write;
 
-	if ( $self->validation->csrf_protect->has_error('csrf_token') ) {
-		$self->render(
-			'bad_request',
-			csrf   => 1,
-			status => 400
-		);
-		return;
+	my $journey_id = $self->param('id') // '';
+	if ($journey_id !~ /\A[1-9][0-9]{0,9}\z/ or $journey_id > 2147483647) {
+		return $self->render('bad_request', message => 'Invalid journey ID', status => 400);
+	}
+	my $uid = $self->current_user->{id};
+	my $db = $self->pg->db;
+	my $original = $db->select('journeys', ['polyline_id'],
+		{id => $journey_id, user_id => $uid})->hash;
+	my $journey = $original && $self->journeys->get_single(
+		db => $db, uid => $uid, journey_id => $journey_id);
+	if (!$journey) {
+		return $self->render('bad_request', message => 'Invalid journey ID', status => 400);
 	}
 
-	my $journey_id = $self->param('id');
-	my $uid        = $self->current_user->{id};
+	my $partial = defined $self->param('upload-partial');
+	my $full = defined $self->param('upload-full');
+	my $upload = $self->req->upload('file');
+	if (!$upload || $partial == $full) {
+		return $self->render('bad_request', message => 'Bitte wähle eine GPX-Datei und die Art der Strecke.', status => 400);
+	}
+	if ($upload->asset->size > 10 * 1024 * 1024) {
+		return $self->render('bad_request', message => 'GPX-Datei ist größer als 10 MiB.', status => 400);
+	}
+	my ($points, $error) = parse_gpx($upload->asset->slurp);
+	return $self->render('bad_request', message => $error, status => 400) unless $points;
 
-	# Ensure that the journey exists and belongs to the user
-	my $journey = $self->journeys->get_single(
-		uid        => $uid,
-		journey_id => $journey_id,
+	if (ref $journey->{route} ne 'ARRAY' || @{$journey->{route}} < 2) {
+		return $self->render('bad_request', message => 'Die Fahrt hat keine zuordenbare Halteliste.', status => 400);
+	}
+	my @route = @{$journey->{route}};
+	my ($start, $end) = $self->journeys->get_route_indexes($journey);
+	if ($start < 0 || $end <= $start || $end > $#route) {
+		return $self->render('bad_request', message => 'Gefahrener Streckenabschnitt nicht eindeutig gefunden.', status => 400);
+	}
+	@route = @route[$start .. $end] if $partial;
+	my ($polyline, $reason) = match_gpx_stops($points, \@route);
+	return $self->render('bad_request', message => $reason, status => 400) unless $polyline;
+
+	# Matching can be expensive. Lock only for the write, and verify that
+	# neither the journey route nor an overlapping upload/correction changed.
+	undef $points;
+	my $tx = $db->begin;
+	my $locked = $db->query('select polyline_id from journeys where id = ? and user_id = ? for update',
+		$journey_id, $uid)->hash;
+	my $fresh = $locked && $self->journeys->get_single(db => $db, uid => $uid, journey_id => $journey_id);
+	my $json = JSON::PP->new->canonical;
+	if (!$fresh || ref $fresh->{route} ne 'ARRAY' || ($locked->{polyline_id} // 0) != ($original->{polyline_id} // 0)
+		|| $fresh->{from_eva} != $journey->{from_eva} || $fresh->{to_eva} != $journey->{to_eva}
+		|| $json->encode($fresh->{route}) ne $json->encode($journey->{route})
+		|| join(',', $self->journeys->get_route_indexes($fresh)) ne "$start,$end") {
+		return $self->render('bad_request', message => 'Die Fahrt oder ihre Route wurde zwischenzeitlich geändert. Bitte versuche es erneut.', status => 400);
+	}
+
+	$self->journeys->set_polyline(
+		db           => $db,
+		uid          => $uid,
+		journey_id   => $journey_id,
+		edited       => ($fresh->{edited} // 0) | 0x0040,
+		polyline     => $polyline,
+		from_eva     => $route[0][1],
+		to_eva       => $route[-1][1],
+		source       => 'gpx',
 	);
-
-	if ( not $journey ) {
-		$self->render(
-			'bad_request',
-			message => 'Invalid journey ID',
-			status  => 400,
-		);
-		return;
-	}
-
-	if ( my $upload = $self->req->upload('file') ) {
-		my $root;
-		eval {
-			$root = XML::LibXML->load_xml( string => $upload->asset->slurp );
-		};
-
-		if ($@) {
-			$self->render(
-				'bad_request',
-				message => "Invalid GPX file: Invalid XML: $@",
-				status  => 400,
-			);
-			return;
-		}
-
-		my $context = XML::LibXML::XPathContext->new($root);
-		$context->registerNs( 'gpx', 'http://www.topografix.com/GPX/1/1' );
-
-		my @polyline;
-		for my $point (
-			$context->findnodes('/gpx:gpx/gpx:trk/gpx:trkseg/gpx:trkpt') )
-		{
-			push(
-				@polyline,
-				[
-					0.0 + $point->getAttribute('lon'),
-					0.0 + $point->getAttribute('lat')
-				]
-			);
-		}
-
-		if ( not @polyline ) {
-			$self->render(
-				'bad_request',
-				message => 'Invalid GPX file: found no track points',
-				status  => 400,
-			);
-			return;
-		}
-
-		my @route = @{ $journey->{route} };
-
-		if ( $self->param('upload-partial') ) {
-			my $route_start = first_index {
-				(
-					(
-						     $_->[1] and $_->[1] == $journey->{from_eva}
-						  or $_->[0] eq $journey->{from_name}
-					)
-					  and (
-						not(   defined $_->[2]{sched_dep}
-							or defined $_->[2]{rt_dep} )
-						or ( $_->[2]{sched_dep} // $_->[2]{rt_dep} )
-						== $journey->{sched_dep_ts}
-					  )
-				)
-			}
-			@route;
-
-			my $route_end = last_index {
-				(
-					(
-						     $_->[1] and $_->[1] == $journey->{to_eva}
-						  or $_->[0] eq $journey->{to_name}
-					)
-					  and (
-						not(   defined $_->[2]{sched_arr}
-							or defined $_->[2]{rt_arr} )
-						or ( $_->[2]{sched_arr} // $_->[2]{rt_arr} )
-						== $journey->{sched_arr_ts}
-					  )
-				)
-			}
-			@route;
-
-			if ( $route_start > -1 and $route_end > -1 ) {
-				@route = @route[ $route_start .. $route_end ];
-			}
-		}
-
-		my $err = $self->polyline_add_stops(
-			polyline => \@polyline,
-			route    => \@route,
-			partial  => ( $self->param('upload-partial') ? 1 : 0 ),
-		);
-
-		if ($err) {
-			$self->render(
-				'bad_request',
-				message => $err,
-				status  => 400,
-			);
-			return;
-		}
-
-		$self->journeys->set_polyline(
-			uid        => $uid,
-			journey_id => $journey_id,
-			edited     => $journey->{edited} | 0x0040,
-			polyline   => \@polyline,
-			from_eva   => $route[0][1],
-			to_eva     => $route[-1][1],
-			stats_ts   => $journey->{rt_dep_ts},
-		);
-	}
-
-	$self->redirect_to("/journey/${journey_id}");
+	$tx->commit;
+	return $self->redirect_to("/journey/${journey_id}");
 }
 
 sub add_journey_form {
