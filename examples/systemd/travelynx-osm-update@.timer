@@ -1,0 +1,10 @@
+[Unit]
+Description=Check travelynx graph age once daily (%i)
+
+[Timer]
+OnCalendar=*-*-* 06:15:00 Europe/Berlin
+Persistent=true
+Unit=travelynx-osm-update@%i.service
+
+[Install]
+WantedBy=timers.target
