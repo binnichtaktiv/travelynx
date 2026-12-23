@@ -100,7 +100,7 @@ sub get_departures_p {
 	my $with_related = $opt{with_related} // 0;
 
 	my $datetime
-	  = ( $opt{datetime} // DateTime->now( time_zone => 'Europe/Berlin' ) )
+	  = ( $opt{datetime} // DateTime->now( time_zone => 'Europe/Berlin' ) )->clone
 	  ->subtract( minutes => $lookbehind );
 
 	# Berlin Hbf exists twice:
@@ -123,28 +123,34 @@ sub get_departures_p {
 	if ( @station_matches == 1 ) {
 		$station = $station_matches[0][2];
 		my $promise = Mojo::Promise->new;
-		Travel::Status::DE::IRIS->new_p(
-			station        => $station,
-			main_cache     => $self->{main_cache},
-			realtime_cache => $self->{realtime_cache},
-			keep_transfers => 1,
-			lookbehind     => 20,
-			datetime       => $datetime,
-			lookahead      => $lookbehind + $lookahead,
-			lwp_options    => {
-				timeout => 10,
-				agent   => 'travelynx/'
-				  . $self->{version}
-				  . ' +https://travelynx.de',
-			},
-			with_related => $with_related,
-			promise      => 'Mojo::Promise',
-			user_agent   => Mojo::UserAgent->new,
-			get_station  => \&Travel::Status::DE::IRIS::Stations::get_station,
-			meta         => Travel::Status::DE::IRIS::Stations::get_meta(),
-		)->then(
+		Mojo::Promise->resolve->then(sub {
+			return Travel::Status::DE::IRIS->new_p(
+				station        => $station,
+				main_cache     => $self->{main_cache},
+				realtime_cache => $self->{realtime_cache},
+				keep_transfers => 1,
+				lookbehind     => 20,
+				datetime       => $datetime,
+				lookahead      => $lookbehind + $lookahead,
+				lwp_options    => {
+					timeout => 10,
+					agent   => 'travelynx/'
+					  . $self->{version}
+					  . ' +https://travelynx.de',
+				},
+				with_related => $with_related,
+				promise      => 'Mojo::Promise',
+				user_agent   => Mojo::UserAgent->new->request_timeout(10),
+				get_station  => \&Travel::Status::DE::IRIS::Stations::get_station,
+				meta         => Travel::Status::DE::IRIS::Stations::get_meta(),
+			);
+		})->then(
 			sub {
 				my ($status) = @_;
+				if (my $err = $status->errstr) {
+					$promise->reject($err, {results => [], errstr => $err});
+					return;
+				}
 				$promise->resolve(
 					{
 						results       => [ $status->results ],

@@ -5,6 +5,7 @@ package Travelynx::Controller::Traveling;
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 use Mojo::Base 'Mojolicious::Controller';
+use utf8;
 
 use DateTime;
 use DateTime::Format::Strptime;
@@ -14,9 +15,19 @@ use List::UtilsBy   qw(max_by uniq_by);
 use List::MoreUtils qw(first_index last_index);
 use Mojo::UserAgent;
 use Mojo::Promise;
+use Mojo::JSON qw(encode_json decode_json);
 use Text::CSV;
 use Travel::Status::DE::IRIS::Stations;
 use XML::LibXML;
+use JSON::PP ();
+use Scalar::Util qw(blessed);
+use Travelynx::Helper::BackendError qw(backend_error_status);
+use Travelynx::Helper::GPXImport qw(parse_gpx match_gpx_stops);
+use Travelynx::Helper::OSMConfig qw(rail_db_path);
+use Travelynx::Helper::GPXExport qw(prepare_gpx prepare_daily_gpx);
+use Travelynx::Helper::MapGeometry qw(track_state);
+use Travelynx::Helper::JourneyDetails qw(journey_share_text);
+use Travelynx::Helper::HistoryView qw(history_matches_query);
 
 # Internal Helpers
 
@@ -34,6 +45,44 @@ sub compute_effective_visibility {
 		return $default_visibility;
 	}
 	return $journey_visibility;
+}
+
+# Station lookup failures must always finish the HTTP request, including
+# synchronous backend exceptions and missing/unexpected error objects.
+sub _render_backend_failure {
+	my ($self, $error) = @_;
+	my $status = backend_error_status($error);
+	if ($status == 404) {
+		return $self->render('not_found', status => 404, message => 'Bahnhof nicht gefunden.');
+	}
+	$self->app->log->warn("Station backend request failed (HTTP $status)");
+	return $self->render(
+		$status == 504 ? 'gateway_timeout' : 'bad_gateway',
+		message => ($status == 504 ? 'Zeitlimit beim Fahrplandienst erreicht.'
+		    : 'Fahrplandienst derzeit nicht verfügbar.'),
+		status => $status, select_new_backend => 1,
+	);
+}
+
+sub _lookup_backend_station {
+	my ($self, $station, $kind, $service) = @_;
+	$self->render_later;
+	Mojo::Promise->resolve->then(sub {
+		if ($kind eq 'dbris') {
+			return $self->dbris->get_station_id_p($station);
+		}
+		return $self->motis->get_station_by_query_p(service => $service, query => $station);
+	})->then(sub {
+		my ($result) = @_;
+		my $id = $kind eq 'dbris' ? $result->{id} : $result->id;
+		die 'Missing station ID' unless defined $id && length $id;
+		my $url = $self->url_for('/s/' . $id);
+		$url->query($kind => $service) if defined $service && length $service;
+		return $self->redirect_to($url);
+	})->catch(sub {
+		return $self->_render_backend_failure($_[0]);
+	})->wait;
+	return;
 }
 
 # Controllers
@@ -805,87 +854,50 @@ sub station {
 	my $use_history         = $self->users->use_history( uid => $uid );
 	my $suggestions_enabled = $use_history & 0x01;
 
-	my $promise;
-	if ($dbris_service) {
-		if ( $station !~ m{ [@] L = \d+ }x ) {
-			$self->render_later;
-			$self->dbris->get_station_id_p($station)->then(
-				sub {
-					my ($dbris_station) = @_;
-					$self->redirect_to( '/s/' . $dbris_station->{id} );
-				}
-			)->catch(
-				sub {
-					my ($err) = @_;
-					$self->redirect_to('/');
-				}
-			)->wait;
-			return;
-		}
-		$promise = $self->dbris->get_departures_p(
-			station    => $station,
-			timestamp  => $timestamp,
-			lookbehind => 30,
-		);
+	if ($dbris_service && $station !~ m{ [@] L = \d+ }x) {
+		return $self->_lookup_backend_station($station, 'dbris', $dbris_service);
 	}
-	elsif ($efa_service) {
-		$promise = $self->efa->get_departures_p(
-			service    => $efa_service,
-			name       => $station,
-			timestamp  => $timestamp,
-			lookbehind => 10,
-			lookahead  => 50,
-		);
+	if ($motis_service && $station !~ /_/) {
+		return $self->_lookup_backend_station($station, 'motis', $motis_service);
 	}
-	elsif ($hafas_service) {
-		$promise = $self->hafas->get_departures_p(
-			service    => $hafas_service,
-			eva        => $station,
-			timestamp  => $timestamp,
-			lookbehind => 30,
-			lookahead  => 30,
-		);
-	}
-	elsif ($motis_service) {
-		if ( $station !~ m/.*_.*/ ) {
-			$self->render_later;
-			$self->motis->get_station_by_query_p(
-				service => $motis_service,
-				query   => $station,
-			)->then(
-				sub {
-					my ($motis_station) = @_;
-					$self->redirect_to( '/s/' . $motis_station->{id} );
-				}
-			)->catch(
-				sub {
-					my ($err) = @_;
-					say "$err";
 
-					$self->redirect_to('/');
-				}
-			)->wait;
-			return;
+	my $promise = Mojo::Promise->resolve->then(sub {
+		if ($dbris_service) {
+			return $self->dbris->get_departures_p(
+				station => $station, timestamp => $timestamp, lookbehind => 30,
+			);
 		}
-		$promise = $self->motis->get_departures_p(
-			service    => $motis_service,
-			station_id => $station,
-			timestamp  => $timestamp,
-			lookbehind => 30,
-			lookahead  => 30,
+		if ($efa_service) {
+			return $self->efa->get_departures_p(
+				service => $efa_service, name => $station, timestamp => $timestamp,
+				lookbehind => 10, lookahead => 50,
+			);
+		}
+		if ($hafas_service) {
+			return $self->hafas->get_departures_p(
+				service => $hafas_service, eva => $station, timestamp => $timestamp,
+				lookbehind => 30, lookahead => 30,
+			);
+		}
+		if ($motis_service) {
+			return $self->motis->get_departures_p(
+				service => $motis_service, station_id => $station, timestamp => $timestamp,
+				lookbehind => 30, lookahead => 30,
+			);
+		}
+		return $self->iris->get_departures_p(
+			station => $station, lookbehind => 120, lookahead => 40, with_related => 1,
 		);
-	}
-	else {
-		$promise = $self->iris->get_departures_p(
-			station      => $station,
-			lookbehind   => 120,
-			lookahead    => 40,
-			with_related => 1,
-		);
-	}
+	});
 	$promise->then(
 		sub {
 			my ($status) = @_;
+			if (!$dbris_service && !$efa_service && !$hafas_service && !$motis_service
+				&& (ref($status) ne 'HASH' || $status->{errstr}
+				    || ref($status->{results}) ne 'ARRAY')) {
+				return Mojo::Promise->reject(
+					(ref($status) eq 'HASH' ? $status->{errstr} : undef) || 'Invalid IRIS response');
+			}
 			my @results;
 
 			my $now = $self->now->epoch;
@@ -1075,93 +1087,40 @@ sub station {
 		}
 	)->catch(
 		sub {
-			my ( $err, $status ) = @_;
-			if ( $status and $status->{suggestions} ) {
-				$self->render(
-					'disambiguation',
-					suggestions => $status->{suggestions},
-					status      => 300,
-				);
+			my ($err, $status) = @_;
+			if (ref($status) eq 'HASH' && ref($status->{suggestions}) eq 'ARRAY'
+				&& @{$status->{suggestions}}) {
+				return $self->render('disambiguation', suggestions => $status->{suggestions}, status => 300);
 			}
-			elsif ( $efa_service
-				and $status
-				and scalar $status->name_candidates )
-			{
-				$self->render(
-					'disambiguation',
-					suggestions => [
-						map { { name => $_->name, eva => $_->id_num } }
-						  $status->name_candidates
-					],
-					status => 300,
-				);
+			if ($efa_service && blessed($status) && $status->can('name_candidates')) {
+				my @suggestions = eval { map { { name => $_->name, eva => $_->id_num } }
+					$status->name_candidates };
+				if (@suggestions) {
+					return $self->render('disambiguation', suggestions => \@suggestions, status => 300);
+				}
 			}
-			elsif ( $hafas_service
-				and $status
-				and $status->errcode eq 'LOCATION' )
-			{
-				$self->hafas->search_location_p(
-					service => $hafas_service,
-					query   => $station
-				)->then(
-					sub {
-						my ($hafas2) = @_;
-						my @suggestions = $hafas2->results;
-						if ( @suggestions == 1 ) {
-							$self->redirect_to( '/s/'
-								  . $suggestions[0]->eva
-								  . '?hafas='
-								  . $hafas_service );
-						}
-						else {
-							$self->render(
-								'disambiguation',
-								suggestions => [
-									map { { name => $_->name, eva => $_->eva } }
-									  @suggestions
-								],
-								status => 300,
-							);
-						}
+			if ($hafas_service && blessed($status) && $status->can('errcode')
+				&& ((eval { $status->errcode }) // '') eq 'LOCATION') {
+				return Mojo::Promise->resolve->then(sub {
+					return $self->hafas->search_location_p(service => $hafas_service, query => $station);
+				})->then(sub {
+					my ($hafas2) = @_;
+					my @suggestions = $hafas2->results;
+					if (@suggestions == 1) {
+						return $self->redirect_to($self->url_for('/s/' . $suggestions[0]->eva)
+							->query(hafas => $hafas_service));
 					}
-				)->catch(
-					sub {
-						my ($err2) = @_;
-						$self->render(
-							'exception',
-							exception =>
-"locationSearch threw '$err2' when handling '$err'",
-							status => 502
-						);
+					if (!@suggestions) {
+						return $self->_render_backend_failure('unknown station');
 					}
-				)->wait;
+					return $self->render('disambiguation',
+						suggestions => [map { {name => $_->name, eva => $_->eva} } @suggestions],
+						status => 300);
+				})->catch(sub {
+					return $self->_render_backend_failure($_[0]);
+				});
 			}
-			elsif ( $err
-				=~ m{svcRes|connection close|Service Temporarily Unavailable|Forbidden|HTTP 500 Internal Server Error|HTTP 429 Too Many Requests}
-			  )
-			{
-				$self->render(
-					'bad_gateway',
-					message            => $err,
-					status             => 502,
-					select_new_backend => 1,
-				);
-			}
-			elsif ( $err =~ m{timeout}i ) {
-				$self->render(
-					'gateway_timeout',
-					message            => $err,
-					status             => 504,
-					select_new_backend => 1,
-				);
-			}
-			else {
-				$self->render(
-					'exception',
-					exception => $err,
-					status    => 500
-				);
-			}
+			return $self->_render_backend_failure($err);
 		}
 	)->wait;
 	$self->users->mark_seen( uid => $uid );
@@ -1171,40 +1130,13 @@ sub redirect_to_station {
 	my ($self) = @_;
 	my $station = $self->param('station');
 
-	if ( $self->param('backend_dbris') ) {
-		$self->render_later;
-		$self->dbris->get_station_id_p($station)->then(
-			sub {
-				my ($dbris_station) = @_;
-				$self->redirect_to( '/s/' . $dbris_station->{id} );
-			}
-		)->catch(
-			sub {
-				my ($err) = @_;
-				$self->redirect_to('/');
-			}
-		)->wait;
+	if ($self->param('backend_dbris')) {
+		return $self->_lookup_backend_station($station, 'dbris', ($self->current_user // {})->{backend_name});
 	}
-	elsif ( $self->param('backend_motis') ) {
-		$self->render_later;
-		$self->motis->get_station_by_query(
-			service => $self->param('backend_motis'),
-			query   => $station,
-		)->then(
-			sub {
-				my ($motis_station) = @_;
-				$self->redirect_to( '/s/' . $motis_station->{id} );
-			}
-		)->catch(
-			sub {
-				my ($err) = @_;
-				$self->redirect_to('/');
-			}
-		)->wait;
+	if ($self->param('backend_motis')) {
+		return $self->_lookup_backend_station($station, 'motis', $self->param('backend_motis'));
 	}
-	else {
-		$self->redirect_to("/s/${station}");
-	}
+	return $self->redirect_to("/s/${station}");
 }
 
 sub cancelled {

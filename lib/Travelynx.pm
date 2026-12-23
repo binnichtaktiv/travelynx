@@ -774,8 +774,11 @@ sub startup {
 				sub {
 					my ($status) = @_;
 
-					if ( $status->{errstr} ) {
-						$promise->reject( $status->{errstr} );
+					if (ref($status) ne 'HASH' || $status->{errstr}
+						|| !defined $status->{station_eva}
+						|| ref($status->{results}) ne 'ARRAY') {
+						$promise->reject((ref($status) eq 'HASH' ? $status->{errstr} : undef)
+							|| 'Invalid IRIS response');
 						return;
 					}
 
@@ -848,7 +851,7 @@ sub startup {
 			)->catch(
 				sub {
 					my ( $err, $status ) = @_;
-					$promise->reject( $status->{errstr} );
+					$promise->reject( (ref($status) eq 'HASH' ? $status->{errstr} : undef) || $err || 'IRIS request failed' );
 					return;
 				}
 			)->wait;

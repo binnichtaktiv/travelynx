@@ -52,7 +52,7 @@ sub get_station_by_query_p {
 	Travel::Status::MOTIS->new_p(
 		cache       => $self->{cache},
 		promise     => 'Mojo::Promise',
-		user_agent  => Mojo::UserAgent->new,
+		user_agent  => Mojo::UserAgent->new->request_timeout(10),
 		time_zone   => 'Europe/Berlin',
 		lwp_options => {
 			timeout => 10,
@@ -101,7 +101,7 @@ sub get_departures_p {
 	return Travel::Status::MOTIS->new_p(
 		cache       => $self->{cache},
 		promise     => 'Mojo::Promise',
-		user_agent  => Mojo::UserAgent->new,
+		user_agent  => Mojo::UserAgent->new->request_timeout(10),
 		time_zone   => 'Europe/Berlin',
 		lwp_options => {
 			timeout => 10,
@@ -126,7 +126,7 @@ sub get_trip_p {
 		with_polyline => $opt{with_polyline},
 		cache         => $self->{realtime_cache},
 		promise       => 'Mojo::Promise',
-		user_agent    => Mojo::UserAgent->new,
+		user_agent    => Mojo::UserAgent->new->request_timeout(10),
 		time_zone     => 'Europe/Berlin',
 
 		service => $opt{service},
