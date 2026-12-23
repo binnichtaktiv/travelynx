@@ -414,10 +414,10 @@ msgid "journey.share"
 msgstr "Teilen"
 
 msgid "journey.export"
-msgstr "Exportieren"
+msgstr "Fahrt exportieren (JSON)"
 
 msgid "journey.edit"
-msgstr "Bearbeiten"
+msgstr "Fahrt bearbeiten"
 
 msgid "journey.map-data"
 msgstr "Kartendaten"
@@ -432,7 +432,7 @@ msgid "journey.map.upload-full"
 msgstr "Komplette Route"
 
 msgid "journey.map.upload-partial"
-msgstr "Gefahrenes Segment"
+msgstr "Gefahrener Abschnitt"
 
 msgid "journey.danger"
 msgstr "Gefahrenbereich"
@@ -1094,10 +1094,10 @@ msgid "journey.related"
 msgstr "Weitere Fahrten"
 
 msgid "journey.map.download-section"
-msgstr "Kartendaten herunterladen"
+msgstr "Strecke herunterladen"
 
 msgid "journey.map.upload-section"
-msgstr "Kartendaten hochladen"
+msgstr "GPX importieren"
 
 msgid "journey.map.info.upload-short"
 msgstr "Lade einen durchgehenden GPX-Track für die komplette Route oder den gefahrenen Abschnitt hoch. Vorhandene Kartendaten werden nur bei erfolgreicher Zuordnung ersetzt."
@@ -1106,7 +1106,25 @@ msgid "journey.connect"
 msgstr "Anschlussfahrt erfassen"
 
 msgid "journey.repeat"
-msgstr "Angaben für ähnliche Fahrt übernehmen"
+msgstr "Ähnliche Fahrt übernehmen"
+
+msgid "journey.map.import-description"
+msgstr "Streckendaten ersetzen"
+
+msgid "journey.map.file"
+msgstr "GPX-Datei"
+
+msgid "journey.map.scope"
+msgstr "Streckenabschnitt"
+
+msgid "journey.map.submit"
+msgstr "GPX hochladen"
+
+msgid "journey.delete-title"
+msgstr "Fahrt löschen"
+
+msgid "journey.delete-description"
+msgstr "Entfernt die Fahrt dauerhaft aus deinem Fahrtenbuch."
 
 # _wagon_formation.html.ep
 

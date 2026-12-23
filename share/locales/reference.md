@@ -625,13 +625,13 @@
 
 ### journey.export
 
-* de-DE: Exportieren
-* en-US: Export
+* de-DE: Fahrt exportieren (JSON)
+* en-US: Export journey (JSON)
 
 ### journey.edit
 
-* de-DE: Bearbeiten
-* en-US: Edit
+* de-DE: Fahrt bearbeiten
+* en-US: Edit journey
 
 ### journey.map-data
 
@@ -651,12 +651,12 @@
 ### journey.map.upload-full
 
 * de-DE: Komplette Route
-* en-US: Upload full route
+* en-US: Complete route
 
 ### journey.map.upload-partial
 
-* de-DE: Gefahrenes Segment
-* en-US: Upload traveled segment
+* de-DE: Gefahrener Abschnitt
+* en-US: Traveled segment
 
 ### journey.danger
 
@@ -1705,13 +1705,13 @@
 
 ### journey.map.download-section
 
-* de-DE: Kartendaten herunterladen
-* en-US: Download map data
+* de-DE: Strecke herunterladen
+* en-US: Download route
 
 ### journey.map.upload-section
 
-* de-DE: Kartendaten hochladen
-* en-US: Upload map data
+* de-DE: GPX importieren
+* en-US: Import GPX
 
 ### journey.map.info.upload-short
 
@@ -1725,8 +1725,38 @@
 
 ### journey.repeat
 
-* de-DE: Angaben für ähnliche Fahrt übernehmen
+* de-DE: Ähnliche Fahrt übernehmen
 * en-US: Reuse details for a similar journey
+
+### journey.map.import-description
+
+* de-DE: Streckendaten ersetzen
+* en-US: Replace route data
+
+### journey.map.file
+
+* de-DE: GPX-Datei
+* en-US: GPX file
+
+### journey.map.scope
+
+* de-DE: Streckenabschnitt
+* en-US: Route section
+
+### journey.map.submit
+
+* de-DE: GPX hochladen
+* en-US: Upload GPX
+
+### journey.delete-title
+
+* de-DE: Fahrt löschen
+* en-US: Delete journey
+
+### journey.delete-description
+
+* de-DE: Entfernt die Fahrt dauerhaft aus deinem Fahrtenbuch.
+* en-US: Permanently removes this journey from your travel history.
 
 ### wagons.formation
 

@@ -8,7 +8,7 @@ use Exporter 'import';
 use Encode qw(encode decode FB_CROAK LEAVE_SRC);
 use Scalar::Util qw(looks_like_number);
 
-our @EXPORT_OK = qw(parse_gpx match_gpx_stops valid_lonlat);
+our @EXPORT_OK = qw(parse_gpx match_gpx_stops valid_lonlat resolve_gpx_scope);
 
 use constant MAX_POINTS => 200_000;
 use constant MAX_STOP_DISTANCE => 1_500;
@@ -17,6 +17,17 @@ use constant MAX_COMPARISONS => 3_000_000;
 use constant MAX_CANDIDATES => 200_000;
 my $rad = atan2(0, -1) / 180;
 my $meters = 6_371_000 * $rad;
+
+# Accept the radio group or the legacy submit buttons, never both.
+sub resolve_gpx_scope {
+	my ($scopes, $legacy_full, $legacy_partial) = @_;
+	if (@$scopes) {
+		return undef if @$scopes != 1 || !defined $scopes->[0] || $legacy_full || $legacy_partial;
+		return $scopes->[0] =~ /\A(?:full|partial)\z/ ? $scopes->[0] : undef;
+	}
+	return undef if ($legacy_full && $legacy_partial) || (!$legacy_full && !$legacy_partial);
+	return $legacy_full ? 'full' : 'partial';
+}
 
 sub valid_lonlat {
 	my ($lon, $lat) = @_;

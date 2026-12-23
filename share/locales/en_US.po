@@ -414,10 +414,10 @@ msgid "journey.share"
 msgstr "Share"
 
 msgid "journey.export"
-msgstr "Export"
+msgstr "Export journey (JSON)"
 
 msgid "journey.edit"
-msgstr "Edit"
+msgstr "Edit journey"
 
 msgid "journey.map-data"
 msgstr "Map Data"
@@ -429,10 +429,10 @@ msgid "journey.map.upload"
 msgstr "Upload"
 
 msgid "journey.map.upload-full"
-msgstr "Upload full route"
+msgstr "Complete route"
 
 msgid "journey.map.upload-partial"
-msgstr "Upload traveled segment"
+msgstr "Traveled segment"
 
 msgid "journey.danger"
 msgstr "Danger Zone"
@@ -1094,10 +1094,10 @@ msgid "journey.related"
 msgstr "Related journeys"
 
 msgid "journey.map.download-section"
-msgstr "Download map data"
+msgstr "Download route"
 
 msgid "journey.map.upload-section"
-msgstr "Upload map data"
+msgstr "Import GPX"
 
 msgid "journey.map.info.upload-short"
 msgstr "Upload one continuous GPX track for the complete route or the traveled segment. Existing map data is replaced only if matching succeeds."
@@ -1107,6 +1107,24 @@ msgstr "Record connecting journey"
 
 msgid "journey.repeat"
 msgstr "Reuse details for a similar journey"
+
+msgid "journey.map.import-description"
+msgstr "Replace route data"
+
+msgid "journey.map.file"
+msgstr "GPX file"
+
+msgid "journey.map.scope"
+msgstr "Route section"
+
+msgid "journey.map.submit"
+msgstr "Upload GPX"
+
+msgid "journey.delete-title"
+msgstr "Delete journey"
+
+msgid "journey.delete-description"
+msgstr "Permanently removes this journey from your travel history."
 
 # _wagon_formation.html.ep
 

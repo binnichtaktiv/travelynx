@@ -6,8 +6,21 @@ use Test::More;
 use Storable qw(dclone);
 use Encode qw(encode);
 use lib 'lib';
-use Travelynx::Helper::GPXImport qw(parse_gpx match_gpx_stops valid_lonlat);
+use Travelynx::Helper::GPXImport qw(parse_gpx match_gpx_stops valid_lonlat resolve_gpx_scope);
 use Travelynx::Helper::MapGeometry qw(ride_polyline_indices);
+
+is(resolve_gpx_scope(['full'], 0, 0), 'full', 'complete route selection');
+is(resolve_gpx_scope(['partial'], 0, 0), 'partial', 'traveled segment selection');
+is(resolve_gpx_scope([], 1, 0), 'full', 'legacy complete route button');
+is(resolve_gpx_scope([], 0, 1), 'partial', 'legacy traveled segment button');
+is(resolve_gpx_scope([], 0, 0), undef, 'missing scope rejected');
+is(resolve_gpx_scope([], 1, 1), undef, 'both legacy buttons rejected');
+is(resolve_gpx_scope(['unknown'], 0, 0), undef, 'unknown scope rejected');
+is(resolve_gpx_scope([''], 0, 0), undef, 'empty scope rejected');
+is(resolve_gpx_scope(['full', 'partial'], 0, 0), undef, 'conflicting scopes rejected');
+is(resolve_gpx_scope(['full', 'full'], 0, 0), undef, 'repeated scope rejected');
+is(resolve_gpx_scope(['full'], 1, 0), undef, 'mixed radio and legacy button rejected');
+is(resolve_gpx_scope(['full'], 0, 1), undef, 'mixed conflicting formats rejected');
 
 my ($a, $b, $c, $d) = (
 	['A', 1, {lon => 8, lat => 52}],

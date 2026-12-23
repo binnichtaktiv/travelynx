@@ -114,7 +114,8 @@ sub test_journey_visibility {
 		  ->element_exists('.tlx-journey-duration .tlx-journey-value')
 		  ->element_exists('.tlx-map-legend .is-start')
 		  ->element_exists_not('.tlx-journey-visibility[href]')
-		  ->element_exists_not('.tlx-journey-primary-actions');
+		  ->element_exists_not('.tlx-journey-action-grid')
+		  ->element_exists_not('.tlx-journey-delete');
 	}
 	else {
 		$t->get_ok("/p/test1/j/$jid")
@@ -129,7 +130,8 @@ sub test_journey_visibility {
 		  ->element_exists('.tlx-journey-duration .tlx-journey-value')
 		  ->element_exists('.tlx-map-legend .is-start')
 		  ->element_exists_not('.tlx-journey-visibility[href]')
-		  ->element_exists_not('.tlx-journey-primary-actions');
+		  ->element_exists_not('.tlx-journey-action-grid')
+		  ->element_exists_not('.tlx-journey-delete');
 	}
 	else {
 		$t->get_ok("/p/test1/j/$jid$token")
@@ -141,6 +143,16 @@ sub test_journey_visibility {
 		user     => 'test1',
 		password => 'password1'
 	);
+
+	$t->get_ok("/journey/$jid")->status_is(200)
+	  ->element_exists('.tlx-journey-action-grid')
+	  ->element_exists('button.action-delete');
+	if ($opt{effective_visibility} >= 30) {
+		$t->element_exists('button.action-share[data-url]');
+	}
+	else {
+		$t->element_exists_not('button.action-share');
+	}
 
 	# users can see their own status if visibility is >= followrs
 	if ( $opt{effective_visibility} >= 60 ) {

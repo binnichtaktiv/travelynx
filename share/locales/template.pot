@@ -1108,6 +1108,24 @@ msgstr ""
 msgid "journey.repeat"
 msgstr ""
 
+msgid "journey.map.import-description"
+msgstr ""
+
+msgid "journey.map.file"
+msgstr ""
+
+msgid "journey.map.scope"
+msgstr ""
+
+msgid "journey.map.submit"
+msgstr ""
+
+msgid "journey.delete-title"
+msgstr ""
+
+msgid "journey.delete-description"
+msgstr ""
+
 # _wagon_formation.html.ep
 
 msgid "wagons.formation"

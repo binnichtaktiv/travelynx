@@ -20,7 +20,7 @@ use Travel::Status::DE::IRIS::Stations;
 use JSON::PP ();
 use Scalar::Util qw(blessed);
 use Travelynx::Helper::BackendError qw(backend_error_status);
-use Travelynx::Helper::GPXImport qw(parse_gpx match_gpx_stops);
+use Travelynx::Helper::GPXImport qw(parse_gpx match_gpx_stops resolve_gpx_scope);
 use Travelynx::Helper::OSMConfig qw(rail_db_path);
 use Travelynx::Helper::GPXExport qw(prepare_gpx prepare_daily_gpx);
 use Travelynx::Helper::MapGeometry qw(track_state);
@@ -2317,10 +2317,13 @@ sub set_polyline {
 		return $self->render('bad_request', message => 'Invalid journey ID', status => 400);
 	}
 
-	my $partial = defined $self->param('upload-partial');
-	my $full = defined $self->param('upload-full');
+	my $scope = resolve_gpx_scope(
+		$self->every_param('upload-scope'),
+		defined $self->param('upload-full'),
+		defined $self->param('upload-partial'),
+	);
 	my $upload = $self->req->upload('file');
-	if (!$upload || $partial == $full) {
+	if (!$upload || !defined $scope) {
 		return $self->render('bad_request', message => 'Bitte wähle eine GPX-Datei und die Art der Strecke.', status => 400);
 	}
 	if ($upload->asset->size > 10 * 1024 * 1024) {
@@ -2337,7 +2340,7 @@ sub set_polyline {
 	if ($start < 0 || $end <= $start || $end > $#route) {
 		return $self->render('bad_request', message => 'Gefahrener Streckenabschnitt nicht eindeutig gefunden.', status => 400);
 	}
-	@route = @route[$start .. $end] if $partial;
+	@route = @route[$start .. $end] if $scope eq 'partial';
 	my ($polyline, $reason) = match_gpx_stops($points, \@route);
 	return $self->render('bad_request', message => $reason, status => 400) unless $polyline;
 

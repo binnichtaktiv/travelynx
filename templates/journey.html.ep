@@ -42,13 +42,6 @@
 			<div class="tlx-osm-notice"><i class="material-icons" aria-hidden="true">info</i><span><%= L('ui.journey.the-saved-track-data-is-incompatible-with-this-journey-it-will-be-retain') %></span></div>
 		% }
 	% }
-	% if (not stash('readonly') and stash('osm_correctable')) {
-		<div class="tlx-history-reconstruct">
-			<a class="btn waves-effect waves-light tlx-secondary" href="<%= url_for('osm_correction', id => $journey->{id}) %>">
-				<i class="material-icons left" aria-hidden="true">edit</i> <%= L('ui.journey.correct-route') %>
-			</a>
-		</div>
-	% }
 	<div class="row">
 		<div class="col s12 grey-text">
 			<i class="material-icons tiny" aria-hidden="true"><%= $journey->{is_hafas} ? 'directions' : 'train' %></i>
@@ -57,112 +50,121 @@
 		</div>
 	</div>
 	% if (not stash('readonly')) {
-		<h2><%= L('journey.actions') %></h2>
-		<div class="row tlx-journey-primary-actions">
-			<div class="col s12 m6 l4 center-align">
-				<a class="btn waves-effect waves-light" href="<%= url_for('journey', id => $journey->{id}, format => 'json' ) %>">
-					<i class="material-icons left" aria-hidden="true">file_download</i>
-					%= L('journey.export')
-				</a>
-			</div>
-			<div class="col s12 m6 l4 center-align">
-				%= form_for '/journey/edit' => (method => 'POST') => begin
-					%= hidden_field 'journey_id' => param('journey_id')
-					<button class="btn waves-effect waves-light" type="submit" name="action" value="edit">
-						<i class="material-icons left" aria-hidden="true">edit</i>
-						%= L('journey.edit')
+		% my $has_map_data = $journey->{polyline} || ($journey->{km_route} // 0) > 0.1;
+		<div class="tlx-journey-action-grid">
+			<section class="tlx-journey-action-card" aria-labelledby="journey-actions-heading">
+				<h2 id="journey-actions-heading"><%= L('journey.actions') %></h2>
+				%= form_for '/journey/edit' => (method => 'POST', class => 'tlx-journey-action-item') => begin
+					%= hidden_field 'journey_id' => $journey->{id}
+					<button class="tlx-journey-action-row tlx-journey-action-primary" type="submit" name="action" value="edit">
+						<i class="material-icons" aria-hidden="true">edit</i>
+						<span><%= L('journey.edit') %></span>
+						<i class="material-icons tlx-journey-action-chevron" aria-hidden="true">chevron_right</i>
 					</button>
 				%= end
-			</div>
-			<div class="col s12 m6 l4 center-align">
+				<a class="tlx-journey-action-item tlx-journey-action-row" href="<%= url_for('journey', id => $journey->{id}, format => 'json') %>">
+					<i class="material-icons" aria-hidden="true">file_download</i>
+					<span><%= L('journey.export') %></span>
+				</a>
+				<a class="tlx-journey-action-item tlx-journey-action-row" href="/journey/add?connect_from=<%= $journey->{id} %>">
+					<i class="material-icons" aria-hidden="true">directions_railway</i>
+					<span><%= L('journey.connect') %></span>
+					<i class="material-icons tlx-journey-action-chevron" aria-hidden="true">chevron_right</i>
+				</a>
+				<a class="tlx-journey-action-item tlx-journey-action-row" href="/journey/add?repeat_from=<%= $journey->{id} %>">
+					<i class="material-icons" aria-hidden="true">content_copy</i>
+					<span><%= L('journey.repeat') %></span>
+					<i class="material-icons tlx-journey-action-chevron" aria-hidden="true">chevron_right</i>
+				</a>
 				% if (stash('with_share')) {
-					<a class="btn waves-effect waves-light action-share"
+					<button type="button" class="tlx-journey-action-item tlx-journey-action-row action-share"
 						% if (stash('journey_visibility') eq 'public') {
-							data-url="<%= url_for('public_journey', name => current_user()->{name}, id => $journey->{id} )->to_abs->scheme('https'); %>"
+							data-url="<%= url_for('public_journey', name => current_user()->{name}, id => $journey->{id})->to_abs->scheme('https') %>"
 						% }
 						% else {
-							data-url="<%= url_for('public_journey', name => current_user()->{name}, id => $journey->{id} )->to_abs->scheme('https'); %>?token=<%= share_token(current_user()->{id}, 'archive', $journey) %>"
+							data-url="<%= url_for('public_journey', name => current_user()->{name}, id => $journey->{id})->to_abs->scheme('https') %>?token=<%= share_token(current_user()->{id}, 'archive', $journey) %>"
 						% }
-						data-text="<%= stash('share_text') %>"
-						>
-						<i class="material-icons left" aria-hidden="true">share</i>
-						%= L('journey.share')
-					</a>
+						data-text="<%= stash('share_text') %>">
+						<i class="material-icons" aria-hidden="true">share</i>
+						<span><%= L('journey.share') %></span>
+					</button>
 				% }
-			</div>
-		</div>
-		<h2><%= L('journey.related') %></h2>
-		<div class="row tlx-journey-related-actions">
-			<div class="col s12 m6">
-				<a class="btn waves-effect waves-light tlx-secondary" href="/journey/add?connect_from=<%= $journey->{id} %>">
-					<i class="material-icons" aria-hidden="true">directions_railway</i><span><%= L('journey.connect') %></span>
-				</a>
-			</div>
-			<div class="col s12 m6">
-				<a class="btn waves-effect waves-light tlx-secondary" href="/journey/add?repeat_from=<%= $journey->{id} %>">
-					<i class="material-icons" aria-hidden="true">content_copy</i><span><%= L('journey.repeat') %></span>
-				</a>
-			</div>
-		</div>
-		% if ($journey->{polyline} or $journey->{km_route} > 0.1) {
-			<h2><%= L('journey.map-data') %>
-				% if ($journey->{edited} & 0x0040) {
-					∗
-				% }
-			</h2>
-			<h3 class="tlx-journey-subheading"><%= L('journey.map.download-section') %></h3>
-			<div class="row tlx-journey-map-actions">
-				<div class="col s12 m6 l6 center-align">
-					<a class="btn waves-effect waves-light tlx-secondary" href="<%= url_for('polyline_download', id => $journey->{id}, format => 'json' ) %>">
-						<i class="material-icons left" aria-label="<%= L('journey.map.download') %>">file_download</i>
-						JSON
-					</a>
-				</div>
-				<div class="col s12 m6 l6 center-align">
-					<a class="btn waves-effect waves-light tlx-secondary" href="<%= url_for('polyline_download', id => $journey->{id}, format => 'gpx' ) %>">
-						<i class="material-icons left" aria-label="<%= L('journey.map.download') %>">file_download</i>
-						GPX
-					</a>
-				</div>
-			</div>
-			<h3 class="tlx-journey-subheading"><%= L('journey.map.upload-section') %></h3>
-			<p class="tlx-journey-upload-note"><%= L('journey.map.info.upload-short') %></p>
-			%= form_for '/polyline/set' => (method => 'post', enctype => 'multipart/form-data') => begin
-			%= csrf_field
-			%= hidden_field id => $journey->{id}
-				<div class="row tlx-journey-file-row">
-					<div class="col s12">
-						<div class="file-field input-field">
-							<div class="btn">
-								<span><i class="material-icons left" aria-label="<%= L('journey.map.upload') %>">file_upload</i> GPX</span>
-								<input type="file">
+			</section>
+			% if ($has_map_data or stash('osm_correctable')) {
+				<section class="tlx-journey-action-card" aria-labelledby="journey-map-heading">
+					<h2 id="journey-map-heading"><%= L('journey.map-data') %>
+						% if ($journey->{edited} & 0x0040) {
+							∗
+						% }
+					</h2>
+					% if ($has_map_data) {
+						<div class="tlx-journey-map-download">
+							<h3><%= L('journey.map.download-section') %></h3>
+							<div class="tlx-journey-map-download-buttons">
+								% for my $format (qw(json gpx)) {
+									<a class="btn tlx-secondary" href="<%= url_for('polyline_download', id => $journey->{id}, format => $format) %>">
+										<i class="material-icons" aria-hidden="true">file_download</i>
+										<%= uc($format) %>
+									</a>
+								% }
 							</div>
-							<div class="file-path-wrapper">
-								<input class="file-path validate" type="text" name="file">
-							</div>
-							%= file_field 'file'
 						</div>
-					</div>
-					<div class="col s12 m6 center-align">
-						%= submit_button L('journey.map.upload-full'), class => 'waves-effect waves-light btn', name => 'upload-full'
-					</div>
-					<div class="col s12 m6 center-align">
-						%= submit_button L('journey.map.upload-partial'), class => 'waves-effect waves-light btn', name => 'upload-partial'
-					</div>
-				</div>
-			%= end
-		% }
-		<h2><%= L('journey.danger') %></h2>
-		<div class="row tlx-journey-danger-actions">
-			<div class="col s12 m12 l12 center-align">
-				<a class="waves-effect waves-light red btn action-delete"
-						data-id="<%= $journey->{id} %>"
-						data-checkin="<%= $journey->{checkin}->epoch %>"
-						data-checkout="<%= $journey->{checkout}->epoch %>">
-					<i class="material-icons left" aria-hidden="true">delete_forever</i>
-					%= L('journey.delete')
-				</a>
-			</div>
+					% }
+					% if (stash('osm_correctable')) {
+						<a class="tlx-journey-action-item tlx-journey-action-row" href="<%= url_for('osm_correction', id => $journey->{id}) %>">
+							<i class="material-icons" aria-hidden="true">edit</i>
+							<span><%= L('ui.journey.correct-route') %></span>
+							<i class="material-icons tlx-journey-action-chevron" aria-hidden="true">chevron_right</i>
+						</a>
+					% }
+					% if ($has_map_data) {
+						<div class="tlx-journey-map-import">
+							<details class="tlx-journey-import">
+								<summary>
+									<i class="material-icons" aria-hidden="true">file_upload</i>
+									<span>
+										<strong><%= L('journey.map.upload-section') %></strong>
+										<small><%= L('journey.map.import-description') %></small>
+									</span>
+									<i class="material-icons tlx-journey-import-chevron" aria-hidden="true">expand_more</i>
+								</summary>
+								%= form_for '/polyline/set' => (method => 'post', enctype => 'multipart/form-data', class => 'tlx-journey-import-form') => begin
+									%= csrf_field
+									%= hidden_field id => $journey->{id}
+									<label for="journey-gpx-file"><%= L('journey.map.file') %></label>
+									<input type="file" name="file" id="journey-gpx-file" accept=".gpx,application/gpx+xml" required>
+									<fieldset class="tlx-journey-import-scope">
+										<legend><%= L('journey.map.scope') %></legend>
+										<label><input type="radio" name="upload-scope" value="full" checked required><span><%= L('journey.map.upload-full') %></span></label>
+										<label><input type="radio" name="upload-scope" value="partial" required><span><%= L('journey.map.upload-partial') %></span></label>
+									</fieldset>
+									<p id="journey-gpx-note" class="tlx-journey-import-note">
+										<i class="material-icons" aria-hidden="true">info</i>
+										<span><%= L('journey.map.info.upload-short') %></span>
+									</p>
+									<button class="btn" type="submit" aria-describedby="journey-gpx-note">
+										<i class="material-icons" aria-hidden="true">file_upload</i>
+										<%= L('journey.map.submit') %>
+									</button>
+								%= end
+							</details>
+						</div>
+					% }
+				</section>
+			% }
 		</div>
+		<section class="tlx-journey-delete" aria-labelledby="journey-delete-heading">
+			<i class="material-icons tlx-journey-delete-icon" aria-hidden="true">delete_forever</i>
+			<div class="tlx-journey-delete-copy">
+				<h2 id="journey-delete-heading"><%= L('journey.delete-title') %></h2>
+				<p><%= L('journey.delete-description') %></p>
+			</div>
+			<button class="tlx-journey-delete-button action-delete" type="button"
+				data-id="<%= $journey->{id} %>"
+				data-checkin="<%= $journey->{checkin}->epoch %>"
+				data-checkout="<%= $journey->{checkout}->epoch %>">
+				<%= L('journey.delete') %>
+			</button>
+		</section>
 	% }
 % }

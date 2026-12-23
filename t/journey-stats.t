@@ -394,7 +394,24 @@ $t->get_ok('/history/2018?quality=timetable')->status_is(200)
 		'distinct equal-length geometries both appear on map');
 	my @periods = ({year => 2018, month => 10}, {year => 2018}, {});
 	my @cached_before = map { $journeys->get_stats(uid => $uid, %$_)->{km_route} } @periods;
-	$t->get_ok('/journey/1')->status_is(200)->element_exists("a[href='$url']");
+	$t->get_ok('/journey/1')->status_is(200)
+		->element_exists(".tlx-journey-action-card a[href='$url']")
+		->element_exists('form[action="/journey/edit"] button[name=action][value=edit]')
+		->element_exists('a[href="/journey/1.json"]')
+		->element_exists('a[href="/polyline/1.json"]')
+		->element_exists('a[href="/polyline/1.gpx"]')
+		->element_exists('a[href="/journey/add?connect_from=1"]')
+		->element_exists('a[href="/journey/add?repeat_from=1"]')
+		->element_exists('details.tlx-journey-import')
+		->element_exists_not('details.tlx-journey-import[open]')
+		->element_exists('form[action="/polyline/set"] input[type=file][name=file][required]')
+		->element_exists('input[type=radio][name=upload-scope][value=full][checked]')
+		->element_exists('input[type=radio][name=upload-scope][value=partial]')
+		->element_exists('form[action="/polyline/set"] button[type=submit]')
+		->element_exists('button.action-delete[data-id="1"]');
+	my $import = $t->tx->res->dom->at('form[action="/polyline/set"]');
+	is($import->find('input[type=file]')->size, 1, 'one native file field');
+	is($import->find('button[type=submit]')->size, 1, 'one GPX submit button');
 	$t->get_ok($url)->status_is(200)->content_like(qr{Route korrigieren});
 	my $csrf = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
 	# More than three repeated form parameters, with a blank field ignored.
@@ -568,12 +585,22 @@ $t->get_ok('/history/2018?quality=timetable')->status_is(200)
 	my $segment = '<trkseg>' . join('', map { qq{<trkpt lon="$_->[0]" lat="$_->[1]"/>} } @$old) . '</trkseg>';
 	my $gpx = sub { qq{<gpx xmlns="http://www.topografix.com/GPX/1/1">$_[0]</gpx>} };
 	my $upload = sub {
-		my ($xml) = @_;
+		my ($xml, $scope) = @_;
 		$t->post_ok('/polyline/set' => form => {
-			csrf_token => $upload_csrf, id => 1, 'upload-full' => 1,
+			csrf_token => $upload_csrf, id => 1,
+			%{ $scope // {'upload-scope' => 'full'} },
 			file => {content => $xml, filename => 'route.gpx'},
 		});
 	};
+	# Reject missing, unknown, duplicate and mixed scope parameters.
+	for my $scope ({}, {'upload-scope' => 'unknown'},
+			{'upload-scope' => ['full', 'partial']},
+			{'upload-scope' => 'full', 'upload-partial' => 1},
+			{'upload-full' => 1, 'upload-partial' => 1}) {
+		$upload->($gpx->("<trk>$segment</trk>"), $scope);
+		$t->status_is(400);
+		is_deeply($get->()->{polyline}, $old, 'invalid scope leaves geometry unchanged');
+	}
 	$upload->($gpx->("<trk>$segment</trk><trk>$segment</trk>"));
 	$t->status_is(400)->content_like(qr/mehrere Tracks/);
 	is_deeply($get->()->{polyline}, $old, 'multiple tracks leave old geometry unchanged');
@@ -582,7 +609,17 @@ $t->get_ok('/history/2018?quality=timetable')->status_is(200)
 	is_deeply($get->()->{polyline}, $old, 'unrelated track leaves geometry unchanged');
 	$upload->($gpx->("<trk>$segment</trk>"));
 	$t->status_is(302)->header_is(Location => '/journey/1');
-	is_deeply($get->()->{polyline}, $old, 'valid single track imported');
+	is_deeply($get->()->{polyline}, $old, 'valid full track imported via radio selection');
+	my ($dep_index, $arr_index) = $journeys->get_route_indexes($get->());
+	my @ridden = @$old[$dep_index .. $arr_index];
+	my $partial_segment = '<trkseg>' . join('', map { qq{<trkpt lon="$_->[0]" lat="$_->[1]"/>} } @ridden) . '</trkseg>';
+	$upload->($gpx->("<trk>$partial_segment</trk>"), {'upload-scope' => 'partial'});
+	$t->status_is(302)->header_is(Location => '/journey/1');
+	is_deeply($get->()->{polyline}, \@ridden, 'valid traveled segment imported via radio selection');
+
+	$upload->($gpx->("<trk>$segment</trk>"), {'upload-full' => 1});
+	$t->status_is(302)->header_is(Location => '/journey/1');
+	is_deeply($get->()->{polyline}, $old, 'legacy full upload remains accepted');
 
 	# Export and restore a corrected OSM track into a separate test account.
 	# Use the actual command, not a second copy of the import implementation.
