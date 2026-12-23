@@ -388,6 +388,13 @@ sub startup {
 	);
 
 	$self->helper(
+		osm_jobs => sub {
+			my ($self) = @_;
+			return Travelynx::Model::OSMJobs->new( pg => $self->pg );
+		}
+	);
+
+	$self->helper(
 		pg => sub {
 			my ($self) = @_;
 			my $config = $self->app->config;
