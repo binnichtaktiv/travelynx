@@ -78,12 +78,12 @@
 				<tr>
 			</tbody>
 		</table>
-		<h3>Profil und Timeline</h3>
+		<h3>Profil und Zeitstrahl</h3>
 		<table class="striped">
 			<tbody>
 				<tr>
 					<td><i class="material-icons"><%= visibility_icon('public') %></i></td>
-					<td>Öffentlicher Checkin</td>
+					<td>Öffentlicher Check-in</td>
 				</tr>
 				<tr>
 					<td><i class="material-icons"><%= visibility_icon('travelynx') %></i></td>
@@ -91,19 +91,19 @@
 				</tr>
 				<tr>
 					<td><i class="material-icons"><%= visibility_icon('followers') %></i></td>
-					<td>Nur für Follower</td>
+					<td>Nur für Personen, die dir folgen</td>
 				</tr>
 				<tr>
 					<td><i class="material-icons"><%= visibility_icon('unlisted') %></i></td>
-					<td>Nur mit Link / Token</td>
+					<td>Nur mit Link / Zugriffstoken</td>
 				</tr>
 				<tr>
 					<td><i class="material-icons"><%= visibility_icon('private') %></i></td>
-					<td>Privater Checkin</td>
+					<td>Privater Check-in</td>
 				</tr>
 				<!-- <tr>
 					<td><i class="material-icons">person_add</i></td>
-					<td>Mitfahren (Checkin übernehmen)</td>
+					<td>Mitfahren (Check-in übernehmen)</td>
 				<tr> -->
 			</tbody>
 		</table>

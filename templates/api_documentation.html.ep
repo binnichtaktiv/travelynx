@@ -27,7 +27,7 @@
 		<pre class="api-example">
 {
 	"deprecated" : true / false, <span class="explanation">(falls true: Diese API-Version wird irgendwann abgeschaltet, bitte auf eine neue umsteigen)</span>
-	"actionTime" : 1234567, <span class="explanation">(UNIX-Timestamp des letzten Checkin/Checkout)</span>
+	"actionTime" : 1234567, <span class="explanation">(Unix-Zeitstempel des letzten Check-in/Check-out)</span>
 	"checkedIn" : true / false,
 	"comment": "Kommentar",
 	"backend": {
@@ -35,7 +35,7 @@
 		"name": "DB",
 		"type": "HAFAS",
 	},
-	"fromStation" : { <span class="explanation">(letzter Checkin)</span>
+	"fromStation" : { <span class="explanation">(letzter Check-in)</span>
 		"name" : "Essen Hbf",
 		"ds100" : "EE", <span class="explanation">(ggf. null)</span>
 		"uic" : 8000098,
@@ -45,7 +45,7 @@
 		"scheduledTime": 1556083680,
 		"realTime": 1556083680
 	},
-	"toStation" : { <span class="explanation">(zugehöriger Checkout. Wenn noch nicht eingetragen, sind alle Felder null)</span>
+	"toStation" : { <span class="explanation">(zugehöriger Check-out. Wenn noch nicht eingetragen, sind alle Felder null)</span>
 		"name" : "Essen Stadtwald",
 		"ds100" : "EESA", <span class="explanation">(ggf. null)</span>
 		"uic" : 8001896,
@@ -84,27 +84,27 @@
 	</div>
 </div>
 
-<h2>Travel</h2>
+<h2>Fahrten</h2>
 <div class="row">
 	<div class="col s12">
 		<p>
-			Checkin per API. Sobald eine Zielstation bekannt ist, erfolgt der
-			Checkout wie beim Webinterface automatisch spätestens eine halbe
+			Check-in per API. Sobald eine Zielstation bekannt ist, erfolgt der
+			Check-out wie beim Webinterface automatisch spätestens eine halbe
 			Stunde nach Ankunft.  Bitte beachten: Es wird nicht überprüft, ob
 			die angegebene Zielstation in der vorgesehenen Route der Fahrt
 			vorkommt oder nicht.
 		</p>
 		<p>
-			Falls du zum Checkinzeitpunkt bereits in eine andere Fahrt
+			Falls du zum Check-in-Zeitpunkt bereits in eine andere Fahrt
 			eingecheckt bist, wirst du zunächst am gewählten Startbahnhof aus
-			diesem ausgecheckt.  Der Checkout erfolgt unabhängig davon, ob die
+			diesem ausgecheckt.  Der Check-out erfolgt unabhängig davon, ob die
 			vorherige Fahrt an dieser Station verkehrt oder nicht. Falls nach
-			einem Checkin ohne Zielwahl innerhalb von 48 Stunden kein
-			Zielbahnhof nachgetragen wird, wird der Checkin automatisch
+			einem Check-in ohne Zielwahl innerhalb von 48 Stunden kein
+			Zielbahnhof nachgetragen wird, wird der Check-in automatisch
 			rückgängig gemacht.
 		</p>
 		<p>
-			Das Verhalten des Checkout-Endpunkts hängt vom Zeitpunkt ab. Wenn die
+			Das Verhalten des Check-out-Endpunkts hängt vom Zeitpunkt ab. Wenn die
 			Fahrt den angegebenen Zielbahnhof bereits erreicht hat, wird dort
 			ausgecheckt. Andernfalls wird das Reiseziel aktualisiert und
 			spätestens eine halbe Stunde nach Ankunft automatisch ausgecheckt.
@@ -112,7 +112,7 @@
 		<p style="font-family: Monospace;">
 			curl -X POST -H "Content-Type: application/json" -d '{"token":"<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>"}' <%= $api_root %>/travel
 		</p>
-		<p>Payload zum Einchecken per IRIS-Backend (Schienenverkehr DE/DB), optional mit Zielwahl:</p>
+		<p>Nutzdaten zum Einchecken per IRIS-Backend (Schienenverkehr DE/DB), optional mit Zielwahl:</p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>",
@@ -126,7 +126,7 @@
 	"comment" : "Beliebiger Text" <span class="explanation">(optional, überschreibt vorherigen Kommentar)</span>
 }
 		</pre>
-		<p>Payload zum Einchecken per HAFAS-Backend (Nahverkehr und außerhalb DE/DB), optional mit Zielwahl. fromStation und toStation müssen mit den Unterwegshalten übereinstimmen, z.B. "Hauptbahnhof (U Gleis 2+4), Essen (Ruhr)" statt "Essen Hbf".</p>
+		<p>Nutzdaten zum Einchecken per HAFAS-Backend (Nahverkehr und außerhalb DE/DB), optional mit Zielwahl. fromStation und toStation müssen mit den Unterwegshalten übereinstimmen, z.B. "Hauptbahnhof (U Gleis 2+4), Essen (Ruhr)" statt "Essen Hbf".</p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>",
@@ -141,7 +141,7 @@
 	"comment" : "Beliebiger Text" <span class="explanation">(optional, überschreibt vorherigen Kommentar)</span>
 }
 		</pre>
-		<p>Payload zum Einchecken per MOTIS-Backend (Transitous), optional mit Zielwahl. toStation musst mit den Unterwegshalten übereinstimmen, z.B. "Hauptbahnhof (U Gleis 2+4), Essen (Ruhr)" statt "Essen Hbf".</p>
+		<p>Nutzdaten zum Einchecken per MOTIS-Backend (Transitous), optional mit Zielwahl. toStation muss mit den Unterwegshalten übereinstimmen, z.B. "Hauptbahnhof (U Gleis 2+4), Essen (Ruhr)" statt "Essen Hbf".</p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>",
@@ -155,17 +155,17 @@
 	"comment" : "Beliebiger Text" <span class="explanation">(optional, überschreibt vorherigen Kommentar)</span>
 }
 		</pre>
-		<p>Payload zur Wahl eines neuen Ziels, wenn bereits eingecheckt:</p>
+		<p>Nutzdaten zur Wahl eines neuen Ziels, wenn bereits eingecheckt:</p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>",
 	"action" : "checkout",
-	"force" : true/false, <span class="explanation">(wenn true: Checkout jetzt durchführen und auftretende Fehler ignorieren. Kann zu Logeinträgen ohne Ankunftszeit führen.)</span>
+	"force" : true/false, <span class="explanation">(wenn true: Check-out jetzt durchführen und auftretende Fehler ignorieren. Kann zu Logeinträgen ohne Ankunftszeit führen.)</span>
 	"toStation" : "Berlin Hbf", <span class="explanation">(DS100 oder EVA-Nummer sind ebenfalls möglich)</span>
 	"comment" : "Beliebiger Text" <span class="explanation">(optional, überschreibt vorherigen Kommentar)</span>
 }
 		</pre>
-		<p>Payload zum Rückgängigmachen eines Checkins (nur während der Fahrt möglich):</p>
+		<p>Nutzdaten zum Rückgängigmachen eines Check-ins (nur während der Fahrt möglich):</p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{travel} // 'TOKEN' %>",
@@ -196,15 +196,15 @@
 	</div>
 </div>
 
-<h2>Import</h2>
+<h2>Datenimport</h2>
 <div class="row">
 	<div class="col s12">
 		<p>
-			Manueller Import vergangener Fahrten (eine Fahrt pro API-Aufruf).
+			Manueller Datenimport vergangener Fahrten (eine Fahrt pro API-Aufruf).
 		</p>
 		<p>
 			Bitte beachten: fromStation, toStation und intermediateStops werden
-			mit Fuzzy Matching eingelesen.  Falls ein unbekannter Stationsname
+			mit unscharfem Abgleich eingelesen.  Falls ein unbekannter Stationsname
 			einer anderen, bekannten Station hinreichend ähnelt, kann dieser
 			dadurch ersetzt werden. Bei Unsicherheiten empfiehlt sich ein
 			<em>dryRun</em> und ein Vergleich der zurückgegebenen Stationsnamen
@@ -214,7 +214,7 @@
 		<p style="font-family: Monospace;">
 			curl -X POST -H "Content-Type: application/json" -d '{"token":"<%= $uid %>-<%= $token->{import} // 'TOKEN' %>"}' <%= $api_root %>/import
 		</p>
-		<p>Payload (alle nicht als optional markierten Felder sind Pflicht):</p>
+		<p>Nutzdaten (alle nicht als optional markierten Felder sind Pflicht):</p>
 		<pre class="api-example">
 {
 	"token" : "<%= $uid %>-<%= $token->{import} // 'TOKEN' %>",
@@ -226,17 +226,17 @@
 	"line" : "6", <span class="explanation">(Linie als String, bei Zügen ohne Linie wie IC/ICE u.ä. null)</span>
 	"no" : "30634", <span class="explanation">(Nummer als String, ggf. null oder leer)</span>
 	},
-	"fromStation" : { <span class="explanation">(Start / Checkin)</span>
+	"fromStation" : { <span class="explanation">(Start / Check-in)</span>
 		"name" : "Essen Hbf", <span class="explanation">(Name oder DS100)</span>
-		"scheduledTime": 1556083680, <span class="explanation">(UNIX-Timestamp)</span>
-		"realTime": 1556083680, <span class="explanation">(UNIX-Timestamp, optional, default == scheduledTime)</span>
+		"scheduledTime": 1556083680, <span class="explanation">(Unix-Zeitstempel)</span>
+		"realTime": 1556083680, <span class="explanation">(Unix-Zeitstempel, optional, Standardwert == scheduledTime)</span>
 	},
-	"toStation" : { <span class="explanation">(Ziel / Checkout)</span>
+	"toStation" : { <span class="explanation">(Ziel / Check-out)</span>
 		"name" : "Essen Stadtwald", <span class="explanation">(Name oder DS100)</span>
-		"scheduledTime": 1556083980, <span class="explanation">(UNIX-Timestamp)</span>
-		"realTime": 1556083980, <span class="explanation">(UNIX-Timestamp, optional, default == scheduledTime)</span>
+		"scheduledTime": 1556083980, <span class="explanation">(Unix-Zeitstempel)</span>
+		"realTime": 1556083980, <span class="explanation">(Unix-Zeitstempel, optional, Standardwert == scheduledTime)</span>
 	},
-	"intermediateStops" : [ <span class="explanation">(optionale Liste mit Unterwegshalten als Name oder DS100, darf keine Stationen vor Checkin oder nach Checkout beinhalten)</span>
+	"intermediateStops" : [ <span class="explanation">(optionale Liste mit Unterwegshalten als Name oder DS100, darf keine Stationen vor Check-in oder nach Check-out beinhalten)</span>
 		"Essen Süd",
 	],
 	"comment" : "Beliebiger Text" <span class="explanation">(optionaler Freitext-Kommentar)</span>

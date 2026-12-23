@@ -1,9 +1,9 @@
 <h1>Interaktion</h1>
 <div class="row">
 	<div class="col s12">
-		Hier kannst du einstellen, ob und wie dir Accounts folgen können.
+		Hier kannst du einstellen, ob und wie andere Nutzer dir folgen können.
 		Die hier vorgenommenen Einstellungen haben keinen Einfluss
-		darauf, ob/wie du anderen Accounts folgen kannst.
+		darauf, ob/wie du anderen Nutzern folgen kannst.
 	</div>
 </div>
 %= form_for '/account/social' => (method => 'POST') => begin
@@ -12,14 +12,14 @@
 	<div class="row">
 		<div class="input-field col s12">
 			<p>
-				Accounts die dir folgen können alle Checkins sehen, die nicht als privat oder nur mit Link zugänglich vermerkt sind.
-				Später werden sie zusätzlich die Möglichkeit haben, deinen aktuellen Checkin (sofern sichtbar) als Teil einer Übersicht über die Checkins aller gefolgten Accounts direkt anzusehen (analog zur Timeline im Fediverse).
+				Nutzer, die dir folgen, können alle Check-ins sehen, die nicht als privat oder nur mit Link zugänglich vermerkt sind.
+				Später werden sie zusätzlich die Möglichkeit haben, deinen aktuellen Check-in (sofern sichtbar) als Teil einer Übersicht über die Check-ins aller Nutzer, denen du folgst, direkt anzusehen (ähnlich dem Zeitstrahl im Fediverse).
 			</p>
 			<p>
-				Du hast jederzeit die Möglichkeit, Accounts aus deiner Followerliste zu entfernen, Folge-Anfragen abzulehnen oder Accounts zu blockieren, so dass sie dir weder folgen noch neue Folge-Anfragen stellen können.
+				Du hast jederzeit die Möglichkeit, Nutzer aus deiner Liste der dir folgenden Nutzer zu entfernen, Folge-Anfragen abzulehnen oder Nutzer zu blockieren, so dass sie dir weder folgen noch neue Folge-Anfragen stellen können.
 			</p>
 			<p>
-				Angaben zu folgenden und gefolgten Accounts sind grundsätzlich nur für dich sichtbar.
+				Angaben zu Nutzern, denen du folgst oder die dir folgen, sind grundsätzlich nur für dich sichtbar.
 			</p>
 		</div>
 	</div>
@@ -28,7 +28,7 @@
 			<div>
 				<label>
 					%= radio_button accept_follow => 'yes'
-					<span>Andere Accounts können dir direkt (ohne eine Anfrage zu stellen) folgen.</span>
+					<span>Andere Nutzer können dir direkt (ohne eine Anfrage zu stellen) folgen.</span>
 				</label>
 			</div>
 		</div>
@@ -38,7 +38,7 @@
 			<div>
 				<label>
 					%= radio_button accept_follow => 'request'
-					<span>Andere Accounts können dir Folge-Anfragen stellen. Du musst sie explizit annehmen, bevor sie dir folgen.</span>
+					<span>Andere Nutzer können dir Folge-Anfragen stellen. Du musst sie explizit annehmen, bevor sie dir folgen.</span>
 				</label>
 			</div>
 		</div>
@@ -48,7 +48,7 @@
 			<div>
 				<label>
 					%= radio_button accept_follow => 'no'
-					<span>Accounts können dir nicht folgen. Accounts, die dir bereits folgen, werden hiervon nicht berührt.</span>
+					<span>Andere Nutzer können dir nicht folgen. Nutzer, die dir bereits folgen, werden hiervon nicht berührt.</span>
 				</label>
 			</div>
 		</div>

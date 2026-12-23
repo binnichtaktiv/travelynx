@@ -306,6 +306,39 @@ msgstr ""
 msgid "journey.arrival"
 msgstr ""
 
+msgid "journey.duration"
+msgstr ""
+
+msgid "journey.duration.actual"
+msgstr ""
+
+msgid "journey.duration.timetable"
+msgstr ""
+
+msgid "journey.duration.estimated"
+msgstr ""
+
+msgid "journey.duration.estimated-plan"
+msgstr ""
+
+msgid "journey.duration.planned"
+msgstr ""
+
+msgid "journey.duration.recorded"
+msgstr ""
+
+msgid "journey.duration.unknown"
+msgstr ""
+
+msgid "journey.duration.plan"
+msgstr ""
+
+msgid "journey.beeline"
+msgstr ""
+
+msgid "journey.cancelled"
+msgstr ""
+
 #, short
 msgid "journey.distance"
 msgstr ""
@@ -362,12 +395,6 @@ msgid "journey.map.upload-full"
 msgstr ""
 
 msgid "journey.map.upload-partial"
-msgstr ""
-
-msgid "journey.map.info.download"
-msgstr ""
-
-msgid "journey.map.info.upload"
 msgstr ""
 
 msgid "journey.danger"
@@ -559,6 +586,9 @@ msgid "sorted-history.delay"
 msgstr ""
 
 msgid "sorted-history.duration"
+msgstr ""
+
+msgid "sorted-history.empty"
 msgstr ""
 
 # year_in_review.html.ep
@@ -949,7 +979,22 @@ msgstr ""
 msgid "stats.transfer-time"
 msgstr ""
 
+msgid "stats.duration-coverage"
+msgstr ""
+
+msgid "stats.delay-coverage"
+msgstr ""
+
+msgid "stats.no-delay-data"
+msgstr ""
+
 msgid "stats.total-delay"
+msgstr ""
+
+msgid "stats.departure-delay"
+msgstr ""
+
+msgid "stats.arrival-delay"
 msgstr ""
 
 msgid "stats.on-dep"
@@ -976,4 +1021,45 @@ msgid "wagons.to.post"
 msgstr ""
 
 msgid "wagons.carriage"
+msgstr ""
+
+msgid "journey.actions"
+msgstr ""
+
+msgid "journey.related"
+msgstr ""
+
+msgid "journey.map.download-section"
+msgstr ""
+
+msgid "journey.map.upload-section"
+msgstr ""
+
+msgid "journey.map.info.upload-short"
+msgstr ""
+
+msgid "journey.connect"
+msgstr ""
+
+msgid "journey.repeat"
+msgstr ""
+
+# _wagon_formation.html.ep
+
+msgid "wagons.formation"
+msgstr ""
+
+msgid "wagons.direction"
+msgstr ""
+
+msgid "wagons.schematic"
+msgstr ""
+
+msgid "wagons.formation-details"
+msgstr ""
+
+msgid "wagons.closed"
+msgstr ""
+
+msgid "wagons.class"
 msgstr ""

@@ -4,7 +4,7 @@
 		Hier kannst du auswählen, welche Personengruppen deine Fahrten
 		bei travelynx einsehen können. Zusätzlich kannst du die
 		Sichtbarkeit vergangener Fahrten auf die letzten vier Wochen
-		einschränken. Nach dem Einchecken hast du im Checkin-Fenster
+		einschränken. Nach dem Einchecken hast du im Check-in-Fenster
 		die Möglichkeit, für die aktuelle Fahrt eine abweichende Sichtbarkeit
 		einzustellen.
 	</div>
@@ -37,7 +37,7 @@
 			<div>
 				<label>
 					%= radio_button status_level => 'followers'
-					<span><i class="material-icons left"><%= visibility_icon('followers') %></i>Follower: Personen, die dir folgen oder denen du mithilfe der Teilen-Funktion einen Link schickst.</span>
+					<span><i class="material-icons left"><%= visibility_icon('followers') %></i>Personen, die dir folgen oder denen du mithilfe der Teilen-Funktion einen Link schickst.</span>
 				</label>
 			</div>
 		</div>
@@ -67,7 +67,7 @@
 			<div>
 				<label>
 					%= check_box past_status => 1
-					<span>Wenn nicht eingecheckt: letztes Fahrtziel anzeigen, sofern die zugehörige Reise für die aufrufende Person sichtbar ist. Caveat: Die derzeitige Implementierung dieses Features gibt preis, ob deine letzte Fahrt öffentlich / lokal sichtbar war (→ Ziel angegeben) oder nicht (→ kein Ziel angegeben).</span>
+					<span>Wenn nicht eingecheckt: letztes Fahrtziel anzeigen, sofern die zugehörige Reise für die aufrufende Person sichtbar ist. Hinweis: Die derzeitige Implementierung dieser Funktion gibt preis, ob deine letzte Fahrt öffentlich / lokal sichtbar war (→ Ziel angegeben) oder nicht (→ kein Ziel angegeben).</span>
 				</label>
 			</div>
 		</div>
@@ -107,7 +107,7 @@
 			<div>
 				<label>
 					%= radio_button history_level => 'followers'
-					<span><i class="material-icons left"><%= visibility_icon('followers') %></i>Follower: Personen, die dir folgen.</span>
+					<span><i class="material-icons left"><%= visibility_icon('followers') %></i>Personen, die dir folgen.</span>
 				</label>
 			</div>
 		</div>

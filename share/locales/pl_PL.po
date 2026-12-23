@@ -307,6 +307,39 @@ msgstr "Odjazd"
 msgid "journey.arrival"
 msgstr "Przyjazd"
 
+msgid "journey.duration"
+msgstr "Czas podróży"
+
+msgid "journey.duration.actual"
+msgstr "Znane rzeczywiste czasy"
+
+msgid "journey.duration.timetable"
+msgstr "Znane tylko czasy rozkładowe"
+
+msgid "journey.duration.estimated"
+msgstr "Czasy szacunkowe"
+
+msgid "journey.duration.estimated-plan"
+msgstr "Szacowany czas rozkładowy"
+
+msgid "journey.duration.planned"
+msgstr "Planowany czas podróży"
+
+msgid "journey.duration.recorded"
+msgstr "Zapisane czasy"
+
+msgid "journey.duration.unknown"
+msgstr "Nieznany"
+
+msgid "journey.duration.plan"
+msgstr "Plan"
+
+msgid "journey.beeline"
+msgstr "W linii prostej"
+
+msgid "journey.cancelled"
+msgstr "Odwołany przejazd"
+
 #, short
 msgid "journey.distance"
 msgstr "Dystans"
@@ -364,12 +397,6 @@ msgstr "Cała trasa"
 
 msgid "journey.map.upload-partial"
 msgstr "Przejechany odcinek"
-
-msgid "journey.map.info.download"
-msgstr "Format JSON: [[lon, lat, ID], ...] w współrzędnych WGS84. Pliki GPX są kompatybilne z BRouter."
-
-msgid "journey.map.info.upload"
-msgstr "Pliki GPX muszą zawierać jeden element track z jednym segmentem track. Eksport GPX z BRouter spełnia te wymagania. Przesyłane dane muszą zawierać całą trasę środka transportu lub tylko odcinek odpowiadający temu checkinowi. Przy przesyłaniu wybierz odpowiedni przycisk. ID przystanków nie muszą być podane. Uwaga: przesłanie własnych danych mapy bezpowrotnie usuwa wcześniej zapisane dane."
 
 msgid "journey.danger"
 msgstr "Danger Zone"
@@ -519,7 +546,7 @@ msgid "register.privacy-post"
 msgstr "opisuje inne gromadzone dane, a także ich cel i okresy przechowywania."
 
 msgid "register.account-deletion"
-msgstr "Po roku braku aktywności użytkownicy otrzymują wiadomość e-mail z informacją o zbliżającym się usunięciu konta, a po kolejnych czterech tygodniach braku aktywności konta są automatycznie usuwane."
+msgstr "Zweryfikowane konta nie są automatycznie usuwane z powodu braku aktywności."
 
 msgid "register.disclaimer"
 msgstr "Uwaga: Travelynx jest prywatnym projektem bez gwarancji dostępności. Niezapowiedziane przerwy w działaniu lub krótkoterminowe wyłączenie tej strony nie są planowane, ale są możliwe."
@@ -561,6 +588,9 @@ msgstr "Opóźnienie"
 
 msgid "sorted-history.duration"
 msgstr "Czas"
+
+msgid "sorted-history.empty"
+msgstr "Brak przejazdów z odpowiednimi danymi czasowymi."
 
 # year_in_review.html.ep
 
@@ -965,8 +995,23 @@ msgstr "Zgodnie z rozkładem"
 msgid "stats.transfer-time"
 msgstr "Czas oczekiwania (przesiadki)"
 
+msgid "stats.duration-coverage"
+msgstr "Czas podróży może obejmować czasy rozkładowe i szacunkowe; brakujące czasy są pomijane."
+
+msgid "stats.delay-coverage"
+msgstr "Tylko zapisane opóźnienia z czasem rzeczywistym"
+
+msgid "stats.no-delay-data"
+msgstr "Brak wiarygodnych danych o opóźnieniach."
+
 msgid "stats.total-delay"
 msgstr "Skumulowane opóźnienie"
+
+msgid "stats.departure-delay"
+msgstr "Opóźnienie odjazdu"
+
+msgid "stats.arrival-delay"
+msgstr "Opóźnienie przyjazdu"
 
 msgid "stats.on-dep"
 msgstr "Przy odjeździe"
@@ -993,3 +1038,44 @@ msgstr " "
 
 msgid "wagons.carriage"
 msgstr "Wagon"
+
+msgid "journey.actions"
+msgstr "Zarządzaj przejazdem"
+
+msgid "journey.related"
+msgstr "Powiązane przejazdy"
+
+msgid "journey.map.download-section"
+msgstr "Pobierz dane mapy"
+
+msgid "journey.map.upload-section"
+msgstr "Prześlij dane mapy"
+
+msgid "journey.map.info.upload-short"
+msgstr "Przesłanie pliku zastępuje istniejące dane mapy. Wybierz, czy przesłać całą trasę, czy tylko przejechany odcinek."
+
+msgid "journey.connect"
+msgstr "Dodaj kolejną podróż"
+
+msgid "journey.repeat"
+msgstr "Użyj danych podobnego przejazdu"
+
+# _wagon_formation.html.ep
+
+msgid "wagons.formation"
+msgstr "Skład pociągu"
+
+msgid "wagons.direction"
+msgstr "Kierunek jazdy"
+
+msgid "wagons.schematic"
+msgstr "schematycznie"
+
+msgid "wagons.formation-details"
+msgstr "Otwórz szczegółowy skład pociągu"
+
+msgid "wagons.closed"
+msgstr "Zamknięty"
+
+msgid "wagons.class"
+msgstr "Klasa"

@@ -343,6 +343,39 @@ msgstr "Indulás"
 msgid "journey.arrival"
 msgstr "Érkezés"
 
+msgid "journey.duration"
+msgstr "Menetidő"
+
+msgid "journey.duration.actual"
+msgstr "Ismert tényleges időpontok"
+
+msgid "journey.duration.timetable"
+msgstr "Csak menetrendi időpontok ismertek"
+
+msgid "journey.duration.estimated"
+msgstr "Becsült időpontok"
+
+msgid "journey.duration.estimated-plan"
+msgstr "Becsült menetrendi idő"
+
+msgid "journey.duration.planned"
+msgstr "Tervezett menetidő"
+
+msgid "journey.duration.recorded"
+msgstr "Rögzített időpontok"
+
+msgid "journey.duration.unknown"
+msgstr "Nem állapítható meg"
+
+msgid "journey.duration.plan"
+msgstr "Menetrend"
+
+msgid "journey.beeline"
+msgstr "Légvonalban"
+
+msgid "journey.cancelled"
+msgstr "Kimaradt járat"
+
 #, short
 msgid "journey.distance"
 msgstr "Távolság"
@@ -400,12 +433,6 @@ msgstr "Teljes útvonal feltöltése"
 
 msgid "journey.map.upload-partial"
 msgstr "Útvonal szegmens feltöltése"
-
-msgid "journey.map.info.download"
-msgstr "JSON formátum: [[lon, lat, station ID], ...], ahol lon/lat a WGS84 koordinátás hosszúsági/szélességi fokok. A GPX fájlok kompatibilisek a BRouterrel."
-
-msgid "journey.map.info.upload"
-msgstr "A GPX feltöltéseknek egyetlen track-elemet kell tartalmazniuk egyetlen track szegmenssel. Egy BRouter GPX export megfelel ezeknek a követelményeknek. A feltöltéseknek tartalmazniuk kell vagy a közlekedési mód által megtett teljes útvonalat, vagy csak a check-innek megfelelő konkrét szakaszt. Feltöltéskor válaszd ki a megfelelő gombot. A station ID-t nem kell megadni a feltöltés során. Figyelem: Az egyéni térképadatok feltöltése visszavonhatatlanul törli az összes korábban tárolt térképadatokat!"
 
 msgid "journey.danger"
 msgstr "Danger Zone"
@@ -555,7 +582,7 @@ msgid "register.privacy-post"
 msgstr "leírja az egyéb begyűjtött adatokat, valamit azok célját és tárolási időtartamát."
 
 msgid "register.account-deletion"
-msgstr "A fiókokat egy év inaktivitás után e-mailben értesítjük a közelgő törlésről, és további négy hét inaktivitás után automatikusan törlődnek."
+msgstr "A megerősített fiókok inaktivitás miatt nem törlődnek automatikusan."
 
 msgid "register.disclaimer"
 msgstr "Kérjük, vedd figyelembe: Travelynx egy ingyenes és bármi rendelkezésre állási garacia nélküli hobbi projekt. Be nem tervezett leállások, illetve a teljes oldal hírtelen bezárása nincs tervben, de bármikor előfordulhat."
@@ -597,6 +624,9 @@ msgstr "Késés"
 
 msgid "sorted-history.duration"
 msgstr "Időtartam"
+
+msgid "sorted-history.empty"
+msgstr "Nincs megfelelő időadatokkal rendelkező utazás."
 
 # year_in_review.html.ep
 
@@ -1010,11 +1040,26 @@ msgstr "óra"
 msgid "stats.per-schedule"
 msgstr "tervezett"
 
+msgid "stats.duration-coverage"
+msgstr "A menetidő menetrendi és becsült értékeket is tartalmazhat; a hiányzó idők kimaradnak."
+
+msgid "stats.delay-coverage"
+msgstr "Csak rögzített, tényleges késések"
+
+msgid "stats.no-delay-data"
+msgstr "Nincs megbízható késési adat."
+
 msgid "stats.total-delay"
 msgstr "Összegzett késés"
 
 msgid "stats.transfer-time"
 msgstr "Átszállási idő"
+
+msgid "stats.departure-delay"
+msgstr "Indulási késés"
+
+msgid "stats.arrival-delay"
+msgstr "Érkezési késés"
 
 msgid "stats.on-dep"
 msgstr "indulásnál"
@@ -1041,3 +1086,44 @@ msgstr "-ig"
 
 msgid "wagons.carriage"
 msgstr "Kocsi"
+
+msgid "journey.actions"
+msgstr "Utazás kezelése"
+
+msgid "journey.related"
+msgstr "Kapcsolódó utak"
+
+msgid "journey.map.download-section"
+msgstr "Térképadatok letöltése"
+
+msgid "journey.map.upload-section"
+msgstr "Térképadatok feltöltése"
+
+msgid "journey.map.info.upload-short"
+msgstr "A feltöltés felülírja a meglévő térképadatokat. Válaszd ki, hogy a teljes útvonalat vagy csak a megtett szakaszt töltöd fel."
+
+msgid "journey.connect"
+msgstr "Csatlakozó utazás rögzítése"
+
+msgid "journey.repeat"
+msgstr "Adatok átvétele hasonló utazáshoz"
+
+# _wagon_formation.html.ep
+
+msgid "wagons.formation"
+msgstr "Vonatösszeállítás"
+
+msgid "wagons.direction"
+msgstr "Menetirány"
+
+msgid "wagons.schematic"
+msgstr "sematikus"
+
+msgid "wagons.formation-details"
+msgstr "Részletes vonatösszeállítás megnyitása"
+
+msgid "wagons.closed"
+msgstr "Lezárva"
+
+msgid "wagons.class"
+msgstr "Osztály"

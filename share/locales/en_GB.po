@@ -343,6 +343,39 @@ msgstr "Departure"
 msgid "journey.arrival"
 msgstr "Arrival"
 
+msgid "journey.duration"
+msgstr "Travel time"
+
+msgid "journey.duration.actual"
+msgstr "Actual times known"
+
+msgid "journey.duration.timetable"
+msgstr "Only timetable times known"
+
+msgid "journey.duration.estimated"
+msgstr "Estimated times"
+
+msgid "journey.duration.estimated-plan"
+msgstr "Estimated scheduled time"
+
+msgid "journey.duration.planned"
+msgstr "Scheduled travel time"
+
+msgid "journey.duration.recorded"
+msgstr "Recorded times"
+
+msgid "journey.duration.unknown"
+msgstr "Not available"
+
+msgid "journey.duration.plan"
+msgstr "Scheduled"
+
+msgid "journey.beeline"
+msgstr "Straight-line distance"
+
+msgid "journey.cancelled"
+msgstr "Cancelled journey"
+
 #, short
 msgid "journey.distance"
 msgstr "Distance"
@@ -399,13 +432,7 @@ msgid "journey.map.upload-full"
 msgstr "Upload full route"
 
 msgid "journey.map.upload-partial"
-msgstr "Upload travelled segment"
-
-msgid "journey.map.info.download"
-msgstr "JSON format: [[lon, lat, station ID], ...], with lon/lat in WGS84 coordinates. GPX files are compatible with BRouter."
-
-msgid "journey.map.info.upload"
-msgstr "GPX uploads must contain a single track with a single track segment (such as provided by BRouter's export). They must cover either the full route or just the travelled route segment that belongs to this checkin. Please use the appropriate upload button, otherwise chaos may ensue. There is no need to specify station IDs when uploading tracks. Note that uploads irreversibly replace previously stored map data."
+msgstr "Upload traveled segment"
 
 msgid "journey.danger"
 msgstr "Danger Zone"
@@ -555,7 +582,7 @@ msgid "register.privacy-post"
 msgstr "describes additional data that we collect, how we store it and for what purpose."
 
 msgid "register.account-deletion"
-msgstr "Accounts are automatically deleted after a year without activity. You will receive an email informing you about the deletion and giving you four weeks to intervene."
+msgstr "Verified accounts are not automatically deleted due to inactivity."
 
 msgid "register.disclaimer"
 msgstr "Please be aware: Travelynx is a non-commerical personal project and is provided as is. We do not make guarantees in regards to availability of the service or a sudden end of the project."
@@ -597,6 +624,9 @@ msgstr "Delay"
 
 msgid "sorted-history.duration"
 msgstr "Duration"
+
+msgid "sorted-history.empty"
+msgstr "No journeys with matching timing data."
 
 # year_in_review.html.ep
 
@@ -658,7 +688,7 @@ msgid "review.equivalent-diagonal.pre"
 msgstr "This equals"
 
 msgid "review.equivalent-diagonal.mid"
-msgstr "journeys to the centre of the earth and back"
+msgstr "journeys to the center of the earth and back"
 
 msgid "review.equivalent-diagonal.post"
 msgstr "."
@@ -814,7 +844,7 @@ msgid "review.cancelled-percent.pre"
 msgstr " "
 
 msgid "review.cancelled-percent.post"
-msgstr " of your trips were cancelled."
+msgstr " of your trips were canceled."
 
 msgid "review.most-delayed.pre"
 msgstr "With"
@@ -970,7 +1000,7 @@ msgid "status.route"
 msgstr "Route"
 
 msgid "status.cancelled-stop"
-msgstr "cancelled"
+msgstr "canceled"
 
 msgid "status.additional-stop"
 msgstr "extra stop"
@@ -1010,11 +1040,26 @@ msgstr "hours"
 msgid "stats.per-schedule"
 msgstr "scheduled"
 
+msgid "stats.duration-coverage"
+msgstr "Travel time may include scheduled and estimated times; missing times are excluded."
+
+msgid "stats.delay-coverage"
+msgstr "Recorded delays with actual times only"
+
+msgid "stats.no-delay-data"
+msgstr "No reliable delay data available."
+
 msgid "stats.total-delay"
 msgstr "Total Delay"
 
 msgid "stats.transfer-time"
 msgstr "Transfer Time"
+
+msgid "stats.departure-delay"
+msgstr "Departure delay"
+
+msgid "stats.arrival-delay"
+msgstr "Arrival delay"
 
 msgid "stats.on-dep"
 msgstr "on departure"
@@ -1041,3 +1086,44 @@ msgstr " "
 
 msgid "wagons.carriage"
 msgstr "Carriage"
+
+msgid "journey.actions"
+msgstr "Manage journey"
+
+msgid "journey.related"
+msgstr "Related journeys"
+
+msgid "journey.map.download-section"
+msgstr "Download map data"
+
+msgid "journey.map.upload-section"
+msgstr "Upload map data"
+
+msgid "journey.map.info.upload-short"
+msgstr "Upload one continuous GPX track for the complete route or the travelled segment. Existing map data is replaced only if matching succeeds."
+
+msgid "journey.connect"
+msgstr "Record connecting journey"
+
+msgid "journey.repeat"
+msgstr "Reuse details for a similar journey"
+
+# _wagon_formation.html.ep
+
+msgid "wagons.formation"
+msgstr "Train formation"
+
+msgid "wagons.direction"
+msgstr "Direction of travel"
+
+msgid "wagons.schematic"
+msgstr "schematic"
+
+msgid "wagons.formation-details"
+msgstr "Open detailed train formation"
+
+msgid "wagons.closed"
+msgstr "Closed"
+
+msgid "wagons.class"
+msgstr "Class"

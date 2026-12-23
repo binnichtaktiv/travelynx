@@ -2,10 +2,10 @@
 	<div class="col s12">
 		<div class="card caution-color">
 			<div class="card-content white-text">
-				<span class="card-title">Account wird gelöscht</span>
+				<span class="card-title">Konto wird gelöscht</span>
 				<p>
-					Dein Account wird am <%= $timestamp->clone->add(days => 3)->strftime('%d.%m.%Y ab %H:%M') %> Uhr
-					gelöscht, da er am <%= $timestamp->strftime('%d.%m.%Y um %H:%M') %> Uhr
+					Dein Konto wird am <%= $timestamp->clone->add(days => 3)->strftime('%d.%m.%Y ab %H:%M') %> Uhr
+					gelöscht, da es am <%= $timestamp->strftime('%d.%m.%Y um %H:%M') %> Uhr
 					zum Löschen vorgemerkt wurde.
 				</p>
 				<p>
@@ -14,7 +14,7 @@
 					%= form_for 'delete' => begin
 						%= csrf_field
 						<button class="btn-flat waves-effect waves-light white black-text" type="submit" name="action" value="undelete">
-							Account Nicht löschen
+							Konto nicht löschen
 						</button>
 					%= end
 				</p>

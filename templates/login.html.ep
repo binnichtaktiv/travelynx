@@ -5,7 +5,7 @@
 				<div class="card-content">
 					<span class="card-title">Hallo, <%= $user->{name} %>!</span>
 					<p>
-						Du bist bereits angemeldet. Falls du mehrere Accounts hast
+						Du bist bereits angemeldet. Falls du mehrere Benutzerkonten hast
 						und auf einen anderen wechseln möchtest, musst du dich
 						vorher
 						%= form_for 'logout' => begin
@@ -31,7 +31,7 @@
 					<div class="card-content">
 						<span class="card-title">Bitte warten</span>
 						<p>Ein Verifizierungslink wurde an die von dir angegebene
-						Mail-Adresse geschickt. Sobald du diesen angeklickt hast,
+						E-Mail-Adresse geschickt. Sobald du diesen angeklickt hast,
 						kannst du dich hier anmelden.</p>
 					</div>
 				</div>
@@ -39,7 +39,7 @@
 			% elsif ($from eq 'verification') {
 				<div class="card success-color">
 					<div class="card-content white-text">
-						<span class="card-title">Account freigeschaltet</span>
+						<span class="card-title">Benutzerkonto freigeschaltet</span>
 						<p>Du kannst dich nun anmelden.</p>
 					</div>
 				</div>
@@ -47,8 +47,8 @@
 			% elsif ($from eq 'auth_required') {
 				<div class="card">
 					<div class="card-content">
-						<span class="card-title">Login notwendig</span>
-						<p>Die aufgerufene Seite ist nur mit travelynx-Account zugänglich.</p>
+						<span class="card-title">Anmeldung erforderlich</span>
+						<p>Die aufgerufene Seite ist nur mit einem travelynx-Benutzerkonto zugänglich.</p>
 						<p><a href="/">Über travelynx</a> · <a href="/register">Registrieren</a></p>
 					</div>
 				</div>
@@ -65,7 +65,7 @@
 		<div class="input-field col s12">
 			<i class="material-icons prefix">account_circle</i>
 			%= text_field 'user', id => 'user', class => 'validate', required => undef, pattern => '[0-9a-zA-Z_-]+', maxlength => 60, autocomplete => 'username'
-			<label for="user">Account</label>
+			<label for="user">Benutzername</label>
 		</div>
 		<div class="input-field col s12">
 			<i class="material-icons prefix">lock</i>

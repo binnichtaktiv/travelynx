@@ -306,6 +306,39 @@ msgstr "Départ"
 msgid "journey.arrival"
 msgstr "Arrivée"
 
+msgid "journey.duration"
+msgstr "Durée du trajet"
+
+msgid "journey.duration.actual"
+msgstr "Horaires réels connus"
+
+msgid "journey.duration.timetable"
+msgstr "Horaires théoriques uniquement"
+
+msgid "journey.duration.estimated"
+msgstr "Horaires estimés"
+
+msgid "journey.duration.estimated-plan"
+msgstr "Durée théorique estimée"
+
+msgid "journey.duration.planned"
+msgstr "Durée prévue"
+
+msgid "journey.duration.recorded"
+msgstr "Horaires enregistrés"
+
+msgid "journey.duration.unknown"
+msgstr "Indéterminée"
+
+msgid "journey.duration.plan"
+msgstr "Prévu"
+
+msgid "journey.beeline"
+msgstr "À vol d’oiseau"
+
+msgid "journey.cancelled"
+msgstr "Trajet annulé"
+
 #, short
 msgid "journey.distance"
 msgstr "Distance"
@@ -363,12 +396,6 @@ msgstr "Téléverser tout l'itinéraire"
 
 msgid "journey.map.upload-partial"
 msgstr "Téléverser une partie de l'itinéraire"
-
-msgid "journey.map.info.download"
-msgstr "Format JSON : [[lon, lat, station ID], ...], avec latitude/longitude en coordonnées WGS84. Les fichiers GPX files sont compatibles avec BRouter."
-
-msgid "journey.map.info.upload"
-msgstr "Les téléversements GPX doivent contenir une seule trace avec un seul segment de trace (comme fourni par l'export BRouter). Ils doivent couvrir soit l'itinéraire entier, soit uniquement le segment du trajet qui correspond à l'enregistrement. Merci d'utiliser le bouton de téléversement approprié, sinon cela pourrait échouer. Il n'y a pas besoin de spécifier un ID de station lors de l'envoi des pistes. Il faut noter que les téléversements remplacent de manière irréversible les données de carte précédemment stockées."
 
 msgid "journey.danger"
 msgstr "Zone de danger"
@@ -518,7 +545,7 @@ msgid "register.privacy-post"
 msgstr "décrit les données additionnelles que nous collectons, comment nous les stockons et pour quel usage."
 
 msgid "register.account-deletion"
-msgstr "Les comptes sont automatiquement supprimés après un an d'inactivité. Vous recevrez un courriel vous informant de cette suppression et vous laissant quatre semaines pour intervenir."
+msgstr "Les comptes vérifiés ne sont pas supprimés automatiquement pour cause d’inactivité."
 
 msgid "register.disclaimer"
 msgstr "Veuillez noter que : Travelynx est un projet personnel non commercial et fourni tel quel. Nous n'offrons pas de garantie par rapport à la disponibilité du service ou une fin inopinée du projet."
@@ -560,6 +587,9 @@ msgstr "Retard"
 
 msgid "sorted-history.duration"
 msgstr "Durée"
+
+msgid "sorted-history.empty"
+msgstr "Aucun trajet avec des données horaires correspondantes."
 
 # year_in_review.html.ep
 
@@ -946,11 +976,26 @@ msgstr "heures"
 msgid "stats.per-schedule"
 msgstr "planifié"
 
+msgid "stats.duration-coverage"
+msgstr "La durée peut inclure des horaires théoriques ou estimés ; les horaires manquants sont exclus."
+
+msgid "stats.delay-coverage"
+msgstr "Retards enregistrés avec horaires réels uniquement"
+
+msgid "stats.no-delay-data"
+msgstr "Aucune donnée fiable de retard."
+
 msgid "stats.total-delay"
 msgstr "Retard total"
 
 msgid "stats.transfer-time"
 msgstr "Temps de correspondance"
+
+msgid "stats.departure-delay"
+msgstr "Retard au départ"
+
+msgid "stats.arrival-delay"
+msgstr "Retard à l'arrivée"
 
 msgid "stats.on-dep"
 msgstr "au départ"
@@ -977,3 +1022,44 @@ msgstr " "
 
 msgid "wagons.carriage"
 msgstr "Voiture"
+
+msgid "journey.actions"
+msgstr "Gérer le trajet"
+
+msgid "journey.related"
+msgstr "Autres trajets"
+
+msgid "journey.map.download-section"
+msgstr "Télécharger les données cartographiques"
+
+msgid "journey.map.upload-section"
+msgstr "Téléverser des données cartographiques"
+
+msgid "journey.map.info.upload-short"
+msgstr "Le téléversement remplace les données cartographiques existantes. Choisissez de téléverser l’itinéraire complet ou uniquement le segment parcouru."
+
+msgid "journey.connect"
+msgstr "Enregistrer le trajet suivant"
+
+msgid "journey.repeat"
+msgstr "Reprendre les informations pour un trajet similaire"
+
+# _wagon_formation.html.ep
+
+msgid "wagons.formation"
+msgstr "Composition du train"
+
+msgid "wagons.direction"
+msgstr "Sens de marche"
+
+msgid "wagons.schematic"
+msgstr "schématique"
+
+msgid "wagons.formation-details"
+msgstr "Ouvrir la composition détaillée"
+
+msgid "wagons.closed"
+msgstr "Fermé"
+
+msgid "wagons.class"
+msgstr "Classe"

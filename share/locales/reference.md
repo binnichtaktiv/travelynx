@@ -1036,21 +1036,15 @@ Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 && (n<10 || n>=20) ? 1
 * hu-HU: Útvonal szegmens feltöltése
 * pl-PL: Przejechany odcinek
 
-### journey.map.info.download
 
-* de-DE: JSON-Format: [[lon, lat, ID], ...] in WGS84-Koordinaten. GPX-Dateien sind mit BRouter kompatibel.
-* en-GB: JSON format: [[lon, lat, station ID], ...], with lon/lat in WGS84 coordinates. GPX files are compatible with BRouter.
-* fr-FR: Format JSON : [[lon, lat, station ID], ...], avec latitude/longitude en coordonnées WGS84. Les fichiers GPX files sont compatibles avec BRouter.
-* hu-HU: JSON formátum: [[lon, lat, station ID], ...], ahol lon/lat a WGS84 koordinátás hosszúsági/szélességi fokok. A GPX fájlok kompatibilisek a BRouterrel.
-* pl-PL: Format JSON: [[lon, lat, ID], ...] w współrzędnych WGS84. Pliki GPX są kompatybilne z BRouter.
 
-### journey.map.info.upload
+### journey.map.info.upload-short
 
-* de-DE: GPX-Uploads müssen ein einzelnes track-Element mit einem einzelnen track segment enthalten. Ein BRouter-GPX-Export erfüllt diese Vorgaben. Uploads müssen entweder die komplette Route des Verkehrsmittels oder nur den zu diesem Checkin zugehörigen Abschnitt enthalten. Beim Hochladen bitte die passende Schaltfläche auswählen. IDs von Halten müssen beim Upload nicht angegeben werden. Bitte beachten: Beim Einspielen eigener Kartendaten werden die zuvor gespeicherten unwiderruflich gelöscht.
-* en-GB: GPX uploads must contain a single track with a single track segment (such as provided by BRouter's export). They must cover either the full route or just the travelled route segment that belongs to this checkin. Please use the appropriate upload button, otherwise chaos may ensue. There is no need to specify station IDs when uploading tracks. Note that uploads irreversibly replace previously stored map data.
-* fr-FR: Les téléversements GPX doivent contenir une seule trace avec un seul segment de trace (comme fourni par l'export BRouter). Ils doivent couvrir soit l'itinéraire entier, soit uniquement le segment du trajet qui correspond à l'enregistrement. Merci d'utiliser le bouton de téléversement approprié, sinon cela pourrait échouer. Il n'y a pas besoin de spécifier un ID de station lors de l'envoi des pistes. Il faut noter que les téléversements remplacent de manière irréversible les données de carte précédemment stockées.
-* hu-HU: A GPX feltöltéseknek egyetlen track-elemet kell tartalmazniuk egyetlen track szegmenssel. Egy BRouter GPX export megfelel ezeknek a követelményeknek. A feltöltéseknek tartalmazniuk kell vagy a közlekedési mód által megtett teljes útvonalat, vagy csak a check-innek megfelelő konkrét szakaszt. Feltöltéskor válaszd ki a megfelelő gombot. A station ID-t nem kell megadni a feltöltés során. Figyelem: Az egyéni térképadatok feltöltése visszavonhatatlanul törli az összes korábban tárolt térképadatokat!
-* pl-PL: Pliki GPX muszą zawierać jeden element track z jednym segmentem track. Eksport GPX z BRouter spełnia te wymagania. Przesyłane dane muszą zawierać całą trasę środka transportu lub tylko odcinek odpowiadający temu checkinowi. Przy przesyłaniu wybierz odpowiedni przycisk. ID przystanków nie muszą być podane. Uwaga: przesłanie własnych danych mapy bezpowrotnie usuwa wcześniej zapisane dane.
+* de-DE: Lade einen durchgehenden GPX-Track für die komplette Route oder den gefahrenen Abschnitt hoch. Vorhandene Kartendaten werden nur bei erfolgreicher Zuordnung ersetzt.
+* en-GB: Upload one continuous GPX track for the complete route or the travelled segment. Existing map data is replaced only if matching succeeds.
+* fr-FR: Le téléversement remplace les données cartographiques existantes. Choisissez de téléverser l’itinéraire complet ou uniquement le segment parcouru.
+* hu-HU: A feltöltés felülírja a meglévő térképadatokat. Válaszd ki, hogy a teljes útvonalat vagy csak a megtett szakaszt töltöd fel.
+* pl-PL: Przesłanie pliku zastępuje istniejące dane mapy. Wybierz, czy przesłać całą trasę, czy tylko przejechany odcinek.
 
 ### journey.danger
 
@@ -1432,11 +1426,11 @@ Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 && (n<10 || n>=20) ? 1
 
 ### register.account-deletion
 
-* de-DE: Accounts werden nach einem Jahr ohne Aktivität per E-Mail über die bevorstehende Löschung informiert und nach vier weiteren Wochen ohne Aktivität automatisch gelöscht.
-* en-GB: Accounts are automatically deleted after a year without activity. You will receive an email informing you about the deletion and giving you four weeks to intervene.
-* fr-FR: Les comptes sont automatiquement supprimés après un an d'inactivité. Vous recevrez un courriel vous informant de cette suppression et vous laissant quatre semaines pour intervenir.
-* hu-HU: A fiókokat egy év inaktivitás után e-mailben értesítjük a közelgő törlésről, és további négy hét inaktivitás után automatikusan törlődnek.
-* pl-PL: Po roku braku aktywności użytkownicy otrzymują wiadomość e-mail z informacją o zbliżającym się usunięciu konta, a po kolejnych czterech tygodniach braku aktywności konta są automatycznie usuwane.
+* de-DE: Bestätigte Benutzerkonten werden bei Inaktivität nicht automatisch gelöscht.
+* en-GB: Verified accounts are not automatically deleted due to inactivity.
+* fr-FR: Les comptes vérifiés ne sont pas supprimés automatiquement pour cause d’inactivité.
+* hu-HU: A megerősített fiókok inaktivitás miatt nem törlődnek automatikusan.
+* pl-PL: Zweryfikowane konta nie są automatycznie usuwane z powodu braku aktywności.
 
 ### register.disclaimer
 
@@ -1474,7 +1468,7 @@ Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 && (n<10 || n>=20) ? 1
 
 ### sorted-history.sched-duration
 
-* de-DE: Geplante Dauer
+* de-DE: Geplante Fahrtdauer
 * en-GB: Scheduled Duration
 * fr-FR: Durée prévue
 * hu-HU: Tervezett időtartam
@@ -1482,7 +1476,7 @@ Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 && (n<10 || n>=20) ? 1
 
 ### sorted-history.rt-duration
 
-* de-DE: Tatsächliche Dauer
+* de-DE: Tatsächliche Fahrtdauer
 * en-GB: Actual Duration
 * fr-FR: Durée réelle
 * hu-HU: Tényleges időtartam
@@ -1545,6 +1539,14 @@ Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 && (n<10 || n>=20) ? 1
 * pl-PL: Czas
 
 ## year_in_review.html.ep
+
+### sorted-history.empty
+
+* de-DE: Keine Fahrten mit passenden Zeitdaten.
+* en-GB: No journeys with matching timing data.
+* fr-FR: Aucun trajet avec des données horaires correspondantes.
+* hu-HU: Nincs megfelelő időadatokkal rendelkező utazás.
+* pl-PL: Brak przejazdów z odpowiednimi danymi czasowymi.
 
 ### review.header.pre
 
@@ -2634,11 +2636,27 @@ Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 && (n<10 || n>=20) ? 1
 
 ### stats.total-delay
 
-* de-DE: Kumulierte Verspätung
+* de-DE: Verspätung gesamt
 * en-GB: Total Delay
 * fr-FR: Retard total
 * hu-HU: Összegzett késés
 * pl-PL: Skumulowane opóźnienie
+
+### stats.departure-delay
+
+* de-DE: Abfahrtsverspätung
+* en-GB: Departure delay
+* fr-FR: Retard au départ
+* hu-HU: Indulási késés
+* pl-PL: Opóźnienie odjazdu
+
+### stats.arrival-delay
+
+* de-DE: Ankunftsverspätung
+* en-GB: Arrival delay
+* fr-FR: Retard à l'arrivée
+* hu-HU: Érkezési késés
+* pl-PL: Opóźnienie przyjazdu
 
 ### stats.on-dep
 
@@ -2706,3 +2724,51 @@ Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 && (n<10 || n>=20) ? 1
 * hu-HU: Kocsi
 * pl-PL: Wagon
 
+
+### journey.actions
+
+* de-DE: Fahrt verwalten
+* en-GB: Manage journey
+* fr-FR: Gérer le trajet
+* hu-HU: Utazás kezelése
+* pl-PL: Zarządzaj przejazdem
+
+### journey.related
+
+* de-DE: Weitere Fahrten
+* en-GB: Related journeys
+* fr-FR: Autres trajets
+* hu-HU: Kapcsolódó utak
+* pl-PL: Powiązane przejazdy
+
+### journey.map.download-section
+
+* de-DE: Kartendaten herunterladen
+* en-GB: Download map data
+* fr-FR: Télécharger les données cartographiques
+* hu-HU: Térképadatok letöltése
+* pl-PL: Pobierz dane mapy
+
+### journey.map.upload-section
+
+* de-DE: Kartendaten hochladen
+* en-GB: Upload map data
+* fr-FR: Téléverser des données cartographiques
+* hu-HU: Térképadatok feltöltése
+* pl-PL: Prześlij dane mapy
+
+### journey.connect
+
+* de-DE: Anschlussfahrt erfassen
+* en-GB: Record connecting journey
+* fr-FR: Enregistrer le trajet suivant
+* hu-HU: Csatlakozó utazás rögzítése
+* pl-PL: Dodaj kolejną podróż
+
+### journey.repeat
+
+* de-DE: Angaben für ähnliche Fahrt übernehmen
+* en-GB: Reuse details for a similar journey
+* fr-FR: Reprendre les informations pour un trajet similaire
+* hu-HU: Adatok átvétele hasonló utazáshoz
+* pl-PL: Użyj danych podobnego przejazdu

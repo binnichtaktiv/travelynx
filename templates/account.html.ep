@@ -191,13 +191,13 @@
 					<th scope="row">Dir folg<%= $num_followers == 1 ? 't' : 'en' %></th>
 					<td>
 						% if ($num_followers == 0) {
-							<span style="color: #999999;">keine Accounts</span>
+							<span style="color: #999999;">keine Nutzer</span>
 						% }
 						% elsif ($num_followers == 1) {
-							<a href="/account/social/followers"><strong>ein</strong> Account</a>
+							<a href="/account/social/followers"><strong>ein</strong> Nutzer</a>
 						% }
 						% else {
-							<a href="/account/social/followers"><strong><%= $num_followers %></strong> Accounts</a>
+							<a href="/account/social/followers"><strong><%= $num_followers %></strong> Nutzer</a>
 						% }
 					</td>
 				</tr>
@@ -205,13 +205,13 @@
 					<th scope="row">Du folgst</th>
 					<td>
 						% if ($num_following == 0) {
-							<span style="color: #999999;">keinen Accounts</span>
+							<span style="color: #999999;">keinen Nutzern</span>
 						% }
 						% elsif ($num_following == 1) {
-							<a href="/account/social/follows"><strong>einem</strong> Account</a>
+							<a href="/account/social/follows"><strong>einem</strong> Nutzer</a>
 						% }
 						% else {
-							<a href="/account/social/follows"><strong><%= $num_following %></strong> Accounts</a>
+							<a href="/account/social/follows"><strong><%= $num_following %></strong> Nutzern</a>
 						% }
 					</td>
 				</tr>
@@ -219,13 +219,13 @@
 					<th scope="row">Blockiert</th>
 					<td>
 						% if ($num_blocked == 0) {
-							<span style="color: #999999;">keine Accounts</span>
+							<span style="color: #999999;">keine Nutzer</span>
 						% }
 						% elsif ($num_blocked == 1) {
-							<a href="/account/social/blocks"><strong>ein</strong> Account</a>
+							<a href="/account/social/blocks"><strong>ein</strong> Nutzer</a>
 						% }
 						% else {
-							<a href="/account/social/blocks"><strong><%= $num_blocked %></strong> Accounts</a>
+							<a href="/account/social/blocks"><strong><%= $num_blocked %></strong> Nutzer</a>
 						% }
 					</td>
 				</tr>
@@ -248,7 +248,7 @@
 		<p>
 			Die folgenden API-Token erlauben den passwortlosen automatisierten Zugriff auf
 			API-Endpunkte.  Bitte umsichtig behandeln – sobald ein Token gesetzt
-			ist, können damit ohne Logindaten alle zugehörigen API-Aktionen
+			ist, können damit ohne Anmeldedaten alle zugehörigen API-Aktionen
 			ausgeführt werden. <a href="/api">Dokumentation</a>.
 		</p>
 		<table class="striped">
@@ -276,7 +276,7 @@
 				</td>
 			</tr><!--
 			<tr>
-				<th scope="row">History</th>
+				<th scope="row">Fahrten</th>
 				<td>
 					% if ($token->{history}) {
 						%= $acc->{id} . '-' . $token->{history}
@@ -299,7 +299,7 @@
 				</td>
 			</tr>-->
 			<tr>
-				<th scope="row">Travel</th>
+				<th scope="row">Fahrten</th>
 				<td>
 					% if ($token->{travel}) {
 						%= $acc->{id} . '-' . $token->{travel}
@@ -322,7 +322,7 @@
 				</td>
 			</tr>
 			<tr>
-				<th scope="row">Import</th>
+				<th scope="row">Datenimport</th>
 				<td>
 					% if ($token->{import}) {
 						%= $acc->{id} . '-' . $token->{import}
@@ -373,7 +373,7 @@
 			<p>
 				Der Löschauftrag wird vorgemerkt und erst nach drei Tagen
 				umgesetzt, bis dahin kann er jederzeit zurückgenommen werden.  Nach
-				Ablauf der drei Tage wird der Account mit allen zugehörigen
+				Ablauf der drei Tage wird das Konto mit allen zugehörigen
 				Reisedaten ohne weitere Rückfragen entfernt.
 			</p>
 		</div>
@@ -388,7 +388,7 @@
 			<div class="input-field col s12 m12 l4 center-align">
 				%= csrf_field
 				<button class="btn waves-effect waves-light caution-color" type="submit" name="action" value="delete">
-					Account löschen
+					Konto löschen
 				</button>
 			</div>
 		%= end
