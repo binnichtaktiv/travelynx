@@ -3866,6 +3866,114 @@ qq{select distinct checkout_station_id from in_transit where backend_id = 0;}
 			}
 		);
 	},
+
+	# v75 -> v76
+	# Track the origin of stored route geometry.
+	sub {
+		my ($db) = @_;
+		$db->query(
+			qq{
+				alter table polylines
+					add column source varchar(32) not null default 'backend',
+					add column source_metadata jsonb;
+				update schema_version set version = 76;
+			}
+		);
+	},
+
+	# v76 -> v77
+	# Queue OSM route reconstruction jobs outside HTTP requests.
+	sub {
+		my ($db) = @_;
+		$db->query(
+			qq{
+				create table osm_reconstruction_jobs (
+					id bigserial primary key,
+					user_id integer not null references users (id) on delete cascade,
+					status varchar(16) not null default 'queued'
+						check (status in ('queued', 'running', 'done', 'failed')),
+					total integer not null default 0,
+					processed integer not null default 0,
+					succeeded integer not null default 0,
+					skipped integer not null default 0,
+					failed integer not null default 0,
+					message text,
+					created_at timestamptz not null default now(),
+					started_at timestamptz,
+					updated_at timestamptz not null default now(),
+					finished_at timestamptz
+				);
+				create unique index osm_reconstruction_jobs_one_active_per_user
+					on osm_reconstruction_jobs (user_id)
+						where status in ('queued', 'running');
+				create index osm_reconstruction_jobs_queue
+					on osm_reconstruction_jobs (status, id);
+				update schema_version set version = 77;
+			}
+		);
+	},
+	# v77 -> v78: discard only legacy OSM geometry (stored as lat/lon).
+	# Reconstruct on demand, leaving backend and uploaded tracks untouched.
+	sub {
+		my ($db) = @_;
+		$db->query(q{
+			delete from journey_stats where user_id in (
+				select j.user_id from journeys j join polylines p on p.id = j.polyline_id
+				where p.source = 'osm'
+			);
+			update journeys set polyline_id = null, distance_polyline = null
+				where polyline_id in (select id from polylines where source = 'osm');
+			update in_transit set polyline_id = null
+				where polyline_id in (select id from polylines where source = 'osm');
+			delete from polylines where source = 'osm';
+			update schema_version set version = 78;
+		});
+	},
+
+	# v78 -> v79: a targeted route correction uses the existing worker queue.
+	# Its result is a draft, not a change to the journey.
+	sub {
+		my ($db) = @_;
+		$db->query(q{
+			alter table osm_reconstruction_jobs
+				add column correction_journey_id integer references journeys (id) on delete cascade,
+				add column correction_request jsonb,
+				add column correction_preview jsonb;
+			create index osm_reconstruction_jobs_correction
+				on osm_reconstruction_jobs (user_id, correction_journey_id, id);
+			update schema_version set version = 79;
+		});
+	},
+
+	# v79 -> v80: record bounded per-journey failures and one nightly job
+	# per user/local date. Existing jobs and all geometry remain unchanged.
+	sub {
+		my ($db) = @_;
+		$db->query(q{
+			alter table osm_reconstruction_jobs
+				add column failure_details jsonb not null default '[]'::jsonb,
+				add column nightly_date date;
+			create unique index osm_reconstruction_jobs_nightly
+				on osm_reconstruction_jobs (user_id, nightly_date)
+				where nightly_date is not null;
+			update schema_version set version = 80;
+		});
+	},
+
+	# v80 -> v81: bounded retry state, one row per failed journey.
+	sub {
+		my ($db) = @_;
+		$db->query(q{
+			create table osm_reconstruction_retry (
+				journey_id integer primary key references journeys(id) on delete cascade,
+				route_key text not null,
+				graph_key text not null,
+				retry_after timestamptz not null
+			);
+			update schema_version set version = 81;
+		});
+	},
+
 );
 
 sub sync_dbdb {
