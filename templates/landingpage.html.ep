@@ -130,7 +130,7 @@
 			<div><h2><%= L('ui.public.map-title') %></h2><p><%= L('ui.public.map-description') %></p></div>
 		</article>
 		<article class="tlx-public-feature">
-			<i class="material-icons" aria-hidden="true">bar_chart</i>
+			<i class="material-icons" aria-hidden="true">assessment</i>
 			<div><h2><%= L('ui.public.stats-title') %></h2><p><%= L('ui.public.stats-description') %></p></div>
 		</article>
 		<article class="tlx-public-feature">

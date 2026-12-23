@@ -97,7 +97,7 @@
 	<div class="tlx-history-actions tlx-review-year-actions">
 		<a href="/history/map?filter_from=<%= $year %>-01-01&amp;filter_to=<%= $year %>-12-31" class="btn tlx-secondary"><i class="material-icons" aria-hidden="true">map</i><span><%= L('status.map') %></span></a>
 		% if (stash('have_review')) {
-			<a href="/history/<%= $year %>/review" class="btn tlx-secondary"><i class="material-icons" aria-hidden="true">bar_chart</i><span><%= L('ui.history-by-year.year-in-review') %></span></a>
+			<a href="/history/<%= $year %>/review" class="btn tlx-secondary"><i class="material-icons" aria-hidden="true">assessment</i><span><%= L('ui.history-by-year.year-in-review') %></span></a>
 		% }
 	</div>
 % }
