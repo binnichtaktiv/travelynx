@@ -1459,7 +1459,7 @@ sub grep_single {
 }
 
 sub compute_review {
-	my ( $self, $stats, @journeys ) = @_;
+	my ( $self, $stats, $year, @journeys ) = @_;
 	my $longest_km;
 	my $longest_t;
 	my $shortest_km;
@@ -1468,12 +1468,11 @@ sub compute_review {
 	my $most_delay;
 	my $most_undelay;
 	my $num_cancelled = 0;
-	my $num_fgr       = 0;
-	my $num_punctual  = 0;
 	my $message_count = 0;
 	my %num_by_message;
 	my %num_by_wrtype;
 	my %num_by_linetype;
+	my %num_by_service;
 	my %num_by_stop;
 	my %num_by_trip;
 
@@ -1483,13 +1482,19 @@ sub compute_review {
 
 	my %review;
 
-	for my $journey (@journeys) {
+	for my $entry (@journeys) {
+		my $journey = $entry;
 		if ( $journey->{cancelled} ) {
 			$num_cancelled += 1;
 			next;
 		}
 
 		my %seen;
+		my $timing = journey_timing($journey);
+		# Work on a copy: the review must not mutate the exported journey.
+		$journey = {%$journey, rt_duration => $timing->{duration},
+			sched_duration => $timing->{scheduled},
+			delay_dep => $timing->{delay_dep}, delay_arr => $timing->{delay_arr}};
 
 		if ( $journey->{rt_duration} and $journey->{rt_duration} > 0 ) {
 			if ( not $longest_t
@@ -1518,7 +1523,6 @@ sub compute_review {
 		}
 
 		if ( $journey->{messages} and @{ $journey->{messages} } ) {
-			$message_count += 1;
 			for my $message ( @{ $journey->{messages} } ) {
 				if ( not $seen{ $message->[1] } ) {
 					$num_by_message{ $message->[1] } += 1;
@@ -1526,11 +1530,10 @@ sub compute_review {
 				}
 			}
 		}
-		if ( $journey->{user_data}{him_msg}
-			and @{ $journey->{user_data}{him_msg} } )
+		my $him = ($journey->{user_data} // {})->{him_msg} // [];
+		if (@$him)
 		{
-			$message_count += 1;
-			for my $message ( @{ $journey->{user_data}{him_msg} } ) {
+			for my $message (@$him) {
 				if ( not $seen{ $message->{lead} } ) {
 					$num_by_message{ $message->{lead} } += 1;
 					$seen{ $message->{lead} } = 1;
@@ -1538,9 +1541,13 @@ sub compute_review {
 			}
 		}
 
+		$message_count++ if keys %seen;
+
 		if ( $journey->{type} ) {
 			$num_by_linetype{ $journey->{type} } += 1;
 		}
+		my $service = train_label($journey);
+		$num_by_service{$service}++ if length $service;
 
 		if ( $journey->{from_name} ) {
 			$num_by_stop{ $journey->{from_name} } += 1;
@@ -1553,21 +1560,6 @@ sub compute_review {
 			  += 1;
 		}
 
-		if ( $journey->{sched_dep_ts} and $journey->{rt_dep_ts} ) {
-			$journey->{delay_dep}
-			  = ( $journey->{rt_dep_ts} - $journey->{sched_dep_ts} ) / 60;
-		}
-		if ( $journey->{sched_arr_ts} and $journey->{rt_arr_ts} ) {
-			$journey->{delay_arr}
-			  = ( $journey->{rt_arr_ts} - $journey->{sched_arr_ts} ) / 60;
-		}
-
-		if ( $journey->{delay_arr} and $journey->{delay_arr} >= 60 ) {
-			$num_fgr += 1;
-		}
-		if ( not $journey->{delay_arr} and not $journey->{delay_dep} ) {
-			$num_punctual += 1;
-		}
 
 		if ( $journey->{delay_arr} and $journey->{delay_arr} > 0 ) {
 			if ( not $most_delayed
@@ -1577,50 +1569,52 @@ sub compute_review {
 			}
 		}
 
-		if (    $journey->{rt_duration}
+		if (    defined $journey->{delay_dep}
+			and defined $journey->{delay_arr}
+			and $journey->{rt_duration}
 			and $journey->{sched_duration}
 			and $journey->{rt_duration} > 0
 			and $journey->{sched_duration} > 0 )
 		{
 			my $slowdown = $journey->{rt_duration} - $journey->{sched_duration};
 			my $speedup  = -$slowdown;
-			if (
-				not $most_delay
-				or $slowdown > (
-					$most_delay->{rt_duration} - $most_delay->{sched_duration}
-				)
-			  )
-			{
+			if ($slowdown > 0 && (!$most_delay || $slowdown >
+				($most_delay->{rt_duration} - $most_delay->{sched_duration}))) {
 				$most_delay = $journey;
 			}
-			if (
-				not $most_undelay
-				or $speedup > (
-					    $most_undelay->{sched_duration}
-					  - $most_undelay->{rt_duration}
-				)
-			  )
-			{
+			if ($speedup > 0 && (!$most_undelay || $speedup >
+				($most_undelay->{sched_duration} - $most_undelay->{rt_duration}))) {
 				$most_undelay = $journey;
 			}
 		}
 	}
 
-	my @linetypes = sort { $b->[1] <=> $a->[1] }
+	my @linetypes = sort { $b->[1] <=> $a->[1] || $a->[0] cmp $b->[0] }
 	  map { [ $_, $num_by_linetype{$_} ] } keys %num_by_linetype;
-	my @stops = sort { $b->[1] <=> $a->[1] }
+	my @stops = sort { $b->[1] <=> $a->[1] || $a->[0] cmp $b->[0] }
 	  map { [ $_, $num_by_stop{$_} ] } keys %num_by_stop;
-	my @trips = sort { $b->[1] <=> $a->[1] }
+	my @trips = sort { $b->[1] <=> $a->[1] || $a->[0] cmp $b->[0] }
 	  map { [ $_, $num_by_trip{$_} ] } keys %num_by_trip;
 
-	my @reasons = sort { $b->[1] <=> $a->[1] }
+	my @reasons = sort { $b->[1] <=> $a->[1] || $a->[0] cmp $b->[0] }
 	  map { [ $_, $num_by_message{$_} ] } keys %num_by_message;
+
+
+	my @services = sort { $b->[1] <=> $a->[1] || $a->[0] cmp $b->[0] }
+		map { [$_, $num_by_service{$_}] } keys %num_by_service;
+	$review{top_stations} = [@stops[0 .. ($#stops < 4 ? $#stops : 4)]];
+	$review{top_services} = [@services[0 .. ($#services < 4 ? $#services : 4)]];
+	$review{top_connections} = [
+		map { [split(/\|/, $_->[0], 2), $_->[1]] }
+		@trips[0 .. ($#trips < 4 ? $#trips : 4)]
+	];
 
 	$review{num_stops} = scalar @stops;
 	$review{km_circle} = $stats->{km_route} / 40030;
 	$review{km_diag}   = $stats->{km_route} / 12742;
 
-	$review{trains_per_day} = sprintf( '%.1f', $stats->{num_trains} / 365 );
+	my $days_in_year = 365 + ($year % 4 == 0 && ($year % 100 != 0 || $year % 400 == 0) ? 1 : 0);
+	$review{trains_per_day} = sprintf( '%.1f', $stats->{num_trains} / $days_in_year );
 	$review{km_route}       = sprintf( '%.0f', $stats->{km_route} );
 	$review{km_beeline}     = sprintf( '%.0f', $stats->{km_beeline} );
 	$review{km_circle_h}    = sprintf( '%.1f', $review{km_circle} );
@@ -1633,7 +1627,7 @@ sub compute_review {
 	my $min_total = $stats->{min_travel_real} + $stats->{min_interchange_real};
 	$review{traveling_min_total} = $min_total;
 	$review{traveling_percentage_year}
-	  = sprintf( "%.1f%%", $min_total * 100 / 525948.77 );
+	  = sprintf( "%.1f%%", $min_total * 100 / ($days_in_year * 1440) );
 	$review{traveling_percentage_year} =~ tr{.}{,};
 	$review{traveling_time_year} = $min_total;
 
@@ -1650,15 +1644,16 @@ sub compute_review {
 	elsif ( @stops == 2 ) {
 		$review{typical_stops_2} = [ $stops[0][0], $stops[1][0] ];
 	}
-	$review{typical_time} = $stats->{min_travel_real} / $stats->{num_trains};
-	$review{typical_km}
-	  = sprintf( '%.0f', $stats->{km_route} / $stats->{num_trains} );
-	$review{typical_kmh} = sprintf( '%.0f',
-		$stats->{km_route} / ( $stats->{min_travel_real} / 60 ) );
-	$review{typical_delay_dep}
-	  = sprintf( '%.0f', $stats->{delay_dep} / $stats->{num_trains} );
-	$review{typical_delay_arr}
-	  = sprintf( '%.0f', $stats->{delay_arr} / $stats->{num_trains} );
+	$review{typical_time} = $stats->{num_duration_known}
+	  ? $stats->{min_travel_real} / $stats->{num_duration_known} : undef;
+	$review{typical_km} = $stats->{num_distance_known}
+	  ? sprintf('%.0f', $stats->{km_route} / $stats->{num_distance_known}) : undef;
+	$review{typical_kmh} = $stats->{min_timed_distance} > 0
+	  ? sprintf('%.0f', $stats->{timed_km} / ($stats->{min_timed_distance} / 60)) : undef;
+	$review{typical_delay_dep} = $stats->{num_delay_dep}
+	  ? sprintf('%.0f', $stats->{delay_dep} / $stats->{num_delay_dep}) : undef;
+	$review{typical_delay_arr} = $stats->{num_delay_arr}
+	  ? sprintf('%.0f', $stats->{delay_arr} / $stats->{num_delay_arr}) : undef;
 
 	if ($longest_t) {
 		$review{longest_t_min}    = $longest_t->{rt_duration} / 60;
@@ -1666,6 +1661,7 @@ sub compute_review {
 		$review{longest_t_lineno} = $longest_t->{line} // $longest_t->{no};
 		$review{longest_t_from}   = $longest_t->{from_name};
 		$review{longest_t_to}     = $longest_t->{to_name};
+		$review{longest_t_label} = train_label($longest_t);
 		$review{longest_t_id}     = $longest_t->{id};
 	}
 
@@ -1675,6 +1671,7 @@ sub compute_review {
 		$review{longest_km_lineno} = $longest_km->{line} // $longest_km->{no};
 		$review{longest_km_from}   = $longest_km->{from_name};
 		$review{longest_km_to}     = $longest_km->{to_name};
+		$review{longest_km_label} = train_label($longest_km);
 		$review{longest_km_id}     = $longest_km->{id};
 	}
 
@@ -1684,6 +1681,7 @@ sub compute_review {
 		$review{shortest_t_lineno} = $shortest_t->{line} // $shortest_t->{no};
 		$review{shortest_t_from}   = $shortest_t->{from_name};
 		$review{shortest_t_to}     = $shortest_t->{to_name};
+		$review{shortest_t_label} = train_label($shortest_t);
 		$review{shortest_t_id}     = $shortest_t->{id};
 	}
 
@@ -1695,6 +1693,7 @@ sub compute_review {
 		  // $shortest_km->{no};
 		$review{shortest_km_from} = $shortest_km->{from_name};
 		$review{shortest_km_to}   = $shortest_km->{to_name};
+		$review{shortest_km_label} = train_label($shortest_km);
 		$review{shortest_km_id}   = $shortest_km->{id};
 	}
 
@@ -1749,14 +1748,16 @@ sub compute_review {
 		}
 	}
 
-	$review{cancel_count}  = $num_cancelled;
-	$review{fgr_percent}   = $num_fgr * 100 / $stats->{num_trains};
-	$review{fgr_percent_h} = sprintf( '%.1f%%', $review{fgr_percent} );
+	$review{cancel_count} = $num_cancelled;
+	$review{fgr_percent} = $stats->{num_delay_arr}
+	  ? $stats->{num_hour_delay} * 100 / $stats->{num_delay_arr} : 0;
+	$review{fgr_percent_h} = sprintf('%.1f%%', $review{fgr_percent});
 	$review{fgr_percent_h} =~ tr{.}{,};
-	$review{punctual_percent} = $num_punctual * 100 / $stats->{num_trains};
-	$review{punctual_percent_h}
-	  = sprintf( '%.1f%%', $review{punctual_percent} );
-	$review{punctual_percent_h} =~ tr{.}{,};
+	if ($stats->{num_delay_both}) {
+		$review{punctual_percent} = $stats->{num_punctual} * 100 / $stats->{num_delay_both};
+		$review{punctual_percent_h} = sprintf('%.1f%%', $review{punctual_percent});
+		$review{punctual_percent_h} =~ tr{.}{,};
+	}
 
 	my $top_trip_count    = 0;
 	my $single_trip_count = 0;
