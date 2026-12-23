@@ -1911,6 +1911,15 @@ sub startup {
 	);
 
 	$self->helper(
+		share_token => sub {
+			my ($self, $uid, $mode, $ride) = @_;
+			my $credentials = $self->users->get_login_data(uid => $uid);
+			return unless $credentials && $credentials->{status} == 1;
+			return share_signature($credentials->{password_hash}, $uid, $mode, $ride);
+		}
+	);
+
+	$self->helper(
 		'run_hook' => sub {
 			my ( $self, $uid, $reason, $callback ) = @_;
 
@@ -2593,6 +2602,7 @@ sub startup {
 					is_hafas        => $latest->{is_hafas},
 					is_motis        => $latest->{is_motis},
 					journey_id      => $latest->{journey_id},
+					checkin_ts      => $latest->{checkin_ts},
 					timestamp       => $action_time,
 					timestamp_delta => $now->epoch - $action_time->epoch,
 					train_type      => $latest->{train_type},

@@ -6,47 +6,26 @@ package Travelynx::Controller::Profile;
 use Mojo::Base 'Mojolicious::Controller';
 
 use DateTime;
+use Travelynx::Helper::Security qw(token_matches);
+use Travelynx::Helper::ProfileContent qw(render_profile_content);
+use Travelynx::Helper::JourneyDetails qw(journey_share_text);
 
 # Internal Helpers
 
 sub status_token_ok {
-	my ( $self, $status, $ts2_ext ) = @_;
-	my $token = $self->param('token') // q{};
-
-	my ( $eva, $ts, $ts2 ) = split( qr{-}, $token );
-	if ( not $ts ) {
-		return;
-	}
-
-	$ts2 //= $ts2_ext;
-
-	if (    $eva == $status->{dep_eva}
-		and $ts == $status->{timestamp}->epoch % 337
-		and $ts2 == $status->{sched_departure}->epoch )
-	{
-		return 1;
-	}
-	return;
+	my ($self, $status, $uid) = @_;
+	my $token = $self->param('token');
+	return 0 unless defined $token && $token =~ /\A[0-9a-f]{64}\z/;
+	return token_matches($self->share_token($uid, 'live', $status), $token)
+		|| (!$status->{checked_in} && token_matches($self->share_token($uid, 'archive', $status), $token));
 }
 
 sub journey_token_ok {
-	my ( $self, $journey, $ts2_ext ) = @_;
-	my $token = $self->param('token') // q{};
-
-	my ( $eva, $ts, $ts2 ) = split( qr{-}, $token );
-	if ( not $ts ) {
-		return;
-	}
-
-	$ts2 //= $ts2_ext;
-
-	if (    $eva == $journey->{from_eva}
-		and $ts == $journey->{checkin_ts} % 337
-		and $ts2 == $journey->{sched_dep_ts} )
-	{
-		return 1;
-	}
-	return;
+	my ($self, $journey, $uid, $from_status) = @_;
+	my $token = $self->param('token');
+	return 0 unless defined $token && $token =~ /\A[0-9a-f]{64}\z/;
+	return token_matches($self->share_token($uid, 'archive', $journey), $token)
+		|| ($from_status && token_matches($self->share_token($uid, 'live', $journey), $token));
 }
 
 # Controllers
@@ -97,7 +76,7 @@ sub profile {
 				or
 				( $visibility >= 60 and $relation and $relation eq 'follows' )
 				or ( $visibility >= 60 and $is_self )
-				or ( $visibility >= 30 and $self->status_token_ok($status) )
+				or ( $visibility >= 30 and $self->status_token_ok($status, $user->{id}) )
 			)
 		  )
 		{
@@ -276,7 +255,7 @@ sub journey_details {
 			or ( $visibility >= 80 and $my_user  and not $is_past )
 			or ( $visibility >= 60 and $relation and $relation eq 'follows' )
 			or ( $visibility >= 60 and $is_self )
-			or ( $visibility >= 30 and $self->journey_token_ok($journey) ) )
+			or ( $visibility >= 30 and $self->journey_token_ok($journey, $user->{id}) ) )
 	  )
 	{
 		$self->render(
@@ -428,12 +407,16 @@ sub user_status {
 				( $visibility >= 60 and $relation and $relation eq 'follows' )
 				or ( $visibility >= 60 and $is_self )
 				or (    $visibility >= 30
-					and $self->journey_token_ok( $journey, $ts ) )
+					and $self->journey_token_ok($journey, $user->{id}, 1) )
 			  )
 			{
-				my $token = $self->param('token') // q{};
-				$self->redirect_to(
-					"/p/${name}/j/$journey->{id}?token=${token}-${ts}");
+				my $url = $self->url_for('public_journey', name => $name, id => $journey->{id});
+				# Do not create a share URL just because someone can see
+				# the live status through another visibility rule.
+				if ($visibility >= 30 && $self->journey_token_ok($journey, $user->{id}, 1)) {
+					$url->query(token => $self->share_token($user->{id}, 'archive', $journey));
+				}
+				$self->redirect_to($url);
 			}
 			else {
 				$self->respond_to(
@@ -485,7 +468,7 @@ sub user_status {
 				( $visibility >= 60 and $relation and $relation eq 'follows' )
 				or ( $visibility >= 60 and $is_self )
 				or
-				( $visibility >= 30 and $self->status_token_ok( $status, $ts ) )
+				( $visibility >= 30 and $self->status_token_ok($status, $user->{id}) )
 			)
 		  )
 		{
@@ -601,7 +584,7 @@ sub status_card {
 				or
 				( $visibility >= 60 and $relation and $relation eq 'follows' )
 				or ( $visibility >= 60 and $is_self )
-				or ( $visibility >= 30 and $self->status_token_ok($status) )
+				or ( $visibility >= 30 and $self->status_token_ok($status, $user->{id}) )
 			)
 		  )
 		{
