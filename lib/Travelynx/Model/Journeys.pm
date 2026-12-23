@@ -805,8 +805,27 @@ sub get {
 
 	my @select
 	  = (
-		qw(journey_id is_dbris is_iris is_hafas is_motis backend_name backend_id train_type train_line train_no checkin_ts sched_dep_ts real_dep_ts delay_dep dep_eva dep_ds100 dep_name dep_platform dep_lat dep_lon checkout_ts sched_arr_ts real_arr_ts delay_arr arr_eva arr_ds100 arr_name arr_platform arr_lat arr_lon rt_duration sched_duration cancelled edited route messages user_data visibility effective_visibility distance_beeline distance_route distance_polyline)
+		qw(journey_id is_dbris is_iris is_hafas is_motis backend_name backend_id train_id train_type train_line train_no checkin_ts sched_dep_ts real_dep_ts delay_dep dep_eva dep_ds100 dep_name dep_platform dep_lat dep_lon checkout_ts sched_arr_ts real_arr_ts delay_arr arr_eva arr_ds100 arr_name arr_platform arr_lat arr_lon rt_duration sched_duration cancelled edited route messages user_data visibility effective_visibility distance_beeline distance_route distance_polyline)
 	  );
+	# HTML lists and annual summaries do not need route JSON or full
+	# backend metadata. Full-detail, API and export callers keep the
+	# original projection. Never combine a summary with geometry parsing.
+	my $summary = $opt{summary} // '';
+	if ($summary) {
+		die 'Invalid journey summary options' if $summary !~ /\A(?:history|review)\z/
+			|| $opt{verbose} || $opt{with_polyline} || $opt{with_route_datetime};
+		@select = grep { $_ ne 'route' && $_ ne 'user_data'
+			&& ($summary eq 'review' || $_ ne 'messages') } @select;
+		if ($summary eq 'review') {
+			push @select, \q{jsonb_build_object('time_quality',user_data->'time_quality',
+				'time_comparison',user_data->'time_comparison','him_msg',user_data->'him_msg') as user_data};
+		}
+		else {
+			push @select, \q{jsonb_build_object('time_quality',user_data->'time_quality',
+				'time_comparison',user_data->'time_comparison','operator',user_data->'operator',
+				'operators',user_data->'operators') as user_data};
+		}
+	}
 	my %where = (
 		user_id   => $uid,
 		cancelled => 0
@@ -817,9 +836,10 @@ sub get {
 		$order_key = '-asc';
 	}
 	my %order = (
-		order_by => {
-			$order_key => $opt{sort_by} || 'real_dep_ts',
-		}
+		order_by => [
+			{ $order_key => $opt{sort_by} || 'real_dep_ts' },
+			($opt{sort_by} // '') eq 'journey_id' ? () : { $order_key => 'journey_id' },
+		]
 	);
 
 	if ( $opt{cancelled} ) {
@@ -838,6 +858,16 @@ sub get {
 		$where{journey_id} = $opt{journey_id};
 		delete $where{cancelled};
 	}
+	elsif ( $opt{until} ) {
+		# Calendar periods are half-open: [start, end).
+		my @range = ($uid, $opt{until}->epoch);
+		my $sql = 'select id from journeys where user_id = ? and real_departure < to_timestamp(?)';
+		if ($opt{after}) {
+			$sql .= ' and real_departure >= to_timestamp(?)';
+			push @range, $opt{after}->epoch;
+		}
+		$where{journey_id} = { -in => \[$sql, @range] };
+	}
 	elsif ( $opt{after} and $opt{before} ) {
 		$where{real_dep_ts}
 		  = { -between => [ $opt{after}->epoch, $opt{before}->epoch, ] };
@@ -855,6 +885,13 @@ sub get {
 
 	if ( $opt{with_polyline} ) {
 		push( @select, 'polyline' );
+	}
+
+	if ( $opt{with_track_presence} ) {
+		# Match the reconstruction worker's notion of an existing track,
+		# without transferring potentially large geometry JSON to Perl.
+		push @select, \q{case when polyline is not null
+			and polyline <> '[]'::jsonb then 1 else 0 end as has_track};
 	}
 
 	if ( $opt{min_visibility} ) {
@@ -878,6 +915,7 @@ sub get {
 			is_motis          => $entry->{is_motis},
 			backend_name      => $entry->{backend_name},
 			backend_id        => $entry->{backend_id},
+			is_manual         => ( $entry->{train_id} // q{} ) eq 'manual' ? 1 : 0,
 			type              => $entry->{train_type} =~ s{ \s+ $ }{}rx,
 			line              => $entry->{train_line},
 			no                => $entry->{train_no},
@@ -908,6 +946,7 @@ sub get {
 			  // $entry->{distance_beeline},
 			messages             => $entry->{messages},
 			route                => $entry->{route},
+			cancelled            => $entry->{cancelled},
 			edited               => $entry->{edited},
 			user_data            => $entry->{user_data},
 			visibility           => $entry->{visibility},
@@ -927,14 +966,22 @@ sub get {
 			$ref->{polyline} = $entry->{polyline};
 		}
 
+		if ( $opt{with_track_presence} ) {
+			$ref->{has_track} = $entry->{has_track};
+		}
+
 		if ( $opt{with_datetime} ) {
-			$ref->{checkin} = epoch_to_dt( $ref->{checkin_ts} );
-			$ref->{sched_departure}
-			  = epoch_to_dt( $ref->{sched_dep_ts} );
-			$ref->{rt_departure}  = epoch_to_dt( $ref->{rt_dep_ts} );
-			$ref->{checkout}      = epoch_to_dt( $ref->{checkout_ts} );
-			$ref->{sched_arrival} = epoch_to_dt( $ref->{sched_arr_ts} );
-			$ref->{rt_arrival}    = epoch_to_dt( $ref->{rt_arr_ts} );
+			$ref->{checkin} = epoch_to_dt( $ref->{checkin_ts} ) unless $summary;
+			$ref->{checkout} = epoch_to_dt( $ref->{checkout_ts} ) unless $summary;
+			for my $side (qw(dep arr)) {
+				my $name = $side eq 'dep' ? 'departure' : 'arrival';
+				my ($plan, $real) = @{$ref}{"sched_${side}_ts", "rt_${side}_ts"};
+				$ref->{"sched_$name"} = epoch_to_dt($plan);
+				# HTML lists never mutate these dates. For copied timetable
+				# times, avoid building a second identical DateTime object.
+				$ref->{"rt_$name"} = $summary eq 'history' && ($plan // 0) == ($real // 0)
+					? $ref->{"sched_$name"} : epoch_to_dt($real);
+			}
 		}
 		if ( $opt{with_route_datetime} ) {
 			for my $stop ( @{ $ref->{route} } ) {
@@ -964,31 +1011,26 @@ sub get {
 					$stop->[0] = $rename->{ $stop->[0] };
 				}
 			}
-			$ref->{cancelled} = $entry->{cancelled};
 			my @parsed_messages;
 			for my $message ( @{ $ref->{messages} // [] } ) {
 				my ( $ts, $msg ) = @{$message};
 				push( @parsed_messages, [ epoch_to_dt($ts), $msg ] );
 			}
 			$ref->{messages} = [ reverse @parsed_messages ];
+		}
+		if ($opt{verbose} || $summary eq 'review') {
 			if ( defined $ref->{distance} ) {
 				$ref->{km_route} = $ref->{distance} / 1e3;
 			}
 			if ( defined $ref->{distance_beeline} ) {
 				$ref->{km_beeline} = $ref->{distance_beeline} / 1e3;
 			}
-			my $kmh_divisor
-			  = ( $ref->{rt_duration} // $ref->{sched_duration} // 999999 )
-			  / 3600;
-			if ( $ref->{km_route} ) {
-				$ref->{kmh_route}
-				  = $kmh_divisor ? $ref->{km_route} / $kmh_divisor : -1;
-			}
-			if ( $ref->{km_beeline} ) {
-				$ref->{kmh_beeline}
-				  = $kmh_divisor
-				  ? $ref->{km_beeline} / $kmh_divisor
-				  : -1;
+			my $duration = $opt{verbose} && !$ref->{cancelled} ? journey_duration($ref)->{seconds} : undef;
+			if ($duration) {
+				for my $kind (qw(route beeline)) {
+					$ref->{"kmh_$kind"} = $ref->{"km_$kind"} * 3600 / $duration
+					  if defined $ref->{"km_$kind"};
+				}
 			}
 		}
 
@@ -1195,12 +1237,10 @@ sub get_nav_years {
 	my $uid = $opt{uid};
 	my $db  = $opt{db} // $self->{pg}->db;
 
-	my $res = $db->select(
-		'journeys',
-		'distinct extract(year from real_departure) as year',
-		{ user_id  => $uid },
-		{ order_by => { -asc => 'year' } }
-	);
+	my $res = $db->query(q{
+		select distinct extract(year from real_departure at time zone 'Europe/Berlin')::integer as year
+		from journeys where user_id = ? order by year desc
+	}, $uid);
 
 	my @ret;
 	for my $row ( $res->hashes->each ) {
@@ -1209,71 +1249,54 @@ sub get_nav_years {
 	return @ret;
 }
 
+# Period navigation displays only the number of journeys and distance. Compute
+# these directly from the stored metres, not the full statistics cache (which
+# also calculates duration, delay, interchange and overlap diagnostics).
+# Retain a row for cancelled-only periods, but exclude them from the totals.
+sub get_period_totals {
+	my ( $self, %opt ) = @_;
+	my $db = $opt{db} // $self->{pg}->db;
+	my $part = defined $opt{year} ? 'month' : 'year';
+	my @bind = ($opt{uid});
+	my $sql = qq{
+		select extract($part from real_departure at time zone 'Europe/Berlin')::integer as period,
+			count(*) filter (where not cancelled) as num_trains,
+			coalesce(sum(coalesce(distance_polyline, distance_route, distance_beeline))
+				filter (where not cancelled), 0) / 1000.0 as km_route
+		from journeys where user_id = ?
+	};
+	if (defined $opt{year}) {
+		# Keep the range indexable and independent of the DB session timezone.
+		$sql .= q{
+			and real_departure >= (make_date(?::integer, 1, 1)::timestamp at time zone 'Europe/Berlin')
+			and real_departure < (make_date(?::integer + 1, 1, 1)::timestamp at time zone 'Europe/Berlin')
+		};
+		push @bind, $opt{year}, $opt{year};
+	}
+	$sql .= ' group by period order by period desc';
+	return $db->query($sql, @bind)->hashes->each;
+}
+
 sub get_years {
 	my ( $self, %opt ) = @_;
-
-	my @years = $self->get_nav_years(%opt);
-
-	for my $year (@years) {
-		my $stats = $self->stats_cache->get(
-			uid   => $opt{uid},
-			year  => $year->[0],
-			month => 0,
-		);
-		if ( not $stats ) {
-			$stats = $self->get_stats(
-				uid  => $opt{uid},
-				year => $year->[0],
-			);
-		}
-		$year->[2] = $stats;
-	}
-	return @years;
+	return map {
+		[$_->{period}, $_->{period}, {num_trains => $_->{num_trains}, km_route => $_->{km_route}}]
+	} $self->get_period_totals(uid => $opt{uid}, db => $opt{db});
 }
 
 sub get_months_for_year {
 	my ( $self, %opt ) = @_;
-
-	my $uid  = $opt{uid};
-	my $db   = $opt{db} // $self->{pg}->db;
 	my $year = $opt{year};
-
-	my $res = $db->select(
-		'journeys',
-'distinct extract(year from real_departure) as year, extract(month from real_departure) as month',
-		{ user_id  => $uid },
-		{ order_by => { -asc => 'year' } }
-	);
-
 	my @ret;
 
 	for my $month ( 1 .. 12 ) {
-		push( @ret,
-			[ sprintf( '%d/%02d', $year, $month ), $month_name[ $month - 1 ] ]
-		);
+		push @ret,
+			[ sprintf( '%d/%02d', $year, $month ), $month_name[ $month - 1 ] ];
 	}
-
-	for my $row ( $res->hashes->each ) {
-		if ( $row->{year} == $year ) {
-
-			my $stats = $self->stats_cache->get(
-				db    => $db,
-				uid   => $uid,
-				year  => $year,
-				month => $row->{month}
-			);
-
-			if ( not $stats ) {
-				$stats = $self->get_stats(
-					uid   => $opt{uid},
-					year  => $year,
-					month => $row->{month},
-				);
-			}
-
-			# undef -> no journeys for this month; empty hash -> no cached stats
-			$ret[ $row->{month} - 1 ][2] = $stats;
-		}
+	for my $row ($self->get_period_totals(%opt)) {
+		$ret[$row->{period} - 1][2] = {
+			num_trains => $row->{num_trains}, km_route => $row->{km_route}
+		};
 	}
 	return @ret;
 }
@@ -1288,18 +1311,16 @@ sub get_nav_months {
 
 	my $selected_index = undef;
 
-	my $res = $db->select(
-		'journeys',
-		"distinct to_char(real_departure, 'YYYY.MM') as yearmonth",
-		{ user_id  => $uid },
-		{ order_by => { -asc => 'yearmonth' } }
-	);
+	my $res = $db->query(q{
+		select distinct to_char(real_departure at time zone 'Europe/Berlin', 'YYYY.MM') as yearmonth
+		from journeys where user_id = ? order by yearmonth asc
+	}, $uid);
 
 	my @months;
 	for my $row ( $res->hashes->each ) {
 		my ( $year, $month ) = split( qr{[.]}, $row->{yearmonth} );
 		push( @months, [ $year, $month ] );
-		if ( $year eq $filter_year and $month eq $filter_month ) {
+		if ( $year == $filter_year and $month == $filter_month ) {
 			$selected_index = $#months;
 		}
 	}
@@ -1311,7 +1332,7 @@ sub get_nav_months {
 	my @ret = ( undef, undef, undef );
 
 	$ret[1] = [
-		"${filter_year}/${filter_month}",
+		sprintf('%04d/%02d', $filter_year, $filter_month),
 		$month_name[ $filter_month - 1 ] // $filter_month
 	];
 
