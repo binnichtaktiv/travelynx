@@ -1155,13 +1155,66 @@ sub cancelled {
 	);
 }
 
+sub reconstruct_missing_polylines {
+	my ($self) = @_;
+	if ( $self->validation->csrf_protect->has_error('csrf_token') ) {
+		return $self->render('bad_request', csrf => 1, status => 400);
+	}
+
+	my $uid = $self->current_user->{id};
+	if ( not -r rail_db_path() ) {
+		$self->flash(
+			osm_message =>
+			  'Lokale OSM-Bahnnetzdaten sind nicht konfiguriert oder nicht lesbar.'
+		);
+		return $self->redirect_to('/history');
+	}
+
+	my $job;
+	my $ok = eval {
+		$job = $self->osm_jobs->enqueue($uid);
+		1;
+	};
+	if ( not $ok ) {
+		$self->app->log->error(
+			'Could not enqueue OSM reconstruction job: ' . ($@ || 'unknown error')
+		);
+		$self->flash( osm_message =>
+			  'Der OSM-Rekonstruktionsauftrag konnte nicht angelegt werden. Details stehen im Serverprotokoll.' );
+	}
+	elsif ( not $job ) {
+		$self->flash( osm_message => 'Eine Routenberechnung läuft bereits.' );
+	}
+	else {
+		$self->flash( osm_started => $job->{id} );
+	}
+	return $self->redirect_to('/history');
+}
+
 sub history {
 	my ($self) = @_;
+	my $osm_job = $self->osm_jobs->latest( $self->current_user->{id} );
 
 	$self->render(
 		template => 'history',
-		title    => 'travelynx: History'
+		title    => 'travelynx: Fahrten',
+		osm_job  => $osm_job,
+		with_osm_job_status => 1,
 	);
+}
+
+# Same authenticated, escaped template as the history page. No full-page
+# rendering or writes while polling.
+sub osm_job_status {
+	my ($self) = @_;
+	my $job = $self->osm_jobs->latest($self->current_user->{id});
+	$self->res->headers->cache_control('private, no-store');
+	my $html = $self->render_to_string(template => '_osm_job_result',
+		format => 'html', layout => undef, osm_job => $job);
+	return $self->render(json => {
+		status => $job ? $job->{status} : 'none',
+		html => "$html",
+	});
 }
 
 sub commute {

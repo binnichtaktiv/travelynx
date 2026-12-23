@@ -3436,6 +3436,8 @@ sub startup {
 	$authed_r->get('/history.json')->to('traveling#json_history');
 	$authed_r->get('/history.csv')->to('traveling#csv_history');
 	$authed_r->get('/history')->to('traveling#history');
+	$authed_r->post('/history/reconstruct')->to('traveling#reconstruct_missing_polylines');
+	$authed_r->get('/history/reconstruct/status')->to('traveling#osm_job_status')->name('osm_job_status');
 	$authed_r->get('/history/commute')->to('traveling#commute');
 	$authed_r->get('/history/map')->to('traveling#map_history');
 	$authed_r->get('/history/sorted')->to('traveling#sorted_history');

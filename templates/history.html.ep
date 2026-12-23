@@ -1,54 +1,63 @@
 <h2>Fahrten</h2>
 
-Für Details ein Jahr auswählen.
+% if (my $message = flash("message")) {
+	<div class="card-panel"><%= $message %></div>
+% }
 
 %= include '_history_years_list';
 
-<h2>Auswertungen</h2>
-<div class="row">
-	<div class="col s12 m12 l5 center-align">
-		<a href="/history/map" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">map</i> Fahrtenkarte</a>
-	</div>
-	<div class="col s12 m12 l2">&nbsp;</div>
-	<div class="col s12 m12 l5 center-align">
-		<a href="/history/commute" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">search</i> nach Station</a>
-	</div>
-</div>
-<div class="row">
-	<div class="col s12 m12 l5 center-align">
-	</div>
-	<div class="col s12 m12 l2">&nbsp;</div>
-	<div class="col s12 m12 l5 center-align">
-		<a href="/history/sorted" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">sort</i> <%= L('history.high-scores') %></a>
-	</div>
-</div>
+<div class="tlx-history-page">
+	<section class="tlx-history-group">
+		<h2>Fahrtrouten ergänzen</h2>
+		<p>Ergänze fehlende Strecken deiner Fahrten, damit sie auf der Karte entlang des Schienennetzes angezeigt werden. Bereits vorhandene Strecken bleiben unverändert.</p>
+		<p class="tlx-osm-note"><i class="material-icons" aria-hidden="true">info_outline</i><span>Die Berechnung nutzt das heutige OpenStreetMap-Bahnnetz. Historische Fahrwege können davon abweichen.</span></p>
+		<form method="post" action="/history/reconstruct" class="tlx-history-reconstruct">
+			%= csrf_field
+			<button type="submit" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">directions_railway</i><span>Fehlende Routen berechnen</span></button>
+		</form>
 
-<h2>Ausfälle und Verspätungen</h2>
-<div class="row">
-	<div class="col s12 m12 l5 center-align">
-		<a href="/cancelled" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">cancel</i> Ausfälle</a>
-	</div>
-	<div class="col s12 m12 l2">&nbsp;</div>
-	<div class="col s12 m12 l5 center-align">
-		<a href="/fgr" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">feedback</i> Fahrgastrechte</a>
-	</div>
-</div>
+% if (my $osm_message = flash("osm_message")) {
+		<div class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info_outline</i><span><%= $osm_message %></span></div>
+% }
+% my $job = stash('osm_job');
+% if (my $started = flash('osm_started')) {
+%   if ($job && $job->{id} == $started && ($job->{status} eq 'queued' || $job->{status} eq 'running')) {
+		<div id="osm-started-notice" class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info_outline</i><span>Die Routenberechnung wurde gestartet.</span></div>
+%   }
+% }
 
-<h2>Rohdaten</h2>
-<div class="row">
-	<div class="col s12 m12 l5 center-align">
-		<a href="/history.json" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">cloud</i> JSON-Export</a>
-	</div>
-	<div class="col s12 m12 l2">&nbsp;</div>
-	<div class="col s12 m12 l5 center-align">
-		<a href="/history.csv" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">list</i> CSV-Export</a>
-	</div>
-</div>
-<div class="row">
-	<div class="col s12 m12 l5 center-align">&nbsp;</div>
-	<div class="col s12 m12 l2">&nbsp;</div>
-	<div class="col s12 m12 l5 center-align">
-		<a href="/journey/add" class="waves-effect waves-light btn"><i class="material-icons left" aria-hidden="true">add</i> Neue Fahrt</a>
+		<div id="osm-job-status" data-status="<%= $job ? $job->{status} : 'none' %>" data-url="<%= url_for('osm_job_status') %>" aria-live="polite">
+			%= include '_osm_job_result', osm_job => stash('osm_job');
+		</div>
+	</section>
+
+	<section class="tlx-history-group">
+		<h2>Fahrtenauswertung</h2>
+		<div class="tlx-history-actions">
+			<a href="/history/map" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">map</i><span>Fahrten auf der Karte</span></a>
+			<a href="/history/commute" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">search</i><span>Nach Bahnhof filtern</span></a>
+			<a href="/history/sorted" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">sort</i><span>Nach Verspätung und Fahrtdauer filtern</span></a>
+		</div>
+	</section>
+
+	<section class="tlx-history-group">
+		<h2>Ausfälle und Verspätungen</h2>
+		<div class="tlx-history-actions">
+			<a href="/cancelled" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">cancel</i><span>Ausfälle</span></a>
+			<a href="/fgr" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">feedback</i><span>Fahrgastrechte</span></a>
+		</div>
+	</section>
+
+	<section class="tlx-history-group">
+		<h2>Rohdaten</h2>
+		<div class="tlx-history-actions">
+			<a href="/history.json" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">cloud_download</i><span>JSON-Export</span></a>
+			<a href="/history.csv" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">list</i><span>CSV-Export</span></a>
+		</div>
+	</section>
+
+	<div class="tlx-history-add">
+		<a href="/journey/add" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">add</i><span>Neue Fahrt</span></a>
 	</div>
 </div>
 

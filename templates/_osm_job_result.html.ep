@@ -1,0 +1,60 @@
+% if (my $osm_job = stash('osm_job')) {
+%	my %status_label = (queued => 'Wartet auf Berechnung', running => 'Berechnung läuft', done => 'Abgeschlossen', failed => 'Fehlgeschlagen');
+%	my $status = $osm_job->{status} // '';
+%	my $total = $osm_job->{total} // 0;
+%	my $processed = $osm_job->{processed} // 0;
+%	my $details = $osm_job->{failure_details} // [];
+	<div class="tlx-osm-result">
+		<div class="tlx-osm-heading"><strong><%= $osm_job->{nightly_date} ? 'Letzte automatische Berechnung' : 'Letzte Berechnung' %></strong><span><%= $status_label{$status} // $status %></span></div>
+%	if ($total > 0) {
+		<div class="tlx-osm-progress-label"><%= $processed %> von <%= $total %> Fahrten verarbeitet</div>
+		<progress max="<%= $total %>" value="<%= $processed %>" aria-label="Berechnungsfortschritt"></progress>
+%	}
+		<dl class="tlx-osm-counts">
+			<div><dt>Neu ergänzt</dt><dd><%= $osm_job->{succeeded} // 0 %></dd></div>
+			<div><dt>Bereits vorhanden</dt><dd><%= $osm_job->{skipped} // 0 %></dd></div>
+			<div><dt>Nicht ergänzt</dt><dd><%= $osm_job->{failed} // 0 %></dd></div>
+		</dl>
+%	if ($osm_job->{message}) {
+		<p class="tlx-osm-error"><strong>Fehler:</strong> <%= $osm_job->{message} %></p>
+%	}
+%	if (@$details) {
+		<section class="tlx-osm-failures" aria-labelledby="osm-failures-title">
+			<h3 id="osm-failures-title"><i class="material-icons" aria-hidden="true">error_outline</i>Nicht ergänzte Fahrten</h3>
+			<ul>
+%		for my $failure (@$details) {
+%			my $journey = $failure->{journey};
+				<li>
+					<div class="tlx-osm-failure-main">
+%			if ($journey) {
+						<div class="tlx-osm-failure-meta"><strong><%= $journey->{train} || 'Zug' %></strong><span><%= $journey->{date} // '' %></span></div>
+						<div class="tlx-osm-failure-route"><%= $journey->{from} // 'Unbekannter Bahnhof' %> <span>→</span> <%= $journey->{to} // 'Unbekannter Bahnhof' %></div>
+%			} else {
+						<div class="tlx-osm-failure-route">Fahrt #<%= $failure->{journey_id} %> (nicht mehr vorhanden)</div>
+%			}
+						<div class="tlx-osm-failure-reason"><%= $failure->{reason} %></div>
+%			if (my $segment = $failure->{segment}) {
+						<div class="tlx-osm-failure-detail">Abschnitt: <%= $segment->[0] %> → <%= $segment->[1] %></div>
+%			}
+%			if ($failure->{detail}) {
+						<div class="tlx-osm-failure-detail"><%= $failure->{detail} %></div>
+%			}
+					</div>
+%			if ($journey) {
+					<a class="tlx-osm-failure-open" href="<%= url_for('journey', id => $failure->{journey_id}) %>">Fahrt öffnen<i class="material-icons" aria-hidden="true">chevron_right</i></a>
+%			}
+				</li>
+%		}
+			</ul>
+%		if (($osm_job->{failed} // 0) > @$details) {
+			<p class="tlx-osm-hint">Weitere <%= $osm_job->{failed} - @$details %> nicht ergänzte Fahrten. Einzelheiten stehen im Serverprotokoll.</p>
+%		}
+		</section>
+%	} elsif ($osm_job->{failed}) {
+		<p class="tlx-osm-hint">Für diese Berechnung sind keine Einzelfehler gespeichert.</p>
+%	}
+%	if ($status eq 'queued' or $status eq 'running') {
+		<p class="tlx-osm-hint">Die Berechnung läuft im Hintergrund. <noscript>Aktualisiere die Seite, um den Fortschritt zu sehen.</noscript></p>
+%	}
+	</div>
+% }
