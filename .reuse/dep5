@@ -16,10 +16,6 @@ Files: public/static/css/material-icons.css public/static/fonts/MaterialIcons-*
 Copyright: 2014-2019 Materialize
 License: Apache-2.0
 
-Files: public/static/fonts/roboto/*
-Copyright: 2012 Google
-License: Apache-2.0
-
 Files: public/static/icons/*
 Copyright: 2014-2019 Materialize
 License: Apache-2.0
