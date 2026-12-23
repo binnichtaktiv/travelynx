@@ -1,0 +1,10 @@
+<a class="tlx-account-setting" href="<%= $href %>">
+	<i class="material-icons tlx-account-setting-icon" aria-hidden="true"><%= $icon %></i>
+	<div class="tlx-account-setting-body">
+		<span class="tlx-account-setting-label"><%= $label %></span>
+		% for my $value (@{ $values }) {
+			<span class="tlx-account-setting-value"><%= $value %></span>
+		% }
+	</div>
+	<span class="tlx-account-setting-action"><%= L('ui.account.change') %><i class="material-icons" aria-hidden="true">chevron_right</i></span>
+</a>

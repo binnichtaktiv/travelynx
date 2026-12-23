@@ -1,0 +1,24 @@
+<div class="tlx-account-token">
+	<div class="tlx-account-token-info">
+		<strong class="tlx-account-setting-label"><%= $label %></strong>
+		% if ($token) {
+			<details class="tlx-account-token-details">
+				<summary><span class="tlx-account-show-token"><%= L('ui.account.show-token') %></span><span class="tlx-account-hide-token"><%= L('ui.account.hide-token') %></span></summary>
+				<code class="tlx-account-token-value"><%= $uid . '-' . $token %></code>
+			</details>
+		% } else {
+			<span class="tlx-account-setting-value"><%= L('ui.account.no-token') %></span>
+		% }
+	</div>
+	%= form_for 'set_token' => (class => 'tlx-account-token-actions') => begin
+		%= csrf_field
+		%= hidden_field 'token' => $token_type
+		<button class="btn tlx-secondary" type="submit" name="action" value="generate" aria-label="<%= sprintf($token ? L('ui.account.regenerate-token-for') : L('ui.account.generate-token-for'), $label) %>">
+			<i class="material-icons" aria-hidden="true"><%= $token ? 'refresh' : 'add' %></i>
+			<%= $token ? L('ui.account.regenerate') : L('ui.account.generate') %>
+		</button>
+		<button class="btn red" type="submit" name="action" value="delete" aria-label="<%= sprintf L('ui.account.delete-token-for'), $label %>" <%= $token ? '' : 'disabled' %>>
+			<i class="material-icons" aria-hidden="true">delete_outline</i><%= L('journey.delete') %>
+		</button>
+	%= end
+</div>

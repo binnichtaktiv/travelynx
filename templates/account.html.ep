@@ -1,393 +1,145 @@
-% if (my $invalid = flash('invalid')) {
-	%= include '_invalid_input', invalid => $invalid
-% }
-
-% if (my $success = flash('success')) {
-	<div class="row">
-		<div class="col s12">
-			<div class="card success-color">
-				<div class="card-content white-text">
-					% if ($success eq 'name') {
-						<span class="card-title"><%= L('account.changed-name') %></span>
-					% }
-					% elsif ($success eq 'mail') {
-						<span class="card-title"><%= L('account.changed-mail') %></span>
-					% }
-					% elsif ($success eq 'password') {
-						<span class="card-title"><%= L('account.changed-password') %></span>
-					% }
-					% elsif ($success eq 'language') {
-						<span class="card-title"><%= L('account.changed-language') %></span>
-					% }
-					% elsif ($success eq 'privacy') {
-						<span class="card-title"><%= L('account.changed-privacy') %></span>
-					% }
-					% elsif ($success eq 'social') {
-						<span class="card-title"><%= L('account.changed-social') %></span>
-					% }
-					% elsif ($success eq 'traewelling') {
-						<span class="card-title"><%= L('account.changed-traewelling') %></span>
-					% }
-					% elsif ($success eq 'use_history') {
-						<span class="card-title"><%= L('account.changed-history') %></span>
-					% }
-					% elsif ($success eq 'webhook') {
-						<span class="card-title"><%= L('account.changed-webhook') %></span>
-					% }
-					% elsif ($success eq 'clear_notifications') {
-						<span class="card-title"><%= L('account.cleared-notifications') %></span>
-					% }
-				</div>
-			</div>
-		</div>
-	</div>
-% }
-
 % my $acc = current_user();
 % my $use_history = users->use_history(uid => $acc->{id});
-<div class="row">
-	<div class="col s12">
-		<h2><%= L('account.account') %></h2>
-		<table class="striped">
-			<tr>
-				<th scope="row"><%= L('account.name') %></th>
-				<td><a href="/account/name"><i class="material-icons">edit</i></a><%= $acc->{name} %></td>
-			</tr>
-			<tr>
-				<th scope="row"><%= L('account.mail') %></th>
-				<td><a href="/account/mail"><i class="material-icons">edit</i></a><%= $acc->{email} %></td>
-			</tr>
-			<tr>
-				<th scope="row"><%= L('account.password') %></th>
-				<td><a href="/account/password"><i class="material-icons">edit</i></a></td>
-			</tr>
-			<tr>
-				<th scope="row"><%= L('account.language') %></th>
-				<td><a href="/account/language"><i class="material-icons">edit</i></a><%= $acc->{languages}[0] // q{} %></td>
-			</tr>
-			<tr>
-				<th scope="row"><%= L('ui.select-backend.account-label') %></th>
-				<td><a href="/account/select_backend?redirect_to=/account" aria-label="<%= L('ui.select-backend.select-backend') %>"><i class="material-icons" aria-hidden="true">edit</i></a><%= $acc->{backend_name} || 'IRIS' %></td>
-			</tr>
-			<tr>
-				<th scope="row"><%= L('account.connections') %></th>
-				<td>
-					<a href="/account/insight"><i class="material-icons">edit</i></a>
-					% if ($use_history & 0x03) {
-						%= L('account.connections.enabled')
+% my %success_keys = (
+%   name => 'account.changed-name', mail => 'account.changed-mail',
+%   password => 'account.changed-password', language => 'account.changed-language',
+%   privacy => 'account.changed-privacy', social => 'account.changed-social',
+%   traewelling => 'account.changed-traewelling', use_history => 'account.changed-history',
+%   webhook => 'account.changed-webhook', clear_notifications => 'account.cleared-notifications',
+% );
+% my %visibility = (
+%   public => L('ui.account.visibility-public'), travelynx => L('ui.account.visibility-users'),
+%   followers => L('ui.account.visibility-followers'), unlisted => L('ui.account.visibility-link'),
+%   private => L('ui.account.visibility-private'),
+% );
+% my $language = $acc->{languages}[0] // '';
+% my $language_label = $language eq 'de-DE' ? L('ui.account.language-german')
+%   : $language eq 'en-US' ? L('ui.account.language-english') : L('language.browser-default');
+% my $interaction = $acc->{accept_follows} ? L('account.interaction.accept-follows')
+%   : $acc->{accept_follow_requests} ? L('account.interaction.accept-follow-requests') : L('account.interaction.disabled');
+<div class="tlx-account-page">
+	% if (my $invalid = flash('invalid')) {
+		%= include '_invalid_input', invalid => $invalid
+	% }
+	% if (my $success = flash('success')) {
+		% if (my $key = $success_keys{$success}) {
+			<div class="tlx-account-notice" role="status"><i class="material-icons" aria-hidden="true">check_circle</i><%= L($key) %></div>
+		% }
+	% }
+	<header class="tlx-account-header">
+		<div class="tlx-account-header-info">
+			<h1><%= L('account.account') %></h1>
+			<dl class="tlx-account-meta">
+				<div><dt><%= L('account.uid') %></dt><dd><%= $acc->{id} %></dd></div>
+				<div><dt><%= L('account.registration-date') %></dt><dd><%= $acc->{registered_at}->strftime(L('strftime.datetime')) %></dd></div>
+			</dl>
+		</div>
+		<div class="tlx-account-header-actions">
+			<a class="btn tlx-secondary" href="/p/<%= $acc->{name} %>"><i class="material-icons" aria-hidden="true">person_outline</i><%= L('ui.account.public-profile') %></a>
+			%= form_for 'logout' => begin
+				%= csrf_field
+				<button class="btn tlx-secondary" type="submit" name="action" value="logout"><i class="material-icons" aria-hidden="true">exit_to_app</i><%= L('button.logout') %></button>
+			%= end
+		</div>
+	</header>
+
+	<div class="tlx-account-grid">
+		<section class="tlx-account-card" aria-labelledby="account-personal-heading">
+			<div class="tlx-account-card-heading">
+				<h2 id="account-personal-heading"><%= L('ui.account.profile-and-login') %></h2>
+				<a href="/account/profile"><%= L('ui.account.edit-profile') %></a>
+			</div>
+			%= include '_account_setting', href => '/account/name', icon => 'person', label => L('account.name'), values => [$acc->{name}]
+			%= include '_account_setting', href => '/account/mail', icon => 'email', label => L('account.mail'), values => [$acc->{email}]
+			%= include '_account_setting', href => '/account/password', icon => 'lock_outline', label => L('account.password'), values => []
+		</section>
+		<section class="tlx-account-card" aria-labelledby="account-preferences-heading">
+			<h2 id="account-preferences-heading"><%= L('ui.account.preferences') %></h2>
+			%= include '_account_setting', href => '/account/language', icon => 'translate', label => L('account.language'), values => [$language_label]
+			%= include '_account_setting', href => '/account/select_backend?redirect_to=/account', icon => 'dns', label => L('ui.select-backend.account-label'), values => [$acc->{backend_name} || 'IRIS']
+			%= include '_account_setting', href => '/account/insight', icon => 'directions_transit', label => L('ui.account.connection-suggestions'), values => [$use_history & 0x03 ? L('account.connections.enabled') : L('account.connections.disabled')]
+		</section>
+	</div>
+
+	<section class="tlx-account-card" aria-labelledby="account-privacy-heading">
+		<h2 id="account-privacy-heading"><%= L('ui.account.privacy-interaction') %></h2>
+		% my $default_visibility = ($acc->{default_visibility_str} // '') eq 'followers'
+		%   ? L('ui.account.visibility-followers-link') : ($visibility{$acc->{default_visibility_str} // ''} // L('ui.account.unknown-visibility'));
+		% my $past_visibility = $visibility{$acc->{past_visibility_str} // ''} // L('ui.account.unknown-visibility');
+		%= include '_account_setting', href => '/account/privacy', icon => 'visibility', label => L('account.visibility'), values => [sprintf(L('ui.account.visibility-default'), $default_visibility), sprintf(L('ui.account.visibility-past'), $past_visibility)]
+		%= include '_account_setting', href => '/account/social', icon => 'group', label => L('account.interaction'), values => [$interaction]
+		% if ($num_rx_follow_requests || $num_tx_follow_requests || $num_followers || $num_following || $num_blocked) {
+			<div class="tlx-account-social">
+				% my @social = (
+				%   [L('ui.account.incoming-requests'), $num_rx_follow_requests, '/account/social/follow-requests-received'],
+				%   [L('ui.account.outgoing-requests'), $num_tx_follow_requests, '/account/social/follow-requests-sent'],
+				%   [L('ui.account.followers-label'), $num_followers, '/account/social/followers'],
+				%   [L('ui.account.following'), $num_following, '/account/social/follows'],
+				%   [L('ui.account.blocked'), $num_blocked, '/account/social/blocks'],
+				% );
+				% for my $item (@social) {
+					% if ($item->[1]) {
+						<a class="tlx-account-social-item" href="<%= $item->[2] %>"><strong><%= $item->[1] %></strong><span><%= $item->[0] %></span><i class="material-icons" aria-hidden="true">chevron_right</i></a>
+					% } else {
+						<div class="tlx-account-social-item"><strong>0</strong><span><%= $item->[0] %></span></div>
 					% }
-					% else {
-						<span style="color: #999999;"><%= L('account.connections.disabled') %></span>
-					% }
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><%= L('account.visibility') %></th>
-				<td>
-					<a href="/account/privacy"><i class="material-icons">edit</i></a>
-					<i class="material-icons">check</i><i class="material-icons"><%= visibility_icon($acc->{default_visibility_str}) %></i>
-					• <i class="material-icons">history</i><i class="material-icons"><%= visibility_icon($acc->{past_visibility_str}) %></i>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><%= L('account.interaction') %></th>
-				<td>
-					<a href="/account/social"><i class="material-icons">edit</i></a>
-					% if ($acc->{accept_follows}) {
-						<span><%= L('account.interaction.accept-follows') %></span>
-					% }
-					% elsif ($acc->{accept_follow_requests}) {
-						<span><%= L('account.interaction.accept-follow-requests') %>
-						% if ($num_rx_follow_requests == 1) {
-							– <a href="/account/social/follow-requests-received"><strong><%= L('account.interaction.one') %></strong> <%= L('account.interaction.open-request') %></a>
-						% } elsif ($num_rx_follow_requests) {
-							– <a href="/account/social/follow-requests-received"><strong><%= $num_rx_follow_requests %></strong> <%= L('account.interaction.open-requests') %></a>
-						% }
-						</span>
-					% }
-					% else {
-						<span style="color: #999999;"><%= L('account.interaction.disabled') %></span>
-					% }
-				</td>
-			</tr>
+				% }
+			</div>
+		% }
+	</section>
+
+	% if (!config->{disable_webhooks} || traewelling_enabled()) {
+		<section class="tlx-account-card" aria-labelledby="account-integrations-heading">
+			<h2 id="account-integrations-heading"><%= L('ui.account.integrations') %></h2>
 			% unless (config->{disable_webhooks}) {
-			% my $hook = users->get_webhook(uid => $acc->{id});
-			<tr>
-				<th scope="row"><%= L('account.webhook') %></th>
-				<td>
-					<a href="/account/hooks"><i class="material-icons">edit</i></a>
-					% if (not $hook->{enabled}) {
-						<span style="color: #999999;"><%= L('account.webhook.disabled') %></span>
-					% }
-					% elsif ($hook->{latest_run}->epoch == 0) {
-						<%= L('account.webhook.active-pending') %>
-					% }
-					% elsif ($hook->{errored}) {
-						<%= L('account.webhook.active-error') %> <i class="material-icons" aria-hidden="true">error</i>
-					% }
-					% else {
-						<%= L('account.webhook.active') %>
-					% }
-				</td>
-			</tr>
+				% my $hook = users->get_webhook(uid => $acc->{id});
+				% my $hook_status = !$hook->{enabled} ? L('account.webhook.disabled')
+				%   : $hook->{latest_run}->epoch == 0 ? L('account.webhook.active-pending')
+				%   : $hook->{errored} ? L('account.webhook.active-error') : L('account.webhook.active');
+				%= include '_account_setting', href => '/account/hooks', icon => 'sync', label => L('account.webhook'), values => [$hook_status]
 			% }
 			% if (traewelling_enabled()) {
-				<tr>
-					<th scope="row">Träwelling</th>
-					<td><%= L('account.traewelling.unsupported') %></td>
-				</tr>
+				<div class="tlx-account-setting"><i class="material-icons tlx-account-setting-icon" aria-hidden="true">sync</i><div class="tlx-account-setting-body"><span class="tlx-account-setting-label">Träwelling</span><span class="tlx-account-setting-value"><%= L('account.traewelling.unsupported') %></span></div></div>
 			% }
-			<tr>
-				<th scope="row"><%= L('account.uid') %></th>
-				<td><%= $acc->{id} %></td>
-			</tr>
-			<tr>
-				<th scope="row"><%= L('account.registration-date') %></th>
-				<td><%= $acc->{registered_at}->strftime(L('strftime.datetime')) %></td>
-			</tr>
-		</table>
-	</div>
-</div>
-<div class="row">
-	<div class="col s12 m12 l12 center-align">
-		%= form_for 'logout' => begin
-			%= csrf_field
-			<button class="btn waves-effect waves-light" type="submit" name="action" value="logout">
-				%= L('button.logout')
-			</button>
-		%= end
-	</div>
-</div>
+		</section>
+	% }
 
-% if ($num_rx_follow_requests or $num_tx_follow_requests or $num_followers or $num_following or $num_blocked) {
-	<div class="row">
-		<div class="col s12">
-			<h2><%= L('account.interaction') %></h2>
-			<p>
-				<a href="/p/<%= $acc->{name} %>"><%= L('account.profile') %></a>
-			</p>
-			<table class="striped">
-				<tr>
-					<th scope="row"><%= L('account.interaction.requests') %></th>
-					<td>
-						% if ($num_rx_follow_requests == 0) {
-							<span style="color: #999999;"><%= L('account.interaction.requests.incoming.none') %></span>
-						% }
-						% elsif ($num_rx_follow_requests == 1) {
-							<a href="/account/social/follow-requests-received"><strong><%= L('account.interaction.one') %></strong> <%= L('account.interaction.requests.incoming.some') %></a>
-						% }
-						% else {
-							<a href="/account/social/follow-requests-received"><strong><%= $num_rx_follow_requests %></strong> <%= L('account.interaction.requests.incoming.some') %></a>
-						% }
-						<br/>
-						% if ($num_tx_follow_requests == 0) {
-							<span style="color: #999999;"><%= L('account.interaction.requests.outgoing.none') %></span>
-						% }
-						% elsif ($num_tx_follow_requests == 1) {
-							<a href="/account/social/follow-requests-sent"><strong><%= L('account.interaction.one') %></strong> <%= L('account.interaction.requests.outgoing.some') %></a>
-						% }
-						% else {
-							<a href="/account/social/follow-requests-sent"><strong><%= $num_tx_follow_requests %></strong> <%= L('account.interaction.requests.outgoing.some') %></a>
-						% }
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><%= $num_followers == 1 ? L('ui.account.one-follower') : L('ui.account.followers-label') %></th>
-					<td>
-						% if ($num_followers == 0) {
-							<span style="color: #999999;"><%= L('ui.account.no-users') %></span>
-						% }
-						% elsif ($num_followers == 1) {
-							<a href="/account/social/followers"><strong><%= L('ui.account.one') %></strong> <%= L('ui.account.user') %></a>
-						% }
-						% else {
-							<a href="/account/social/followers"><strong><%= $num_followers %></strong> <%= L('ui.account.users') %></a>
-						% }
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><%= L('ui.account.following') %></th>
-					<td>
-						% if ($num_following == 0) {
-							<span style="color: #999999;"><%= L('ui.account.no-users-2') %></span>
-						% }
-						% elsif ($num_following == 1) {
-							<a href="/account/social/follows"><strong><%= L('ui.account.one-2') %></strong> <%= L('ui.account.user') %></a>
-						% }
-						% else {
-							<a href="/account/social/follows"><strong><%= $num_following %></strong> <%= L('ui.account.users-2') %></a>
-						% }
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><%= L('ui.account.blocked') %></th>
-					<td>
-						% if ($num_blocked == 0) {
-							<span style="color: #999999;"><%= L('ui.account.no-users') %></span>
-						% }
-						% elsif ($num_blocked == 1) {
-							<a href="/account/social/blocks"><strong><%= L('ui.account.one') %></strong> <%= L('ui.account.user') %></a>
-						% }
-						% else {
-							<a href="/account/social/blocks"><strong><%= $num_blocked %></strong> <%= L('ui.account.users') %></a>
-						% }
-					</td>
-				</tr>
-			</table>
+	% my $token = stash('api_token') // {};
+	<section class="tlx-account-card" aria-labelledby="account-api-heading">
+		<div class="tlx-account-section-intro">
+			<h2 id="account-api-heading">API</h2>
+			<p><%= L('ui.account.api-summary') %> <a href="/api"><%= L('ui.account.documentation') %></a>.</p>
 		</div>
-	</div>
-% }
-% else {
-	<div class="row">
-		<div class="col s12">
-			<a href="/p/<%= $acc->{name} %>"><%= L('ui.account.public-profile') %></a>
+		%= include '_account_token', label => 'Status', token_type => 'status', token => $token->{status}, uid => $acc->{id}
+		%= include '_account_token', label => L('ui.account.journeys'), token_type => 'travel', token => $token->{travel}, uid => $acc->{id}
+		%= include '_account_token', label => L('ui.account.data-import'), token_type => 'import', token => $token->{import}, uid => $acc->{id}
+	</section>
+
+	<section class="tlx-account-card tlx-account-export" aria-labelledby="account-export-heading">
+		<div class="tlx-account-section-intro">
+			<h2 id="account-export-heading"><%= L('ui.account.data-export') %></h2>
+			<p><%= L('ui.account.you-can-export-all-data-associated-with-your-account-settings-profile-an') %> <a href="/static/stops.csv">stops.csv</a><%= L('ui.account.to-migrate-to-another-travelynx-instance') %></p>
 		</div>
-	</div>
-% }
-
-% my $token = stash('api_token') // {};
-<div class="row">
-	<div class="col s12">
-		<h2>API</h2>
-		<p>
-			<%= L('ui.account.the-following-api-tokens-allow-automated-access-to-api-endpoints-without') %> <a href="/api"><%= L('ui.account.documentation') %></a>.
-		</p>
-		<table class="striped">
-			<tr>
-				<th scope="row">Status</th>
-				<td>
-					% if ($token->{status}) {
-						%= $acc->{id} . '-' . $token->{status}
-					% }
-					% else {
-						—
-					% }
-				</td>
-				<td>
-					%= form_for 'set_token' => begin
-						%= csrf_field
-						%= hidden_field 'token' => 'status'
-						<button class="btn waves-effect waves-light" type="submit" name="action" value="generate">
-							<%= L('ui.account.generate') %>
-						</button>
-						<button class="btn waves-effect waves-light caution-color" type="submit" name="action" value="delete">
-							<%= L('journey.delete') %>
-						</button>
-					%= end
-				</td>
-			</tr><!--
-			<tr>
-				<th scope="row">Fahrten</th>
-				<td>
-					% if ($token->{history}) {
-						%= $acc->{id} . '-' . $token->{history}
-					% }
-					% else {
-						—
-					% }
-				</td>
-				<td>
-					%= form_for 'set_token' => begin
-						%= csrf_field
-						%= hidden_field 'token' => 'history'
-						<button class="btn waves-effect waves-light" type="submit" name="action" value="generate">
-							Generieren
-						</button>
-						<button class="btn waves-effect waves-light red" type="submit" name="action" value="delete">
-							Löschen
-						</button>
-					%= end
-				</td>
-			</tr>-->
-			<tr>
-				<th scope="row"><%= L('ui.account.journeys') %></th>
-				<td>
-					% if ($token->{travel}) {
-						%= $acc->{id} . '-' . $token->{travel}
-					% }
-					% else {
-						—
-					% }
-				</td>
-				<td>
-					%= form_for 'set_token' => begin
-						%= csrf_field
-						%= hidden_field 'token' => 'travel'
-						<button class="btn waves-effect waves-light" type="submit" name="action" value="generate">
-							<%= L('ui.account.generate') %>
-						</button>
-						<button class="btn waves-effect waves-light red" type="submit" name="action" value="delete">
-							<%= L('journey.delete') %>
-						</button>
-					%= end
-				</td>
-			</tr>
-			<tr>
-				<th scope="row"><%= L('ui.account.data-import') %></th>
-				<td>
-					% if ($token->{import}) {
-						%= $acc->{id} . '-' . $token->{import}
-					% }
-					% else {
-						—
-					% }
-				</td>
-				<td>
-					%= form_for 'set_token' => begin
-						%= csrf_field
-						%= hidden_field 'token' => 'import'
-						<button class="btn waves-effect waves-light" type="submit" name="action" value="generate">
-							<%= L('ui.account.generate') %>
-						</button>
-						<button class="btn waves-effect waves-light red" type="submit" name="action" value="delete">
-							<%= L('journey.delete') %>
-						</button>
-					%= end
-				</td>
-			</tr>
-		</table>
-	</div>
-</div>
-
-<div class="row">
-	<div class="col s12">
-		<h2><%= L('ui.account.data-export') %></h2>
-		<p>
-			<%= L('ui.account.you-can-export-all-data-associated-with-your-account-settings-profile-an') %> <a href="/static/stops.csv">stops.csv</a><%= L('ui.account.to-migrate-to-another-travelynx-instance') %>
-		</p>
 		%= form_for 'account_export' => begin
-		%= csrf_field
-			<div class="center-align">
-				<button class="btn waves-effect waves-light" type="submit" name="action" value="export">
-					<%= L('ui.account.download-raw-data') %>
-				</button>
-			</div>
+			%= csrf_field
+			<button class="btn" type="submit" name="action" value="export"><i class="material-icons" aria-hidden="true">file_download</i><%= L('ui.account.download-raw-data') %></button>
 		%= end
-	</div>
-</div>
+	</section>
 
-% if (not $acc->{deletion_requested}) {
-	<div class="row">
-		<div class="col s12">
-			<h2><%= L('journey.delete') %></h2>
-			<p>
-				<%= L('ui.account.deletion-is-scheduled-for-three-days-later-and-can-be-canceled-at-any-ti') %>
-			</p>
-		</div>
-	</div>
-	<div class="row">
-		%= form_for 'delete' => begin
-			<div class="input-field col s12 m12 l8">
-				<i class="material-icons prefix">lock</i>
-				%= password_field 'password', id => 'password', class => 'validate', required => undef, autocomplete => 'current-password'
-				<label for="password"><%= L('account.password') %></label>
+	% unless ($acc->{deletion_requested}) {
+		<section class="tlx-account-card tlx-account-danger" aria-labelledby="account-delete-heading">
+			<div class="tlx-account-section-intro">
+				<h2 id="account-delete-heading"><%= L('ui.account.delete-account') %></h2>
+				<p><%= L('ui.account.deletion-is-scheduled-for-three-days-later-and-can-be-canceled-at-any-ti') %></p>
 			</div>
-			<div class="input-field col s12 m12 l4 center-align">
+			%= form_for 'delete' => (class => 'tlx-account-delete-form') => begin
 				%= csrf_field
-				<button class="btn waves-effect waves-light caution-color" type="submit" name="action" value="delete">
-					<%= L('ui.account.delete-account') %>
-				</button>
-			</div>
-		%= end
-	</div>
-% }
+				<label class="tlx-account-password-field" for="password">
+					<span><%= L('account.password') %></span>
+					%= password_field 'password', id => 'password', class => 'browser-default', required => undef, autocomplete => 'current-password'
+				</label>
+				<button class="btn red" type="submit" name="action" value="delete"><i class="material-icons" aria-hidden="true">delete_forever</i><%= L('ui.account.delete-account') %></button>
+			%= end
+		</section>
+	% }
+</div>

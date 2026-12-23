@@ -4248,3 +4248,87 @@ msgstr ""
 
 msgid "ui.select-backend.invalid"
 msgstr ""
+
+msgid "ui.account.change"
+msgstr ""
+
+msgid "ui.account.profile-and-login"
+msgstr ""
+
+msgid "ui.account.edit-profile"
+msgstr ""
+
+msgid "ui.account.preferences"
+msgstr ""
+
+msgid "ui.account.connection-suggestions"
+msgstr ""
+
+msgid "ui.account.privacy-interaction"
+msgstr ""
+
+msgid "ui.account.visibility-public"
+msgstr ""
+
+msgid "ui.account.visibility-users"
+msgstr ""
+
+msgid "ui.account.visibility-followers"
+msgstr ""
+
+msgid "ui.account.visibility-link"
+msgstr ""
+
+msgid "ui.account.visibility-private"
+msgstr ""
+
+msgid "ui.account.unknown-visibility"
+msgstr ""
+
+msgid "ui.account.visibility-default"
+msgstr ""
+
+msgid "ui.account.visibility-past"
+msgstr ""
+
+msgid "ui.account.language-german"
+msgstr ""
+
+msgid "ui.account.language-english"
+msgstr ""
+
+msgid "ui.account.incoming-requests"
+msgstr ""
+
+msgid "ui.account.outgoing-requests"
+msgstr ""
+
+msgid "ui.account.integrations"
+msgstr ""
+
+msgid "ui.account.api-summary"
+msgstr ""
+
+msgid "ui.account.show-token"
+msgstr ""
+
+msgid "ui.account.no-token"
+msgstr ""
+
+msgid "ui.account.regenerate"
+msgstr ""
+
+msgid "ui.account.generate-token-for"
+msgstr ""
+
+msgid "ui.account.delete-token-for"
+msgstr ""
+
+msgid "ui.account.hide-token"
+msgstr ""
+
+msgid "ui.account.regenerate-token-for"
+msgstr ""
+
+msgid "ui.account.visibility-followers-link"
+msgstr ""

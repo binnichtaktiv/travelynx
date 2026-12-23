@@ -4248,3 +4248,87 @@ msgstr "Schedule data (backend)"
 
 msgid "ui.select-backend.invalid"
 msgstr "Invalid backend."
+
+msgid "ui.account.change"
+msgstr "Change"
+
+msgid "ui.account.profile-and-login"
+msgstr "Profile & sign-in"
+
+msgid "ui.account.edit-profile"
+msgstr "Edit profile"
+
+msgid "ui.account.preferences"
+msgstr "Journeys & preferences"
+
+msgid "ui.account.connection-suggestions"
+msgstr "Connection suggestions"
+
+msgid "ui.account.privacy-interaction"
+msgstr "Privacy & interaction"
+
+msgid "ui.account.visibility-public"
+msgstr "Public"
+
+msgid "ui.account.visibility-users"
+msgstr "Signed-in users"
+
+msgid "ui.account.visibility-followers"
+msgstr "Followers"
+
+msgid "ui.account.visibility-link"
+msgstr "Link only"
+
+msgid "ui.account.visibility-private"
+msgstr "Private"
+
+msgid "ui.account.unknown-visibility"
+msgstr "Unknown"
+
+msgid "ui.account.visibility-default"
+msgstr "Default: %s"
+
+msgid "ui.account.visibility-past"
+msgstr "Past journeys: %s"
+
+msgid "ui.account.language-german"
+msgstr "German"
+
+msgid "ui.account.language-english"
+msgstr "English (United States)"
+
+msgid "ui.account.incoming-requests"
+msgstr "Incoming requests"
+
+msgid "ui.account.outgoing-requests"
+msgstr "Outgoing requests"
+
+msgid "ui.account.integrations"
+msgstr "Integrations"
+
+msgid "ui.account.api-summary"
+msgstr "API tokens enable access without signing in. Treat them like passwords. Regenerating a token replaces the existing one."
+
+msgid "ui.account.show-token"
+msgstr "Show token"
+
+msgid "ui.account.no-token"
+msgstr "No token configured"
+
+msgid "ui.account.regenerate"
+msgstr "Regenerate"
+
+msgid "ui.account.generate-token-for"
+msgstr "Generate token for %s"
+
+msgid "ui.account.delete-token-for"
+msgstr "Delete token for %s"
+
+msgid "ui.account.hide-token"
+msgstr "Hide token"
+
+msgid "ui.account.regenerate-token-for"
+msgstr "Regenerate token for %s"
+
+msgid "ui.account.visibility-followers-link"
+msgstr "Followers or shared link"

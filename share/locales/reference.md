@@ -6942,3 +6942,143 @@
 
 * de-DE: Ungültiges Backend.
 * en-US: Invalid backend.
+
+### ui.account.change
+
+* de-DE: Ändern
+* en-US: Change
+
+### ui.account.profile-and-login
+
+* de-DE: Profil & Anmeldung
+* en-US: Profile & sign-in
+
+### ui.account.edit-profile
+
+* de-DE: Profil bearbeiten
+* en-US: Edit profile
+
+### ui.account.preferences
+
+* de-DE: Fahrten & Einstellungen
+* en-US: Journeys & preferences
+
+### ui.account.connection-suggestions
+
+* de-DE: Anschlussvorschläge
+* en-US: Connection suggestions
+
+### ui.account.privacy-interaction
+
+* de-DE: Privatsphäre & Interaktion
+* en-US: Privacy & interaction
+
+### ui.account.visibility-public
+
+* de-DE: Öffentlich
+* en-US: Public
+
+### ui.account.visibility-users
+
+* de-DE: Angemeldete Nutzer
+* en-US: Signed-in users
+
+### ui.account.visibility-followers
+
+* de-DE: Follower
+* en-US: Followers
+
+### ui.account.visibility-link
+
+* de-DE: Nur mit Link
+* en-US: Link only
+
+### ui.account.visibility-private
+
+* de-DE: Privat
+* en-US: Private
+
+### ui.account.unknown-visibility
+
+* de-DE: Unbekannt
+* en-US: Unknown
+
+### ui.account.visibility-default
+
+* de-DE: Standard: %s
+* en-US: Default: %s
+
+### ui.account.visibility-past
+
+* de-DE: Vergangene Fahrten: %s
+* en-US: Past journeys: %s
+
+### ui.account.language-german
+
+* de-DE: Deutsch
+* en-US: German
+
+### ui.account.language-english
+
+* de-DE: Englisch (USA)
+* en-US: English (United States)
+
+### ui.account.incoming-requests
+
+* de-DE: Eingehende Anfragen
+* en-US: Incoming requests
+
+### ui.account.outgoing-requests
+
+* de-DE: Ausgehende Anfragen
+* en-US: Outgoing requests
+
+### ui.account.integrations
+
+* de-DE: Integrationen
+* en-US: Integrations
+
+### ui.account.api-summary
+
+* de-DE: API-Tokens ermöglichen Zugriff ohne Anmeldung. Behandle sie wie Passwörter. Beim erneuten Generieren wird der bisherige Token ersetzt.
+* en-US: API tokens enable access without signing in. Treat them like passwords. Regenerating a token replaces the existing one.
+
+### ui.account.show-token
+
+* de-DE: Token anzeigen
+* en-US: Show token
+
+### ui.account.no-token
+
+* de-DE: Kein Token vorhanden
+* en-US: No token configured
+
+### ui.account.regenerate
+
+* de-DE: Neu generieren
+* en-US: Regenerate
+
+### ui.account.generate-token-for
+
+* de-DE: Token für %s generieren
+* en-US: Generate token for %s
+
+### ui.account.delete-token-for
+
+* de-DE: Token für %s löschen
+* en-US: Delete token for %s
+
+### ui.account.hide-token
+
+* de-DE: Token ausblenden
+* en-US: Hide token
+
+### ui.account.regenerate-token-for
+
+* de-DE: Token für %s neu generieren
+* en-US: Regenerate token for %s
+
+### ui.account.visibility-followers-link
+
+* de-DE: Follower oder Freigabelink
+* en-US: Followers or shared link

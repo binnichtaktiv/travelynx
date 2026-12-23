@@ -4248,3 +4248,87 @@ msgstr "Fahrplandaten (Backend)"
 
 msgid "ui.select-backend.invalid"
 msgstr "Ungültiges Backend."
+
+msgid "ui.account.change"
+msgstr "Ändern"
+
+msgid "ui.account.profile-and-login"
+msgstr "Profil & Anmeldung"
+
+msgid "ui.account.edit-profile"
+msgstr "Profil bearbeiten"
+
+msgid "ui.account.preferences"
+msgstr "Fahrten & Einstellungen"
+
+msgid "ui.account.connection-suggestions"
+msgstr "Anschlussvorschläge"
+
+msgid "ui.account.privacy-interaction"
+msgstr "Privatsphäre & Interaktion"
+
+msgid "ui.account.visibility-public"
+msgstr "Öffentlich"
+
+msgid "ui.account.visibility-users"
+msgstr "Angemeldete Nutzer"
+
+msgid "ui.account.visibility-followers"
+msgstr "Follower"
+
+msgid "ui.account.visibility-link"
+msgstr "Nur mit Link"
+
+msgid "ui.account.visibility-private"
+msgstr "Privat"
+
+msgid "ui.account.unknown-visibility"
+msgstr "Unbekannt"
+
+msgid "ui.account.visibility-default"
+msgstr "Standard: %s"
+
+msgid "ui.account.visibility-past"
+msgstr "Vergangene Fahrten: %s"
+
+msgid "ui.account.language-german"
+msgstr "Deutsch"
+
+msgid "ui.account.language-english"
+msgstr "Englisch (USA)"
+
+msgid "ui.account.incoming-requests"
+msgstr "Eingehende Anfragen"
+
+msgid "ui.account.outgoing-requests"
+msgstr "Ausgehende Anfragen"
+
+msgid "ui.account.integrations"
+msgstr "Integrationen"
+
+msgid "ui.account.api-summary"
+msgstr "API-Tokens ermöglichen Zugriff ohne Anmeldung. Behandle sie wie Passwörter. Beim erneuten Generieren wird der bisherige Token ersetzt."
+
+msgid "ui.account.show-token"
+msgstr "Token anzeigen"
+
+msgid "ui.account.no-token"
+msgstr "Kein Token vorhanden"
+
+msgid "ui.account.regenerate"
+msgstr "Neu generieren"
+
+msgid "ui.account.generate-token-for"
+msgstr "Token für %s generieren"
+
+msgid "ui.account.delete-token-for"
+msgstr "Token für %s löschen"
+
+msgid "ui.account.hide-token"
+msgstr "Token ausblenden"
+
+msgid "ui.account.regenerate-token-for"
+msgstr "Token für %s neu generieren"
+
+msgid "ui.account.visibility-followers-link"
+msgstr "Follower oder Freigabelink"

@@ -109,6 +109,41 @@ $t->status_is(302)->header_is( location => '/' );
 $t->get_ok('/account')->status_is(200);
 $t->text_like( 'a[href="/p/someone"]' => qr{Öffentliches Profil} );
 $t->text_like( 'a[href="/api"]'       => qr{Dokumentation} );
+$t->text_is('#account-personal-heading', 'Profil & Anmeldung')
+	->text_is('#account-preferences-heading', 'Fahrten & Einstellungen')
+	->element_exists('a.tlx-account-setting[href="/account/password"]')
+	->element_exists('a.tlx-account-setting[href="/account/privacy"]')
+	->element_exists('a.tlx-account-setting[href="/account/select_backend?redirect_to=/account"]')
+	->element_exists('form[action="/delete"] input[type=password][autocomplete="current-password"]')
+	->element_exists('form[action="/logout"] input[name=csrf_token]')
+	->element_exists('form[action="/account/export"] input[name=csrf_token]');
+
+{
+	my $dom = $t->tx->res->dom;
+	my @types = map { $_->attr('value') } $dom->find('form[action="/set_token"] input[name=token]')->each;
+	is_deeply(\@types, [qw(status travel import)], 'all supported token types have their own form');
+	is($dom->find('form[action="/set_token"] button[value=delete][disabled]')->size, 3,
+		'unset API tokens cannot be deleted from the UI');
+	my $token_csrf = $dom->at('form[action="/set_token"] input[name=csrf_token]')->attr('value');
+	$t->post_ok('/set_token' => form => {token => 'status', action => 'generate'})->status_is(400);
+	$t->post_ok('/set_token' => form => {
+		token => 'status', action => 'generate', csrf_token => $token_csrf,
+	})->status_is(302)->header_is(Location => '/account');
+	$t->get_ok('/account')->status_is(200)
+		->element_exists('.tlx-account-token-details:not([open])')
+		->text_like('.tlx-account-token-details summary', qr{Token anzeigen});
+	my $status_token = $t->app->users->get_api_token(uid => $uid)->{status};
+	ok($status_token, 'API token generated');
+	$t->text_is('.tlx-account-token-value', $uid . '-' . $status_token);
+	is($t->tx->res->dom->find('form[action="/set_token"] button[value=delete][disabled]')->size, 2,
+		'only configured token has an enabled delete action');
+	$token_csrf = $t->tx->res->dom->at('form[action="/set_token"] input[name=csrf_token]')->attr('value');
+	$t->post_ok('/set_token' => form => {
+		token => 'status', action => 'delete', csrf_token => $token_csrf,
+	})->status_is(302)->header_is(Location => '/account');
+	$t->get_ok('/account')->status_is(200)->element_exists_not('.tlx-account-token-details');
+	ok(!$t->app->users->get_api_token(uid => $uid)->{status}, 'API token revoked');
+}
 # English account preference overrides the German browser language.
 $t->get_ok('/account/language')->status_is(200)
 	->element_exists('input[name=language][value="de-DE"]')
@@ -121,6 +156,8 @@ $t->post_ok('/account/language' => form => {
 })->status_is(302);
 $t->get_ok('/account')->status_is(200)
 	->element_exists('html[lang="en-US"]')
+	->text_is('#account-personal-heading', 'Profile & sign-in')
+	->text_is('#account-preferences-heading', 'Journeys & preferences')
 	->text_like('a[href="/p/someone"]' => qr{Public profile})
 	->text_like('a[href="/history"]' => qr{Journeys})
 	->content_like(qr{Data export})
