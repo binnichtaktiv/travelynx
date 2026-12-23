@@ -1473,39 +1473,12 @@ sub csv_history {
 sub year_in_review {
 	my ($self) = @_;
 	my $year = $self->stash('year');
-	my @journeys;
 
 	# DateTime is very slow when looking far into the future due to DST changes
 	# -> Limit time range to avoid accidental DoS.
 	if ( not( $year =~ m{ ^ [0-9]{4} $ }x and $year > 1990 and $year < 2100 ) )
 	{
 		$self->render( 'not_found', status => 404 );
-		return;
-	}
-
-	my $interval_start = DateTime->new(
-		time_zone => 'Europe/Berlin',
-		year      => $year,
-		month     => 1,
-		day       => 1,
-		hour      => 0,
-		minute    => 0,
-		second    => 0,
-	);
-	my $interval_end = $interval_start->clone->add( years => 1 );
-	@journeys = $self->journeys->get(
-		uid           => $self->current_user->{id},
-		after         => $interval_start,
-		before        => $interval_end,
-		with_datetime => 1
-	);
-
-	if ( not @journeys ) {
-		$self->render(
-			'not_found',
-			message => 'Keine Fahrten im angefragten Jahr gefunden.',
-			status  => 404
-		);
 		return;
 	}
 
@@ -1528,18 +1501,32 @@ sub year_in_review {
 		review => 1
 	);
 
+	if (!$stats->{num_trains}) {
+		return $self->render('not_found',
+			message => 'Keine Fahrten im angefragten Jahr gefunden.', status => 404);
+	}
+
 	$self->render(
 		'year_in_review',
 		title  => "travelynx: Jahresrückblick $year",
 		year   => $year,
 		stats  => $stats,
 		review => $review,
+		months => [$self->journeys->get_months_for_year(uid => $self->current_user->{id}, year => $year)],
 	);
 
 }
 
 sub yearly_history {
 	my ($self) = @_;
+	$self->respond_to(
+		json => sub { $self->_yearly_history(1) },
+		any  => sub { $self->_yearly_history(0) },
+	);
+}
+
+sub _yearly_history {
+	my ($self, $json) = @_;
 	my $year   = $self->stash('year');
 	my $filter = $self->param('filter');
 	my @journeys;
