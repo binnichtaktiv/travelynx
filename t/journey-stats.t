@@ -761,7 +761,12 @@ $t->get_ok('/history/2018?quality=timetable')->status_is(200)
 	$t->get_ok('/history')->status_is(200);
 	is_deeply([map { $_->attr('href') } $t->tx->res->dom->find('.tlx-history-period-list a')->each],
 		['/history/2018', '/history/2000', '/history/1999'], 'year list newest first');
-	$t->get_ok('/history/2000')->status_is(200);
+	$t->text_is('.tlx-history-year-columns > span:nth-child(1)', 'Jahr')
+		->text_is('.tlx-history-year-columns > span:nth-child(2)', 'Fahrten')
+		->text_is('.tlx-history-year-columns > span:nth-child(3)', 'Strecke')
+		->text_like('.tlx-history-years a[href="/history/1999"] .tlx-history-period-count', qr{^\s*1\s*$})
+		->text_like('.tlx-history-years a[href="/history/1999"] .tlx-history-period-distance', qr{^[0-9]+ km$});
+	$t->get_ok('/history/2000')->status_is(200)->element_exists_not('body.tlx-history-dashboard-page');
 	is_deeply([map { $_->attr('href') } $t->tx->res->dom->find('.tlx-history-year-nav a')->each],
 		['/history/2018', '/history/2000', '/history/1999'], 'year navigation newest first');
 	$t->element_exists('.tlx-history-year-nav a[aria-current=page][href="/history/2000"]');

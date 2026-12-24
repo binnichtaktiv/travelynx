@@ -2228,13 +2228,19 @@ msgstr ""
 msgid "ui.gpx-station-only.download-anyway"
 msgstr ""
 
+msgid "ui.history.year-overview"
+msgstr ""
+
 msgid "ui.history.reconstruct-journey-tracks"
 msgstr ""
 
-msgid "ui.history.reconstruct-missing-tracks-so-that-your-journeys-follow-the-rail-network"
+msgid "ui.history.reconstruct-missing-tracks"
 msgstr ""
 
-msgid "ui.history.calculation-uses-the-current-openstreetmap-rail-network-historical-route"
+msgid "ui.history.existing-tracks-unchanged"
+msgstr ""
+
+msgid "ui.history.historical-routes-may-differ"
 msgstr ""
 
 msgid "ui.history.calculate-missing-tracks"
@@ -2252,7 +2258,7 @@ msgstr ""
 msgid "ui.history.filter-by-station"
 msgstr ""
 
-msgid "ui.history.filter-by-delay-and-journey-duration"
+msgid "ui.history.delay-and-duration"
 msgstr ""
 
 msgid "ui.history.cancellations-and-delays"
@@ -2261,13 +2267,7 @@ msgstr ""
 msgid "ui.history.passenger-rights"
 msgstr ""
 
-msgid "ui.history.raw-data"
-msgstr ""
-
 msgid "ui.history.csv-export"
-msgstr ""
-
-msgid "ui.history.new-journey"
 msgstr ""
 
 msgid "ui.history-by-year.search"

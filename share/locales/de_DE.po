@@ -2228,14 +2228,20 @@ msgstr "Zurück"
 msgid "ui.gpx-station-only.download-anyway"
 msgstr "Trotzdem herunterladen"
 
+msgid "ui.history.year-overview"
+msgstr "Jahresübersicht"
+
 msgid "ui.history.reconstruct-journey-tracks"
 msgstr "Fahrtrouten ergänzen"
 
-msgid "ui.history.reconstruct-missing-tracks-so-that-your-journeys-follow-the-rail-network"
-msgstr "Ergänze fehlende Strecken deiner Fahrten, damit sie auf der Karte entlang des Schienennetzes angezeigt werden. Bereits vorhandene Strecken bleiben unverändert."
+msgid "ui.history.reconstruct-missing-tracks"
+msgstr "Fehlende Strecken werden anhand des heutigen OSM-Bahnnetzes ergänzt."
 
-msgid "ui.history.calculation-uses-the-current-openstreetmap-rail-network-historical-route"
-msgstr "Die Berechnung nutzt das heutige OpenStreetMap-Bahnnetz. Historische Fahrwege können davon abweichen."
+msgid "ui.history.existing-tracks-unchanged"
+msgstr "Vorhandene Strecken bleiben unverändert."
+
+msgid "ui.history.historical-routes-may-differ"
+msgstr "Historische Fahrwege können abweichen."
 
 msgid "ui.history.calculate-missing-tracks"
 msgstr "Fehlende Routen berechnen"
@@ -2252,8 +2258,8 @@ msgstr "Fahrten auf der Karte"
 msgid "ui.history.filter-by-station"
 msgstr "Nach Bahnhof filtern"
 
-msgid "ui.history.filter-by-delay-and-journey-duration"
-msgstr "Nach Verspätung und Fahrtdauer filtern"
+msgid "ui.history.delay-and-duration"
+msgstr "Verspätung und Fahrtdauer"
 
 msgid "ui.history.cancellations-and-delays"
 msgstr "Ausfälle und Verspätungen"
@@ -2261,14 +2267,8 @@ msgstr "Ausfälle und Verspätungen"
 msgid "ui.history.passenger-rights"
 msgstr "Fahrgastrechte"
 
-msgid "ui.history.raw-data"
-msgstr "Rohdaten"
-
 msgid "ui.history.csv-export"
 msgstr "CSV-Export"
-
-msgid "ui.history.new-journey"
-msgstr "Neue Fahrt"
 
 msgid "ui.history-by-year.search"
 msgstr "Suche"

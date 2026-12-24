@@ -559,10 +559,7 @@ a.tlx-journey-visibility:focus-visible { outline: 2px solid var(--tlx-accent); o
 .route-history li strong { color: var(--tlx-text); font-weight: 500; }
 .route-history .material-icons { color: var(--tlx-muted); vertical-align: middle; }
 
-/* Action groups align with their headings, not with an arbitrary inner column. */
-.tlx-history-page { margin-top: 1.4rem; }
-.tlx-history-group { margin: 0 0 2rem; }
-.tlx-history-group h2 { margin: 0 0 .85rem; }
+/* Shared action groups for journey maps and history detail pages. */
 .tlx-history-actions,
 .tlx-journey-map-actions {
   display: grid;
@@ -571,8 +568,6 @@ a.tlx-journey-visibility:focus-visible { outline: 2px solid var(--tlx-accent); o
   align-items: stretch;
   margin: .65rem 0 1.35rem;
 }
-.tlx-history-reconstruct { display: flex; margin: .8rem 0 1rem; }
-.tlx-history-add { margin: 1.2rem 0 0; }
 .tlx-history-actions .btn,
 .tlx-journey-map-actions .btn { width: 100%; height: 100%; min-height: 48px; }
 .tlx-history-actions .btn { justify-content: flex-start; text-align: left; }
@@ -585,8 +580,6 @@ a.tlx-journey-visibility:focus-visible { outline: 2px solid var(--tlx-accent); o
 .row.tlx-journey-map-actions::after { display: none; }
 @media (max-width: 600px) {
   .tlx-history-actions, .tlx-journey-map-actions { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
-  .tlx-history-reconstruct .btn, .tlx-history-add .btn { width: 100%; }
-  .tlx-history-group { margin-bottom: 1.6rem; }
 }
 
 /* Journey management and map tools share the account page's card layout. */
@@ -1192,6 +1185,128 @@ html[data-theme="dark"] { --tlx-osm-warning: #e4b46a; }
 @media (max-width: 600px) {
   .tlx-osm-failures li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; }
   .tlx-osm-failure-open { justify-self: end; min-height: 44px; }
+}
+
+
+/* History dashboard: primary overview and a separate group of navigation cards. */
+.tlx-history-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.tlx-history-card {
+  min-width: 0;
+  background: var(--tlx-surface);
+  border: 1px solid var(--tlx-border);
+  border-radius: var(--tlx-radius);
+  overflow: hidden;
+}
+.tlx-history-card > h2 {
+  margin: 0;
+  padding: 16px 18px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+.tlx-history-year-columns,
+.tlx-history-years .tlx-history-period-list .tlx-history-period-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+}
+.tlx-history-year-columns {
+  border-block: 1px solid var(--tlx-border);
+  color: var(--tlx-secondary);
+  font-size: .9rem;
+}
+.tlx-history-years .tlx-history-period-list {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+}
+.tlx-history-years .tlx-history-period-list .tlx-history-period-link { min-height: 44px; padding-block: 8px; }
+.tlx-history-year-columns > :nth-child(2),
+.tlx-history-period-count { text-align: center; }
+.tlx-history-year-columns > :nth-child(3),
+.tlx-history-years .tlx-history-period-distance { text-align: right; }
+.tlx-history-years .tlx-history-period-label { font-size: 1.1rem; }
+.tlx-history-period-count { grid-column: 2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tlx-history-years .tlx-history-period-distance { grid-column: 3; color: var(--tlx-text); white-space: normal; overflow-wrap: anywhere; }
+.tlx-history-years .tlx-history-period-link > .material-icons { grid-column: 4; }
+.tlx-history-empty { margin: 0; padding: 0 18px 18px; color: var(--tlx-secondary); }
+.tlx-history-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tlx-history-reconstruction-body { padding: 18px; }
+.tlx-history-reconstruction-body > h2 { margin: 0 0 1rem; font-size: 1.15rem; line-height: 1.4; }
+.tlx-history-reconstruction-body > p { margin: .8rem 0; }
+.tlx-history-reconstruction-body > p:last-child { margin-bottom: 0; }
+.tlx-history-route-note { color: var(--tlx-secondary); }
+.tlx-history-reconstruct { margin: 1.2rem 0; }
+.tlx-history-reconstruct .btn {
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  line-height: 1.4;
+}
+.tlx-history-reconstruction .tlx-osm-result {
+  border: 0;
+  border-top: 1px solid var(--tlx-border);
+  border-radius: 0;
+  padding: 18px;
+}
+.tlx-history-reconstruction .tlx-osm-notice { margin: .8rem 0 0; }
+.tlx-history-reconstruction .tlx-osm-counts > div {
+  padding: .65rem .35rem;
+  text-align: center;
+}
+.tlx-history-reconstruction .tlx-osm-counts dt { font-size: .8rem; }
+.tlx-history-reconstruction .tlx-osm-failures li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.tlx-history-reconstruction .tlx-osm-failure-open { justify-self: end; }
+.tlx-osm-state { display: inline-flex; align-items: center; gap: .35rem; }
+.tlx-osm-state.is-done, .tlx-osm-state.is-done span { color: var(--tlx-accent); }
+.tlx-osm-state .material-icons { font-size: 17px; }
+.tlx-history-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 34px 0 0;
+  padding-top: 34px;
+  border-top: 1px solid var(--tlx-border);
+}
+.tlx-history-tools .tlx-history-card > h2 { font-size: 1.05rem; }
+.tlx-history-tool {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  min-height: 50px;
+  border-top: 1px solid var(--tlx-border);
+  color: var(--tlx-text);
+}
+.tlx-history-tool > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tlx-history-tool > .material-icons { color: var(--tlx-accent); font-size: 19px; flex: 0 0 auto; }
+.tlx-history-tool > .material-icons:last-child { color: var(--tlx-secondary); font-size: 18px; }
+.tlx-history-tool:hover, .tlx-history-tool:focus-visible { background: var(--tlx-hover); color: var(--tlx-text); }
+.tlx-history-tool:focus-visible { outline: 2px solid var(--tlx-accent); outline-offset: -2px; }
+@media (max-width: 900px) {
+  .tlx-history-dashboard, .tlx-history-tools { grid-template-columns: minmax(0, 1fr); }
+  .tlx-history-tools { margin-top: 24px; padding-top: 24px; gap: 14px; }
+}
+@media (max-width: 480px) {
+  .tlx-history-year-columns,
+  .tlx-history-years .tlx-history-period-list .tlx-history-period-link { gap: 8px; padding-inline: 12px; }
+  .tlx-history-reconstruction .tlx-osm-counts > div { padding: .65rem; text-align: left; }
 }
 
 /* Journey map symbols: fixed contrast on light map tiles in either theme. */
@@ -2082,3 +2197,66 @@ html[data-theme="dark"] .tlx-form-card :is(input, textarea, select) { color-sche
 }
 .tlx-auth-notice h2.card-title { text-transform: none; letter-spacing: 0; font-size: 1.05rem; color: inherit; }
 .tlx-container .tlx-auth-card .tlx-auth-fields input:is([type=text], [type=email], [type=password]) { min-height: 48px; }
+
+/* Give the dashboard room on large displays without changing the shared
+   page width, mobile layout, or the smaller desktop breakpoints. */
+@media (min-width: 1200px) {
+  .tlx-history-dashboard-page { --tlx-history-desktop-width: 1280px; }
+  .tlx-history-dashboard-page .tlx-container {
+    width: min(100% - 48px, var(--tlx-history-desktop-width)) !important;
+    max-width: var(--tlx-history-desktop-width) !important;
+  }
+  .tlx-history-dashboard-page nav.tlx-nav .nav-wrapper {
+    width: min(100% - 16px, calc(var(--tlx-history-desktop-width) + 32px));
+    max-width: calc(var(--tlx-history-desktop-width) + 32px);
+  }
+  .tlx-history-dashboard-page .tlx-footer {
+    width: min(100% - 48px, var(--tlx-history-desktop-width));
+    max-width: var(--tlx-history-desktop-width);
+  }
+  .tlx-history-dashboard-page .tlx-container > h2 { font-size: 25px; }
+  .tlx-history-dashboard-page .tlx-history-dashboard { gap: 28px; }
+  .tlx-history-dashboard-page .tlx-history-card > h2 {
+    padding: 16px 24px;
+    font-size: 20px;
+  }
+  .tlx-history-dashboard-page .tlx-history-year-columns,
+  .tlx-history-dashboard-page .tlx-history-years .tlx-history-period-list .tlx-history-period-link {
+    gap: 14px;
+    padding-inline: 24px;
+  }
+  .tlx-history-dashboard-page .tlx-history-year-columns { font-size: 15px; }
+  .tlx-history-dashboard-page .tlx-history-years .tlx-history-period-list .tlx-history-period-link {
+    min-height: 53px;
+    padding-block: 10px;
+    font-size: 16px;
+  }
+  .tlx-history-dashboard-page .tlx-history-years .tlx-history-period-label { font-size: 18px; }
+  .tlx-history-dashboard-page .tlx-history-empty { padding-inline: 24px; }
+  .tlx-history-dashboard-page .tlx-history-reconstruction-body { padding: 24px; font-size: 16px; }
+  .tlx-history-dashboard-page .tlx-history-reconstruction-body > h2 { font-size: 20px; margin-bottom: 18px; }
+  .tlx-history-dashboard-page .tlx-history-reconstruction-body > p { margin: 16px 0; }
+  .tlx-history-dashboard-page .tlx-history-reconstruction-body > p:last-child { margin-bottom: 0; }
+  .tlx-history-dashboard-page .tlx-history-route-note,
+  .tlx-history-dashboard-page .tlx-history-reconstruction .tlx-osm-note { font-size: 15px; }
+  .tlx-history-dashboard-page .tlx-history-reconstruct { margin: 20px 0; }
+  .tlx-history-dashboard-page .tlx-history-reconstruct .btn { font-size: 15px; min-height: 48px; }
+  .tlx-history-dashboard-page .tlx-history-reconstruction .tlx-osm-result { padding: 24px; }
+  .tlx-history-dashboard-page .tlx-osm-heading { font-size: 16px; margin-bottom: 16px; }
+  .tlx-history-dashboard-page .tlx-osm-heading span,
+  .tlx-history-dashboard-page .tlx-osm-progress-label { font-size: 15px; }
+  .tlx-history-dashboard-page .tlx-osm-result progress { height: 6px; margin: 8px 0 20px; }
+  .tlx-history-dashboard-page .tlx-osm-counts { gap: 10px; }
+  .tlx-history-dashboard-page .tlx-history-reconstruction .tlx-osm-counts > div {
+    padding: 10px 8px;
+    min-height: 75px;
+    justify-content: center;
+  }
+  .tlx-history-dashboard-page .tlx-history-reconstruction .tlx-osm-counts dt { font-size: 13px; }
+  .tlx-history-dashboard-page .tlx-osm-counts dd { font-size: 24px; }
+  .tlx-history-dashboard-page .tlx-history-tools { gap: 28px; margin-top: 38px; padding-top: 38px; }
+  .tlx-history-dashboard-page .tlx-history-tools .tlx-history-card > h2 { padding: 15px 22px; font-size: 18px; }
+  .tlx-history-dashboard-page .tlx-history-tool { padding: 13px 22px; gap: 14px; min-height: 55px; font-size: 16px; }
+  .tlx-history-dashboard-page .tlx-history-tool > .material-icons { font-size: 21px; }
+  .tlx-history-dashboard-page .tlx-history-tool > .material-icons:last-child { font-size: 20px; }
+}

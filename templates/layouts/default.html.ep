@@ -115,7 +115,7 @@
 		%= javascript "${asset_base}/js/map-markers.js"
 	% }
 </head>
-<body>
+<body class="<%= stash('history_dashboard') ? 'tlx-history-dashboard-page' : '' %>">
 
 <div class="navbar-fixed tlx-navbar-fixed">
 	<nav class="tlx-nav">

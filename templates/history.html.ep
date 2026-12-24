@@ -4,61 +4,55 @@
 	<div class="card-panel"><%= localized_message($message) %></div>
 % }
 
-%= include '_history_years_list';
-
-<div class="tlx-history-page">
-	<section class="tlx-history-group">
-		<h2><%= L('ui.history.reconstruct-journey-tracks') %></h2>
-		<p><%= L('ui.history.reconstruct-missing-tracks-so-that-your-journeys-follow-the-rail-network') %></p>
-		<p class="tlx-osm-note"><i class="material-icons" aria-hidden="true">info_outline</i><span><%= L('ui.history.calculation-uses-the-current-openstreetmap-rail-network-historical-route') %></span></p>
-		<form method="post" action="/history/reconstruct" class="tlx-history-reconstruct">
-			%= csrf_field
-			<button type="submit" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">directions_railway</i><span><%= L('ui.history.calculate-missing-tracks') %></span></button>
-		</form>
+<div class="tlx-history-dashboard">
+	%= include '_history_years_list';
+	<section class="tlx-history-card tlx-history-reconstruction" aria-labelledby="history-reconstruction-title">
+		<div class="tlx-history-reconstruction-body">
+			<h2 id="history-reconstruction-title"><%= L('ui.history.reconstruct-journey-tracks') %></h2>
+			<p><%= L('ui.history.reconstruct-missing-tracks') %></p>
+			<p class="tlx-history-route-note"><%= L('ui.history.existing-tracks-unchanged') %></p>
+			<form method="post" action="/history/reconstruct" class="tlx-history-reconstruct">
+				%= csrf_field
+				<button type="submit" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">directions_railway</i><span><%= L('ui.history.calculate-missing-tracks') %></span></button>
+			</form>
+			<p class="tlx-osm-note"><i class="material-icons" aria-hidden="true">info_outline</i><span><%= L('ui.history.historical-routes-may-differ') %></span></p>
 
 % if (my $osm_message = flash("osm_message")) {
-		<div class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info_outline</i><span><%= localized_message($osm_message) %></span></div>
+			<div class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info_outline</i><span><%= localized_message($osm_message) %></span></div>
 % }
 % my $job = stash('osm_job');
 % if (my $started = flash('osm_started')) {
 %   if ($job && $job->{id} == $started && ($job->{status} eq 'queued' || $job->{status} eq 'running')) {
-		<div id="osm-started-notice" class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info_outline</i><span><%= L('ui.history.track-calculation-has-started') %></span></div>
+			<div id="osm-started-notice" class="tlx-osm-notice" role="status"><i class="material-icons" aria-hidden="true">info_outline</i><span><%= L('ui.history.track-calculation-has-started') %></span></div>
 %   }
 % }
 
+		</div>
 		<div id="osm-job-status" data-status="<%= $job ? $job->{status} : 'none' %>" data-url="<%= url_for('osm_job_status') %>" aria-live="polite">
 			%= include '_osm_job_result', osm_job => stash('osm_job');
 		</div>
 	</section>
+</div>
 
-	<section class="tlx-history-group">
-		<h2><%= L('ui.history.journey-analysis') %></h2>
-		<div class="tlx-history-actions">
-			<a href="/history/map" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">map</i><span><%= L('ui.history.journeys-on-the-map') %></span></a>
-			<a href="/history/commute" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">search</i><span><%= L('ui.history.filter-by-station') %></span></a>
-			<a href="/history/sorted" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">sort</i><span><%= L('ui.history.filter-by-delay-and-journey-duration') %></span></a>
-		</div>
+<div class="tlx-history-tools">
+	<section class="tlx-history-card" aria-labelledby="history-analysis-title">
+		<h2 id="history-analysis-title"><%= L('ui.history.journey-analysis') %></h2>
+		<a href="/history/map" class="tlx-history-tool"><i class="material-icons" aria-hidden="true">map</i><span><%= L('ui.history.journeys-on-the-map') %></span><i class="material-icons" aria-hidden="true">chevron_right</i></a>
+		<a href="/history/commute" class="tlx-history-tool"><i class="material-icons" aria-hidden="true">search</i><span><%= L('ui.history.filter-by-station') %></span><i class="material-icons" aria-hidden="true">chevron_right</i></a>
+		<a href="/history/sorted" class="tlx-history-tool"><i class="material-icons" aria-hidden="true">sort</i><span><%= L('ui.history.delay-and-duration') %></span><i class="material-icons" aria-hidden="true">chevron_right</i></a>
 	</section>
 
-	<section class="tlx-history-group">
-		<h2><%= L('ui.history.cancellations-and-delays') %></h2>
-		<div class="tlx-history-actions">
-			<a href="/cancelled" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">cancel</i><span><%= L('ui.cancelled.cancellations') %></span></a>
-			<a href="/fgr" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">feedback</i><span><%= L('ui.history.passenger-rights') %></span></a>
-		</div>
+	<section class="tlx-history-card" aria-labelledby="history-delays-title">
+		<h2 id="history-delays-title"><%= L('ui.history.cancellations-and-delays') %></h2>
+		<a href="/cancelled" class="tlx-history-tool"><i class="material-icons" aria-hidden="true">cancel</i><span><%= L('ui.cancelled.cancellations') %></span><i class="material-icons" aria-hidden="true">chevron_right</i></a>
+		<a href="/fgr" class="tlx-history-tool"><i class="material-icons" aria-hidden="true">feedback</i><span><%= L('ui.history.passenger-rights') %></span><i class="material-icons" aria-hidden="true">chevron_right</i></a>
 	</section>
 
-	<section class="tlx-history-group">
-		<h2><%= L('ui.history.raw-data') %></h2>
-		<div class="tlx-history-actions">
-			<a href="/history.json" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">cloud_download</i><span><%= L('ui.cancelled.json-export') %></span></a>
-			<a href="/history.csv" class="waves-effect waves-light btn tlx-secondary"><i class="material-icons" aria-hidden="true">list</i><span><%= L('ui.history.csv-export') %></span></a>
-		</div>
+	<section class="tlx-history-card" aria-labelledby="history-export-title">
+		<h2 id="history-export-title"><%= L('ui.account.data-export') %></h2>
+		<a href="/history.json" class="tlx-history-tool"><i class="material-icons" aria-hidden="true">description</i><span><%= L('ui.cancelled.json-export') %></span><i class="material-icons" aria-hidden="true">file_download</i></a>
+		<a href="/history.csv" class="tlx-history-tool"><i class="material-icons" aria-hidden="true">list</i><span><%= L('ui.history.csv-export') %></span><i class="material-icons" aria-hidden="true">file_download</i></a>
 	</section>
-
-	<div class="tlx-history-add">
-		<a href="/journey/add" class="waves-effect waves-light btn"><i class="material-icons" aria-hidden="true">add</i><span><%= L('ui.history.new-journey') %></span></a>
-	</div>
 </div>
 
 % if (stash('statistics')) {

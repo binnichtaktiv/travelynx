@@ -3588,20 +3588,30 @@
 * de-DE: Trotzdem herunterladen
 * en-US: Download anyway
 
+### ui.history.year-overview
+
+* de-DE: Jahresübersicht
+* en-US: Yearly overview
+
 ### ui.history.reconstruct-journey-tracks
 
 * de-DE: Fahrtrouten ergänzen
 * en-US: Reconstruct journey tracks
 
-### ui.history.reconstruct-missing-tracks-so-that-your-journeys-follow-the-rail-network
+### ui.history.reconstruct-missing-tracks
 
-* de-DE: Ergänze fehlende Strecken deiner Fahrten, damit sie auf der Karte entlang des Schienennetzes angezeigt werden. Bereits vorhandene Strecken bleiben unverändert.
-* en-US: Reconstruct missing tracks so that your journeys follow the rail network on the map. Existing tracks remain unchanged.
+* de-DE: Fehlende Strecken werden anhand des heutigen OSM-Bahnnetzes ergänzt.
+* en-US: Missing tracks are reconstructed using the current OSM rail network.
 
-### ui.history.calculation-uses-the-current-openstreetmap-rail-network-historical-route
+### ui.history.existing-tracks-unchanged
 
-* de-DE: Die Berechnung nutzt das heutige OpenStreetMap-Bahnnetz. Historische Fahrwege können davon abweichen.
-* en-US: Calculation uses the current OpenStreetMap rail network. Historical routes may differ.
+* de-DE: Vorhandene Strecken bleiben unverändert.
+* en-US: Existing tracks remain unchanged.
+
+### ui.history.historical-routes-may-differ
+
+* de-DE: Historische Fahrwege können abweichen.
+* en-US: Historical routes may differ.
 
 ### ui.history.calculate-missing-tracks
 
@@ -3628,10 +3638,10 @@
 * de-DE: Nach Bahnhof filtern
 * en-US: Filter by station
 
-### ui.history.filter-by-delay-and-journey-duration
+### ui.history.delay-and-duration
 
-* de-DE: Nach Verspätung und Fahrtdauer filtern
-* en-US: Filter by delay and journey duration
+* de-DE: Verspätung und Fahrtdauer
+* en-US: Delay and journey duration
 
 ### ui.history.cancellations-and-delays
 
@@ -3643,20 +3653,10 @@
 * de-DE: Fahrgastrechte
 * en-US: Passenger rights
 
-### ui.history.raw-data
-
-* de-DE: Rohdaten
-* en-US: Raw data
-
 ### ui.history.csv-export
 
 * de-DE: CSV-Export
 * en-US: CSV export
-
-### ui.history.new-journey
-
-* de-DE: Neue Fahrt
-* en-US: New journey
 
 ### ui.history-by-year.search
 

@@ -2228,14 +2228,20 @@ msgstr "Back"
 msgid "ui.gpx-station-only.download-anyway"
 msgstr "Download anyway"
 
+msgid "ui.history.year-overview"
+msgstr "Yearly overview"
+
 msgid "ui.history.reconstruct-journey-tracks"
 msgstr "Reconstruct journey tracks"
 
-msgid "ui.history.reconstruct-missing-tracks-so-that-your-journeys-follow-the-rail-network"
-msgstr "Reconstruct missing tracks so that your journeys follow the rail network on the map. Existing tracks remain unchanged."
+msgid "ui.history.reconstruct-missing-tracks"
+msgstr "Missing tracks are reconstructed using the current OSM rail network."
 
-msgid "ui.history.calculation-uses-the-current-openstreetmap-rail-network-historical-route"
-msgstr "Calculation uses the current OpenStreetMap rail network. Historical routes may differ."
+msgid "ui.history.existing-tracks-unchanged"
+msgstr "Existing tracks remain unchanged."
+
+msgid "ui.history.historical-routes-may-differ"
+msgstr "Historical routes may differ."
 
 msgid "ui.history.calculate-missing-tracks"
 msgstr "Calculate missing tracks"
@@ -2252,8 +2258,8 @@ msgstr "Journeys on the map"
 msgid "ui.history.filter-by-station"
 msgstr "Filter by station"
 
-msgid "ui.history.filter-by-delay-and-journey-duration"
-msgstr "Filter by delay and journey duration"
+msgid "ui.history.delay-and-duration"
+msgstr "Delay and journey duration"
 
 msgid "ui.history.cancellations-and-delays"
 msgstr "Cancellations and delays"
@@ -2261,14 +2267,8 @@ msgstr "Cancellations and delays"
 msgid "ui.history.passenger-rights"
 msgstr "Passenger rights"
 
-msgid "ui.history.raw-data"
-msgstr "Raw data"
-
 msgid "ui.history.csv-export"
 msgstr "CSV export"
-
-msgid "ui.history.new-journey"
-msgstr "New journey"
 
 msgid "ui.history-by-year.search"
 msgstr "Search"

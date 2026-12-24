@@ -1201,6 +1201,7 @@ sub history {
 		title    => $self->L('ui.title.history'),
 		osm_job  => $osm_job,
 		with_osm_job_status => 1,
+		history_dashboard   => 1,
 	);
 }
 

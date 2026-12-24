@@ -5,7 +5,15 @@
 %	my $processed = $osm_job->{processed} // 0;
 %	my $details = $osm_job->{failure_details} // [];
 	<div class="tlx-osm-result">
-		<div class="tlx-osm-heading"><strong><%= $osm_job->{nightly_date} ? L('ui.osm.last-nightly') : L('ui.osm.last') %></strong><span><%= $status_label{$status} // $status %></span></div>
+		<div class="tlx-osm-heading">
+			<strong><%= $osm_job->{nightly_date} ? L('ui.osm.last-nightly') : L('ui.osm.last') %></strong>
+			<div class="tlx-osm-state<%= $status eq 'done' ? ' is-done' : '' %>">
+%			if ($status eq 'done') {
+				<i class="material-icons" aria-hidden="true">check_circle</i>
+%			}
+				<span><%= $status_label{$status} // $status %></span>
+			</div>
+		</div>
 %	if ($total > 0) {
 		<div class="tlx-osm-progress-label"><%= $processed %> <%= L('review.high-scores.from') %> <%= $total %> <%= L('ui.osm-job-result.journeys-processed') %></div>
 		<progress max="<%= $total %>" value="<%= $processed %>" aria-label="<%= L('ui.osm-job-result.calculation-progress') %>"></progress>

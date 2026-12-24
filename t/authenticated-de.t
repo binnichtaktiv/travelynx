@@ -156,6 +156,7 @@ $t->post_ok('/account/language' => form => {
 	csrf_token => $language_csrf, action => 'save', language => 'en-US'
 })->status_is(302);
 $t->get_ok('/account')->status_is(200)
+	->element_exists_not('body.tlx-history-dashboard-page')
 	->element_exists('html[lang="en-US"]')
 	->text_is('#account-personal-heading', 'Profile & sign-in')
 	->text_is('#account-preferences-heading', 'Journeys & preferences')
@@ -164,7 +165,13 @@ $t->get_ok('/account')->status_is(200)
 	->content_like(qr{Data export})
 	->content_unlike(qr{Öffentliches Profil|Datenexport});
 $t->get_ok('/history')->status_is(200)
-	->content_like(qr{Reconstruct journey tracks});
+	->element_exists('body.tlx-history-dashboard-page')
+	->text_is('#history-years-title', 'Yearly overview')
+	->text_is('#history-reconstruction-title', 'Reconstruct journey tracks')
+	->text_is('#history-export-title', 'Data export')
+	->text_is('.tlx-history-empty', 'No journeys recorded yet.')
+	->element_exists_not('.tlx-history-years .tlx-history-period-list')
+	->element_exists('#osm-job-status[data-status=none]');
 $t->get_ok('/account/select_backend')->status_is(200)
 	->text_is('a[data-navigation-back]', 'Back')
 	->text_is('#active-backend-label', 'Active backend')
@@ -441,7 +448,17 @@ if (@alternative_ids) {
 	$db->delete('traewelling', {user_id=>$uid});
 }
 
-$t->get_ok('/history')->status_is(200);
+$t->get_ok('/history')->status_is(200)
+	->text_is('#history-years-title', 'Jahresübersicht')
+	->text_is('#history-export-title', 'Datenexport')
+	->element_exists('.tlx-history-dashboard .tlx-history-reconstruction form[action="/history/reconstruct"][method=post] input[name=csrf_token]')
+	->element_exists('.tlx-history-dashboard #osm-job-status[data-url][aria-live=polite]')
+	->element_exists_not('.tlx-history-dashboard a[href="/journey/add"]')
+	->element_exists_not('.tlx-history-tools a[href="/journey/add"]')
+	->element_exists_not('.tlx-history-add');
+is_deeply([map { $_->attr('href') } $t->tx->res->dom->find('.tlx-history-tools a')->each],
+	[qw(/history/map /history/commute /history/sorted /cancelled /fgr /history.json /history.csv)],
+	'all history actions remain available in the separate tool cards');
 $t->text_like( 'a[href="/history/map"] span' => qr{Fahrten auf der Karte} );
 $t->get_ok('/history/day/2018-10-16.gpx')->status_is(404);
 # Keep history loaded for the following reconstruction form's CSRF token.
@@ -519,7 +536,9 @@ $t->get_ok('/history')->status_is(200);
 	$jobs->complete($fast->{id}, $counts);
 	$t->get_ok('/history')->status_is(200)->element_exists_not('#osm-started-notice')
 		->element_exists('#osm-job-status[data-status=done]')
-		->text_is('.tlx-osm-heading span', 'Abgeschlossen');
+		->text_is('.tlx-osm-heading span', 'Abgeschlossen')
+		->element_exists('.tlx-osm-state.is-done .material-icons')
+		->element_exists('#osm-job-status progress[max=3][value=3]');
 }
 
 

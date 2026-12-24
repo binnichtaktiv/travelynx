@@ -1,23 +1,38 @@
 % my @years = journeys->get_years(uid => current_user->{id});
+<section class="tlx-history-card tlx-history-years" aria-labelledby="history-years-title">
+	<h2 id="history-years-title"><%= L('ui.history.year-overview') %></h2>
 % if (@years) {
+	<div class="tlx-history-year-columns" aria-hidden="true">
+		<span><%= L('ui.commute.year') %></span>
+		<span><%= L('ui.account.journeys') %></span>
+		<span><%= L('journey.distance') %></span>
+	</div>
 	<ul class="tlx-history-period-list">
 		% for my $year (@years) {
 			<li>
 				<a class="tlx-history-period-link" href="/history/<%= $year->[0] %>">
-					<span class="tlx-history-period-label"><%= $year->[1] %>
+					<span class="tlx-history-period-label"><%= $year->[1] %></span>
+					<span class="tlx-history-period-count">
 						% if (defined $year->[2]{num_trains}) {
-							<small><%= $year->[2]{num_trains} %> <%= $year->[2]{num_trains} == 1 ? L('ui.count.journey') : L('ui.count.journeys') %></small>
+							%= $year->[2]{num_trains}
+							<span class="tlx-history-sr-only"><%= $year->[2]{num_trains} == 1 ? L('ui.count.journey') : L('ui.count.journeys') %></span>
+						% } else {
+							—
 						% }
 					</span>
-					% if (defined $year->[2]{km_route}) {
-						<span class="tlx-history-period-distance"><%= sprintf('%.f', $year->[2]{km_route}) %> km</span>
-					% }
+					<span class="tlx-history-period-distance">
+						% if (defined $year->[2]{km_route}) {
+							<%= sprintf('%.f', $year->[2]{km_route}) %> km
+						% } else {
+							—
+						% }
+					</span>
 					<i class="material-icons" aria-hidden="true">chevron_right</i>
 				</a>
 			</li>
 		% }
 	</ul>
+% } else {
+	<p class="tlx-history-empty"><%= L('ui.history-years-list.no-journeys-recorded-yet') %></p>
 % }
-% else {
-	<p><%= L('ui.history-years-list.no-journeys-recorded-yet') %></p>
-% }
+</section>
