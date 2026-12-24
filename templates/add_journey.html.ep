@@ -1,4 +1,17 @@
-<h1><%= L('ui.add-journey.add-journey-manually') %></h1>
+% my $source = stash('journey_add_source') // {};
+% my $return_url = url_for('add_journey');
+% $return_url->query(%$source) if keys %$source;
+<div class="tlx-manual-header">
+	<h1><%= L('ui.add-journey.add-journey-manually') %></h1>
+	<div class="tlx-manual-backend tlx-status-backend">
+		<span><%= L('ui.status-home.data-source') %></span>
+		<a href="<%= url_for('/account/select_backend')->query(redirect_to => $return_url->to_string) %>" class="tlx-status-backend-link" title="<%= L('ui.add-journey.the-backend-determines-which-stations-can-be-found') %>">
+			<i class="material-icons" aria-hidden="true">train</i>
+			<span><%= current_user->{backend_id} ? current_user->{backend_name} : 'IRIS' %></span>
+			<i class="material-icons" aria-hidden="true">chevron_right</i>
+		</a>
+	</div>
+</div>
 % if (not journeys->get_oldest_ts(uid => current_user->{id})) {
 	<div class="card info-color tlx-manual-note">
 		<div class="card-content">
@@ -25,184 +38,135 @@
 	<div class="card info-color"><div class="card-content"><%= L('ui.add-journey.details-from-the-previous-journey-were-copied') %></div></div>
 % }
 
-<div class="tlx-manual-card">
-	%= form_for '/journey/add' => (method => 'POST') => begin
-		%= csrf_field
-		% my $source = stash('journey_add_source') // {};
-		% for my $name (keys %$source) {
-			<input type="hidden" name="<%= $name %>" value="<%= $source->{$name} %>">
-		% }
-		<h2><%= L('ui.add-journey.template') %></h2>
-		<div class="row">
-			<div class="input-field col s12 m8">
-				<select id="journey_template" name="template_choice">
-					<option value="" selected><%= L('ui.add-journey.no-template-selected') %></option>
-					% for my $template (@{ stash('journey_templates') // [] }) {
-						<option value="<%= $template->{id} %>"
-							data-train="<%= $template->{train} // q{} %>"
-							data-dep="<%= $template->{dep_station} // q{} %>"
-							data-arr="<%= $template->{arr_station} // q{} %>"
-							data-operator="<%= $template->{operator} // q{} %>"
-							data-quality="<%= $template->{time_quality} // 'timetable' %>"
-							data-route="<%= $template->{route} // q{} %>"
-							data-comment="<%= $template->{comment} // q{} %>"><%= $template->{name} %></option>
-					% }
-				</select>
-				<label for="journey_template"><%= L('ui.add-journey.load-saved-route') %></label>
-			</div>
-			<div class="col s12 m4 tlx-manual-template-delete">
-				<input type="hidden" id="template_id" name="template_id" value="">
-				<button class="btn-flat" type="submit" name="action" value="delete_template" formnovalidate id="delete_journey_template" disabled><%= L('ui.add-journey.delete-template') %></button>
-			</div>
-		</div>
+%= form_for '/journey/add' => (method => 'POST', class => 'tlx-manual-form') => begin
+	%= csrf_field
+	%# Make ordinary Enter submission save the journey, never a template action.
+	<input type="submit" name="action" value="save" hidden tabindex="-1" aria-hidden="true">
+	% for my $name (keys %$source) {
+		<input type="hidden" name="<%= $name %>" value="<%= $source->{$name} %>">
+	% }
+	%= include '_manual_journey_templates', templates => stash('journey_templates') // []
 
-		<h2><%= L('ui.add-journey.journey') %></h2>
-		<div class="row">
-			<div class="input-field col s12 m6">
-				<input type="text" name="train" id="train" value="<%= param('train') // q{} %>" required autocomplete="off" placeholder="<%= L('ui.add-journey.e-g-ice-612-or-re-1-3145') %>">
-				<label for="train" class="active"><%= L('ui.add-journey.train-type-line-number') %></label>
-			</div>
-			<div class="input-field col s12 m6">
-				<input type="text" name="operator" id="operator" value="<%= param('operator') // q{} %>" autocomplete="off" placeholder="<%= L('ui.add-journey.e-g-db-fernverkehr') %>">
-				<label for="operator" class="active"><%= L('ui.add-journey.operator') %></label>
-			</div>
-			<div class="input-field col s12">
-				<input type="text" name="dep_station" id="dep_station" class="autocomplete validate" autocomplete="off" required value="<%= param('dep_station') // q{} %>">
-				<label for="dep_station" class="active"><%= L('ui.add-journey.origin-station') %></label>
-			</div>
-			<div class="input-field col s12">
-				<input type="text" name="arr_station" id="arr_station" class="autocomplete validate" autocomplete="off" required value="<%= param('arr_station') // q{} %>">
-				<label for="arr_station" class="active"><%= L('ui.add-journey.destination-station') %></label>
-			</div>
-		</div>
-		<div class="row">
-			<div class="input-field col s12 m4">
-				<input type="date" name="journey_date" id="journey_date" value="<%= param('journey_date') // q{} %>">
-				<label for="journey_date" class="active"><%= L('sorted-history.date') %></label>
-			</div>
-			<div class="input-field col s12 m4">
-				<input type="time" name="departure_time" id="departure_time" value="<%= param('departure_time') // q{} %>">
-				<label for="departure_time" class="active"><%= L('journey.departure') %></label>
-			</div>
-			<div class="input-field col s12 m4">
-				<input type="time" name="arrival_time" id="arrival_time" value="<%= param('arrival_time') // q{} %>">
-				<label for="arrival_time" class="active"><%= L('journey.arrival') %></label>
-			</div>
-		</div>
-		<div class="row">
-			<div class="input-field col s12 m8">
-				<select name="time_quality" id="time_quality">
-					% my $quality = param('time_quality') // 'timetable';
-					<option value="actual" <%= $quality eq 'actual' ? 'selected' : '' %>><%= L('journey.duration.actual') %></option>
-					<option value="timetable" <%= $quality eq 'timetable' ? 'selected' : '' %>><%= L('ui.add-journey.only-scheduled-times-known') %></option>
-					<option value="estimated" <%= $quality eq 'estimated' ? 'selected' : '' %>><%= L('journey.duration.estimated') %></option>
-				</select>
-				<label for="time_quality"><%= L('ui.add-journey.time-data-quality') %></label>
-			</div>
-			<div class="col s12 m4 tlx-manual-cancelled">
-				<label><input type="checkbox" name="cancelled" value="1" <%= param('cancelled') ? 'checked' : '' %>><span><%= L('ui.add-journey.journey-canceled') %></span></label>
-			</div>
-		</div>
-
-		<details class="tlx-manual-advanced" <%= (param('route') or param('comment') or param('sched_departure') or param('rt_departure') or param('sched_arrival') or param('rt_arrival')) ? 'open' : '' %>>
-			<summary><%= L('ui.add-journey.advanced-settings') %></summary>
-			<p class="tlx-manual-help"><%= L('ui.add-journey.enter-scheduled-and-actual-times-separately-add') %></p>
-			<div class="row">
-				<div class="input-field col s12 m6">
-					%= datetime_field 'sched_departure', id => 'sched_departure'
-					<label for="sched_departure" class="active"><%= L('ui.add-intransit.scheduled-departure') %></label>
-				</div>
-				<div class="input-field col s12 m6">
-					%= datetime_field 'rt_departure', id => 'rt_departure'
-					<label for="rt_departure" class="active"><%= L('ui.add-journey.actual-departure') %></label>
-				</div>
-				<div class="input-field col s12 m6">
-					%= datetime_field 'sched_arrival', id => 'sched_arrival'
-					<label for="sched_arrival" class="active"><%= L('ui.add-intransit.scheduled-arrival') %></label>
-				</div>
-				<div class="input-field col s12 m6">
-					%= datetime_field 'rt_arrival', id => 'rt_arrival'
-					<label for="rt_arrival" class="active"><%= L('ui.add-journey.actual-arrival') %></label>
-				</div>
-			</div>
-			<div class="row">
-				<div class="input-field col s12">
-					%= text_area 'route', id => 'route', class => 'materialize-textarea'
-					<label for="route"><%= L('ui.add-journey.intermediate-stops-optional') %></label>
-					<span class="tlx-manual-help"><%= L('ui.add-journey.one-station-per-line-optionally-add-a-time-station-dd-mm-yyyy-hh-mm') %></span>
-				</div>
-				<div class="input-field col s12">
-					%= text_area 'comment', id => 'comment', class => 'materialize-textarea'
-					<label for="comment"><%= L('journey.comment') %></label>
-				</div>
-			</div>
-		</details>
-
-		<div class="tlx-manual-template-save">
+	<section class="tlx-manual-card tlx-form-card" aria-labelledby="manual-journey-title">
+		<h2 id="manual-journey-title"><%= L('ui.add-journey.journey') %></h2>
+		<div class="tlx-manual-grid tlx-manual-train-grid">
 			<div class="input-field">
-				<input type="text" id="template_name" name="template_name" maxlength="48" placeholder="<%= L('ui.add-journey.e-g-commute') %>">
-				<label for="template_name"><%= L('ui.add-journey.template-name') %></label>
+				<label for="train"><%= L('ui.add-journey.train-type-line-number') %></label>
+				<input type="text" name="train" id="train" value="<%= param('train') // q{} %>" required autocomplete="off" placeholder="<%= L('ui.add-journey.e-g-ice-612-or-re-1-3145') %>">
 			</div>
-			<button class="btn-flat" type="submit" name="action" value="save_template" formnovalidate><%= L('ui.add-journey.save-current-details-as-a-template') %></button>
+			<div class="input-field">
+				<label for="operator"><%= L('ui.manual-journey.operator-optional') %></label>
+				<input type="text" name="operator" id="operator" value="<%= param('operator') // q{} %>" autocomplete="off" placeholder="<%= L('ui.add-journey.e-g-db-fernverkehr') %>">
+			</div>
+		</div>
+		<div class="tlx-manual-grid tlx-manual-route-grid">
+			<div class="input-field tlx-manual-station-field">
+				<label for="dep_station"><%= L('ui.add-journey.origin-station') %></label>
+				<i class="material-icons tlx-manual-station-icon" aria-hidden="true">location_on</i>
+				<input type="text" name="dep_station" id="dep_station" class="autocomplete validate" autocomplete="off" required value="<%= param('dep_station') // q{} %>">
+			</div>
+			<i class="material-icons tlx-manual-route-arrow" aria-hidden="true">arrow_forward</i>
+			<div class="input-field tlx-manual-station-field">
+				<label for="arr_station"><%= L('ui.add-journey.destination-station') %></label>
+				<i class="material-icons tlx-manual-station-icon" aria-hidden="true">flag</i>
+				<input type="text" name="arr_station" id="arr_station" class="autocomplete validate" autocomplete="off" required value="<%= param('arr_station') // q{} %>">
+			</div>
 		</div>
 
-		% if (stash('repeat_osm')) {
-			<p>
-				<label>
-					<input type="checkbox" name="reuse_osm" value="1" <%= (param('reuse_osm') // '') eq '1' ? 'checked' : '' %>>
-					<span><%= L('ui.add-journey.reuse-the-saved-track-as-well') %></span>
-				</label>
-			</p>
+		<div class="tlx-manual-times">
+			<h2><%= L('ui.manual-journey.date-and-times') %></h2>
+			<div class="tlx-manual-grid tlx-manual-time-grid">
+				<div class="input-field tlx-manual-date">
+					<label for="journey_date"><%= L('sorted-history.date') %></label>
+					<input type="date" name="journey_date" id="journey_date" value="<%= param('journey_date') // q{} %>">
+				</div>
+				<div class="input-field">
+					<label for="departure_time"><%= L('journey.departure') %></label>
+					<input type="time" name="departure_time" id="departure_time" value="<%= param('departure_time') // q{} %>">
+				</div>
+				<div class="input-field">
+					<label for="arrival_time"><%= L('journey.arrival') %></label>
+					<input type="time" name="arrival_time" id="arrival_time" value="<%= param('arrival_time') // q{} %>">
+				</div>
+			</div>
+			<div class="tlx-manual-grid tlx-manual-quality-grid">
+				<div class="input-field">
+					<label for="time_quality"><%= L('ui.add-journey.time-data-quality') %></label>
+					<select name="time_quality" id="time_quality" class="browser-default">
+						% my $quality = param('time_quality') // 'timetable';
+						<option value="actual" <%= $quality eq 'actual' ? 'selected' : '' %>><%= L('journey.duration.actual') %></option>
+						<option value="timetable" <%= $quality eq 'timetable' ? 'selected' : '' %>><%= L('ui.add-journey.only-scheduled-times-known') %></option>
+						<option value="estimated" <%= $quality eq 'estimated' ? 'selected' : '' %>><%= L('journey.duration.estimated') %></option>
+					</select>
+				</div>
+				<label class="tlx-manual-cancelled"><input type="checkbox" name="cancelled" value="1" <%= param('cancelled') ? 'checked' : '' %>><span><%= L('ui.add-journey.journey-canceled') %></span></label>
+			</div>
+		</div>
+	</section>
+
+	<details class="tlx-manual-disclosure tlx-manual-advanced" <%= (param('route') or param('comment') or param('sched_departure') or param('rt_departure') or param('sched_arrival') or param('rt_arrival')) ? 'open' : '' %>>
+		<summary>
+			<i class="material-icons" aria-hidden="true">settings</i>
+			<span><strong><%= L('ui.add-journey.advanced-settings') %></strong><small><%= L('ui.manual-journey.advanced-description') %></small></span>
+			<i class="material-icons tlx-manual-chevron" aria-hidden="true">expand_more</i>
+		</summary>
+		<div class="tlx-form-card tlx-manual-disclosure-body">
+			<p class="tlx-manual-help"><%= L('ui.add-journey.enter-scheduled-and-actual-times-separately-add') %></p>
+			<div class="tlx-manual-grid tlx-manual-train-grid">
+				<div class="input-field">
+					<label for="sched_departure"><%= L('ui.add-intransit.scheduled-departure') %></label>
+					%= datetime_field 'sched_departure', id => 'sched_departure'
+				</div>
+				<div class="input-field">
+					<label for="rt_departure"><%= L('ui.add-journey.actual-departure') %></label>
+					%= datetime_field 'rt_departure', id => 'rt_departure'
+				</div>
+				<div class="input-field">
+					<label for="sched_arrival"><%= L('ui.add-intransit.scheduled-arrival') %></label>
+					%= datetime_field 'sched_arrival', id => 'sched_arrival'
+				</div>
+				<div class="input-field">
+					<label for="rt_arrival"><%= L('ui.add-journey.actual-arrival') %></label>
+					%= datetime_field 'rt_arrival', id => 'rt_arrival'
+				</div>
+			</div>
+			<div class="input-field">
+				<label for="route"><%= L('ui.add-journey.intermediate-stops-optional') %></label>
+				%= text_area 'route', id => 'route', class => 'materialize-textarea'
+				<span class="tlx-manual-help"><%= L('ui.add-journey.one-station-per-line-optionally-add-a-time-station-dd-mm-yyyy-hh-mm') %></span>
+			</div>
+			<div class="input-field">
+				<label for="comment"><%= L('journey.comment') %></label>
+				%= text_area 'comment', id => 'comment', class => 'materialize-textarea'
+			</div>
+		</div>
+	</details>
+
+	<details class="tlx-manual-disclosure tlx-manual-template-save" <%= ((param('action') // '') eq 'save_template' && !stash('template_saved')) ? 'open' : '' %>>
+		<summary>
+			<i class="material-icons" aria-hidden="true">bookmark</i>
+			<span><strong><%= L('ui.manual-journey.save-template') %></strong><small><%= L('ui.manual-journey.save-template-description') %></small></span>
+			<i class="material-icons tlx-manual-chevron" aria-hidden="true">expand_more</i>
+		</summary>
+		<div class="tlx-form-card tlx-manual-disclosure-body tlx-manual-save-fields">
+			<div class="input-field">
+				<label for="template_name"><%= L('ui.add-journey.template-name') %></label>
+				<input type="text" id="template_name" name="template_name" maxlength="48" value="<%= stash('template_saved') ? '' : (param('template_name') // '') %>" placeholder="<%= L('ui.add-journey.e-g-commute') %>">
+			</div>
+			<button class="btn tlx-secondary" type="submit" name="action" value="save_template" formnovalidate><i class="material-icons" aria-hidden="true">bookmark_border</i><%= L('ui.add-journey.save-current-details-as-a-template') %></button>
+		</div>
+	</details>
+
+	% if (stash('repeat_osm')) {
+		<div class="tlx-form-card tlx-manual-reuse">
+			<label><input type="checkbox" name="reuse_osm" value="1" <%= (param('reuse_osm') // '') eq '1' ? 'checked' : '' %>><span><%= L('ui.add-journey.reuse-the-saved-track-as-well') %></span></label>
 			<p class="tlx-manual-help"><%= L('ui.add-journey.only-when-the-entire-route-stops-and') %></p>
-		% }
-		<div class="tlx-manual-submit">
-			<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
-				<%= L('ui.add-journey.add-journey') %> <i class="material-icons right" aria-hidden="true">send</i>
-			</button>
 		</div>
-	%= end
-</div>
-
-<div class="tlx-manual-backend">
-	<%= L('ui.add-journey.active-data-backend') %>
-	% my $source = stash('journey_add_source') // {};
-	% my $return_url = url_for('add_journey');
-	% $return_url->query(%$source) if keys %$source;
-	<a href="<%= url_for('/account/select_backend')->query(redirect_to => $return_url->to_string) %>" class="btn-flat"><%= current_user->{backend_id} ? current_user->{backend_name} : 'IRIS' %></a>
-	<span class="grey-text"><%= L('ui.add-journey.the-backend-determines-which-stations-can-be-found') %></span>
-</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-	if (window.M && M.FormSelect) M.FormSelect.init(document.querySelectorAll('select'));
-	var select = document.getElementById('journey_template');
-	var deleteButton = document.getElementById('delete_journey_template');
-	var templateId = document.getElementById('template_id');
-	if (!select) return;
-	function setField(id, value) {
-		var field = document.getElementById(id);
-		if (field) field.value = value || '';
-	}
-	select.addEventListener('change', function () {
-		var option = select.options[select.selectedIndex];
-		var selected = select.value !== '';
-		if (deleteButton) deleteButton.disabled = !selected;
-		if (templateId) templateId.value = selected ? select.value : '';
-		if (!selected) return;
-		setField('train', option.dataset.train);
-		setField('dep_station', option.dataset.dep);
-		setField('arr_station', option.dataset.arr);
-		setField('operator', option.dataset.operator);
-		setField('time_quality', option.dataset.quality || 'timetable');
-		setField('route', option.dataset.route);
-		setField('comment', option.dataset.comment);
-		var advanced = document.querySelector('.tlx-manual-advanced');
-		if (advanced && (option.dataset.route || option.dataset.comment)) advanced.open = true;
-		if (window.M && M.FormSelect) {
-			var instance = M.FormSelect.getInstance(document.getElementById('time_quality'));
-			if (instance) instance.destroy();
-			M.FormSelect.init(document.getElementById('time_quality'));
-		}
-	});
-});
-</script>
+	% }
+	<div class="tlx-manual-submit">
+		<span id="manual-template-hint" class="tlx-manual-help" hidden><%= L('ui.manual-journey.enter-date-and-times') %></span>
+		<button class="btn waves-effect waves-light" type="submit" name="action" value="save">
+			<i class="material-icons" aria-hidden="true">add_circle_outline</i><%= L('ui.add-journey.add-journey') %>
+		</button>
+	</div>
+%= end

@@ -4413,3 +4413,39 @@ msgstr ""
 
 msgid "ui.status-home.unknown-date"
 msgstr ""
+
+msgid "ui.manual-journey.operator-optional"
+msgstr ""
+
+msgid "ui.manual-journey.date-and-times"
+msgstr ""
+
+msgid "ui.manual-journey.advanced-description"
+msgstr ""
+
+msgid "ui.manual-journey.save-template"
+msgstr ""
+
+msgid "ui.manual-journey.save-template-description"
+msgstr ""
+
+msgid "ui.manual-journey.enter-date-and-times"
+msgstr ""
+
+msgid "ui.manual-journey.templates"
+msgstr ""
+
+msgid "ui.manual-journey.selected"
+msgstr ""
+
+msgid "ui.manual-journey.choose-template"
+msgstr ""
+
+msgid "ui.manual-journey.switch-template"
+msgstr ""
+
+msgid "ui.manual-journey.collapse-templates"
+msgstr ""
+
+msgid "ui.manual-journey.confirm-template-delete"
+msgstr ""

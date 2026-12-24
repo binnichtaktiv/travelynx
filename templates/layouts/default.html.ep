@@ -107,6 +107,9 @@
 	% if (stash('with_osm_job_status')) {
 		%= javascript "${asset_base}/js/osm-job-status.js", defer => undef
 	% }
+	% if (stash('with_journey_templates')) {
+		%= javascript "${asset_base}/js/journey-templates.js", defer => undef
+	% }
 	% if (stash('with_osm_correction_form')) {
 		%= javascript "${asset_base}/js/osm-correction.js", defer => undef
 	% }

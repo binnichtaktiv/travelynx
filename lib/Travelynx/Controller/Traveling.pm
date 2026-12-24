@@ -2392,7 +2392,7 @@ sub add_journey_form {
 			undef, $uid, $repeat_from, 0));
 	}
 
-	$self->stash( backend_id => $user->{backend_id} );
+	$self->stash( backend_id => $user->{backend_id}, with_journey_templates => 1 );
 
 	my $profile = $self->users->get_profile( uid => $uid ) // {
 		bio      => { markdown => q{}, html => q{} },

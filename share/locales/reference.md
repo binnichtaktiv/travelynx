@@ -7217,3 +7217,63 @@
 
 * de-DE: Datum unbekannt
 * en-US: Unknown date
+
+### ui.manual-journey.operator-optional
+
+* de-DE: Betreiber (optional)
+* en-US: Operator (optional)
+
+### ui.manual-journey.date-and-times
+
+* de-DE: Datum und Uhrzeiten
+* en-US: Date and times
+
+### ui.manual-journey.advanced-description
+
+* de-DE: Fahrplan- und Ist-Zeiten, Unterwegshalte und Kommentar
+* en-US: Scheduled and actual times, intermediate stops, and comment
+
+### ui.manual-journey.save-template
+
+* de-DE: Als Vorlage speichern
+* en-US: Save as template
+
+### ui.manual-journey.save-template-description
+
+* de-DE: Zug und Strecke für weitere Fahrten übernehmen
+* en-US: Reuse train and route for future journeys
+
+### ui.manual-journey.enter-date-and-times
+
+* de-DE: Datum und Uhrzeiten für diese Fahrt ergänzen.
+* en-US: Enter the date and times for this journey.
+
+### ui.manual-journey.templates
+
+* de-DE: Vorlagen
+* en-US: Templates
+
+### ui.manual-journey.selected
+
+* de-DE: Ausgewählt
+* en-US: Selected
+
+### ui.manual-journey.choose-template
+
+* de-DE: Vorlage auswählen
+* en-US: Choose template
+
+### ui.manual-journey.switch-template
+
+* de-DE: Vorlage wechseln
+* en-US: Switch template
+
+### ui.manual-journey.collapse-templates
+
+* de-DE: Vorlagen einklappen
+* en-US: Collapse templates
+
+### ui.manual-journey.confirm-template-delete
+
+* de-DE: Ausgewählte Vorlage wirklich löschen?
+* en-US: Delete the selected template?

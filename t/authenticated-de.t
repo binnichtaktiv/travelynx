@@ -345,8 +345,19 @@ $t->get_ok('/account/select_backend?redirect_to=https://example.invalid')->statu
 	$t->get_ok('/p/someone.json')->status_is(200)
 		->json_like('/metadata/0/value/html', qr{&lt;b&gt;literal&lt;/b&gt;})
 		->json_hasnt('/journey_templates');
-	$t->get_ok('/journey/add')->status_is(200);
-	$csrf = $t->tx->res->dom->at('input[name=csrf_token]')->attr('value');
+	$t->get_ok('/journey/add')->status_is(200)
+		->element_exists('form.tlx-manual-form input[name=csrf_token]')
+		->element_exists('.tlx-manual-template[data-id="1"][data-train="RE 6"][aria-pressed=false]')
+		->element_exists('button#delete_journey_template[disabled][hidden][formnovalidate]')
+		->element_exists('button#manual-template-toggle[aria-expanded=false]')
+		->element_exists('select#time_quality.browser-default')
+		->element_exists('details.tlx-manual-advanced:not([open])')
+		->element_exists('details.tlx-manual-template-save:not([open])')
+		->element_exists('script[src$="/js/journey-templates.js"]');
+	my $manual_dom = $t->tx->res->dom;
+	is($manual_dom->at('form.tlx-manual-form [type=submit]')->attr('value'), 'save',
+		'implicit form submission saves the journey, not a template');
+	$csrf = $manual_dom->at('input[name=csrf_token]')->attr('value');
 	$t->post_ok('/journey/add' => form => {
 		action => 'delete_template', csrf_token => $csrf, template_id => 1,
 	})->status_is(200);
@@ -354,6 +365,7 @@ $t->get_ok('/account/select_backend?redirect_to=https://example.invalid')->statu
 	is($profile->{bio}{markdown}, '**New**', 'template edit preserves bio');
 	is($profile->{metadata}[0]{key}, 'Link', 'template edit preserves metadata');
 	is_deeply($profile->{journey_templates}, [], 'template update applied');
+	$t->get_ok('/journey/add')->status_is(200)->element_exists_not('#manual-templates');
 }
 
 for my $subpage (qw(password mail name)) {

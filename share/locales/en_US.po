@@ -4413,3 +4413,39 @@ msgstr "Enter a station …"
 
 msgid "ui.status-home.unknown-date"
 msgstr "Unknown date"
+
+msgid "ui.manual-journey.operator-optional"
+msgstr "Operator (optional)"
+
+msgid "ui.manual-journey.date-and-times"
+msgstr "Date and times"
+
+msgid "ui.manual-journey.advanced-description"
+msgstr "Scheduled and actual times, intermediate stops, and comment"
+
+msgid "ui.manual-journey.save-template"
+msgstr "Save as template"
+
+msgid "ui.manual-journey.save-template-description"
+msgstr "Reuse train and route for future journeys"
+
+msgid "ui.manual-journey.enter-date-and-times"
+msgstr "Enter the date and times for this journey."
+
+msgid "ui.manual-journey.templates"
+msgstr "Templates"
+
+msgid "ui.manual-journey.selected"
+msgstr "Selected"
+
+msgid "ui.manual-journey.choose-template"
+msgstr "Choose template"
+
+msgid "ui.manual-journey.switch-template"
+msgstr "Switch template"
+
+msgid "ui.manual-journey.collapse-templates"
+msgstr "Collapse templates"
+
+msgid "ui.manual-journey.confirm-template-delete"
+msgstr "Delete the selected template?"

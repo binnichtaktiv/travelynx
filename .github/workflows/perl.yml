@@ -102,4 +102,4 @@ jobs:
       - name: Verify in-app navigation
         run: prove -l t/navigation.t && node t/navigation-test.cjs
       - name: Verify static assets
-        run: prove -l t/assets.t && node t/service-worker-test.cjs && node t/asset-theme-test.cjs && node t/action-csrf-test.cjs && node t/osm-job-status-test.cjs && node t/osm-waypoints-ui-test.cjs && node t/materialize-hardening-test.cjs
+        run: prove -l t/assets.t && node t/service-worker-test.cjs && node t/asset-theme-test.cjs && node t/action-csrf-test.cjs && node t/osm-job-status-test.cjs && node t/osm-waypoints-ui-test.cjs && node t/materialize-hardening-test.cjs && node t/journey-templates-test.cjs

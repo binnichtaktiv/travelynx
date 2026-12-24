@@ -363,14 +363,17 @@ for my $source (qw(connect_from repeat_from)) {
 		action => 'save_template', template_name => '',
 	})->status_is(200)
 		->element_exists('a[data-navigation-back][href="/journey/1"]')
-		->element_exists("input[type=hidden][name=$source][value='1']");
+		->element_exists("input[type=hidden][name=$source][value='1']")
+		->element_exists('details.tlx-manual-template-save[open]');
 	$t->post_ok('/journey/add' => form => {
 		csrf_token => $form_csrf, $source => 1, action => 'save_template',
 		template_name => "Navigation test $source", train => 'RE 42 11238',
 		dep_station => 'EMSTP', arr_station => 'EG',
 	})->status_is(200)
 		->element_exists('a[data-navigation-back][href="/journey/1"]')
-		->element_exists("input[type=hidden][name=$source][value='1']");
+		->element_exists("input[type=hidden][name=$source][value='1']")
+		->element_exists('.tlx-manual-template[data-train="RE 42 11238"][data-dep=EMSTP][data-arr=EG]')
+		->element_exists('details.tlx-manual-template-save:not([open])');
 }
 $t->get_ok('/journey/add?connect_from=invalid')->status_is(200)
 	->element_exists('a[data-navigation-back][href="/"]')

@@ -4413,3 +4413,39 @@ msgstr "Bahnhof eingeben …"
 
 msgid "ui.status-home.unknown-date"
 msgstr "Datum unbekannt"
+
+msgid "ui.manual-journey.operator-optional"
+msgstr "Betreiber (optional)"
+
+msgid "ui.manual-journey.date-and-times"
+msgstr "Datum und Uhrzeiten"
+
+msgid "ui.manual-journey.advanced-description"
+msgstr "Fahrplan- und Ist-Zeiten, Unterwegshalte und Kommentar"
+
+msgid "ui.manual-journey.save-template"
+msgstr "Als Vorlage speichern"
+
+msgid "ui.manual-journey.save-template-description"
+msgstr "Zug und Strecke für weitere Fahrten übernehmen"
+
+msgid "ui.manual-journey.enter-date-and-times"
+msgstr "Datum und Uhrzeiten für diese Fahrt ergänzen."
+
+msgid "ui.manual-journey.templates"
+msgstr "Vorlagen"
+
+msgid "ui.manual-journey.selected"
+msgstr "Ausgewählt"
+
+msgid "ui.manual-journey.choose-template"
+msgstr "Vorlage auswählen"
+
+msgid "ui.manual-journey.switch-template"
+msgstr "Vorlage wechseln"
+
+msgid "ui.manual-journey.collapse-templates"
+msgstr "Vorlagen einklappen"
+
+msgid "ui.manual-journey.confirm-template-delete"
+msgstr "Ausgewählte Vorlage wirklich löschen?"

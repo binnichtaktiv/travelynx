@@ -1,0 +1,36 @@
+% use Travelynx::Helper::TrainLabel qw(train_label);
+% my $selected = param('template_id') // '';
+% $selected = '' unless grep { ($_->{id} // '') eq $selected } @{$templates};
+% if (@{$templates}) {
+	<section class="tlx-status-panel tlx-manual-templates" id="manual-templates" aria-labelledby="manual-templates-title">
+		<h2 id="manual-templates-title"><%= L('ui.manual-journey.templates') %></h2>
+		<input type="hidden" id="template_id" name="template_id" value="<%= $selected %>">
+		<div id="manual-template-list" class="tlx-manual-template-list" role="group" aria-labelledby="manual-templates-title">
+			% for my $template (@{$templates}) {
+				% my @parts = split /\s+/, $template->{train} // '';
+				% my $label = @parts == 2 ? train_label({type => $parts[0], no => $parts[1]}) : @parts == 3 ? train_label({type => $parts[0], line => $parts[1], no => $parts[2]}) : ($template->{train} // '');
+				% $label =~ s/\ALinie /L('ui.journey-overview.line') . ' '/e;
+				<button type="button" class="tlx-manual-template" aria-pressed="<%= $template->{id} eq $selected ? 'true' : 'false' %>"
+					data-id="<%= $template->{id} %>"
+					data-train="<%= $template->{train} // q{} %>"
+					data-dep="<%= $template->{dep_station} // q{} %>"
+					data-arr="<%= $template->{arr_station} // q{} %>"
+					data-operator="<%= $template->{operator} // q{} %>"
+					data-quality="<%= $template->{time_quality} // 'timetable' %>"
+					data-route="<%= $template->{route} // q{} %>"
+					data-comment="<%= $template->{comment} // q{} %>">
+					<span class="tlx-manual-template-top"><strong><%= $template->{name} %></strong><span class="tlx-manual-template-train"><%= $label %></span></span>
+					<span class="tlx-manual-template-route"><span><%= $template->{dep_station} %></span><i class="material-icons" aria-hidden="true">arrow_forward</i><span><%= $template->{arr_station} %></span></span>
+					<span class="tlx-manual-template-selected"><i class="material-icons" aria-hidden="true">check_circle</i><%= L('ui.manual-journey.selected') %></span>
+				</button>
+			% }
+		</div>
+		<button type="button" class="btn tlx-secondary tlx-manual-template-toggle" id="manual-template-toggle" aria-expanded="false" aria-controls="manual-template-list" hidden
+			data-choose="<%= L('ui.manual-journey.choose-template') %>"
+			data-switch="<%= L('ui.manual-journey.switch-template') %>"
+			data-collapse="<%= L('ui.manual-journey.collapse-templates') %>">
+			<i class="material-icons" aria-hidden="true">expand_more</i><span><%= L('ui.manual-journey.choose-template') %></span>
+		</button>
+		<button class="tlx-journey-delete-button tlx-manual-template-delete" type="submit" name="action" value="delete_template" formnovalidate id="delete_journey_template" <%= $selected eq '' ? 'hidden disabled' : '' %> data-confirm="<%= L('ui.manual-journey.confirm-template-delete') %>"><i class="material-icons" aria-hidden="true">delete</i><%= L('ui.add-journey.delete-template') %></button>
+	</section>
+% }
