@@ -128,6 +128,18 @@ my ( $success, $error ) = $t->app->journeys->add(
 ok( $success, "journeys->add" );
 is( $error, undef, "journeys->add" );
 
+# The home page preserves station shortcuts and links to the ridden journey.
+$t->get_ok('/')->status_is(200)
+  ->text_is('#status-search-title', 'Abfahrten suchen')
+  ->text_is('#status-history-title', 'Letzte Fahrten')
+  ->text_is('.tlx-status-date', '16.10.2018')
+  ->text_is('.tlx-status-train', 'RE 42')
+  ->text_is('.tlx-status-origin strong', 'Münster(Westf)Hbf')
+  ->text_is('.tlx-status-destination strong', 'Gelsenkirchen Hbf')
+  ->element_exists('a.tlx-status-ride[href="/journey/1"]')
+  ->text_like('a.tlx-status-station .tlx-status-station-name strong', qr{Gelsenkirchen Hbf})
+  ->element_exists_not('.tlx-status-delay');
+
 # Direct full exports include existing journey data for the signed-in user.
 $t->get_ok('/account/export')->status_is(200)
   ->json_is('/account/id', $uid)

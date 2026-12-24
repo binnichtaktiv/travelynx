@@ -7197,3 +7197,23 @@
 
 * de-DE: Zurück zur Anmeldung
 * en-US: Back to login
+
+### ui.status-home.search
+
+* de-DE: Abfahrten suchen
+* en-US: Find departures
+
+### ui.status-home.data-source
+
+* de-DE: Datenquelle
+* en-US: Data source
+
+### ui.status-home.station-placeholder
+
+* de-DE: Bahnhof eingeben …
+* en-US: Enter a station …
+
+### ui.status-home.unknown-date
+
+* de-DE: Datum unbekannt
+* en-US: Unknown date

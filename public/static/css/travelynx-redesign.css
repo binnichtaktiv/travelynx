@@ -2047,27 +2047,6 @@ html[data-theme="dark"] .tlx-form-card :is(input, textarea, select) { color-sche
 .tlx-station-suggestions .collection-item { display: block; min-height: 44px; }
 .tlx-station-suggestions a:hover { background: var(--tlx-hover); color: var(--tlx-accent); }
 .tlx-profile-title { font-size: 1.5rem; margin: 0 0 .75rem; overflow-wrap: anywhere; }
-.tlx-station-search .card-title { font-size: 1.3rem; text-transform: none; letter-spacing: 0; color: var(--tlx-text); }
-.tlx-station-search .input-field { display: flex; flex-direction: column; }
-.tlx-station-search .input-field > label[for] {
-  order: -1;
-  position: static;
-  transform: none !important;
-  color: var(--tlx-secondary) !important;
-  margin-bottom: 5px;
-}
-.tlx-container .tlx-station-search input[type=text] {
-  box-sizing: border-box;
-  min-height: 44px;
-  height: auto;
-  padding: .62rem .75rem;
-  margin: 0;
-  background: var(--tlx-surface-soft);
-  border: 1px solid var(--tlx-border-strong) !important;
-  border-radius: var(--tlx-radius);
-}
-.tlx-station-search input[type=text]:focus-visible { outline: 2px solid var(--tlx-accent); outline-offset: 1px; }
-.tlx-station-search .card-action { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
 @media (max-width: 600px) {
   .tlx-station-header { padding: 14px; }
   .tlx-station-backend { width: 100%; }
@@ -2259,4 +2238,70 @@ html[data-theme="dark"] .tlx-form-card :is(input, textarea, select) { color-sche
   .tlx-history-dashboard-page .tlx-history-tool { padding: 13px 22px; gap: 14px; min-height: 55px; font-size: 16px; }
   .tlx-history-dashboard-page .tlx-history-tool > .material-icons { font-size: 21px; }
   .tlx-history-dashboard-page .tlx-history-tool > .material-icons:last-child { font-size: 20px; }
+}
+
+/* Signed-in status page: one full-width search card and a compact trip list. */
+.tlx-container .tlx-status-home-row { margin-bottom: 0; }
+.tlx-container .tlx-status-home-row > .statuscol { padding-inline: 0; }
+.tlx-status-greeting { margin: 0 0 18px; }
+.tlx-status-greeting h1 { margin: 0; font-size: 1.65rem; line-height: 1.3; overflow-wrap: anywhere; }
+.tlx-status-greeting p { display: flex; align-items: center; gap: 7px; color: var(--tlx-secondary); margin: 2px 0 0; }
+.tlx-status-dot { flex: 0 0 8px; height: 8px; border-radius: 50%; background: var(--tlx-secondary); }
+.tlx-status-panel { min-width: 0; background: var(--tlx-surface); border: 1px solid var(--tlx-border); border-radius: var(--tlx-radius); color: var(--tlx-text); }
+.tlx-status-panel h2 { font-size: 1.2rem; line-height: 1.4; margin: 0; }
+.tlx-status-search { padding: 16px 18px; }
+.tlx-status-search-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.tlx-status-backend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--tlx-secondary); font-size: 12px; min-width: 0; }
+.tlx-status-backend-link { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; min-height: 36px; border: 1px solid var(--tlx-border-strong); border-radius: 5px; background: var(--tlx-surface-soft); color: var(--tlx-text); font-weight: 600; overflow-wrap: anywhere; }
+.tlx-status-backend-link .material-icons { font-size: 18px; color: var(--tlx-accent); }
+.tlx-status-backend-link .material-icons:last-child { color: var(--tlx-secondary); }
+.tlx-status-search-fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; }
+.tlx-container .tlx-status-station-field { margin: 0; min-width: 0; position: relative; }
+.tlx-status-search-icon { position: absolute; top: 13px; left: 12px; font-size: 19px; color: var(--tlx-secondary); pointer-events: none; }
+.tlx-container .tlx-status-station-field input[type=text] { box-sizing: border-box; margin: 0; height: 44px; padding: 0 12px 0 39px; background: var(--tlx-surface-soft); border: 1px solid var(--tlx-border-strong) !important; border-radius: var(--tlx-radius); }
+.tlx-status-station-field input:focus-visible { outline: 2px solid var(--tlx-accent); outline-offset: 1px; }
+.tlx-status-station-field .autocomplete-content { max-height: 300px; }
+.tlx-status-search-fields .btn { min-width: 155px; }
+.tlx-container .tlx-status-search .geolocation { margin: 10px 0 0; }
+.tlx-status-search .geolocation .request { min-height: 40px; }
+.tlx-status-recent-stations { border-top: 1px solid var(--tlx-border); margin-top: 14px; padding-top: 12px; }
+.tlx-status-recent-stations h3 { margin: 0 0 8px; font-size: .95rem; color: var(--tlx-secondary); }
+.tlx-status-stations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px; margin: 0; }
+.tlx-status-stations li { min-width: 0; }
+.tlx-status-station { display: grid; grid-template-columns: 19px minmax(0, 1fr) 16px; height: 100%; align-items: center; gap: 8px; min-height: 48px; padding: 6px 9px; color: var(--tlx-text); background: var(--tlx-surface-soft); border: 1px solid var(--tlx-border); border-radius: 5px; }
+.tlx-status-station .material-icons { color: var(--tlx-accent); font-size: 18px; }
+.tlx-status-station .material-icons:last-child { color: var(--tlx-secondary); font-size: 17px; }
+.tlx-status-station-name { display: flex; flex-direction: column; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.tlx-status-station-name span { font-size: 12px; color: var(--tlx-secondary); }
+.tlx-status-history { margin-top: 18px; overflow: hidden; }
+.tlx-status-history > h2 { padding: 16px 18px; }
+.tlx-status-empty { color: var(--tlx-secondary); padding: 0 18px 16px; margin: 0; }
+.tlx-status-journeys { margin: 0; }
+.tlx-status-date { padding: 8px 18px; background: var(--tlx-surface-soft); color: var(--tlx-secondary); font-size: 13px; font-weight: 600; border-top: 1px solid var(--tlx-border); }
+.tlx-status-ride { display: grid; grid-template-columns: 74px minmax(0, 1fr) 24px minmax(0, 1fr) 18px; gap: 14px; align-items: center; padding: 13px 18px; min-height: 70px; border-top: 1px solid var(--tlx-border); color: var(--tlx-text); }
+.tlx-status-train { justify-self: start; min-width: 48px; max-width: 100%; background: var(--tlx-surface-soft); border: 1px solid var(--tlx-border-strong); border-radius: 4px; padding: 5px 8px; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.tlx-status-endpoint { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.tlx-status-endpoint strong { font-weight: 600; line-height: 1.35; }
+.tlx-status-destination { text-align: right; }
+.tlx-status-time { color: var(--tlx-secondary); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tlx-status-delay { display: inline-block; font-weight: 600; margin-left: 5px; }
+.tlx-status-delay.is-late { color: #95500b; }
+html[data-theme="dark"] .tlx-status-delay.is-late { color: #e7af52; }
+.tlx-status-direction { color: var(--tlx-accent); font-size: 20px; justify-self: center; }
+.tlx-status-chevron { color: var(--tlx-secondary); font-size: 18px; justify-self: end; }
+.tlx-status-station:hover, .tlx-status-backend-link:hover, .tlx-status-ride:hover { background: var(--tlx-hover); color: var(--tlx-text); }
+.tlx-status-station:focus-visible, .tlx-status-backend-link:focus-visible, .tlx-status-ride:focus-visible { outline: 2px solid var(--tlx-accent); outline-offset: -2px; }
+.tlx-status-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) {
+  .tlx-status-search { padding: 14px; }
+  .tlx-status-search-fields { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tlx-status-search-fields .btn { width: 100%; min-width: 0; }
+  .tlx-status-stations { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
+  .tlx-status-history > h2, .tlx-status-date { padding-inline: 14px; }
+  .tlx-status-ride { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) 16px; gap: 8px; padding: 12px 14px; }
+  .tlx-status-train { grid-column: 1 / 4; grid-row: 1; }
+  .tlx-status-origin { grid-column: 1; grid-row: 2; }
+  .tlx-status-direction { grid-column: 2; grid-row: 2; }
+  .tlx-status-destination { grid-column: 3; grid-row: 2; }
+  .tlx-status-chevron { grid-column: 4; grid-row: 1 / 3; }
 }

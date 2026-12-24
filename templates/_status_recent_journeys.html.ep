@@ -1,0 +1,52 @@
+% use Travelynx::Helper::JourneyDetails qw(journey_timing);
+% use Travelynx::Helper::TrainLabel qw(train_label);
+<section class="tlx-status-panel tlx-status-history" aria-labelledby="status-history-title">
+	<h2 id="status-history-title"><%= L('landingpage.latest-trips') %></h2>
+	% if (!@{$journeys}) {
+		<p class="tlx-status-empty"><%= L('ui.history-years-list.no-journeys-recorded-yet') %></p>
+	% }
+	% else {
+		<ul class="tlx-status-journeys">
+			% my $previous_date = '';
+			% for my $travel (@{$journeys}) {
+				% my $departure = $travel->{rt_departure}->epoch ? $travel->{rt_departure} : $travel->{sched_departure};
+				% my $arrival = $travel->{rt_arrival}->epoch ? $travel->{rt_arrival} : $travel->{sched_arrival};
+				% my $date = $departure->epoch ? $departure->strftime($date_format) : L('ui.status-home.unknown-date');
+				% my $timing = journey_timing($travel);
+				% my $train = train_label($travel);
+				% $train =~ s/\ALinie /L('ui.journey-overview.line') . ' '/e;
+				% if ($date ne $previous_date) {
+					<li class="tlx-status-date"><%= $date %></li>
+					% $previous_date = $date;
+				% }
+				<li class="tlx-status-journey">
+					<a class="tlx-status-ride" href="/journey/<%= $travel->{id} %>">
+						<span class="tlx-status-train"><%= $train %></span>
+						<span class="tlx-status-endpoint tlx-status-origin">
+							<span class="tlx-status-sr-only"><%= L('journey.departure') %>:</span>
+							<strong><%= $travel->{from_name} %></strong>
+							<span class="tlx-status-time">
+								<%= $departure->epoch ? $departure->strftime('%H:%M') : '—' %>
+								% if ($departure->epoch && int($timing->{delay_dep} // 0)) {
+									<span class="tlx-status-delay<%= $timing->{delay_dep} > 0 ? ' is-late' : '' %>"><%= sprintf('%+d min', $timing->{delay_dep}) %></span>
+								% }
+							</span>
+						</span>
+						<i class="material-icons tlx-status-direction" aria-hidden="true">arrow_forward</i>
+						<span class="tlx-status-endpoint tlx-status-destination">
+							<span class="tlx-status-sr-only"><%= L('journey.arrival') %>:</span>
+							<strong><%= $travel->{to_name} %></strong>
+							<span class="tlx-status-time">
+								<%= $arrival->epoch ? $arrival->strftime('%H:%M') : '—' %>
+								% if ($arrival->epoch && int($timing->{delay_arr} // 0)) {
+									<span class="tlx-status-delay<%= $timing->{delay_arr} > 0 ? ' is-late' : '' %>"><%= sprintf('%+d min', $timing->{delay_arr}) %></span>
+								% }
+							</span>
+						</span>
+						<i class="material-icons tlx-status-chevron" aria-hidden="true">chevron_right</i>
+					</a>
+				</li>
+			% }
+		</ul>
+	% }
+</section>

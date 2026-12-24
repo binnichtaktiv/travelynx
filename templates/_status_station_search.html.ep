@@ -1,0 +1,53 @@
+<header class="tlx-status-greeting">
+	<h1><%= L('landingpage.greeting-prefix') %> <%= $user->{name} %><%= L('landingpage.greeting-suffix') %></h1>
+	<p><span class="tlx-status-dot" aria-hidden="true"></span><%= L('landingpage.not-checked-in') %>.</p>
+</header>
+<section class="tlx-status-panel tlx-status-search" aria-labelledby="status-search-title">
+	<div class="tlx-status-search-header">
+		<h2 id="status-search-title"><%= L('ui.status-home.search') %></h2>
+		<div class="tlx-status-backend">
+			<span><%= L('ui.status-home.data-source') %></span>
+			<a href="/account/select_backend?redirect_to=/" class="tlx-status-backend-link">
+				<i class="material-icons" aria-hidden="true"><%= $user->{backend_hafas} ? 'directions' : 'train' %></i>
+				<span><%= $user->{backend_name} // 'IRIS' %></span>
+				<i class="material-icons" aria-hidden="true">chevron_right</i>
+			</a>
+		</div>
+	</div>
+	%= form_for 'list_departures' => begin
+		%= hidden_field backend_dbris => $user->{backend_dbris}
+		<div class="tlx-status-search-fields">
+			<div class="input-field tlx-status-station-field">
+				<label for="station" class="tlx-status-sr-only"><%= L('ui.status-home.station-placeholder') %></label>
+				<i class="material-icons tlx-status-search-icon" aria-hidden="true">search</i>
+				%= text_field 'station', id => 'station', class => 'autocomplete contrast-color-text', autocomplete => 'off', required => undef, placeholder => L('ui.status-home.station-placeholder')
+			</div>
+			<button class="btn waves-effect waves-light" type="submit" name="action" value="departures">
+				<i class="material-icons" aria-hidden="true">arrow_forward</i>
+				<%= L('landingpage.departures') %>
+			</button>
+		</div>
+	%= end
+	<div class="geolocation" data-backend="<%= $user->{backend_id} %>">
+		<button type="button" class="btn tlx-secondary request"><i class="material-icons" aria-hidden="true">my_location</i><%= L('landingpage.stop-geosearch') %></button>
+	</div>
+	% if (@{$recent_targets}) {
+		<div class="tlx-status-recent-stations">
+			<h3><%= L('landingpage.recent-stops') %></h3>
+			<ul class="tlx-status-stations">
+				% for my $recent (@{$recent_targets}) {
+					<li>
+						<a href="/s/<%= $recent->{external_id_or_eva} %>?dbris=<%= $recent->{dbris} %>&amp;efa=<%= $recent->{efa} %>&amp;hafas=<%= $recent->{hafas} %>&amp;motis=<%= $recent->{motis} %>" class="tlx-status-station">
+							<i class="material-icons" aria-hidden="true">location_on</i>
+							<span class="tlx-status-station-name">
+								<strong><%= $recent->{name} %></strong>
+								<span><%= $recent->{dbris} || $recent->{efa} || $recent->{hafas} || $recent->{motis} || 'IRIS' %></span>
+							</span>
+							<i class="material-icons" aria-hidden="true">chevron_right</i>
+						</a>
+					</li>
+				% }
+			</ul>
+		</div>
+	% }
+</section>

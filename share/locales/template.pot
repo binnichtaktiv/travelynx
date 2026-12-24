@@ -4401,3 +4401,15 @@ msgstr ""
 
 msgid "ui.auth.back-to-login"
 msgstr ""
+
+msgid "ui.status-home.search"
+msgstr ""
+
+msgid "ui.status-home.data-source"
+msgstr ""
+
+msgid "ui.status-home.station-placeholder"
+msgstr ""
+
+msgid "ui.status-home.unknown-date"
+msgstr ""

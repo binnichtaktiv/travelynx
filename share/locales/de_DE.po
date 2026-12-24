@@ -4401,3 +4401,15 @@ msgstr "Gib deinen Benutzernamen und die zugehörige E-Mail-Adresse ein."
 
 msgid "ui.auth.back-to-login"
 msgstr "Zurück zur Anmeldung"
+
+msgid "ui.status-home.search"
+msgstr "Abfahrten suchen"
+
+msgid "ui.status-home.data-source"
+msgstr "Datenquelle"
+
+msgid "ui.status-home.station-placeholder"
+msgstr "Bahnhof eingeben …"
+
+msgid "ui.status-home.unknown-date"
+msgstr "Datum unbekannt"
