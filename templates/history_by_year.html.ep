@@ -39,10 +39,12 @@
 				<label class="tlx-history-filter-field">
 					<span><%= L('ui.history-by-year.from-date') %></span>
 					<input class="browser-default" type="date" name="from_date" id="history_from_date" value="<%= stash('from_date') // q{} %>">
+					<i class="material-icons tlx-history-date-icon" aria-hidden="true">event</i>
 				</label>
 				<label class="tlx-history-filter-field">
 					<span><%= L('ui.history-by-year.to-date') %></span>
 					<input class="browser-default" type="date" name="to_date" id="history_to_date" value="<%= stash('to_date') // q{} %>">
+					<i class="material-icons tlx-history-date-icon" aria-hidden="true">event</i>
 				</label>
 				<label class="tlx-history-filter-field">
 					<span><%= L('ui.history-by-year.train-type-backend') %></span>

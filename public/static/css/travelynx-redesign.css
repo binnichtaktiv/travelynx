@@ -897,6 +897,41 @@ html[data-theme="dark"] .tlx-journey-import-form input { color-scheme: dark; }
   font-weight: 400;
 }
 .tlx-history-filters .tlx-history-filter-field > select.browser-default { padding-right: 28px; appearance: auto; }
+/* iOS WebKit's native date-control appearance can exceed the CSS box.
+   Retain the native date picker while letting CSS size the control. */
+.tlx-history-filters .tlx-history-filter-field > input[type="date"].browser-default {
+  max-width: 100%;
+}
+@supports (-webkit-touch-callout: none) {
+  .tlx-history-filters .tlx-history-filter-field > input[type="date"].browser-default {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .tlx-history-filters input[type="date"]::-webkit-date-and-time-value {
+    min-width: 0;
+    text-align: left;
+  }
+}
+/* Touch browsers do not always show a native calendar glyph.
+   Overlay a decorative icon without intercepting the input's taps. */
+.tlx-history-date-icon.material-icons { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .tlx-history-filter-field:has(> .tlx-history-date-icon) { position: relative; }
+  .tlx-history-filters .tlx-history-filter-field > input[type="date"].browser-default {
+    padding-right: 36px;
+  }
+  .tlx-history-filters input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; }
+  .tlx-history-date-icon.material-icons {
+    display: block;
+    position: absolute;
+    right: 12px;
+    bottom: 11px;
+    color: var(--tlx-secondary);
+    font-size: 20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+}
 html[data-theme="dark"] .tlx-history-filters input[type="date"] { color-scheme: dark; }
 .tlx-history-filters .tlx-history-filter-field > :is(input, select):focus-visible {
   outline: 2px solid var(--tlx-accent);
